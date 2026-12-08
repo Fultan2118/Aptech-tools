@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aptech Computer Triveniganj — PDF Maker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-grad-top: #dceeff;
+      --bg-grad-mid: #eef6ff;
+      --bg-grad-bot: #f8fbff;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --blue: #1d4ed8;
+      --blue-dark: #1e40af;
+      --blue-soft: #eff6ff;
+      --navy-top: #0b2559;
+      --navy-bot: #163a7a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--bg-grad-top) 0%, var(--bg-grad-mid) 35%, var(--bg-grad-bot) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    .page-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 14px 36px;
+    }
+
+    /* Top Brand Bar */
+    .top-header {
+      background: linear-gradient(90deg, var(--navy-top) 0%, var(--navy-bot) 100%);
+      color: #ffffff;
+      border-radius: 14px 14px 0 0;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(11, 37, 89, 0.16);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      background: #0f172a;
+      border: 1.5px solid #60a5fa;
+      border-radius: 8px;
+      padding: 5px 10px;
+      text-align: left;
+      line-height: 1.1;
+    }
+
+    .brand-mark strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #facc15;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark span {
+      font-size: 0.62rem;
+      color: #e2e8f0;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+
+    .brand-title-wrap h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-title-wrap p {
+      font-size: 0.76rem;
+      color: #bfdbfe;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .top-nav a {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: 0.15s ease;
+    }
+
+    .top-nav a:hover,
+    .top-nav a.active {
+      background: #ffffff;
+      color: var(--navy-top);
+    }
+
+    /* Tool Banner */
+    .tool-hero {
+      background: linear-gradient(180deg, #e8f3ff 0%, #f5f9ff 100%);
+      border-left: 1px solid #bfdbfe;
+      border-right: 1px solid #bfdbfe;
+      padding: 20px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    .hero-icon-box {
+      width: 66px;
+      height: 66px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
+    }
+
+    .tool-hero h1 {
+      font-size: clamp(1.65rem, 3.4vw, 2.3rem);
+      font-weight: 900;
+      color: #0b2559;
+      line-height: 1.15;
+    }
+
+    .tool-hero p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Main Panel */
+    .main-panel {
+      background: #f0f6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 0 0 14px 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .upload-card {
+      background: var(--card);
+      border: 1.5px solid #93c5fd;
+      border-radius: 14px;
+      padding: 26px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.18s ease;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .upload-card:hover,
+    .upload-card.dragover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+    }
+
+    .cloud-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #dbeafe;
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 10px;
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    .upload-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .formats-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 3px;
+      margin-bottom: 14px;
+    }
+
+    .or-divider {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 10px 0 4px;
+    }
+
+    .drop-hint {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(180deg, #1d4ed8 0%, var(--blue-dark) 100%);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--blue);
+      border: 1.5px solid #2563eb;
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--blue-soft);
+    }
+
+    .btn-soft {
+      background: #e2e8f0;
+      color: var(--ink);
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: #cbd5e1;
+    }
+
+    .btn-soft:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-danger-sm {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--card);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+    }
+
+    .section-head h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      border-left: 4px solid #2563eb;
+      padding-left: 9px;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 5px;
+    }
+
+    .field select,
+    .field input[type="text"] {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--line);
+      border-radius: 9px;
+      background: #f8fafc;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .field select:focus,
+    .field input[type="text"]:focus {
+      outline: none;
+      border-color: var(--blue);
+      background: #ffffff;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .status-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .empty-preview {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+    }
+
+    .pages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 14px;
+    }
+
+    .page-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .page-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+
+    .thumb-stage {
+      height: 175px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6px;
+    }
+
+    .thumb-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .file-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .page-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .page-btns button {
+      flex: 1;
+      padding: 6px 8px;
+      font-size: 0.8rem;
+    }
+
+    /* Trust Features Row */
+    .trust-strip {
+      background: var(--card);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: left;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border-right: 1px solid #e2e8f0;
+      padding-right: 8px;
+    }
+
+    .trust-item:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .trust-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .trust-item span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Footer Bar */
+    .bottom-footer {
+      background: linear-gradient(90deg, var(--navy-top) 0%, var(--navy-bot) 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 13px 18px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(11, 37, 89, 0.14);
+    }
+
+    .bottom-footer small {
+      display: block;
+      color: #bfdbfe;
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 780px) {
+      .trust-strip { grid-template-columns: repeat(2, 1fr); }
+      .trust-item:nth-child(2) { border-right: none; }
+    }
+
+    @media (max-width: 500px) {
+      .trust-strip { grid-template-columns: 1fr; }
+      .trust-item { border-right: none; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+      .trust-item:last-child { border-bottom: none; padding-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="top-header">
+      <div class="brand-left">
+        <div class="brand-mark">
+          <strong>Aptech</strong>
+          <span>COMPUTER EDUCATION</span>
+        </div>
+        <div class="brand-title-wrap">
+          <h2>Aptech Computer Triveniganj</h2>
+          <p>PDF Maker • Browser Form &amp; Document Studio</p>
+        </div>
+      </div>
+
+      <nav class="top-nav">
+        <a href="https://fultan2118.github.io/fultan-cyber-tools/hub.html">Home</a>
+        <a href="https://fultan2118.github.io/fultan-cyber-tools/">BG Remover</a>
+        <a href="https://fultan2118.github.io/fultan-cyber-tools/resizer.html">Size Resizer</a>
+        <a href="https://fultan2118.github.io/fultan-cyber-tools/to-jpg.html">JPG Converter</a>
+        <a href="./pdf.html" class="active">PDF Maker</a>
+      </nav>
+    </header>
+
+    <section class="tool-hero">
+      <div class="hero-icon-box">PDF</div>
+      <div>
+        <h1>PDF Maker</h1>
+        <p>Combine multiple images or scans into a single clean PDF easily and privately</p>
+      </div>
+    </section>
+
+    <main class="main-panel">
+      <div id="dropzone" class="upload-card">
+        <input id="fileInput" type="file" accept="image/*" multiple hidden />
+        <div class="cloud-badge">⬆</div>
+        <h3>Upload Images or Scans</h3>
+        <p class="formats-note">Supports: JPG, PNG, WEBP, GIF, BMP</p>
+        <button id="selectBtn" type="button" class="btn btn-primary">Choose Images</button>
+        <div class="or-divider">or</div>
+        <p class="drop-hint">Drag and drop multiple images here to arrange pages</p>
+      </div>
+
+      <section class="section-card">
+        <div class="section-head">
+          <h3>PDF Page Settings</h3>
+          <span class="meta-pill">Local PDF Builder</span>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="pageSize">Page Size</label>
+            <select id="pageSize">
+              <option value="a4" selected>A4 (Standard)</option>
+              <option value="letter">Letter</option>
+              <option value="fit">Fit to Image Size</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="orientation">Orientation</label>
+            <select id="orientation">
+              <option value="portrait" selected>Portrait</option>
+              <option value="landscape">Landscape</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="marginSize">Page Margin</label>
+            <select id="marginSize">
+              <option value="10" selected>Small (10 pt)</option>
+              <option value="0">None (0 pt)</option>
+              <option value="24">Normal (24 pt)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="quality">Image Quality</label>
+            <select id="quality">
+              <option value="0.92" selected>High (Clear Scans)</option>
+              <option value="0.72">Medium (Smaller PDF)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="pdfName">Output File Name</label>
+            <input id="pdfName" type="text" value="document-pages" placeholder="Enter PDF file name" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <h3>Pages Preview &amp; Order</h3>
+          <div class="toolbar-row" style="margin-bottom:0;">
+            <span id="statusText" class="status-pill">No images selected yet</span>
+            <button id="clearBtn" type="button" class="btn btn-soft">Clear All</button>
+            <button id="generateBtn" type="button" class="btn btn-primary" disabled>⬇ Download PDF</button>
+          </div>
+        </div>
+
+        <div id="emptyState" class="empty-preview">
+          Select or drop images above to preview pages, reorder them with ↑ / ↓, and build your PDF.
+        </div>
+
+        <div id="previewGrid" class="pages-grid"></div>
+      </section>
+
+      <section class="trust-strip">
+        <div class="trust-item">
+          <div class="trust-icon" style="color:#059669;">✔</div>
+          <div>
+            <strong>100% Free &amp; Secure</strong>
+            <span>Runs locally in browser</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" style="color:#f59e0b;">⚡</div>
+          <div>
+            <strong>Fast Processing</strong>
+            <span>Instant PDF generation</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" style="color:#1d4ed8;">🔒</div>
+          <div>
+            <strong>No Data Stored</strong>
+            <span>Files stay on your device</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" style="color:#2563eb;">👍</div>
+          <div>
+            <strong>Easy to Use</strong>
+            <span>Simple cyber cafe workflow</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="bottom-footer">
+        <div>Aptech Computer Triveniganj &nbsp;|&nbsp; PDF Maker</div>
+        <small>Developed by Deepak Kumar</small>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const selectBtn = document.getElementById("selectBtn");
+    const dropzone = document.getElementById("dropzone");
+    const previewGrid = document.getElementById("previewGrid");
+    const emptyState = document.getElementById("emptyState");
+    const statusText = document.getElementById("statusText");
+    const clearBtn = document.getElementById("clearBtn");
+    const generateBtn = document.getElementById("generateBtn");
+
+    let items = [];
+
+    selectBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+
+    dropzone.addEventListener("click", () => fileInput.click());
+
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    });
+
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files?.length) {
+        addFiles(e.dataTransfer.files);
+      }
+    });
+
+    fileInput.addEventListener("change", (e) => {
+      if (e.target.files?.length) {
+        addFiles(e.target.files);
+      }
+      fileInput.value = "";
+    });
+
+    function addFiles(fileList) {
+      const imageFiles = Array.from(fileList).filter((f) => f.type.startsWith("image/"));
+      if (!imageFiles.length) return;
+
+      imageFiles.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            items.push({
+              id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+              name: file.name,
+              dataUrl: ev.target.result,
+              width: img.naturalWidth,
+              height: img.naturalHeight
+            });
+            renderGrid();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function moveItem(index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= items.length) return;
+      const temp = items[index];
+      items[index] = items[target];
+      items[target] = temp;
+      renderGrid();
+    }
+
+    function removeItem(index) {
+      items.splice(index, 1);
+      renderGrid();
+    }
+
+    clearBtn.addEventListener("click", () => {
+      items = [];
+      renderGrid();
+    });
+
+    function renderGrid() {
+      previewGrid.innerHTML = "";
+      emptyState.style.display = items.length ? "none" : "block";
+
+      items.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "page-card";
+        card.innerHTML = `
+          <div class="page-box-head">
+            <span>Page ${idx + 1}</span>
+            <span>${item.width}×${item.height}</span>
+          </div>
+          <div class="thumb-stage">
+            <img src="${item.dataUrl}" alt="${item.name}" />
+          </div>
+          <div class="file-label" title="${item.name}">${item.name}</div>
+          <div class="page-btns">
+            <button type="button" class="btn btn-soft" ${idx === 0 ? "disabled" : ""} onclick="moveItem(${idx}, -1)">↑</button>
+            <button type="button" class="btn btn-soft" ${idx === items.length - 1 ? "disabled" : ""} onclick="moveItem(${idx}, 1)">↓</button>
+            <button type="button" class="btn btn-danger-sm" onclick="removeItem(${idx})">✕</button>
+          </div>
+        `;
+        previewGrid.appendChild(card);
+      });
+
+      generateBtn.disabled = items.length === 0;
+      statusText.textContent = items.length
+        ? `${items.length} page(s) ready`
+        : "No images selected yet";
+    }
+
+    window.moveItem = moveItem;
+    window.removeItem = removeItem;
+
+    async function loadImageElement(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    generateBtn.addEventListener("click", async () => {
+      if (!items.length || !window.jspdf?.jsPDF) return;
+      generateBtn.disabled = true;
+      generateBtn.textContent = "Generating PDF...";
+
+      try {
+        const { jsPDF } = window.jspdf;
+        const pageSize = document.getElementById("pageSize").value;
+        const orientation = document.getElementById("orientation").value;
+        const margin = Number(document.getElementById("marginSize").value) || 0;
+        const quality = Number(document.getElementById("quality").value) || 0.9;
+        let rawName = (document.getElementById("pdfName").value || "document-pages").trim();
+        if (!rawName.toLowerCase().endsWith(".pdf")) rawName += ".pdf";
+
+        let doc = null;
+
+        for (let i = 0; i < items.length; i++) {
+          const item = items[i];
+          const img = await loadImageElement(item.dataUrl);
+
+          const canvas = document.createElement("canvas");
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0);
+          const jpegData = canvas.toDataURL("image/jpeg", quality);
+
+          if (pageSize === "fit") {
+            const pxToPt = 0.75;
+            const wPt = Math.max(72, img.naturalWidth * pxToPt);
+            const hPt = Math.max(72, img.naturalHeight * pxToPt);
+            const fitOrient = wPt > hPt ? "l" : "p";
+
+            if (!doc) {
+              doc = new jsPDF({ orientation: fitOrient, unit: "pt", format: [wPt, hPt] });
+            } else {
+              doc.addPage([wPt, hPt], fitOrient);
+            }
+            doc.addImage(jpegData, "JPEG", 0, 0, wPt, hPt);
+          } else {
+            const orientCode = orientation === "landscape" ? "l" : "p";
+            if (!doc) {
+              doc = new jsPDF({ orientation: orientCode, unit: "pt", format: pageSize });
+            } else {
+              doc.addPage(pageSize, orientCode);
+            }
+
+            const pageW = doc.internal.pageSize.getWidth();
+            const pageH = doc.internal.pageSize.getHeight();
+            const availW = Math.max(20, pageW - margin * 2);
+            const availH = Math.max(20, pageH - margin * 2);
+
+            const ratio = Math.min(availW / img.naturalWidth, availH / img.naturalHeight);
+            const drawW = img.naturalWidth * ratio;
+            const drawH = img.naturalHeight * ratio;
+            const x = (pageW - drawW) / 2;
+            const y = (pageH - drawH) / 2;
+
+            doc.addImage(jpegData, "JPEG", x, y, drawW, drawH);
+          }
+        }
+
+        doc.save(rawName);
+        statusText.textContent = `Downloaded ${rawName}`;
+      } catch (err) {
+        console.error(err);
+        statusText.textContent = "Error generating PDF";
+      } finally {
+        generateBtn.textContent = "⬇ Download PDF";
+        generateBtn.disabled = items.length === 0;
+      }
+    });
+  </script>
+</body>
+</html>
