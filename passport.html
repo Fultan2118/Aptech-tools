@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aptech Computer Triveniganj — Passport Maker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-grad-top: #dceeff;
+      --bg-grad-mid: #eef6ff;
+      --bg-grad-bot: #f8fbff;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --blue: #1d4ed8;
+      --blue-dark: #1e40af;
+      --blue-soft: #eff6ff;
+      --navy-top: #0b2559;
+      --navy-bot: #163a7a;
+      --green: #059669;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--bg-grad-top) 0%, var(--bg-grad-mid) 35%, var(--bg-grad-bot) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    .page-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 14px 36px;
+    }
+
+    /* Top Brand Bar */
+    .top-header {
+      background: linear-gradient(90deg, var(--navy-top) 0%, var(--navy-bot) 100%);
+      color: #ffffff;
+      border-radius: 14px 14px 0 0;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(11, 37, 89, 0.16);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      background: #0f172a;
+      border: 1.5px solid #60a5fa;
+      border-radius: 8px;
+      padding: 5px 10px;
+      text-align: left;
+      line-height: 1.1;
+    }
+
+    .brand-mark strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #facc15;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark span {
+      font-size: 0.62rem;
+      color: #e2e8f0;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+
+    .brand-title-wrap h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-title-wrap p {
+      font-size: 0.76rem;
+      color: #bfdbfe;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .top-nav a {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: 0.15s ease;
+    }
+
+    .top-nav a:hover,
+    .top-nav a.active {
+      background: #ffffff;
+      color: var(--navy-top);
+    }
+
+    /* Tool Banner */
+    .tool-hero {
+      background: linear-gradient(180deg, #e8f3ff 0%, #f5f9ff 100%);
+      border-left: 1px solid #bfdbfe;
+      border-right: 1px solid #bfdbfe;
+      padding: 20px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    .hero-icon-box {
+      width: 66px;
+      height: 66px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.45rem;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
+    }
+
+    .tool-hero h1 {
+      font-size: clamp(1.65rem, 3.4vw, 2.3rem);
+      font-weight: 900;
+      color: #0b2559;
+      line-height: 1.15;
+    }
+
+    .tool-hero p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Main Panel */
+    .main-panel {
+      background: #f0f6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 0 0 14px 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .upload-card {
+      background: var(--card);
+      border: 1.5px solid #93c5fd;
+      border-radius: 14px;
+      padding: 26px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.18s ease;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .upload-card:hover,
+    .upload-card.dragover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+    }
+
+    .cloud-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #dbeafe;
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 10px;
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    .upload-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .formats-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 3px;
+      margin-bottom: 14px;
+    }
+
+    .or-divider {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 10px 0 4px;
+    }
+
+    .drop-hint {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(180deg, #1d4ed8 0%, var(--blue-dark) 100%);
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.24);
+    }
+
+    .btn-green:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-soft {
+      background: #e2e8f0;
+      color: var(--ink);
+    }
+
+    .btn-soft:hover {
+      background: #cbd5e1;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--card);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+    }
+
+    .section-head h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      border-left: 4px solid #2563eb;
+      padding-left: 9px;
+    }
+
+    .status-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Controls Grid */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+
+    .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--line);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #f8fafc;
+      color: var(--ink);
+    }
+
+    .field select:focus {
+      outline: none;
+      border-color: var(--blue);
+      background: #ffffff;
+    }
+
+    .field input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+      margin-top: 6px;
+    }
+
+    .check-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+    }
+
+    .check-label input {
+      accent-color: var(--blue);
+      width: 16px;
+      height: 16px;
+    }
+
+    /* A4 Sheet Output */
+    .sheet-box {
+      background: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      overflow: auto;
+    }
+
+    #a4Canvas {
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+    }
+
+    .action-bar {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Trust Features Row */
+    .trust-strip {
+      background: var(--card);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: left;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border-right: 1px solid #e2e8f0;
+      padding-right: 8px;
+    }
+
+    .trust-item:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .trust-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .trust-item span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Footer Bar */
+    .bottom-footer {
+      background: linear-gradient(90deg, var(--navy-top) 0%, var(--navy-bot) 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 13px 18px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(11, 37, 89, 0.14);
+    }
+
+    .bottom-footer small {
+      display: block;
+      color: #bfdbfe;
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 780px) {
+      .trust-strip { grid-template-columns: repeat(2, 1fr); }
+      .trust-item:nth-child(2) { border-right: none; }
+    }
+
+    @media (max-width: 500px) {
+      .trust-strip { grid-template-columns: 1fr; }
+      .trust-item { border-right: none; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+      .trust-item:last-child { border-bottom: none; padding-bottom: 0; }
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #a4Canvas, #a4Canvas * { visibility: visible; }
+      #a4Canvas {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="top-header">
+      <div class="brand-left">
+        <div class="brand-mark">
+          <strong>Aptech</strong>
+          <span>COMPUTER EDUCATION</span>
+        </div>
+        <div class="brand-title-wrap">
+          <h2>Aptech Computer Triveniganj</h2>
+          <p>Passport Maker • Browser Form &amp; Document Studio</p>
+        </div>
+      </div>
+
+      <nav class="top-nav">
+        <a href="https://fultan2118.github.io/fultan-cyber-tools/hub.html">Home</a>
+        <a href="https://fultan2118.github.io/fultan-cyber-tools/">BG Remover</a>
+        <a href="./passport.html" class="active">Passport Maker</a>
+        <a href="https://fultan2118.github.io/fultan-cyber-tools/resizer.html">Size Resizer</a>
+        <a href="https://fultan2118.github.io/fultan-cyber-tools/pdf.html">PDF Maker</a>
+      </nav>
+    </header>
+
+    <section class="tool-hero">
+      <div class="hero-icon-box">🪪</div>
+      <div>
+        <h1>Passport Maker</h1>
+        <p>Create ready-to-print A4 passport photo sheets (6 to 30 photos) easily and privately</p>
+      </div>
+    </section>
+
+    <main class="main-panel">
+      <!-- Upload Card -->
+      <div id="uploadBox" class="upload-card">
+        <input type="file" id="fileInput" accept="image/*" hidden />
+        <div class="cloud-badge">⬆</div>
+        <h3>Upload Passport Photo</h3>
+        <p class="formats-note">Supports: JPG, PNG, WEBP</p>
+        <button type="button" id="pickBtn" class="btn btn-primary">Choose Photo</button>
+        <div class="or-divider">or</div>
+        <p class="drop-hint">Drag and drop your passport photo here</p>
+      </div>
+
+      <!-- Settings Card -->
+      <section class="section-card">
+        <div class="section-head">
+          <h3>Passport Sheet Settings</h3>
+          <span class="status-pill">High-Res A4 (300 DPI)</span>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="sizePreset">Photo Size</label>
+            <select id="sizePreset">
+              <option value="0.777777">3.5 × 4.5 cm (Indian Passport)</option>
+              <option value="1">2 × 2 inch (Square / Visa)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="photoCount">Photos on A4 Sheet</label>
+            <select id="photoCount">
+              <option value="30" selected>30 Photos (5 × 6 Full A4)</option>
+              <option value="20">20 Photos (5 × 4)</option>
+              <option value="12">12 Photos (4 × 3)</option>
+              <option value="8">8 Photos (4 × 2)</option>
+              <option value="6">6 Photos (3 × 2)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="zoomRange">Photo Zoom: <span id="zoomTxt">100%</span></label>
+            <input type="range" id="zoomRange" min="85" max="160" value="100" />
+          </div>
+
+          <div class="field">
+            <label for="yShiftRange">Vertical Shift: <span id="yTxt">0%</span></label>
+            <input type="range" id="yShiftRange" min="-25" max="25" value="0" />
+          </div>
+        </div>
+
+        <div class="check-row">
+          <label class="check-label">
+            <input type="checkbox" id="borderCheck" checked />
+            Add a thin cut border around each photo
+          </label>
+          <button type="button" id="changePhotoBtn" class="btn btn-soft" style="display:none;">Choose Another Photo</button>
+        </div>
+      </section>
+
+      <!-- Live A4 Sheet Preview & Download -->
+      <section id="resultSection" class="section-card" style="display:none;">
+        <div class="section-head">
+          <h3>A4 Sheet Preview (<span id="countBadge">30</span> Photos)</h3>
+          <span class="status-pill">Print Ready</span>
+        </div>
+
+        <div class="sheet-box">
+          <canvas id="a4Canvas"></canvas>
+        </div>
+
+        <div class="action-bar">
+          <a id="downloadBtn" class="btn btn-green" download="Aptech-Passport-A4-Sheet.jpg">⬇ Download A4 Sheet (JPG)</a>
+          <button type="button" id="printBtn" class="btn btn-primary">🖨️ Print A4 Sheet</button>
+        </div>
+      </section>
+
+      <!-- Trust Strip -->
+      <section class="trust-strip">
+        <div class="trust-item">
+          <div class="trust-icon" style="color:#059669;">✔</div>
+          <div>
+            <strong>100% Free &amp; Secure</strong>
+            <span>Runs locally in browser</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" style="color:#f59e0b;">⚡</div>
+          <div>
+            <strong>Fast Processing</strong>
+            <span>Instant A4 sheet layout</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" style="color:#1d4ed8;">🔒</div>
+          <div>
+            <strong>No Data Stored</strong>
+            <span>Files stay on your device</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" style="color:#2563eb;">👍</div>
+          <div>
+            <strong>Easy to Use</strong>
+            <span>One-click print &amp; save</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="bottom-footer">
+        <div>Aptech Computer Triveniganj &nbsp;|&nbsp; Passport Maker</div>
+        <small>Developed by Deepak Kumar</small>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const uploadBox = document.getElementById("uploadBox");
+    const pickBtn = document.getElementById("pickBtn");
+    const fileInput = document.getElementById("fileInput");
+    const changePhotoBtn = document.getElementById("changePhotoBtn");
+
+    const sizePreset = document.getElementById("sizePreset");
+    const photoCount = document.getElementById("photoCount");
+    const zoomRange = document.getElementById("zoomRange");
+    const yShiftRange = document.getElementById("yShiftRange");
+    const borderCheck = document.getElementById("borderCheck");
+
+    const zoomTxt = document.getElementById("zoomTxt");
+    const yTxt = document.getElementById("yTxt");
+
+    const resultSection = document.getElementById("resultSection");
+    const countBadge = document.getElementById("countBadge");
+    const a4Canvas = document.getElementById("a4Canvas");
+    const ctx = a4Canvas.getContext("2d");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const printBtn = document.getElementById("printBtn");
+
+    let uploadedImg = null;
+
+    function buildSingleTile(w, h) {
+      const tile = document.createElement("canvas");
+      tile.width = w;
+      tile.height = h;
+      const tctx = tile.getContext("2d");
+
+      tctx.fillStyle = "#ffffff";
+      tctx.fillRect(0, 0, w, h);
+
+      const zoom = Number(zoomRange.value) / 100;
+      const shiftY = (Number(yShiftRange.value) / 100) * h;
+
+      const imgRatio = uploadedImg.naturalWidth / uploadedImg.naturalHeight;
+      const boxRatio = w / h;
+
+      let dw, dh;
+      if (imgRatio > boxRatio) {
+        dh = h * zoom;
+        dw = dh * imgRatio;
+      } else {
+        dw = w * zoom;
+        dh = dw / imgRatio;
+      }
+
+      const dx = (w - dw) / 2;
+      const dy = (h - dh) / 2 + shiftY;
+      tctx.drawImage(uploadedImg, dx, dy, dw, dh);
+
+      if (borderCheck.checked) {
+        tctx.strokeStyle = "#94a3b8";
+        tctx.lineWidth = 2;
+        tctx.strokeRect(1, 1, w - 2, h - 2);
+      }
+
+      return tile;
+    }
+
+    function generateA4Sheet() {
+      zoomTxt.textContent = zoomRange.value + "%";
+      yTxt.textContent = yShiftRange.value + "%";
+
+      if (!uploadedImg) return;
+
+      const total = Number(photoCount.value);
+      const ratio = parseFloat(sizePreset.value);
+
+      // High-res A4 Portrait (2480 x 3508)
+      const a4W = 2480;
+      const a4H = 3508;
+      a4Canvas.width = a4W;
+      a4Canvas.height = a4H;
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, a4W, a4H);
+
+      let cols = 5;
+      let rows = 6;
+      if (total === 20) { cols = 5; rows = 4; }
+      else if (total === 12) { cols = 4; rows = 3; }
+      else if (total === 8) { cols = 4; rows = 2; }
+      else if (total === 6) { cols = 3; rows = 2; }
+
+      const margin = 80;
+      const gap = 42;
+      const availW = a4W - margin * 2 - gap * (cols - 1);
+      const availH = a4H - margin * 2 - gap * (rows - 1);
+
+      let photoW = Math.floor(availW / cols);
+      let photoH = Math.round(photoW / ratio);
+
+      if (photoH * rows > availH) {
+        photoH = Math.floor(availH / rows);
+        photoW = Math.round(photoH * ratio);
+      }
+
+      const gridW = cols * photoW + (cols - 1) * gap;
+      const startX = Math.round((a4W - gridW) / 2);
+
+      const singlePhoto = buildSingleTile(photoW, photoH);
+
+      for (let i = 0; i < total; i++) {
+        const r = Math.floor(i / cols);
+        const c = i % cols;
+        const x = startX + c * (photoW + gap);
+        const y = margin + r * (photoH + gap);
+        ctx.drawImage(singlePhoto, x, y, photoW, photoH);
+      }
+
+      countBadge.textContent = total;
+      downloadBtn.download = `Aptech-Passport-${total}-Photos-A4.jpg`;
+      downloadBtn.href = a4Canvas.toDataURL("image/jpeg", 0.95);
+      resultSection.style.display = "block";
+    }
+
+    function loadSelectedFile(file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          uploadedImg = img;
+          uploadBox.style.display = "none";
+          changePhotoBtn.style.display = "inline-flex";
+          generateA4Sheet();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    pickBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+
+    uploadBox.addEventListener("click", () => fileInput.click());
+    changePhotoBtn.addEventListener("click", () => fileInput.click());
+
+    fileInput.addEventListener("change", (e) => {
+      loadSelectedFile(e.target.files[0]);
+      fileInput.value = "";
+    });
+
+    uploadBox.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      uploadBox.classList.add("dragover");
+    });
+
+    uploadBox.addEventListener("dragleave", () => {
+      uploadBox.classList.remove("dragover");
+    });
+
+    uploadBox.addEventListener("drop", (e) => {
+      e.preventDefault();
+      uploadBox.classList.remove("dragover");
+      loadSelectedFile(e.dataTransfer.files[0]);
+    });
+
+    [sizePreset, photoCount, zoomRange, yShiftRange, borderCheck].forEach((el) => {
+      el.addEventListener("input", generateA4Sheet);
+      el.addEventListener("change", generateA4Sheet);
+    });
+
+    printBtn.addEventListener("click", () => window.print());
+  </script>
+</body>
+</html>
