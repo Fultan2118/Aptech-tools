@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aptech Computer Triveniganj — BG Remover</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg-grad-top: #dceeff;
+      --bg-grad-mid: #eef6ff;
+      --bg-grad-bot: #f8fbff;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --blue: #1d4ed8;
+      --blue-dark: #1e40af;
+      --blue-soft: #eff6ff;
+      --navy-top: #0b2559;
+      --navy-bot: #163a7a;
+      --green: #059669;
+      --red: #dc2626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--bg-grad-top) 0%, var(--bg-grad-mid) 35%, var(--bg-grad-bot) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    .page-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 14px 36px;
+    }
+
+    /* Top Brand Bar */
+    .top-header {
+      background: linear-gradient(90deg, var(--navy-top) 0%, var(--navy-bot) 100%);
+      color: #ffffff;
+      border-radius: 14px 14px 0 0;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(11, 37, 89, 0.16);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      background: #0f172a;
+      border: 1.5px solid #60a5fa;
+      border-radius: 8px;
+      padding: 5px 10px;
+      text-align: left;
+      line-height: 1.1;
+    }
+
+    .brand-mark strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #facc15;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark span {
+      font-size: 0.62rem;
+      color: #e2e8f0;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+
+    .brand-title-wrap h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-title-wrap p {
+      font-size: 0.76rem;
+      color: #bfdbfe;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .top-nav a {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: 0.15s ease;
+    }
+
+    .top-nav a:hover,
+    .top-nav a.active {
+      background: #ffffff;
+      color: var(--navy-top);
+    }
+
+    /* Tool Banner */
+    .tool-hero {
+      background: linear-gradient(180deg, #e8f3ff 0%, #f5f9ff 100%);
+      border-left: 1px solid #bfdbfe;
+      border-right: 1px solid #bfdbfe;
+      padding: 20px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    .hero-icon-box {
+      width: 66px;
+      height: 66px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.45rem;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
+    }
+
+    .tool-hero h1 {
+      font-size: clamp(1.65rem, 3.4vw, 2.3rem);
+      font-weight: 900;
+      color: #0b2559;
+      line-height: 1.15;
+    }
+
+    .tool-hero p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Main Panel */
+    .main-panel {
+      background: #f0f6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 0 0 14px 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .upload-card {
+      background: var(--card);
+      border: 1.5px solid #93c5fd;
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.18s ease;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .upload-card:hover,
+    .upload-card.dragover {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+    }
+
+    .cloud-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #dbeafe;
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 10px;
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    .upload-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .formats-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 3px;
+      margin-bottom: 14px;
+    }
+
+    .or-divider {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 10px 0 4px;
+    }
+
+    .drop-hint {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(180deg, #1d4ed8 0%, var(--blue-dark) 100%);
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.24);
+    }
+
+    .btn-soft {
+      background: #e2e8f0;
+      color: var(--ink);
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--card);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+    }
+
+    .section-head h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      border-left: 4px solid #2563eb;
+      padding-left: 9px;
+    }
+
+    .status-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Loader */
+    .loader {
+      display: none;
+      background: var(--card);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 34px 18px;
+      text-align: center;
+    }
+
+    .spinner {
+      border: 4px solid #dbeafe;
+      border-top: 4px solid var(--blue);
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 12px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .result-area {
+      display: none;
+    }
+
+    /* Side-by-Side Preview */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .compare-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .compare-label {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+
+    .transparent-bg {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      background-image:
+        linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
+        linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+      background-color: #ffffff;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    canvas, img {
+      max-width: 100%;
+      max-height: 320px;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+    }
+
+    #outputCanvas {
+      cursor: none;
+    }
+
+    .brush-cursor {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.85), inset 0 0 0 1px rgba(15, 23, 42, 0.7);
+      background-color: transparent;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+      display: none;
+    }
+
+    /* Brush & BG Controls */
+    .tool-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .tool-btn {
+      padding: 8px 15px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .tool-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .tool-btn.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    .tool-btn.eraser-mode.active {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .slider-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .slider-box input[type="range"] {
+      width: 110px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .shortcut-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .color-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .color-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #94a3b8;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .color-btn:hover,
+    .color-btn.active {
+      transform: scale(1.12);
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+
+    .transparent-icon {
+      background-image:
+        linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
+        linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+      background-size: 10px 10px;
+      background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+      background-color: #ffffff;
+    }
+
+    .custom-color-wrapper,
+    .bg-img-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      padding: 6px 13px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    input[type="color"] {
+      border: none;
+      width: 22px;
+      height: 22px;
+      cursor: pointer;
+      background: none;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    /* Trust Features Row */
+    .trust-strip {
+      background: var(--card);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: left;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border-right: 1px solid #e2e8f0;
+      padding-right: 8px;
+    }
+
+    .trust-item:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .trust-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .trust-item span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Footer Bar */
+    .bottom-footer {
+      background: linear-gradient(90deg, var(--navy-top) 0%, var(--navy-bot) 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 13px 18px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(11, 37, 89, 0.14);
+    }
+
+    .bottom-footer small {
+      display: block;
+      color: #bfdbfe;
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 780px) {
+      .compare-grid { grid-template-columns: 1fr; }
+      .trust-strip { grid-template-columns: repeat(2, 1fr); }
+      .trust-item:nth-child(2) { border-right: none; }
+    }
+
+    @media (max-width: 500px) {
+      .trust-strip { grid-template-columns: 1fr; }
+      .trust-item { border-right: none; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+      .trust-item:last-child { border-bottom: none; padding-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="brush-cursor" id="brushCursor"></div>
+
+  <div class="page-shell">
+    <header class="top-header">
+      <div class="brand-left">
+        <div class="brand-mark">
+          <strong>Aptech</strong>
+          <span>COMPUTER EDUCATION</span>
+        </div>
+        <div class="brand-title-wrap">
+          <h2>Aptech Computer Triveniganj</h2>
+          <p>BG Remover • Browser Form &amp; Document Studio</p>
+        </div>
+      </div>
+
+      <nav class="top-nav">
+        <a href="./hub.html">Home</a>
+        <a href="./index.html" class="active">BG Remover</a>
+        <a href="./passport.html">Passport Maker</a>
+        <a href="./resizer.html">Size Resizer</a>
+        <a href="./pdf.html">PDF Maker</a>
+      </nav>
+    </header>
+
+    <section class="tool-hero">
+      <div class="hero-icon-box">✂️</div>
+      <div>
+        <h1>BG Remover</h1>
+        <p>Remove image backgrounds and refine edges with brush &amp; color tools easily and privately</p>
+      </div>
+    </section>
+
+    <main class="main-panel">
+      <div class="upload-card" id="dropZone" onclick="document.getElementById('fileInput').click()">
+        <input type="file" id="fileInput" accept="image/*" hidden>
+        <div class="cloud-badge">⬆</div>
+        <h3>Upload Your Image</h3>
+        <p class="formats-note">Supports: JPG, PNG, WEBP</p>
+        <button type="button" class="btn btn-primary">Choose Image</button>
+        <div class="or-divider">or</div>
+        <p class="drop-hint">Drag and drop your image here</p>
+      </div>
+
+      <div class="loader" id="loader">
+        <div class="spinner"></div>
+        <p style="font-weight:700; color:#1e293b;">Removing background locally in browser...</p>
+      </div>
+
+      <div class="result-area" id="resultArea">
+        <section class="section-card" style="margin-bottom:16px;">
+          <div class="section-head">
+            <h3>Image Preview &amp; Cutout</h3>
+            <span class="status-pill">Interactive Canvas</span>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-box">
+              <div class="compare-label">
+                <span>Original Image</span>
+                <span class="status-pill">Source</span>
+              </div>
+              <img id="originalImg" src="" alt="Original">
+            </div>
+
+            <div class="compare-box">
+              <div class="compare-label">
+                <span>Background Removed</span>
+                <span class="status-pill">Editable</span>
+              </div>
+              <div class="transparent-bg" id="outputWrapper">
+                <canvas id="outputCanvas"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card" style="margin-bottom:16px;">
+          <div class="section-head">
+            <h3>Manual Touch-Up Brush</h3>
+            <span class="status-pill">Edge Refinement</span>
+          </div>
+
+          <div class="tool-row">
+            <button id="eraserBtn" class="tool-btn eraser-mode active" onclick="setTool('eraser')">Eraser</button>
+            <button id="brushBtn" class="tool-btn" onclick="setTool('brush')">Restore Brush</button>
+
+            <div class="slider-box">
+              <span>Size:</span>
+              <input type="range" id="brushSizeInput" min="1" max="200" value="24" oninput="updateBrushSize(this.value)">
+              <span id="brushSizeLabel">24px</span>
+            </div>
+
+            <button id="undoBtn" class="tool-btn" onclick="undoMask()" disabled>Undo (Ctrl+Z)</button>
+            <button id="redoBtn" class="tool-btn" onclick="redoMask()" disabled>Redo (Ctrl+Y)</button>
+          </div>
+
+          <div class="shortcut-hint">
+            <strong>[</strong> = Decrease Size &nbsp;|&nbsp;
+            <strong>]</strong> = Increase Size &nbsp;|&nbsp;
+            <strong>Ctrl + Z</strong> = Undo &nbsp;|&nbsp;
+            <strong>Ctrl + Y</strong> = Redo
+          </div>
+        </section>
+
+        <section class="section-card" style="margin-bottom:16px;">
+          <div class="section-head">
+            <h3>Background Color or Photo</h3>
+            <span class="status-pill">ID &amp; Form Ready</span>
+          </div>
+
+          <div class="color-options">
+            <button class="color-btn transparent-icon active" title="Transparent" onclick="changeBgColor('transparent', this)"></button>
+            <button class="color-btn" style="background-color: #ffffff;" title="White" onclick="changeBgColor('#ffffff', this)"></button>
+            <button class="color-btn" style="background-color: #007bff;" title="Passport Blue" onclick="changeBgColor('#007bff', this)"></button>
+            <button class="color-btn" style="background-color: #dc2626;" title="Red" onclick="changeBgColor('#dc2626', this)"></button>
+            <button class="color-btn" style="background-color: #16a34a;" title="Green" onclick="changeBgColor('#16a34a', this)"></button>
+            <button class="color-btn" style="background-color: #facc15;" title="Yellow" onclick="changeBgColor('#facc15', this)"></button>
+            <button class="color-btn" style="background-color: #0f172a;" title="Black" onclick="changeBgColor('#0f172a', this)"></button>
+
+            <label class="custom-color-wrapper" title="Pick Any Custom Color">
+              <input type="color" id="customColorPicker" value="#ff007f" oninput="changeBgColor(this.value, this)">
+              <span>Custom Color</span>
+            </label>
+
+            <label class="bg-img-btn" title="Set Background Image">
+              <span>BG Photo</span>
+              <input type="file" id="bgImageInput" accept="image/*" hidden onchange="handleBgImage(this)">
+            </label>
+          </div>
+        </section>
+
+        <div class="action-buttons">
+          <button id="downloadBtn" class="btn btn-green" onclick="downloadImage()">⬇ Download PNG</button>
+          <button class="btn btn-soft" onclick="resetApp()">+ Upload Another</button>
+        </div>
+      </div>
+
+      <section class="trust-strip">
+        <div class="trust-item">
+          <div class="trust-icon" style="color:#059669;">✔</div>
+          <div>
+            <strong>100% Free &amp; Secure</strong>
+            <span>Runs locally in browser</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" style="color:#f59e0b;">⚡</div>
+          <div>
+            <strong>Fast Processing</strong>
+            <span>Instant background cutout</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" style="color:#1d4ed8;">🔒</div>
+          <div>
+            <strong>No Data Stored</strong>
+            <span>Files stay on your device</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" style="color:#2563eb;">👍</div>
+          <div>
+            <strong>Easy to Use</strong>
+            <span>Brush &amp; color controls</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="bottom-footer">
+        <div>Aptech Computer Triveniganj &nbsp;|&nbsp; BG Remover</div>
+        <small>Developed by Deepak Kumar</small>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const loader = document.getElementById('loader');
+    const resultArea = document.getElementById('resultArea');
+    const originalImg = document.getElementById('originalImg');
+    const outputCanvas = document.getElementById('outputCanvas');
+    const outputWrapper = document.getElementById('outputWrapper');
+    const brushCursor = document.getElementById('brushCursor');
+    const brushSizeInput = document.getElementById('brushSizeInput');
+    const undoBtn = document.getElementById('undoBtn');
+    const redoBtn = document.getElementById('redoBtn');
+    const ctx = outputCanvas.getContext('2d');
+
+    const maskCanvas = document.createElement('canvas');
+    const maskCtx = maskCanvas.getContext('2d');
+
+    let savedResults = null;
+    let currentTool = 'eraser';
+    let brushSize = 24;
+    let isDrawing = false;
+    let lastPoint = null;
+    let undoStack = [];
+    let redoStack = [];
+
+    let currentBgMode = 'color';
+    let currentBgColor = 'transparent';
+    let currentBgImage = null;
+
+    const selfieSegmentation = new SelfieSegmentation({
+      locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
+    });
+
+    selfieSegmentation.setOptions({
+      modelSelection: 1,
+    });
+
+    selfieSegmentation.onResults(onResults);
+
+    function onResults(results) {
+      savedResults = results;
+      const width = results.image.width;
+      const height = results.image.height;
+
+      outputCanvas.width = width;
+      outputCanvas.height = height;
+
+      maskCanvas.width = width;
+      maskCanvas.height = height;
+      maskCtx.clearRect(0, 0, width, height);
+      maskCtx.save();
+      maskCtx.imageSmoothingEnabled = true;
+      maskCtx.imageSmoothingQuality = 'high';
+      maskCtx.filter = 'blur(1.5px)';
+      maskCtx.drawImage(results.segmentationMask, 0, 0, width, height);
+      maskCtx.restore();
+
+      undoStack = [];
+      redoStack = [];
+      saveUndoState(true);
+
+      renderCanvas();
+      loader.style.display = 'none';
+      resultArea.style.display = 'block';
+      syncBrushCursorVisual();
+    }
+
+    function updateHistoryButtons() {
+      undoBtn.disabled = undoStack.length <= 1;
+      redoBtn.disabled = redoStack.length === 0;
+    }
+
+    function saveUndoState(clearRedo = false) {
+      if (!maskCanvas.width || !maskCanvas.height) return;
+      const snapshot = maskCtx.getImageData(0, 0, maskCanvas.width, maskCanvas.height);
+      undoStack.push(snapshot);
+      if (undoStack.length > 25) {
+        undoStack.shift();
+      }
+      if (clearRedo) {
+        redoStack = [];
+      }
+      updateHistoryButtons();
+    }
+
+    function undoMask() {
+      if (undoStack.length <= 1) return;
+      const currentState = undoStack.pop();
+      redoStack.push(currentState);
+      const prevState = undoStack[undoStack.length - 1];
+      maskCtx.putImageData(prevState, 0, 0);
+      renderCanvas();
+      updateHistoryButtons();
+    }
+
+    function redoMask() {
+      if (redoStack.length === 0) return;
+      const nextState = redoStack.pop();
+      undoStack.push(nextState);
+      maskCtx.putImageData(nextState, 0, 0);
+      renderCanvas();
+      updateHistoryButtons();
+    }
+
+    function adjustBrushSizeBy(delta) {
+      const minVal = Number(brushSizeInput.min) || 1;
+      const maxVal = Number(brushSizeInput.max) || 200;
+      const nextVal = Math.min(maxVal, Math.max(minVal, brushSize + delta));
+      brushSizeInput.value = nextVal;
+      updateBrushSize(nextVal);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!savedResults || resultArea.style.display === 'none') return;
+      const tag = e.target.tagName.toLowerCase();
+      if (tag === 'input' || tag === 'textarea') return;
+
+      const isMod = e.ctrlKey || e.metaKey;
+      if (isMod) {
+        const key = e.key.toLowerCase();
+        if (key === 'z' && !e.shiftKey) {
+          e.preventDefault();
+          undoMask();
+        } else if (key === 'y' || (key === 'z' && e.shiftKey)) {
+          e.preventDefault();
+          redoMask();
+        }
+        return;
+      }
+
+      if (e.key === '[') {
+        e.preventDefault();
+        adjustBrushSizeBy(brushSize <= 6 ? -1 : -6);
+      } else if (e.key === ']') {
+        e.preventDefault();
+        adjustBrushSizeBy(brushSize < 6 ? 1 : 6);
+      }
+    });
+
+    function getDisplayedBrushDiameter() {
+      if (!outputCanvas.width || !outputCanvas.getBoundingClientRect().width) {
+        return brushSize;
+      }
+      const rect = outputCanvas.getBoundingClientRect();
+      const scale = rect.width / outputCanvas.width;
+      return Math.max(1, brushSize * scale);
+    }
+
+    function syncBrushCursorVisual() {
+      const diameter = getDisplayedBrushDiameter();
+      brushCursor.style.width = diameter + 'px';
+      brushCursor.style.height = diameter + 'px';
+    }
+
+    function positionBrushCursor(clientX, clientY) {
+      syncBrushCursorVisual();
+      brushCursor.style.left = clientX + 'px';
+      brushCursor.style.top = clientY + 'px';
+      brushCursor.style.display = 'block';
+    }
+
+    function hideBrushCursor() {
+      brushCursor.style.display = 'none';
+    }
+
+    function setTool(tool) {
+      currentTool = tool;
+      document.getElementById('eraserBtn').classList.toggle('active', tool === 'eraser');
+      document.getElementById('brushBtn').classList.toggle('active', tool === 'brush');
+      syncBrushCursorVisual();
+    }
+
+    function updateBrushSize(val) {
+      brushSize = Number(val);
+      document.getElementById('brushSizeLabel').textContent = brushSize + 'px';
+      syncBrushCursorVisual();
+    }
+
+    function getCanvasCoords(e) {
+      const rect = outputCanvas.getBoundingClientRect();
+      const scaleX = outputCanvas.width / rect.width;
+      const scaleY = outputCanvas.height / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
+    }
+
+    function paintMaskSegment(fromPt, toPt) {
+      if (!savedResults) return;
+
+      maskCtx.save();
+      maskCtx.lineCap = 'round';
+      maskCtx.lineJoin = 'round';
+      maskCtx.lineWidth = brushSize;
+
+      if (currentTool === 'eraser') {
+        maskCtx.globalCompositeOperation = 'destination-out';
+        maskCtx.fillStyle = 'rgba(0, 0, 0, 1)';
+        maskCtx.strokeStyle = 'rgba(0, 0, 0, 1)';
+      } else {
+        maskCtx.globalCompositeOperation = 'source-over';
+        maskCtx.fillStyle = 'rgba(255, 255, 255, 1)';
+        maskCtx.strokeStyle = 'rgba(255, 255, 255, 1)';
+      }
+
+      if (fromPt.x === toPt.x && fromPt.y === toPt.y) {
+        maskCtx.beginPath();
+        maskCtx.arc(fromPt.x, fromPt.y, brushSize / 2, 0, Math.PI * 2);
+        maskCtx.fill();
+      } else {
+        maskCtx.beginPath();
+        maskCtx.moveTo(fromPt.x, fromPt.y);
+        maskCtx.lineTo(toPt.x, toPt.y);
+        maskCtx.stroke();
+      }
+
+      maskCtx.restore();
+      renderCanvas();
+    }
+
+    outputCanvas.addEventListener('pointerenter', (e) => {
+      if (!savedResults) return;
+      positionBrushCursor(e.clientX, e.clientY);
+    });
+
+    outputCanvas.addEventListener('pointerleave', () => {
+      if (!isDrawing) {
+        hideBrushCursor();
+      }
+    });
+
+    outputCanvas.addEventListener('pointerdown', (e) => {
+      if (!savedResults) return;
+      isDrawing = true;
+      outputCanvas.setPointerCapture(e.pointerId);
+      positionBrushCursor(e.clientX, e.clientY);
+      const pt = getCanvasCoords(e);
+      lastPoint = pt;
+      paintMaskSegment(pt, pt);
+    });
+
+    outputCanvas.addEventListener('pointermove', (e) => {
+      if (!savedResults) return;
+      positionBrushCursor(e.clientX, e.clientY);
+      if (!isDrawing || !lastPoint) return;
+      const pt = getCanvasCoords(e);
+      paintMaskSegment(lastPoint, pt);
+      lastPoint = pt;
+    });
+
+    function stopDrawing(e) {
+      if (!isDrawing) return;
+      isDrawing = false;
+      lastPoint = null;
+      if (e && outputCanvas.hasPointerCapture(e.pointerId)) {
+        outputCanvas.releasePointerCapture(e.pointerId);
+      }
+      saveUndoState(true);
+      if (e && e.clientX !== undefined && e.clientY !== undefined) {
+        const rect = outputCanvas.getBoundingClientRect();
+        const inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+        if (!inside) hideBrushCursor();
+      }
+    }
+
+    outputCanvas.addEventListener('pointerup', stopDrawing);
+    outputCanvas.addEventListener('pointercancel', stopDrawing);
+
+    window.addEventListener('resize', () => {
+      if (brushCursor.style.display === 'block') {
+        syncBrushCursorVisual();
+      }
+    });
+
+    function updatePreviewBackdrop() {
+      if (currentBgMode === 'color' && currentBgColor !== 'transparent') {
+        outputWrapper.style.backgroundImage = 'none';
+        outputWrapper.style.backgroundColor = currentBgColor;
+      } else {
+        outputWrapper.style.backgroundColor = '#ffffff';
+        outputWrapper.style.backgroundImage = `
+          linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
+          linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
+          linear-gradient(-45deg, transparent 75%, #cbd5e1 75%)
+        `;
+      }
+    }
+
+    function renderCanvas() {
+      if (!savedResults) return;
+
+      const width = outputCanvas.width;
+      const height = outputCanvas.height;
+
+      ctx.save();
+      ctx.clearRect(0, 0, width, height);
+
+      ctx.drawImage(maskCanvas, 0, 0, width, height);
+      ctx.globalCompositeOperation = 'source-in';
+      ctx.drawImage(savedResults.image, 0, 0, width, height);
+
+      ctx.globalCompositeOperation = 'destination-over';
+      if (currentBgMode === 'image' && currentBgImage) {
+        ctx.drawImage(currentBgImage, 0, 0, width, height);
+      } else if (currentBgColor !== 'transparent') {
+        ctx.fillStyle = currentBgColor;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      ctx.restore();
+      updatePreviewBackdrop();
+    }
+
+    function changeBgColor(color, element) {
+      currentBgMode = 'color';
+      currentBgColor = color;
+
+      document.querySelectorAll('.color-btn').forEach(btn => btn.classList.remove('active'));
+      if (element && element.classList.contains('color-btn')) {
+        element.classList.add('active');
+      }
+
+      renderCanvas();
+    }
+
+    function handleBgImage(input) {
+      if (!input.files || input.files.length === 0) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          currentBgImage = img;
+          currentBgMode = 'image';
+          document.querySelectorAll('.color-btn').forEach(btn => btn.classList.remove('active'));
+          renderCanvas();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        handleImage(e.target.files[0]);
+      }
+    });
+
+    function handleImage(file) {
+      document.getElementById('dropZone').style.display = 'none';
+      resultArea.style.display = 'none';
+      loader.style.display = 'block';
+      currentBgMode = 'color';
+      currentBgColor = 'transparent';
+      currentBgImage = null;
+      setTool('eraser');
+
+      document.querySelectorAll('.color-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelector('.transparent-icon').classList.add('active');
+
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        originalImg.src = event.target.result;
+        originalImg.onload = async function() {
+          await selfieSegmentation.send({ image: originalImg });
+        };
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function downloadImage() {
+      const link = document.createElement('a');
+      link.download = 'bg-removed.png';
+      link.href = outputCanvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function resetApp() {
+      fileInput.value = '';
+      document.getElementById('bgImageInput').value = '';
+      savedResults = null;
+      currentBgImage = null;
+      undoStack = [];
+      redoStack = [];
+      hideBrushCursor();
+      updateHistoryButtons();
+      document.getElementById('dropZone').style.display = 'block';
+      loader.style.display = 'none';
+      resultArea.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
