@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aptech Computer Triveniganj — PDF Compressor</title>
+  <meta name="description" content="Aptech Computer Triveniganj browser-based PDF compressor tool. Enter target KB size and get closest crisp quality." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-grad-top: #dceeff;
+      --bg-grad-mid: #eef6ff;
+      --bg-grad-bot: #f8fbff;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --blue: #1d4ed8;
+      --blue-dark: #1e40af;
+      --blue-soft: #eff6ff;
+      --navy-top: #0b2559;
+      --navy-bot: #163a7a;
+      --green: #059669;
+      --amber-bg: #fffbeb;
+      --amber-line: #fcd34d;
+      --amber-ink: #92400e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--bg-grad-top) 0%, var(--bg-grad-mid) 35%, var(--bg-grad-bot) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    .page-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 14px 36px;
+    }
+
+    /* Top Brand Bar */
+    .top-header {
+      background: linear-gradient(90deg, var(--navy-top) 0%, var(--navy-bot) 100%);
+      color: #ffffff;
+      border-radius: 14px 14px 0 0;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(11, 37, 89, 0.16);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      background: #0f172a;
+      border: 1.5px solid #60a5fa;
+      border-radius: 8px;
+      padding: 5px 10px;
+      text-align: left;
+      line-height: 1.1;
+    }
+
+    .brand-mark strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #facc15;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark span {
+      font-size: 0.62rem;
+      color: #e2e8f0;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+
+    .brand-title-wrap h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-title-wrap p {
+      font-size: 0.76rem;
+      color: #bfdbfe;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .top-nav a {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: 0.15s ease;
+    }
+
+    .top-nav a:hover,
+    .top-nav a.active {
+      background: #ffffff;
+      color: var(--navy-top);
+    }
+
+    /* Tool Banner */
+    .tool-hero {
+      background: linear-gradient(180deg, #e8f3ff 0%, #f5f9ff 100%);
+      border-left: 1px solid #bfdbfe;
+      border-right: 1px solid #bfdbfe;
+      padding: 20px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    .hero-icon-box {
+      width: 66px;
+      height: 66px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
+    }
+
+    .tool-hero h1 {
+      font-size: clamp(1.65rem, 3.4vw, 2.3rem);
+      font-weight: 900;
+      color: #0b2559;
+      line-height: 1.15;
+    }
+
+    .tool-hero p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Main Panel */
+    .main-panel {
+      background: #f0f6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 0 0 14px 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+    }
+
+    .section-head h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ink);
+      border-left: 4px solid #2563eb;
+      padding-left: 9px;
+    }
+
+    .status-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .dropzone {
+      border: 1.5px solid #93c5fd;
+      background: #f8fbff;
+      border-radius: 12px;
+      padding: 28px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .cloud-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #dbeafe;
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 10px;
+      font-size: 0.95rem;
+      font-weight: 900;
+    }
+
+    .dropzone h4 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .dropzone p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(180deg, #1d4ed8 0%, var(--blue-dark) 100%);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-green {
+      width: 100%;
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      font-size: 0.92rem;
+      padding: 12px 16px;
+      margin-top: 10px;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.24);
+    }
+
+    .btn-soft {
+      border: 1px solid #cbd5e1;
+      background: #e2e8f0;
+      color: var(--ink);
+      font-size: 0.8rem;
+      padding: 6px 12px;
+    }
+
+    .file-panel {
+      display: none;
+    }
+
+    .file-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+    }
+
+    .file-meta-bar strong {
+      display: block;
+      font-size: 0.9rem;
+      word-break: break-all;
+    }
+
+    .file-meta-bar span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .preview-frame {
+      background: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    #firstPageCanvas {
+      max-width: 100%;
+      max-height: 340px;
+      height: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-tab.active {
+      background: #ffffff;
+      color: var(--blue-dark);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .target-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .target-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+
+    .target-row input[type="number"] {
+      flex: 1;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1.5px solid var(--line);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .target-row input[type="number"]:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    .quick-kb {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .kb-chip {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .kb-chip:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+    }
+
+    .level-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .level-option {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .level-option.active {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .level-option h4 {
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .level-option p {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .tag-rec {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .custom-box,
+    .range-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+    }
+
+    .custom-box label,
+    .range-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .custom-box input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+    }
+
+    .range-box input[type="text"] {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--line);
+      font-family: inherit;
+      font-size: 0.86rem;
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .range-box input[type="text"]:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    .range-box small,
+    .target-box small {
+      display: block;
+      margin-top: 5px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 14px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      border-radius: 10px;
+      padding: 13px;
+    }
+
+    .result-box.warn-mode {
+      background: var(--amber-bg);
+      border-color: var(--amber-line);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .stat-cell {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 8px 6px;
+      border: 1px solid #d1fae5;
+    }
+
+    .result-box.warn-mode .stat-cell {
+      border-color: #fde68a;
+    }
+
+    .stat-cell span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .stat-cell strong {
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--amber-ink);
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: none;
+    }
+
+    .progress-note {
+      display: none;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      text-align: center;
+    }
+
+    /* Trust Features Row */
+    .trust-strip {
+      background: var(--card);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: left;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border-right: 1px solid #e2e8f0;
+      padding-right: 8px;
+    }
+
+    .trust-item:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .trust-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .trust-item span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Footer Bar */
+    .bottom-footer {
+      background: linear-gradient(90deg, var(--navy-top) 0%, var(--navy-bot) 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 13px 18px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(11, 37, 89, 0.14);
+    }
+
+    .bottom-footer small {
+      display: block;
+      color: #bfdbfe;
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 820px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 780px) {
+      .trust-strip { grid-template-columns: repeat(2, 1fr); }
+      .trust-item:nth-child(2) { border-right: none; }
+    }
+
+    @media (max-width: 500px) {
+      .trust-strip { grid-template-columns: 1fr; }
+      .trust-item { border-right: none; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+      .trust-item:last-child { border-bottom: none; padding-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="top-header">
+      <div class="brand-left">
+        <div class="brand-mark">
+          <strong>Aptech</strong>
+          <span>COMPUTER EDUCATION</span>
+        </div>
+        <div class="brand-title-wrap">
+          <h2>Aptech Computer Triveniganj</h2>
+          <p>PDF Compressor • Browser Form &amp; Document Studio</p>
+        </div>
+      </div>
+
+      <nav class="top-nav">
+        <a href="./hub.html">Home</a>
+        <a href="./index.html">BG Remover</a>
+        <a href="./compress-pdf.html" class="active">PDF Compressor</a>
+        <a href="./resizer.html">Size Resizer</a>
+        <a href="./pdf.html">PDF Maker</a>
+      </nav>
+    </header>
+
+    <section class="tool-hero">
+      <div class="hero-icon-box">PDF</div>
+      <div>
+        <h1>PDF Compressor</h1>
+        <p>Reduce PDF file size to a target KB or preset level while keeping text readable and private</p>
+      </div>
+    </section>
+
+    <main class="main-panel">
+      <div class="workspace">
+        <section class="section-card">
+          <div class="section-head">
+            <h3>1. Select PDF Document</h3>
+            <button type="button" id="resetBtn" class="btn btn-soft" style="display:none;">Change File</button>
+          </div>
+
+          <div id="dropzone" class="dropzone">
+            <div class="cloud-badge">PDF</div>
+            <h4>Drag &amp; Drop Your PDF File Here</h4>
+            <p>Or click below to browse a PDF from your device</p>
+            <button type="button" id="browseBtn" class="btn btn-primary">Choose PDF File</button>
+            <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden />
+          </div>
+
+          <div id="filePanel" class="file-panel">
+            <div class="file-meta-bar">
+              <div>
+                <strong id="fileNameTxt">document.pdf</strong>
+                <span id="fileDetailsTxt">0 pages • 0 KB</span>
+              </div>
+              <span class="status-pill">Ready</span>
+            </div>
+
+            <div class="preview-frame">
+              <canvas id="firstPageCanvas"></canvas>
+              <p style="font-size:0.78rem; color:#475569; margin-top:8px;">Page 1 Preview</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <h3>2. Size Target &amp; Options</h3>
+            <span class="status-pill">Local Engine</span>
+          </div>
+
+          <div class="mode-tabs">
+            <button type="button" id="modeTargetBtn" class="mode-tab active">Target Size (KB)</button>
+            <button type="button" id="modePresetBtn" class="mode-tab">Preset Levels</button>
+          </div>
+
+          <div id="targetPanel" class="target-box">
+            <label for="targetKbInput" style="font-size:0.84rem; font-weight:800;">Enter Desired Max Size (KB)</label>
+            <div class="target-row">
+              <input type="number" id="targetKbInput" min="15" max="10000" value="100" placeholder="e.g. 100" />
+              <span style="font-weight:800; color:#334155;">KB</span>
+            </div>
+            <div class="quick-kb">
+              <button type="button" class="kb-chip" data-kb="50">50 KB</button>
+              <button type="button" class="kb-chip" data-kb="100">100 KB</button>
+              <button type="button" class="kb-chip" data-kb="200">200 KB</button>
+              <button type="button" class="kb-chip" data-kb="300">300 KB</button>
+              <button type="button" class="kb-chip" data-kb="500">500 KB</button>
+            </div>
+            <small>Tunes resolution &amp; quality automatically to stay just under your target KB.</small>
+          </div>
+
+          <div id="presetPanel" style="display:none;">
+            <div class="level-list" id="levelList">
+              <div class="level-option" data-scale="1.25" data-quality="0.72">
+                <div>
+                  <h4>Low Compression</h4>
+                  <p>Clear text &amp; sharper pages</p>
+                </div>
+                <span class="tag-rec" style="background:#64748b;">High Quality</span>
+              </div>
+              <div class="level-option active" data-scale="1.0" data-quality="0.52">
+                <div>
+                  <h4>Recommended Compression</h4>
+                  <p>Balanced size &amp; readability</p>
+                </div>
+                <span class="tag-rec">Recommended</span>
+              </div>
+              <div class="level-option" data-scale="0.78" data-quality="0.32">
+                <div>
+                  <h4>Extreme Compression</h4>
+                  <p>Smaller file for strict portals</p>
+                </div>
+                <span class="tag-rec" style="background:#1e40af;">Smallest Size</span>
+              </div>
+            </div>
+
+            <div class="custom-box">
+              <label for="qualitySlider">
+                <span>Fine-Tune Image Quality</span>
+                <span id="qualityVal">52%</span>
+              </label>
+              <input type="range" id="qualitySlider" min="20" max="85" value="52" />
+            </div>
+          </div>
+
+          <div class="range-box">
+            <label for="pageRangeInput">Pages to Include</label>
+            <input type="text" id="pageRangeInput" value="all" placeholder="e.g. all, 1-3, or 1,2" />
+            <small>Tip: For strict KB limits like <strong>100 KB</strong>, select only needed pages (e.g. <strong>1-2</strong>).</small>
+          </div>
+
+          <button type="button" id="compressBtn" class="btn btn-primary" style="width:100%; padding:12px 16px;" disabled>Compress PDF Now</button>
+          <div id="progressNote" class="progress-note">Compressing pages in browser...</div>
+
+          <div id="resultBox" class="result-box">
+            <div id="statusNote" class="status-note"></div>
+            <div class="stats-grid">
+              <div class="stat-cell">
+                <span>Original Size</span>
+                <strong id="origSizeTxt">0 KB</strong>
+              </div>
+              <div class="stat-cell">
+                <span>New Size</span>
+                <strong id="newSizeTxt" style="color:#059669;">0 KB</strong>
+              </div>
+              <div class="stat-cell">
+                <span>Saved</span>
+                <strong id="savedPctTxt" style="color:#1d4ed8;">0%</strong>
+              </div>
+            </div>
+            <a id="downloadPdfBtn" class="btn btn-green" download="compressed.pdf">⬇ Download Compressed PDF</a>
+          </div>
+        </section>
+      </div>
+
+      <section class="trust-strip">
+        <div class="trust-item">
+          <div class="trust-icon" style="color:#059669;">✔</div>
+          <div>
+            <strong>100% Free &amp; Secure</strong>
+            <span>Runs locally in browser</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" style="color:#f59e0b;">⚡</div>
+          <div>
+            <strong>Fast Processing</strong>
+            <span>Smart target KB matching</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" style="color:#1d4ed8;">🔒</div>
+          <div>
+            <strong>No Data Stored</strong>
+            <span>Files stay on your device</span>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon" style="color:#2563eb;">👍</div>
+          <div>
+            <strong>Easy to Use</strong>
+            <span>Page range &amp; quick KB chips</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="bottom-footer">
+        <div>Aptech Computer Triveniganj &nbsp;|&nbsp; PDF Compressor</div>
+        <small>Developed by Deepak Kumar</small>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    const dropzone = document.getElementById("dropzone");
+    const browseBtn = document.getElementById("browseBtn");
+    const pdfInput = document.getElementById("pdfInput");
+    const resetBtn = document.getElementById("resetBtn");
+    const filePanel = document.getElementById("filePanel");
+    const fileNameTxt = document.getElementById("fileNameTxt");
+    const fileDetailsTxt = document.getElementById("fileDetailsTxt");
+    const firstPageCanvas = document.getElementById("firstPageCanvas");
+
+    const modeTargetBtn = document.getElementById("modeTargetBtn");
+    const modePresetBtn = document.getElementById("modePresetBtn");
+    const targetPanel = document.getElementById("targetPanel");
+    const presetPanel = document.getElementById("presetPanel");
+    const targetKbInput = document.getElementById("targetKbInput");
+    const kbChips = document.querySelectorAll(".kb-chip");
+
+    const levelOptions = document.querySelectorAll(".level-option");
+    const qualitySlider = document.getElementById("qualitySlider");
+    const qualityVal = document.getElementById("qualityVal");
+    const pageRangeInput = document.getElementById("pageRangeInput");
+    const compressBtn = document.getElementById("compressBtn");
+    const progressNote = document.getElementById("progressNote");
+
+    const resultBox = document.getElementById("resultBox");
+    const statusNote = document.getElementById("statusNote");
+    const origSizeTxt = document.getElementById("origSizeTxt");
+    const newSizeTxt = document.getElementById("newSizeTxt");
+    const savedPctTxt = document.getElementById("savedPctTxt");
+    const downloadPdfBtn = document.getElementById("downloadPdfBtn");
+
+    let currentFile = null;
+    let pdfDoc = null;
+    let activeMode = "target";
+    let renderScale = 1.0;
+    let jpegQuality = 0.52;
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    modeTargetBtn.addEventListener("click", () => {
+      activeMode = "target";
+      modeTargetBtn.classList.add("active");
+      modePresetBtn.classList.remove("active");
+      targetPanel.style.display = "block";
+      presetPanel.style.display = "none";
+      resultBox.style.display = "none";
+    });
+
+    modePresetBtn.addEventListener("click", () => {
+      activeMode = "preset";
+      modePresetBtn.classList.add("active");
+      modeTargetBtn.classList.remove("active");
+      presetPanel.style.display = "block";
+      targetPanel.style.display = "none";
+      resultBox.style.display = "none";
+    });
+
+    kbChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        targetKbInput.value = chip.dataset.kb;
+        resultBox.style.display = "none";
+      });
+    });
+
+    function parsePageRange(raw, totalPages) {
+      const clean = (raw || "").trim().toLowerCase();
+      if (!clean || clean === "all") {
+        return Array.from({ length: totalPages }, (_, i) => i + 1);
+      }
+      const set = new Set();
+      clean.split(",").forEach((part) => {
+        const token = part.trim();
+        if (!token) return;
+        if (token.includes("-")) {
+          const [a, b] = token.split("-").map((n) => parseInt(n.trim(), 10));
+          if (!isNaN(a) && !isNaN(b)) {
+            const start = Math.max(1, Math.min(a, b));
+            const end = Math.min(totalPages, Math.max(a, b));
+            for (let p = start; p <= end; p++) set.add(p);
+          }
+        } else {
+          const p = parseInt(token, 10);
+          if (!isNaN(p) && p >= 1 && p <= totalPages) set.add(p);
+        }
+      });
+      const list = Array.from(set).sort((x, y) => x - y);
+      return list.length ? list : Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+
+    levelOptions.forEach((opt) => {
+      opt.addEventListener("click", () => {
+        levelOptions.forEach((o) => o.classList.remove("active"));
+        opt.classList.add("active");
+        renderScale = parseFloat(opt.dataset.scale);
+        jpegQuality = parseFloat(opt.dataset.quality);
+        qualitySlider.value = Math.round(jpegQuality * 100);
+        qualityVal.textContent = qualitySlider.value + "%";
+        resultBox.style.display = "none";
+      });
+    });
+
+    qualitySlider.addEventListener("input", () => {
+      qualityVal.textContent = qualitySlider.value + "%";
+      jpegQuality = Number(qualitySlider.value) / 100;
+      resultBox.style.display = "none";
+    });
+
+    async function handlePdfFile(file) {
+      if (!file || file.type !== "application/pdf") return;
+      currentFile = file;
+      resultBox.style.display = "none";
+
+      const arrayBuffer = await file.arrayBuffer();
+      pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+
+      fileNameTxt.textContent = file.name;
+      fileDetailsTxt.textContent = `${pdfDoc.numPages} page${pdfDoc.numPages > 1 ? "s" : ""} • ${formatBytes(file.size)}`;
+
+      const page1 = await pdfDoc.getPage(1);
+      const viewport = page1.getViewport({ scale: 0.85 });
+      firstPageCanvas.width = viewport.width;
+      firstPageCanvas.height = viewport.height;
+      await page1.render({
+        canvasContext: firstPageCanvas.getContext("2d"),
+        viewport
+      }).promise;
+
+      dropzone.style.display = "none";
+      filePanel.style.display = "block";
+      resetBtn.style.display = "inline-flex";
+      compressBtn.disabled = false;
+    }
+
+    browseBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      pdfInput.click();
+    });
+
+    dropzone.addEventListener("click", () => pdfInput.click());
+    resetBtn.addEventListener("click", () => pdfInput.click());
+
+    pdfInput.addEventListener("change", (e) => {
+      handlePdfFile(e.target.files[0]);
+      pdfInput.value = "";
+    });
+
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    });
+
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      handlePdfFile(e.dataTransfer.files[0]);
+    });
+
+    async function renderPageCanvases(pagesToRender, scaleVal) {
+      const canvases = [];
+      for (let i = 0; i < pagesToRender.length; i++) {
+        const pageNum = pagesToRender[i];
+        progressNote.textContent = `Rendering page ${i + 1} of ${pagesToRender.length} (scale ${scaleVal.toFixed(1)}x)...`;
+
+        const page = await pdfDoc.getPage(pageNum);
+        const viewport = page.getViewport({ scale: scaleVal });
+
+        const c = document.createElement("canvas");
+        c.width = Math.max(1, Math.floor(viewport.width));
+        c.height = Math.max(1, Math.floor(viewport.height));
+        const ctx = c.getContext("2d");
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, c.width, c.height);
+        await page.render({ canvasContext: ctx, viewport }).promise;
+
+        canvases.push({
+          canvas: c,
+          ptW: (viewport.width / scaleVal) * 0.75,
+          ptH: (viewport.height / scaleVal) * 0.75
+        });
+
+        if (i % 8 === 7) {
+          await new Promise((r) => setTimeout(r, 15));
+        }
+      }
+      return canvases;
+    }
+
+    function assemblePdfFromCanvases(canvases, qualityVal) {
+      const { jsPDF } = window.jspdf;
+      let outPdf = null;
+
+      canvases.forEach((item, idx) => {
+        const imgData = item.canvas.toDataURL("image/jpeg", qualityVal);
+        const orient = item.ptW > item.ptH ? "l" : "p";
+
+        if (idx === 0) {
+          outPdf = new jsPDF({ orientation: orient, unit: "pt", format: [item.ptW, item.ptH] });
+        } else {
+          outPdf.addPage([item.ptW, item.ptH], orient);
+        }
+
+        outPdf.addImage(imgData, "JPEG", 0, 0, item.ptW, item.ptH, undefined, "MEDIUM");
+      });
+
+      return outPdf.output("blob");
+    }
+
+    function releaseCanvases(canvases) {
+      canvases.forEach((item) => {
+        item.canvas.width = 0;
+        item.canvas.height = 0;
+      });
+    }
+
+    function pickBetterUnderTarget(currentBest, candidate, targetBytes) {
+      if (!candidate) return currentBest;
+      if (candidate.size > targetBytes) return currentBest;
+      if (!currentBest || currentBest.size > targetBytes) return candidate;
+      return candidate.size > currentBest.size ? candidate : currentBest;
+    }
+
+    async function searchQualityForScale(canvases, targetBytes) {
+      let low = 0.14;
+      let high = 0.90;
+      let bestUnder = null;
+      let highestOver = null;
+
+      for (let step = 1; step <= 8; step++) {
+        const mid = Number(((low + high) / 2).toFixed(3));
+        progressNote.textContent = `Fine-tuning quality (${Math.round(mid * 100)}%) toward target...`;
+
+        const blob = assemblePdfFromCanvases(canvases, mid);
+
+        if (blob.size <= targetBytes) {
+          bestUnder = pickBetterUnderTarget(bestUnder, blob, targetBytes);
+          low = mid + 0.01;
+        } else {
+          if (!highestOver || blob.size < highestOver.size) {
+            highestOver = blob;
+          }
+          high = mid - 0.01;
+        }
+
+        if (low > high) break;
+      }
+
+      return { bestUnder, highestOver };
+    }
+
+    async function compressToTargetKb(pages, targetBytes) {
+      const startScale = pages.length > 50 ? 0.75 : 1.0;
+      const firstCanvases = await renderPageCanvases(pages, startScale);
+      let res = await searchQualityForScale(firstCanvases, targetBytes);
+      releaseCanvases(firstCanvases);
+
+      let bestUnder = res.bestUnder;
+      let fallbackSmallest = res.bestUnder || res.highestOver;
+
+      if (!res.highestOver && (!bestUnder || bestUnder.size < targetBytes * 0.93)) {
+        const upScales = pages.length > 20 ? [1.25, 1.5] : [1.4, 1.8, 2.2];
+        for (const sc of upScales) {
+          if (bestUnder && bestUnder.size >= targetBytes * 0.94) break;
+          const upCanvases = await renderPageCanvases(pages, sc);
+          const upRes = await searchQualityForScale(upCanvases, targetBytes);
+          releaseCanvases(upCanvases);
+
+          bestUnder = pickBetterUnderTarget(bestUnder, upRes.bestUnder, targetBytes);
+          if (upRes.bestUnder && (!fallbackSmallest || upRes.bestUnder.size > fallbackSmallest.size)) {
+            fallbackSmallest = upRes.bestUnder;
+          }
+          if (upRes.highestOver && !upRes.bestUnder) break;
+        }
+      }
+
+      if (!bestUnder) {
+        const downScales = pages.length > 50 ? [0.55, 0.42] : [0.75, 0.55, 0.40];
+        for (const sc of downScales) {
+          const downCanvases = await renderPageCanvases(pages, sc);
+          const downRes = await searchQualityForScale(downCanvases, targetBytes);
+          releaseCanvases(downCanvases);
+
+          bestUnder = pickBetterUnderTarget(bestUnder, downRes.bestUnder, targetBytes);
+          if (downRes.highestOver && (!fallbackSmallest || downRes.highestOver.size < fallbackSmallest.size)) {
+            fallbackSmallest = downRes.highestOver;
+          }
+          if (bestUnder) break;
+        }
+      }
+
+      return bestUnder || fallbackSmallest;
+    }
+
+    compressBtn.addEventListener("click", async () => {
+      if (!pdfDoc || !currentFile) return;
+
+      compressBtn.disabled = true;
+      progressNote.style.display = "block";
+      resultBox.style.display = "none";
+      statusNote.style.display = "none";
+      resultBox.classList.remove("warn-mode");
+
+      try {
+        const pages = parsePageRange(pageRangeInput.value, pdfDoc.numPages);
+        let blob;
+        let targetBytes = null;
+
+        if (activeMode === "target") {
+          const kbVal = parseFloat(targetKbInput.value);
+          targetBytes = (!isNaN(kbVal) && kbVal > 0) ? kbVal * 1024 : 100 * 1024;
+          blob = await compressToTargetKb(pages, targetBytes);
+        } else {
+          const capScale = pages.length > 60 ? Math.min(renderScale, 0.72) : renderScale;
+          const canvases = await renderPageCanvases(pages, capScale);
+          blob = assemblePdfFromCanvases(canvases, jpegQuality);
+          releaseCanvases(canvases);
+
+          if (pages.length === pdfDoc.numPages && blob.size >= currentFile.size) {
+            const fallbackCanvases = await renderPageCanvases(pages, 0.65);
+            const fallbackBlob = assemblePdfFromCanvases(fallbackCanvases, 0.28);
+            releaseCanvases(fallbackCanvases);
+            if (fallbackBlob.size < blob.size) blob = fallbackBlob;
+          }
+        }
+
+        const origBytes = currentFile.size;
+        const newBytes = blob.size;
+        const isSmaller = newBytes < origBytes;
+        const savedPct = isSmaller ? Math.round(((origBytes - newBytes) / origBytes) * 100) : 0;
+
+        origSizeTxt.textContent = formatBytes(origBytes);
+        newSizeTxt.textContent = formatBytes(newBytes);
+        newSizeTxt.style.color = isSmaller ? "#059669" : "#b45309";
+        savedPctTxt.textContent = savedPct + "%";
+
+        if (targetBytes && newBytes > targetBytes) {
+          resultBox.classList.add("warn-mode");
+          statusNote.style.display = "block";
+          statusNote.textContent = `Closest achievable size for ${pages.length} page(s) is ${formatBytes(newBytes)} (above ${formatBytes(targetBytes)} target). Select fewer pages for a smaller KB file.`;
+        } else if (!targetBytes && !isSmaller) {
+          resultBox.classList.add("warn-mode");
+          statusNote.style.display = "block";
+          statusNote.textContent = "This PDF is already compact; try selecting fewer pages or keep the original file.";
+        }
+
+        const baseName = currentFile.name.replace(/\.pdf$/i, "");
+        downloadPdfBtn.download = `${baseName}-compressed.pdf`;
+        downloadPdfBtn.href = URL.createObjectURL(blob);
+
+        progressNote.style.display = "none";
+        resultBox.style.display = "block";
+      } catch (err) {
+        progressNote.textContent = "Could not process this PDF. Try a smaller page range or another file.";
+      } finally {
+        compressBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
