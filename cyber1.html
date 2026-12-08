@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aptech Computer Education Triveniganj — Computer Courses, Admission & Free Student Tools</title>
+  <meta name="description" content="Computer courses (CCA, DCA, ADCA, Tally, Python, C, C++, Java, HTML) with 100% placement support, plus free browser-based photo and PDF tools — Aptech Computer Education Triveniganj." />
+  <style>
+    :root {
+      --navy-900: #050f2b;
+      --navy-800: #0a1a45;
+      --navy-700: #12296b;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --yellow: #fbbf24;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #f3f6fc;
+      --surface: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 18px; }
+
+    /* Top bar */
+    .topbar { background: var(--navy-900); color: #cbd5e1; font-size: 0.74rem; }
+    .topbar .container { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 6px; padding-bottom: 6px; }
+    .topbar .loc { font-weight: 600; color: #e2e8f0; }
+    .topbar .tag { color: var(--yellow); font-weight: 700; }
+
+    /* Logo block */
+    .logo {
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      background: var(--navy-800); border: 1.5px solid #3b82f6; border-radius: 6px;
+      padding: 3px 9px; line-height: 1; flex-shrink: 0;
+    }
+    .logo b { color: var(--yellow); font-size: 1rem; font-weight: 900; letter-spacing: -0.02em; font-style: italic; }
+    .logo i { color: #fff; font-size: 0.42rem; font-style: normal; font-weight: 700; letter-spacing: 0.06em; margin-top: 2px; white-space: nowrap; }
+    .logo.sm b { font-size: 0.7rem; }
+    .logo.sm i { display: none; }
+    .logo.sm { padding: 2px 7px; }
+
+    /* Navbar */
+    .navbar { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40; }
+    .navbar .container { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 62px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+    .brand-text strong { display: block; font-size: 0.8rem; font-weight: 800; color: var(--navy-800); letter-spacing: 0.01em; text-transform: uppercase; }
+    .brand-text span { display: block; font-size: 0.7rem; color: var(--blue); font-weight: 600; font-style: italic; }
+    .nav { display: flex; align-items: center; gap: 4px; }
+    .nav > a, .nav .dd > button {
+      border: none; background: transparent; font: inherit; font-size: 0.84rem; font-weight: 600;
+      color: #334155; text-decoration: none; padding: 7px 11px; border-radius: 999px; cursor: pointer;
+    }
+    .nav > a:hover, .nav .dd > button:hover { background: #eef2ff; color: var(--blue); }
+    .nav > a.active { background: var(--blue); color: #fff; }
+    .dd { position: relative; }
+    .dd-menu {
+      display: none; position: absolute; right: 0; top: calc(100% + 6px); min-width: 210px;
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 6px;
+      box-shadow: 0 16px 36px rgba(15,23,42,0.16);
+    }
+    .dd.open .dd-menu { display: block; }
+    .dd-menu a { display: block; text-decoration: none; font-size: 0.84rem; font-weight: 600; color: #334155; padding: 8px 12px; border-radius: 8px; }
+    .dd-menu a:hover { background: #eef2ff; color: var(--blue); }
+    .menu-btn { display: none; border: 1px solid var(--border); background: #fff; border-radius: 8px; width: 38px; height: 38px; font-size: 1.15rem; cursor: pointer; }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 12% 30%, rgba(59,130,246,0.28), transparent 45%),
+        linear-gradient(135deg, #0a1a45 0%, #12326f 60%, #1a4189 100%);
+      color: #fff; text-align: center; padding: 34px 18px 38px; border-bottom: 4px solid var(--yellow);
+    }
+    .hero h1 { font-size: clamp(1.4rem, 3.6vw, 2.2rem); font-weight: 900; letter-spacing: 0.01em; text-transform: uppercase; }
+    .hero h1 em { font-style: normal; color: var(--yellow); }
+    .pill-row { display: flex; flex-direction: column; align-items: center; gap: 7px; margin: 12px 0 10px; }
+    .pill { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 5px 14px; border-radius: 999px; }
+    .pill.glass { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28); }
+    .pill.gold { background: var(--yellow); color: #1e1b4b; }
+    .hero p { font-size: 0.86rem; color: #dbe5ff; max-width: 560px; margin: 0 auto 16px; }
+    .search { display: flex; max-width: 520px; margin: 0 auto; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 24px rgba(0,0,0,0.25); }
+    .search input { flex: 1; border: none; outline: none; padding: 11px 14px; font: inherit; font-size: 0.86rem; color: var(--ink); min-width: 0; }
+    .search button { border: none; background: var(--blue); color: #fff; font: inherit; font-weight: 700; font-size: 0.86rem; padding: 0 20px; cursor: pointer; }
+    .search button:hover { background: var(--blue-dark); }
+
+    /* Tools grid */
+    .tools-wrap { padding: 28px 0 14px; }
+    .tools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .tool-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 18px 14px 16px;
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      box-shadow: 0 6px 16px -8px rgba(15,23,42,0.12); transition: border-color .15s, transform .15s;
+    }
+    .tool-card:hover { border-color: #93b4f6; transform: translateY(-2px); }
+    .t-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; font-weight: 900; margin-bottom: 4px; }
+    .tool-card h3 { font-size: 0.95rem; font-weight: 800; color: var(--ink); }
+    .tool-card p { font-size: 0.78rem; color: var(--muted); flex: 1; }
+    .open-btn { margin-top: 8px; text-decoration: none; background: var(--blue); color: #fff; font-size: 0.8rem; font-weight: 700; padding: 7px 18px; border-radius: 8px; }
+    .open-btn:hover { background: var(--blue-dark); }
+    .no-result { display: none; text-align: center; background: #fff; border: 1px dashed #93b4f6; border-radius: 12px; padding: 22px; color: var(--muted); font-size: 0.9rem; margin-top: 14px; }
+
+    /* Feature strip */
+    .strip { margin: 16px 0 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; display: grid; grid-template-columns: repeat(4, 1fr); }
+    .strip div { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-right: 1px solid var(--border); }
+    .strip div:last-child { border-right: none; }
+    .strip .si { font-size: 1.05rem; }
+    .strip strong { display: block; font-size: 0.8rem; font-weight: 800; }
+    .strip span { display: block; font-size: 0.7rem; color: var(--muted); }
+
+    /* Section headings */
+    section.block { padding: 40px 0 6px; }
+    .sec-head { text-align: center; margin-bottom: 22px; }
+    .sec-head h2 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); font-weight: 900; color: var(--navy-800); }
+    .sec-head p { font-size: 0.86rem; color: var(--muted); margin-top: 4px; }
+    .tagchip { display: inline-block; background: var(--blue); color: #fff; font-size: 0.66rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
+
+    /* Why choose */
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .why { border-radius: 12px; padding: 16px; border: 1px solid transparent; }
+    .why .wi { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; color: #fff; margin-bottom: 10px; }
+    .why h3 { font-size: 0.92rem; font-weight: 800; margin-bottom: 4px; }
+    .why p { font-size: 0.78rem; color: #475569; }
+    .w1 { background: #eaf1ff; border-color: #cfdcfb; } .w1 .wi { background: #2563eb; }
+    .w2 { background: #e8f8ee; border-color: #c4ead3; } .w2 .wi { background: #16a34a; }
+    .w3 { background: #f4ecff; border-color: #e0cdfb; } .w3 .wi { background: #9333ea; }
+    .w4 { background: #fff4df; border-color: #f6dfae; } .w4 .wi { background: #ea8a0c; }
+    .w5 { background: #ffeaea; border-color: #f7c9c9; } .w5 .wi { background: #dc2626; }
+    .w6 { background: #eef0ff; border-color: #d3d8fb; } .w6 .wi { background: #c81e3a; }
+
+    /* FAQ */
+    .faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 10px; }
+    .faq-q {
+      width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left;
+      border: none; background: transparent; font: inherit; font-size: 0.86rem; font-weight: 800; color: var(--ink);
+      padding: 13px 16px; cursor: pointer;
+    }
+    .faq-q .sign { color: var(--muted); font-size: 1.05rem; font-weight: 700; }
+    .faq-a { padding: 0 16px 14px; font-size: 0.8rem; color: #475569; }
+    .faq-item.closed .faq-a { display: none; }
+    .faq-a a { color: var(--blue); font-weight: 700; }
+    .faq-a .mini { display: inline-block; background: var(--blue); color: #fff; font-size: 0.64rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin-left: 4px; }
+
+    /* About + Privacy */
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 38px; }
+    .info { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 18px; font-size: 0.8rem; color: #475569; }
+    .info h3 { font-size: 0.92rem; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+    .info ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .info li strong { color: var(--ink); }
+
+    /* Footer */
+    footer { background: var(--navy-800); color: #cbd5e1; margin-top: 40px; padding: 30px 0 14px; font-size: 0.8rem; }
+    .foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.6fr 1.3fr; gap: 26px; }
+    footer h4 { color: #fff; font-size: 0.86rem; font-weight: 800; margin-bottom: 10px; }
+    footer .fb-name { color: #fff; font-weight: 800; font-size: 0.86rem; text-transform: uppercase; margin: 10px 0 4px; }
+    footer .fb-tag { color: var(--yellow); font-weight: 700; font-size: 0.74rem; margin-bottom: 8px; }
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    footer a { text-decoration: none; color: #cbd5e1; }
+    footer a:hover { color: var(--yellow); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+    .two-col ul { gap: 6px; }
+    .get-btn { display: inline-block; margin-top: 10px; background: var(--yellow); color: #1e1b4b !important; font-weight: 800; padding: 8px 16px; border-radius: 8px; }
+    .get-btn:hover { filter: brightness(1.06); color: #1e1b4b; }
+    .foot-bottom { border-top: 1px solid rgba(255,255,255,0.14); margin-top: 22px; padding-top: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 0.72rem; color: #94a3b8; }
+    .foot-bottom strong { color: #e2e8f0; }
+
+    /* Announcement strip */
+    .announce { background: var(--yellow); color: #1e1b4b; font-size: 0.8rem; font-weight: 800; text-align: center; padding: 7px 14px; }
+    .announce span { margin: 0 10px; white-space: nowrap; }
+    .announce a { color: #1e1b4b; }
+
+    /* Hero CTA */
+    .hero-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 800; font-size: 0.84rem; padding: 9px 18px; border-radius: 9px; border: 1px solid transparent; cursor: pointer; }
+    .btn-gold { background: var(--yellow); color: #1e1b4b; }
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-glass { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.35); color: #fff; }
+    .btn-glass:hover { background: rgba(255,255,255,0.2); }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-blue:hover { background: var(--blue-dark); }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-green:hover { background: #15803d; }
+
+    /* Section headings: bilingual sub-line */
+    .sec-head .hi { display: block; font-size: 0.95rem; font-weight: 700; color: var(--blue); margin-top: 2px; }
+
+    /* Courses */
+    .course-group { margin-bottom: 26px; }
+    .course-group > h3 { font-size: 1rem; font-weight: 800; color: var(--navy-800); margin-bottom: 12px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .course-group > h3 small { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .course-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .course-grid.three { grid-template-columns: repeat(3, 1fr); }
+    .course-card {
+      background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--c, var(--blue));
+      border-radius: 12px; padding: 15px 16px 14px; display: flex; flex-direction: column; gap: 4px;
+      box-shadow: 0 6px 16px -8px rgba(15,23,42,0.12);
+    }
+    .course-card .tag { align-self: flex-start; font-size: 0.64rem; font-weight: 800; color: var(--c, var(--blue)); background: #f1f5f9; padding: 2px 9px; border-radius: 999px; }
+    .course-card .c-code { font-size: 1.55rem; font-weight: 900; letter-spacing: -0.02em; color: var(--c, var(--blue)); line-height: 1.15; margin-top: 4px; }
+    .course-card .c-name { font-size: 0.8rem; font-weight: 700; color: var(--ink); }
+    .course-card .c-desc { font-size: 0.77rem; color: var(--muted); flex: 1; margin: 2px 0 6px; }
+    .course-card .c-link { font-size: 0.78rem; font-weight: 800; color: var(--blue); text-decoration: none; }
+    .course-card .c-link:hover { text-decoration: underline; }
+    .more-note { background: #fff; border: 1px dashed #93b4f6; border-radius: 12px; padding: 12px 16px; font-size: 0.82rem; color: #475569; margin-top: 14px; }
+    .more-note strong { color: var(--ink); }
+
+    /* Free perks panel */
+    .perks { background: linear-gradient(135deg, #0a1a45, #12326f); color: #fff; border-radius: 16px; padding: 26px 22px; border-bottom: 4px solid var(--yellow); }
+    .perks-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    .perks-head h2 { font-size: clamp(1.2rem, 2.4vw, 1.55rem); font-weight: 900; }
+    .perks-head p { font-size: 0.84rem; color: #dbe5ff; margin-top: 2px; }
+    .badges { display: flex; gap: 10px; flex-wrap: wrap; }
+    .badge-box { border: 2px solid var(--yellow); color: var(--yellow); font-weight: 900; padding: 7px 14px; border-radius: 8px; font-size: 0.95rem; text-align: center; line-height: 1.15; }
+    .badge-oval { border: 2px solid #fff; color: #fff; font-weight: 800; padding: 9px 18px; border-radius: 999px; font-size: 0.82rem; text-align: center; line-height: 1.2; }
+    .perk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .perk { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 12px 14px; display: flex; gap: 11px; align-items: center; font-size: 0.86rem; font-weight: 800; }
+    .perk .pi { font-size: 1.3rem; }
+    .perk small { display: block; font-weight: 500; color: #cbd5e1; font-size: 0.72rem; }
+
+    /* Admission + Director */
+    .admit { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; margin-top: 34px; }
+    .admit-left { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .admit-left h3 { font-size: 1.05rem; font-weight: 900; color: var(--navy-800); margin-bottom: 6px; }
+    .admit-left .hi-line { font-size: 1rem; font-weight: 700; color: var(--ink); margin: 8px 0; line-height: 1.6; }
+    .admit-left p { font-size: 0.82rem; color: #475569; }
+    .admit-left .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .admit-left .chips span { background: #eef2ff; color: var(--blue-dark); font-size: 0.74rem; font-weight: 800; padding: 4px 11px; border-radius: 999px; }
+    .director { background: #fff8e1; border: 1px solid #f6dfae; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 4px; }
+    .director .lbl { font-size: 0.78rem; font-weight: 700; color: #92600a; }
+    .director .nm { font-size: 1.5rem; font-weight: 900; color: var(--navy-800); line-height: 1.2; }
+    .director .ph { font-size: 1.15rem; font-weight: 800; color: var(--ink); margin: 2px 0 10px; }
+    .director .ph a { text-decoration: none; }
+    .director .acts { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .director .asst { border-top: 1px dashed #e3c677; margin-top: 12px; padding-top: 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; }
+    .director .asst .lbl { flex-basis: 100%; }
+    .director .asst .ph2 { font-size: 1.05rem; font-weight: 800; color: var(--ink); }
+    .director .asst .ph2 a { text-decoration: none; }
+    .btn-sm { padding: 6px 14px; font-size: 0.78rem; }
+
+    /* Floating contact buttons */
+    .float-actions { position: fixed; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 10px; z-index: 60; }
+    .float-actions a { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; text-decoration: none; box-shadow: 0 8px 20px rgba(15,23,42,0.3); }
+    .float-actions .fa-call { background: var(--blue); }
+    .float-actions .fa-wa { background: #16a34a; }
+
+    /* Collapse nav earlier now that there are more links */
+    @media (max-width: 1020px) {
+      .menu-btn { display: block; }
+      .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--border); flex-direction: column; align-items: stretch; padding: 10px 18px 14px; box-shadow: 0 14px 26px rgba(15,23,42,0.1); }
+      .nav.open { display: flex; }
+      .nav > a, .nav .dd > button { text-align: left; width: 100%; border-radius: 8px; }
+      .dd-menu { position: static; box-shadow: none; border: none; padding: 0 0 0 10px; }
+    }
+    @media (max-width: 900px) {
+      .course-grid, .course-grid.three { grid-template-columns: repeat(2, 1fr); }
+      .perk-grid { grid-template-columns: repeat(2, 1fr); }
+      .admit { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .course-grid, .course-grid.three, .perk-grid { grid-template-columns: 1fr; }
+      .announce span { display: block; margin: 2px 0; }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .tools-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .strip { grid-template-columns: repeat(2, 1fr); }
+      .strip div:nth-child(2) { border-right: none; }
+      .strip div:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+      .menu-btn { display: block; }
+      .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--border); flex-direction: column; align-items: stretch; padding: 10px 18px 14px; box-shadow: 0 14px 26px rgba(15,23,42,0.1); }
+      .nav.open { display: flex; }
+      .nav > a, .nav .dd > button { text-align: left; width: 100%; border-radius: 8px; }
+      .dd-menu { position: static; box-shadow: none; border: none; padding: 0 0 0 10px; }
+    }
+    @media (max-width: 560px) {
+      .topbar .loc { display: none; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .why-grid, .info-grid, .foot-grid { grid-template-columns: 1fr; }
+      .strip { grid-template-columns: 1fr; }
+      .strip div { border-right: none !important; border-bottom: 1px solid var(--border); }
+      .strip div:last-child { border-bottom: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tool-card { transition: none; } }
+    :focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="container">
+      <span class="logo sm"><b>APTECH</b></span>
+      <span class="loc">📍 Triveniganj, Supaul (Bihar)</span>
+      <span class="tag">Learn • Create • Grow</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container">
+      <a href="#top" class="brand">
+        <span class="logo"><b>Aptech</b><i>COMPUTER EDUCATION</i></span>
+        <span class="brand-text">
+          <strong>Aptech Computer Education Triveniganj</strong>
+          <span>Smart AI &amp; Digital Utility Portal</span>
+        </span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="nav" id="nav">
+        <a href="#top" class="active">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#about">About</a>
+        <div class="dd" id="toolsDd">
+          <button type="button" aria-haspopup="true" aria-expanded="false">Tools ▾</button>
+          <div class="dd-menu">
+            <a href="https://fultan2118.github.io/Aptech-tools/bg-remover.html">Background Remover</a>
+            <a href="https://fultan2118.github.io/Aptech-tools/cropper.html">Image Cropper</a>
+            <a href="https://fultan2118.github.io/Aptech-tools/passport.html">Passport Photo Maker</a>
+            <a href="https://fultan2118.github.io/Aptech-tools/resizer.html">Image Resizer</a>
+            <a href="https://fultan2118.github.io/Aptech-tools/enhancer.html">Photo Enhancer</a>
+            <a href="https://fultan2118.github.io/Aptech-tools/pdf.html">Image to PDF</a>
+            <a href="https://fultan2118.github.io/Aptech-tools/to-jpg.html">JPG Converter</a>
+            <a href="https://fultan2118.github.io/Aptech-tools/compress-pdf.html">PDF Compressor</a>
+          </div>
+        </div>
+        <a href="#faq">FAQ</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="announce">
+    <span>🔥 Admission is Going On</span><span>🏆 100% Placement Support</span><span>⌨️ Hindi &amp; English Typing FREE with all courses</span>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <h1>Aptech Computer Education <em>Triveniganj</em></h1>
+    <div class="pill-row">
+      <span class="pill glass">Smart AI &amp; Student Utility Portal</span>
+      <span class="pill gold">All-In-One Image &amp; PDF Tools</span>
+    </div>
+    <p>Free browser-based photo &amp; document tools for students, form filling, and daily office work</p>
+    <form class="search" id="searchForm" role="search">
+      <input type="search" id="searchInput" placeholder="Search any tool (e.g. Passport, KYC, BG Remover, Crop)..." aria-label="Search tools" autocomplete="off" />
+      <button type="submit">Search</button>
+    </form>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#admission">📞 Admission Enquiry</a>
+      <a class="btn btn-glass" href="#courses">Explore Courses</a>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- Tools -->
+    <div class="tools-wrap" id="tools">
+      <div class="tools-grid" id="toolsGrid">
+
+        <article class="tool-card" data-keys="background remover bg remove cutout transparent id photo ai">
+          <div class="t-icon" style="background:#d9f3e6;">🖼️</div>
+          <h3>Background Remover</h3>
+          <p>Remove background from your photos cleanly in seconds.</p>
+          <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/bg-remover.html">Open Tool →</a>
+        </article>
+
+        <article class="tool-card" data-keys="image cropper crop cut trim photo kyc signature">
+          <div class="t-icon" style="background:#fde2e8;">✂️</div>
+          <h3>Image Cropper</h3>
+          <p>Crop and trim your photos with ratio presets.</p>
+          <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/cropper.html">Open Tool →</a>
+        </article>
+
+        <article class="tool-card" data-keys="passport photo maker 2x2 3.5x4.5 a4 sheet print kyc visa id">
+          <div class="t-icon" style="background:#dbe7ff;">🪪</div>
+          <h3>Passport Photo Maker</h3>
+          <p>Create ready-to-print passport-size photo sheets.</p>
+          <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/passport.html">Open Tool →</a>
+        </article>
+
+        <article class="tool-card" data-keys="image resizer resize kb size dimensions form upload signature photo">
+          <div class="t-icon" style="background:#e3ebff;">📏</div>
+          <h3>Image Resizer</h3>
+          <p>Resize your images to target KB or custom dimensions.</p>
+          <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/resizer.html">Open Tool →</a>
+        </article>
+
+        <article class="tool-card" data-keys="photo enhancer enhance clarity brightness contrast improve quality ai">
+          <div class="t-icon" style="background:#fff1c2;">✨</div>
+          <h3>Photo Enhancer</h3>
+          <p>Enhance brightness, sharpness, and overall photo quality.</p>
+          <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/enhancer.html">Open Tool →</a>
+        </article>
+
+        <article class="tool-card" data-keys="image to pdf scan combine merge certificates documents">
+          <div class="t-icon" style="background:#ffe0ea;">📄</div>
+          <h3>Image to PDF</h3>
+          <p>Combine multiple images or scans into a single PDF file.</p>
+          <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/pdf.html">Open Tool →</a>
+        </article>
+
+        <article class="tool-card" data-keys="jpg converter convert png webp gif bmp svg pdf to jpg jpeg">
+          <div class="t-icon" style="background:#dbe7ff;color:#1d4ed8;font-size:0.85rem;">JPG</div>
+          <h3>JPG Converter</h3>
+          <p>Convert PNG, WEBP, GIF, BMP, SVG, or PDF pages into JPG.</p>
+          <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/to-jpg.html">Open Tool →</a>
+        </article>
+
+        <article class="tool-card" data-keys="pdf compressor compress reduce size kb mb shrink">
+          <div class="t-icon" style="background:#ffe6cf;color:#d9480f;font-size:0.85rem;">PDF</div>
+          <h3>PDF Compressor</h3>
+          <p>Reduce PDF file size for online forms and portals.</p>
+          <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/compress-pdf.html">Open Tool →</a>
+        </article>
+      </div>
+
+      <div class="no-result" id="noResult">Koi tool nahi mila. Try: Passport, KYC, BG Remover, Crop, PDF.</div>
+
+      <div class="strip">
+        <div><span class="si">⚡</span><p><strong>Fast &amp; Free</strong><span>Instant Browser Tools</span></p></div>
+        <div><span class="si">🔒</span><p><strong>100% Secure</strong><span>No Server Uploads</span></p></div>
+        <div><span class="si">💡</span><p><strong>Easy to Use</strong><span>Made for Students &amp; Desk</span></p></div>
+        <div><span class="si">🎓</span><p><strong>Powered by</strong><span>Aptech Triveniganj</span></p></div>
+      </div>
+    </div>
+
+    <!-- Courses -->
+    <section class="block" id="courses">
+      <div class="sec-head">
+        <h2>Our Computer Courses</h2>
+        <span class="hi">हमारे कंप्यूटर कोर्स — शुरुआत से करियर तक</span>
+        <p>Certificate, diploma, accounting and programming courses with practical training</p>
+      </div>
+
+      <div class="course-group">
+        <h3>Certificate &amp; Diploma Courses <small>Computer basics se office career tak</small></h3>
+        <div class="course-grid">
+          <article class="course-card" style="--c:#2563eb;">
+            <span class="tag">Beginner</span>
+            <div class="c-code">CCA</div>
+            <div class="c-name">Certificate in Computer Applications</div>
+            <p class="c-desc">Computer basics, MS Word, Excel, PowerPoint and Internet for first-time learners.</p>
+            <a class="c-link" href="#admission">Enquire now →</a>
+          </article>
+          <article class="course-card" style="--c:#0d9488;">
+            <span class="tag">Diploma</span>
+            <div class="c-code">DCA</div>
+            <div class="c-name">Diploma in Computer Applications</div>
+            <p class="c-desc">Practical office software and internet skills for jobs, forms and everyday work.</p>
+            <a class="c-link" href="#admission">Enquire now →</a>
+          </article>
+          <article class="course-card" style="--c:#7c3aed;">
+            <span class="tag">Advanced Diploma</span>
+            <div class="c-code">ADCA</div>
+            <div class="c-name">Advanced Diploma in Computer Applications</div>
+            <p class="c-desc">A deeper, job-ready course covering advanced software skills for office careers.</p>
+            <a class="c-link" href="#admission">Enquire now →</a>
+          </article>
+          <article class="course-card" style="--c:#ea8a0c;">
+            <span class="tag">Accounting</span>
+            <div class="c-code">Tally</div>
+            <div class="c-name">Tally with GST Accounting</div>
+            <p class="c-desc">Accounting entries, GST, billing and reports for shops, offices and businesses.</p>
+            <a class="c-link" href="#admission">Enquire now →</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="course-group">
+        <h3>Programming &amp; Web Courses <small>Coding seekho, future banao</small></h3>
+        <div class="course-grid three">
+          <article class="course-card" style="--c:#2563eb;">
+            <span class="tag">Programming</span>
+            <div class="c-code">Python</div>
+            <div class="c-name">Python Programming</div>
+            <p class="c-desc">Logic building, loops, functions and small projects. A friendly first language.</p>
+            <a class="c-link" href="#admission">Enquire now →</a>
+          </article>
+          <article class="course-card" style="--c:#0f766e;">
+            <span class="tag">Programming</span>
+            <div class="c-code">C</div>
+            <div class="c-name">C Language</div>
+            <p class="c-desc">Programming fundamentals, logic and problem solving. The base for every coder.</p>
+            <a class="c-link" href="#admission">Enquire now →</a>
+          </article>
+          <article class="course-card" style="--c:#7c3aed;">
+            <span class="tag">Programming</span>
+            <div class="c-code">C++</div>
+            <div class="c-name">C++ Programming</div>
+            <p class="c-desc">Object-oriented programming, classes and data structure basics.</p>
+            <a class="c-link" href="#admission">Enquire now →</a>
+          </article>
+          <article class="course-card" style="--c:#dc2626;">
+            <span class="tag">Programming</span>
+            <div class="c-code">Java</div>
+            <div class="c-name">Core Java</div>
+            <p class="c-desc">Core Java, OOP concepts and application development basics.</p>
+            <a class="c-link" href="#admission">Enquire now →</a>
+          </article>
+          <article class="course-card" style="--c:#ea580c;">
+            <span class="tag">Web Design</span>
+            <div class="c-code">HTML &amp; CSS</div>
+            <div class="c-name">Web Page Design</div>
+            <p class="c-desc">Build and style real web pages from scratch, ready for mobile screens.</p>
+            <a class="c-link" href="#admission">Enquire now →</a>
+          </article>
+          <article class="course-card" style="--c:#ca8a04;">
+            <span class="tag">Web Development</span>
+            <div class="c-code">JavaScript</div>
+            <div class="c-name">JavaScript Basics</div>
+            <p class="c-desc">Make websites interactive with live, working features.</p>
+            <a class="c-link" href="#admission">Enquire now →</a>
+          </article>
+        </div>
+        <div class="more-note"><strong>Aur bhi courses available:</strong> MS Office, Photoshop &amp; Graphic Design, Hardware &amp; Networking, Data Entry and more. Details ke liye call ya WhatsApp karein.</div>
+      </div>
+    </section>
+
+    <!-- Free perks -->
+    <section class="block" id="perks">
+      <div class="perks">
+        <div class="perks-head">
+          <div>
+            <h2>Free with every course</h2>
+            <p>हर कोर्स के साथ ये सुविधाएँ बिल्कुल फ्री</p>
+          </div>
+          <div class="badges">
+            <div class="badge-box">100%<br>Placement</div>
+            <div class="badge-oval">Admission<br>is Going On</div>
+          </div>
+        </div>
+        <div class="perk-grid">
+          <div class="perk"><span class="pi">🌟</span><div>Personality Development (PD) Class<small>Confidence aur communication</small></div></div>
+          <div class="perk"><span class="pi">🗣️</span><div>Spoken English Class<small>Bolna seekho, jhijhak hatao</small></div></div>
+          <div class="perk"><span class="pi">💼</span><div>Interview Preparation<small>Job interview ki taiyari</small></div></div>
+          <div class="perk"><span class="pi">🔧</span><div>Workshop (Hardware Training)<small>Practical hands-on training</small></div></div>
+          <div class="perk"><span class="pi">🎒</span><div>Carry Bag &amp; Book<small>Admission ke saath</small></div></div>
+          <div class="perk"><span class="pi">⌨️</span><div>Hindi &amp; English Typing<small>सभी कोर्स के साथ फ्री</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admission + Director -->
+    <div class="admit" id="admission">
+      <div class="admit-left">
+        <h3>B.Ed &amp; D.El.Ed Admission Guidance</h3>
+        <p class="hi-line">B.Ed, D.El.Ed कोर्स के लिए सम्पर्क करें।<br>10 साल से आपकी सेवा में, कम फी सुविधा ज्यादा।</p>
+        <p>Computer course ya teacher-education admission se jude sawal ho to seedha director se baat karein. Centre par aakar bhi mil sakte hain.</p>
+        <div class="chips"><span>Admission is Going On</span><span>100% Placement</span><span>Hindi &amp; English Typing Free</span></div>
+      </div>
+      <div class="director">
+        <span class="lbl">Director</span>
+        <span class="nm">Md. Mahfuz Sir</span>
+        <span class="ph">Mob. <a href="tel:+918292012057">8292012057</a> &nbsp;|&nbsp; <a href="tel:+918540026846">8540026846</a></span>
+        <div class="acts">
+          <a class="btn btn-blue" href="tel:+918292012057">📞 Call Now</a>
+          <a class="btn btn-green" href="https://wa.me/918292012057?text=Hello%20Sir%2C%20I%20want%20admission%20details%20for%20Aptech%20Computer%20Education%20Triveniganj." target="_blank" rel="noopener">💬 WhatsApp</a>
+        </div>
+        <div class="asst">
+          <span class="lbl">Assistant Director</span>
+          <span class="ph2">Manish Sir &nbsp;|&nbsp; Mob. <a href="tel:+919060376824">9060376824</a></span>
+          <a class="btn btn-blue btn-sm" href="tel:+919060376824">📞 Call</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Why choose -->
+    <section class="block" id="why">
+      <div class="sec-head">
+        <h2>Why Choose Aptech Computer Triveniganj Tools?</h2>
+        <p>Reliable, browser-powered utilities built for students, applicants, and everyday office work <span class="tagchip">Aptech Tools Suite</span></p>
+      </div>
+      <div class="why-grid">
+        <div class="why w1"><div class="wi">⚡</div><h3>Instant Browser Speed</h3><p>Every tool runs directly inside your web browser with zero upload time, letting you resize photos or build PDFs within seconds.</p></div>
+        <div class="why w2"><div class="wi">🔒</div><h3>100% Private &amp; Local</h3><p>Your personal photos, signatures, and documents stay directly on your own device and are never sent to any server.</p></div>
+        <div class="why w3"><div class="wi">₹</div><h3>Zero Cost Forever</h3><p>All image and PDF utilities are completely free for students and visitors, with no login, watermark, or hidden fees.</p></div>
+        <div class="why w4"><div class="wi">📱</div><h3>Mobile &amp; Desktop Ready</h3><p>Works smoothly on Android phones, tablets, laptops, and desktops so you can prepare documents anywhere.</p></div>
+        <div class="why w5"><div class="wi">🎯</div><h3>Exam &amp; Form Accuracy</h3><p>Designed around real online application requirements such as exact KB sizes, ratios, formats, and passport dimensions.</p></div>
+        <div class="why w6"><div class="wi">🎓</div><h3>Triveniganj Student Support</h3><p>Maintained by Aptech Computer Education Triveniganj to help students get document preparation tools for every exam.</p></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="block" id="faq">
+      <div class="sec-head">
+        <h2>Frequently Asked Questions</h2>
+        <p>Quick answers about using our online image and PDF utilities <span class="tagchip">Aptech Help Desk</span></p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="true">Are all tools on Aptech Computer Triveniganj free to use? <span class="sign">−</span></button>
+          <div class="faq-a">Yes. All utilities on this portal are completely free to use without creating an account, paying any fee, or adding watermarks to your downloaded files.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="true">How can I set a photo or signature to an exact KB size for online forms? <span class="sign">−</span></button>
+          <div class="faq-a">Open our <a href="https://fultan2118.github.io/Aptech-tools/resizer.html">Image Resizer</a> tool, upload your photo or signature, enter your required target size (such as 20 KB or 50 KB), and download the ready file immediately.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="true">How do I print multiple passport photos on a single A4 page? <span class="sign">−</span></button>
+          <div class="faq-a">Use the <a href="https://fultan2118.github.io/Aptech-tools/passport.html">Passport Photo Maker</a> to select between 3.5 × 4.5 cm or 2 × 2 inch, choose the number of copies, and download an A4 print sheet.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="true">Can I combine multiple scanned certificates into one PDF file? <span class="sign">−</span></button>
+          <div class="faq-a">Yes. Open <a href="https://fultan2118.github.io/Aptech-tools/pdf.html">Image to PDF</a>, upload your scanned pages, arrange them in the right order, and download a single clean PDF. <span class="mini">PDF Builder</span></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="true">Are my personal photos and PDF documents uploaded to any server? <span class="sign">−</span></button>
+          <div class="faq-a">No. All processing happens locally inside your own web browser. Your files never leave your phone or computer, keeping your personal documents completely private.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="true">Do I need to install any software or mobile app to use these tools? <span class="sign">−</span></button>
+          <div class="faq-a">No installation is needed. Simply open any tool in Chrome, Edge, Brave, or Safari and start editing right away.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="true">Which computer courses are available? <span class="sign">−</span></button>
+          <div class="faq-a">CCA, DCA, ADCA, Tally, Python, C, C++, Java, HTML &amp; CSS and more. See the <a href="#courses">Courses</a> section or call for details.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="true">What do students get free with the courses? <span class="sign">−</span></button>
+          <div class="faq-a">Personality Development class, Spoken English class, interview preparation, carry bag and book, and a hardware training workshop. Hindi &amp; English typing is free with all courses, and 100% placement support is offered.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="true">How do I get fee and batch details for a course? <span class="sign">−</span></button>
+          <div class="faq-a">Call or WhatsApp Md. Mahfuz Sir (Director) on <a href="tel:+918292012057">8292012057</a> or <a href="tel:+918540026846">8540026846</a>, call Manish Sir (Assistant Director) on <a href="tel:+919060376824">9060376824</a>, or visit the centre in Triveniganj.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About + Privacy -->
+    <div class="info-grid">
+      <div class="info" id="about">
+        <h3>🎓 About Aptech Computer Education Triveniganj</h3>
+        <p><strong>Aptech Computer Education Triveniganj</strong> (Supaul, Bihar) is dedicated to practical computer education, digital literacy, and student career support, with courses from CCA, DCA, ADCA and Tally to Python, C, C++, Java and HTML. This web portal also brings essential image editing, passport photo creation, and PDF management tools together in one clean interface.</p>
+      </div>
+      <div class="info" id="privacy">
+        <h3>🛡️ Privacy Policy</h3>
+        <p>Your privacy is respected across every page of this portal.</p>
+        <ul>
+          <li><strong>Local Browser Processing:</strong> Images and PDFs you select are processed directly on your device using HTML5 canvas and JavaScript.</li>
+          <li><strong>Zero File Storage:</strong> We do not upload, store, view, or share your personal photos, signatures, or PDF documents on any backend server.</li>
+          <li><strong>No Account Tracking:</strong> You can use all tools freely without registration or personal data submission.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <span class="logo"><b>Aptech</b><i>COMPUTER EDUCATION</i></span>
+          <div class="fb-name">Aptech Computer Education Triveniganj</div>
+          <div class="fb-tag">Learn • Create • Grow</div>
+          <p>Smart AI &amp; digital utility portal for photo editing, exam form formatting, and PDF management.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#privacy">Privacy Policy</a></li>
+            <li><a href="#admission">Admission Enquiry</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Our 8 Tools</h4>
+          <div class="two-col">
+            <ul>
+              <li><a href="https://fultan2118.github.io/Aptech-tools/bg-remover.html">Background Remover</a></li>
+              <li><a href="https://fultan2118.github.io/Aptech-tools/cropper.html">Image Cropper</a></li>
+              <li><a href="https://fultan2118.github.io/Aptech-tools/passport.html">Passport Photo Maker</a></li>
+              <li><a href="https://fultan2118.github.io/Aptech-tools/resizer.html">Image Resizer</a></li>
+            </ul>
+            <ul>
+              <li><a href="https://fultan2118.github.io/Aptech-tools/enhancer.html">Photo Enhancer</a></li>
+              <li><a href="https://fultan2118.github.io/Aptech-tools/pdf.html">Image to PDF</a></li>
+              <li><a href="https://fultan2118.github.io/Aptech-tools/to-jpg.html">JPG Converter</a></li>
+              <li><a href="https://fultan2118.github.io/Aptech-tools/compress-pdf.html">PDF Compressor</a></li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h4>Contact Us</h4>
+          <ul>
+            <li>📍 Triveniganj, Supaul (Bihar)</li>
+            <li>📞 Md. Mahfuz Sir (Director):<br><a href="tel:+918292012057">8292012057</a>, <a href="tel:+918540026846">8540026846</a></li>
+            <li>📞 Manish Sir (Assistant Director):<br><a href="tel:+919060376824">9060376824</a></li>
+            <li>✉️ <a href="mailto:mahfoozalam3@gmail.com">mahfoozalam3@gmail.com</a></li>
+          </ul>
+          <a class="get-btn" href="mailto:mahfoozalam3@gmail.com?subject=Support%20-%20Aptech%20Computer%20Triveniganj%20Tools">Get in Touch →</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 APTECH COMPUTER EDUCATION TRIVENIGANJ. All Rights Reserved.</span>
+        <span>Developed by <strong>Deepak Kumar</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="float-actions">
+    <a class="fa-wa" href="https://wa.me/918292012057?text=Hello%20Sir%2C%20I%20want%20admission%20details%20for%20Aptech%20Computer%20Education%20Triveniganj." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+    <a class="fa-call" href="tel:+918292012057" aria-label="Call the director">📞</a>
+  </div>
+
+  <script>
+    // Mobile menu
+    const menuBtn = document.getElementById("menuBtn");
+    const nav = document.getElementById("nav");
+    menuBtn.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open);
+    });
+    nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+
+    // Tools dropdown
+    const dd = document.getElementById("toolsDd");
+    const ddBtn = dd.querySelector("button");
+    ddBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = dd.classList.toggle("open");
+      ddBtn.setAttribute("aria-expanded", open);
+    });
+    document.addEventListener("click", (e) => {
+      if (!dd.contains(e.target)) { dd.classList.remove("open"); ddBtn.setAttribute("aria-expanded", "false"); }
+    });
+
+    // Search
+    const input = document.getElementById("searchInput");
+    const cards = document.querySelectorAll("#toolsGrid .tool-card");
+    const noResult = document.getElementById("noResult");
+    function filterTools() {
+      const q = input.value.trim().toLowerCase();
+      const words = q.split(/\s+/).filter(Boolean);
+      let shown = 0;
+      cards.forEach(card => {
+        const hay = (card.dataset.keys + " " + card.querySelector("h3").textContent).toLowerCase();
+        const match = words.every(w => hay.includes(w));
+        card.style.display = match ? "flex" : "none";
+        if (match) shown++;
+      });
+      noResult.style.display = shown === 0 ? "block" : "none";
+    }
+    input.addEventListener("input", filterTools);
+    document.getElementById("searchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      filterTools();
+      document.getElementById("tools").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // FAQ accordion
+    document.querySelectorAll(".faq-q").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        const closed = item.classList.toggle("closed");
+        btn.setAttribute("aria-expanded", !closed);
+        btn.querySelector(".sign").textContent = closed ? "+" : "−";
+      });
+    });
+  </script>
+</body>
+</html>
