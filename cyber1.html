@@ -295,6 +295,11 @@
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tool-card { transition: none; } }
     :focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+  
+    /* Match the main website's compact two-column tools layout */
+    @media (max-width: 1020px) {
+      .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body>
