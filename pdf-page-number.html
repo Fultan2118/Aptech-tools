@@ -12,7 +12,7 @@ header{background:#fff;border-bottom:1px solid var(--line);padding:15px 18px;dis
 .logo{background:var(--navy);border:2px solid #3b82f6;border-radius:10px;padding:8px 13px;color:#fbbf24;font-weight:800;font-style:italic;white-space:nowrap}
 .brand{font-size:15px;font-weight:800;color:var(--navy)}.brand small{display:block;color:#64748b;font-weight:500;font-style:italic}
 main{max-width:980px;margin:25px auto;padding:0 15px}.hero{text-align:center;margin-bottom:20px}
-.hero-icon{width:72px;height:72px;border-radius:20px;background:#eef2ff;color:#294fc4;display:grid;place-items:center;margin:0 auto 12px;font-size:20px;font-weight:900;border:1px solid #dbe5ff}
+.hero-icon{width:78px;height:78px;border-radius:18px;background:linear-gradient(145deg,#fff1f2,#ffe4e6);color:#be123c;display:grid;place-items:center;margin:0 auto 12px;border:1px solid #fecdd3;box-shadow:0 8px 18px rgba(190,18,60,.12)}.hero-icon svg{width:46px;height:46px;display:block}
 h1{font-size:25px;margin:0 0 5px}.hero p{margin:0;color:var(--muted)}
 .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:15px 0;box-shadow:0 8px 24px rgba(15,23,42,.045)}
 .upload{border:2px dashed #9bb6ed;border-radius:13px;padding:25px 14px;text-align:center;background:#f8faff}
@@ -41,7 +41,7 @@ h2{font-size:18px;margin:0 0 15px}
 <body>
 <header><div class="logo">Aptech</div><div class="brand">APTECH COMPUTER EDUCATION TRIVENIGANJ<small>Smart AI &amp; Digital Utility Portal</small></div></header>
 <main>
-<section class="hero"><div class="hero-icon">PDF<br>№</div><h1>PDF Page Number</h1><p>Add page numbers to your PDF, customize the layout, preview, and download.</p></section>
+<section class="hero"><div class="hero-icon" aria-label="PDF page numbering icon"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 4.5h16l9 9V41a2.5 2.5 0 0 1-2.5 2.5h-22A2.5 2.5 0 0 1 10 41V7a2.5 2.5 0 0 1 2-2.5Z" fill="white" stroke="currentColor" stroke-width="2.2"/><path d="M28 5v9h9" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 21h16M16 26h10" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><rect x="15" y="31" width="19" height="7" rx="2" fill="#BE123C"/><path d="M20 34.5h9" stroke="white" stroke-width="1.6" stroke-linecap="round"/><path d="M24.5 32.5v4" stroke="white" stroke-width="1.6" stroke-linecap="round"/></svg></div><h1>PDF Page Number</h1><p>Add page numbers to your PDF, customize the layout, preview, and download.</p></section>
 <section class="panel">
  <div class="upload"><strong>Select your PDF file</strong><p>Choose a PDF from your device. Processing stays in your browser.</p><label class="filebtn" for="pdfFile">Choose PDF</label><input id="pdfFile" type="file" accept="application/pdf,.pdf"><div class="file-name" id="fileName">No file selected</div></div>
 </section>
