@@ -63,7 +63,7 @@ input[type=color]{height:44px;padding:5px;cursor:pointer}input[type=range]{width
 </section>
 </div>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 <script>
 const tabs=[...document.querySelectorAll('.tab')];
 let currentType='url',qrReady=false,qrDataUrl='';
@@ -81,10 +81,36 @@ function getContent(){
  if(security!=='nopass'&&!password)return {error:'Enter the Wi-Fi password, or choose No password.'};
  return {value:'WIFI:T:'+security+';S:'+escapeWifi(ssid)+';'+(security==='nopass'?'':'P:'+escapeWifi(password)+';')+'H:'+(hidden?'true':'false')+';;'};
 }
-function generate(){
+let qrLibraryPromise=null;
+function loadQrLibrary(){
+ if(typeof window.QRCode==='function')return Promise.resolve(true);
+ if(qrLibraryPromise)return qrLibraryPromise;
+ const sources=[
+  'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js',
+  'https://unpkg.com/qrcodejs@1.0.0/qrcode.min.js'
+ ];
+ qrLibraryPromise=(async()=>{
+  for(const src of sources){
+   const loaded=await new Promise(resolve=>{
+    const script=document.createElement('script');
+    script.src=src;
+    script.async=true;
+    script.onload=()=>resolve(typeof window.QRCode==='function');
+    script.onerror=()=>resolve(false);
+    document.head.appendChild(script);
+   });
+   if(loaded)return true;
+  }
+  return false;
+ })();
+ return qrLibraryPromise;
+}
+async function generate(){
  const result=getContent();byId('status').textContent='';
+
  if(result.error){byId('status').textContent=result.error;return;}
- if(typeof window.QRCode!=='function'){byId('status').textContent='QR library load nahi hui. Page reload karein; agar phir bhi dikkat ho to batayein.';return;}
+ if(typeof window.QRCode!=='function'){byId('status').textContent='QR library load ho rahi hai...';const ok=await loadQrLibrary();if(!ok){byId('status').textContent='QR library load nahi ho paayi. Internet/CDN restriction ho sakti hai. Thodi der baad retry karein.';return;}byId('status').textContent='';}
  resetPreview();
  try{
   const size=Number(byId('qrSize').value);
@@ -104,7 +130,8 @@ function generate(){
 }
 byId('generateBtn').addEventListener('click',generate);
 byId('downloadBtn').addEventListener('click',()=>{if(!qrReady||!qrDataUrl)return;const a=document.createElement('a');a.download='aptech-qr-code.png';a.href=qrDataUrl;document.body.appendChild(a);a.click();a.remove();});
-generate();
+byId('status').textContent='QR generator ready. Generate button dabayein.';
+loadQrLibrary().then(ok=>{if(ok)byId('status').textContent='QR library ready.';else byId('status').textContent='QR library connect nahi hui. Generate button se dobara try karein.';});
 </script>
 </body>
 </html>
