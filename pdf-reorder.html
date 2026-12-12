@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF Page Reorder | Aptech Computer Education Triveniganj</title>
+<meta name="description" content="Rearrange PDF pages with drag and drop or move buttons, preview pages and download the reordered PDF.">
+<style>
+:root{--navy:#091735;--blue:#2563eb;--purple:#7c3aed;--ink:#172033;--muted:#64748b;--line:#dbe3f0;--bg:#f3f6fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Segoe UI,Arial,sans-serif;line-height:1.5}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.logo{background:var(--navy);border:2px solid #3b82f6;border-radius:10px;padding:8px 13px;color:#fbbf24;font-weight:800;font-style:italic}
+.brand{font-size:14px;font-weight:800;color:var(--navy)}.brand small{display:block;color:var(--muted);font-weight:500}
+main{max-width:1050px;margin:25px auto;padding:0 15px}.hero{text-align:center;margin-bottom:20px}
+.hero-icon{width:82px;height:82px;margin:0 auto 12px;border-radius:21px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#06b6d4,#2563eb 55%,#7c3aed);box-shadow:0 10px 24px #2563eb35}
+.hero-icon svg{width:47px;height:47px}h1{font-size:26px;margin:0 0 5px}.hero p{color:var(--muted);margin:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;margin:15px 0;box-shadow:0 8px 24px #0f172a09}
+.upload{border-radius:15px;padding:28px 15px;text-align:center;color:#fff;background:linear-gradient(120deg,#075985,#2563eb 52%,#7c3aed)}
+.upload strong{font-size:19px;display:block}.upload p{margin:5px 0 16px;color:#e0e7ff;font-size:14px}
+.upload-btn{display:inline-block;border:0;border-radius:10px;padding:12px 24px;background:#fff;color:#1d4ed8;font-weight:800;cursor:pointer;box-shadow:0 4px 12px #1113}
+input[type=file]{display:none}.file-name{font-size:13px;margin-top:12px;color:#e0e7ff;overflow-wrap:anywhere}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.toolbar h2{margin:0;font-size:19px}.muted{font-size:13px;color:var(--muted)}
+button{border:0;border-radius:9px;padding:10px 14px;font:600 14px Segoe UI,Arial,sans-serif;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}.primary{background:linear-gradient(100deg,#2563eb,#6d28d9);color:#fff}.secondary{background:#eaf0ff;color:#1e40af}.dark{background:var(--navy);color:#fff}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:13px}
+.page{border:2px solid #e2e8f0;border-radius:12px;padding:9px;background:#f8fafc;cursor:grab;min-width:0;transition:.15s}
+.page.dragging{opacity:.4;border-color:#2563eb}.page.over{border-color:#7c3aed;background:#f5f3ff}
+.page canvas{display:block;width:100%;height:auto;background:#fff;box-shadow:0 2px 8px #0001}
+.page-top{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:7px}
+.page-num{font-size:12px;font-weight:800;color:#334155}.grip{font-size:12px;color:#64748b}
+.page-actions{display:flex;gap:5px;margin-top:8px}.page-actions button{flex:1;padding:7px 5px;font-size:12px}
+.status{font-size:13px;color:#475569;min-height:20px;margin-top:12px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.hidden{display:none!important}.note{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:600px){header{padding:11px}.brand{font-size:11px}.panel{padding:14px}.pages{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="logo">Aptech</div><div class="brand">APTECH COMPUTER EDUCATION TRIVENIGANJ<small>Smart AI &amp; Digital Utility Portal</small></div></header>
+<main>
+<section class="hero"><div class="hero-icon"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 5h19l9 9v28H10z" fill="white" stroke="currentColor" stroke-width="2"/><path d="M29 5v10h9" stroke="currentColor" stroke-width="2"/><path d="M16 23h16M16 29h16M16 35h9" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><path d="M5 18h5M5 24h5M5 30h5" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg></div><h1>PDF Page Reorder</h1><p>Change the order of PDF pages, preview the result and download.</p></section>
+<section class="panel"><div class="upload"><strong>Upload your PDF file</strong><p>Select a PDF to view and rearrange its pages.</p><label class="upload-btn" for="pdfFile">Upload PDF</label><input id="pdfFile" type="file" accept="application/pdf,.pdf"><div class="file-name" id="fileName">No PDF selected</div></div><div class="status" id="status" aria-live="polite"></div></section>
+<section class="panel hidden" id="editor">
+ <div class="toolbar"><div><h2>Arrange PDF Pages</h2><div class="muted" id="pageCount"></div></div><div class="actions" style="margin:0"><button class="secondary" id="resetBtn">Reset Order</button><button class="secondary" id="reverseBtn">Reverse Pages</button></div></div>
+ <p class="muted">Drag page cards to change their order, or use the arrow buttons. The first card becomes page 1.</p>
+ <div class="pages" id="pages"></div>
+ <div class="actions"><button class="primary" id="downloadBtn">Download Reordered PDF</button></div>
+ <p class="note">All processing happens in your browser. Your PDF is not uploaded to an Aptech server.</p>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const $=id=>document.getElementById(id);let originalBytes=null,originalName='document.pdf',pages=[],dragIndex=null;
+function status(s){$('status').textContent=s}
+$('pdfFile').addEventListener('change',async e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ if(f.type!=='application/pdf'&&!f.name.toLowerCase().endsWith('.pdf')){status('Please choose a valid PDF file.');e.target.value='';return}
+ if(f.size>150*1024*1024){status('File is larger than 150 MB.');e.target.value='';return}
+ try{status('Loading PDF pages…');originalBytes=await f.arrayBuffer();originalName=f.name;const doc=await pdfjsLib.getDocument({data:originalBytes.slice(0)}).promise;pages=Array.from({length:doc.numPages},(_,i)=>i);$('fileName').textContent=f.name+' • '+(f.size/1048576).toFixed(2)+' MB';$('pageCount').textContent=doc.numPages+' page(s) • Drag cards to reorder';$('editor').classList.remove('hidden');await renderPages(doc);status('PDF loaded. Arrange the pages and download.');$('editor').scrollIntoView({behavior:'smooth',block:'start'})}
+ catch(err){console.error(err);status('Could not open this PDF. It may be damaged or password-protected.')}
+});
+async function renderPages(doc){const root=$('pages');root.innerHTML='';for(let i=0;i<pages.length;i++){const sourcePage=pages[i],p=await doc.getPage(sourcePage+1),v=p.getViewport({scale:.48}),canvas=document.createElement('canvas');canvas.width=v.width;canvas.height=v.height;await p.render({canvasContext:canvas.getContext('2d'),viewport:v}).promise;const card=document.createElement('div');card.className='page';card.draggable=true;card.dataset.index=i;const top=document.createElement('div');top.className='page-top';const num=document.createElement('span');num.className='page-num';num.textContent='Position '+(i+1);const grip=document.createElement('span');grip.className='grip';grip.textContent='DRAG ↕';top.append(num,grip);const actions=document.createElement('div');actions.className='page-actions';const up=document.createElement('button');up.className='secondary';up.textContent='↑';up.title='Move up';up.disabled=i===0;up.onclick=()=>move(i,i-1);const down=document.createElement('button');down.className='secondary';down.textContent='↓';down.title='Move down';down.disabled=i===pages.length-1;down.onclick=()=>move(i,i+1);actions.append(up,down);card.append(top,canvas,actions);card.addEventListener('dragstart',e=>{dragIndex=Number(card.dataset.index);card.classList.add('dragging');e.dataTransfer.effectAllowed='move'});card.addEventListener('dragend',()=>{card.classList.remove('dragging');document.querySelectorAll('.page').forEach(x=>x.classList.remove('over'))});card.addEventListener('dragover',e=>{e.preventDefault();card.classList.add('over')});card.addEventListener('dragleave',()=>card.classList.remove('over'));card.addEventListener('drop',e=>{e.preventDefault();card.classList.remove('over');const target=Number(card.dataset.index);if(dragIndex!==null&&dragIndex!==target)move(dragIndex,target);dragIndex=null});root.append(card)}}
+async function refresh(){const doc=await pdfjsLib.getDocument({data:originalBytes.slice(0)}).promise;await renderPages(doc);$('pageCount').textContent=pages.length+' page(s) • Current order'}
+function move(from,to){if(to<0||to>=pages.length)return;const [item]=pages.splice(from,1);pages.splice(to,0,item);refresh()}
+$('resetBtn').onclick=()=>{pages=pages.map((_,i)=>i);refresh();status('Original page order restored.')};
+$('reverseBtn').onclick=()=>{pages.reverse();refresh();status('Page order reversed.')};
+$('downloadBtn').onclick=async()=>{const btn=$('downloadBtn');btn.disabled=true;status('Creating reordered PDF…');try{const src=await PDFLib.PDFDocument.load(originalBytes),out=await PDFLib.PDFDocument.create(),copied=await out.copyPages(src,pages);copied.forEach(p=>out.addPage(p));const bytes=await out.save(),blob=new Blob([bytes],{type:'application/pdf'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=originalName.replace(/\.pdf$/i,'')+'-reordered.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);status('Reordered PDF downloaded successfully.')}catch(err){console.error(err);status('Could not create the PDF. The file may be encrypted or damaged.')}finally{btn.disabled=false}};
+</script>
+</body>
+</html>
