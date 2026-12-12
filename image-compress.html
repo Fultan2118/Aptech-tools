@@ -21,7 +21,7 @@ main{padding:24px 14px 42px}.panel{max-width:690px;margin:-5px auto 0;background
 .upload-card strong{position:relative;display:block;font-size:19px;margin-bottom:5px}.upload-card small{position:relative;display:block;color:#e5eaff;font-size:12px}
 input[type=file]{display:none}.choose-file{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:190px;margin:18px 0 0;padding:14px 22px;border-radius:12px;background:#fff;color:#2445b6;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 5px 14px #17255435}
 .file-info{display:none;position:relative;margin:14px auto 0;max-width:100%;padding:10px 12px;border:1px solid #ffffff55;border-radius:10px;background:#ffffff20;color:#fff;font-size:13px;overflow-wrap:anywhere}.file-info.visible{display:block}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.field{min-width:0}.field label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}.field select{width:100%;padding:13px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-size:15px;color:var(--ink)}
+.controls{display:block;margin-top:20px}.field{min-width:0}.field label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}.field select{width:100%;padding:13px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-size:15px;color:var(--ink)}.field small{display:block;margin-top:6px;color:var(--muted);font-size:12px}
 .quality{margin-top:18px;padding:15px;border:1px solid var(--line);border-radius:12px;background:#f8faff}.quality-top{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800}.quality input{width:100%;margin:14px 0 4px;accent-color:#4f46e5}.quality small{color:var(--muted);font-size:12px}
 button{width:100%;margin-top:18px;border:0;border-radius:11px;padding:14px 18px;background:linear-gradient(100deg,#2563eb,#6d3bd1);color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 7px 18px #4f46e533}button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
 .status{display:none;margin-top:15px;padding:12px 13px;border-radius:10px;background:#eff6ff;color:#1e40af;font-size:13px;overflow-wrap:anywhere}.status.error{display:block;background:#fff1f2;color:#be123c}.status.success{display:block;background:#ecfdf5;color:#047857}
@@ -30,7 +30,7 @@ button{width:100%;margin-top:18px;border:0;border-radius:11px;padding:14px 18px;
 .download{display:block;text-align:center;text-decoration:none;margin-top:14px;padding:13px;border-radius:11px;background:#0f9f6e;color:white;font-size:14px;font-weight:800}
 .security{display:flex;gap:9px;align-items:flex-start;margin-top:17px;padding:12px;border-radius:10px;background:#eff6ff;color:#1e40af;font-size:12px;line-height:1.55}
 .note{font-size:12px;color:var(--muted);line-height:1.6;margin:15px 0 0}
-@media(max-width:520px){header h1{font-size:24px}.panel{padding:16px}.controls{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}}
+@media(max-width:520px){header h1{font-size:24px}.panel{padding:16px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -46,8 +46,7 @@ button{width:100%;margin-top:18px;border:0;border-radius:11px;padding:14px 18px;
 <div class="file-info" id="fileInfo" aria-live="polite"></div>
 </section>
 <div class="controls">
-<div class="field"><label for="format">Output format</label><select id="format"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></div>
-<div class="field"><label for="quality">Compression quality</label><div style="font-size:13px;color:#64748b;padding:12px 2px">Higher quality = larger file</div></div>
+<div class="field"><label for="format">Output format</label><select id="format"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select><small>Choose the format for your compressed image.</small></div>
 </div>
 <div class="quality"><div class="quality-top"><label for="qualityRange">Image quality</label><span id="qualityValue">75%</span></div><input id="qualityRange" type="range" min="10" max="100" value="75"><small id="qualityHint">Recommended: 70–85% for a good balance.</small></div>
 <button id="compressBtn" disabled>Compress Image</button>
@@ -62,7 +61,7 @@ button{width:100%;margin-top:18px;border:0;border-radius:11px;padding:14px 18px;
 <a class="download" id="downloadLink" href="#" download="compressed-image.jpg">↓ Download Compressed Image</a>
 </section>
 <div class="security"><span aria-hidden="true">🔒</span><span><b>Private processing:</b> Your image is processed locally in your browser. It is not uploaded to an Aptech server.</span></div>
-<p class="note">This tool keeps the original pixel dimensions. JPG and WebP support adjustable quality. PNG is lossless, so the quality slider does not affect PNG output and the file may not become smaller. Converting transparent images to JPG replaces transparency with a white background.</p>
+<p class="note">This tool keeps the original pixel dimensions. JPG and WebP support adjustable quality. PNG is lossless, so the quality slider does not affect PNG output. If compression cannot make the file smaller, the tool keeps the original instead of giving you a larger file. Converting transparent images to JPG replaces transparency with a white background.</p>
 </section></main>
 <script>
 const fileInput=document.getElementById("imageFile"),fileInfo=document.getElementById("fileInfo"),formatSelect=document.getElementById("format"),qualityRange=document.getElementById("qualityRange"),qualityValue=document.getElementById("qualityValue"),qualityHint=document.getElementById("qualityHint"),compressBtn=document.getElementById("compressBtn"),statusBox=document.getElementById("status"),result=document.getElementById("result"),previewImg=document.getElementById("previewImg"),downloadLink=document.getElementById("downloadLink");
@@ -84,17 +83,25 @@ compressBtn.addEventListener("click",async()=>{
   const ctx=canvas.getContext("2d");if(!ctx)throw new Error("Your browser could not start image processing.");
   const mime=formatSelect.value;if(mime==="image/jpeg"){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height)}
   ctx.drawImage(image,0,0);URL.revokeObjectURL(sourceUrl);
-  const quality=Number(qualityRange.value)/100;
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,quality));
+  let blob=null,usedMime=mime;
+  const requestedQuality=Number(qualityRange.value)/100;
+  const attempts=mime==="image/png"?[undefined]:[requestedQuality,Math.min(requestedQuality,0.6),0.45,0.3,0.2];
+  for(const q of [...new Set(attempts)]){
+   const candidate=await new Promise(resolve=>canvas.toBlob(resolve,mime,q));
+   if(candidate&&(!blob||candidate.size<blob.size))blob=candidate;
+   if(candidate&&candidate.size<selectedFile.size){blob=candidate;break}
+  }
   if(!blob)throw new Error("Could not create the compressed image. Try another format.");
+  let keptOriginal=false;
+  if(blob.size>=selectedFile.size){blob=selectedFile;usedMime=selectedFile.type;keptOriginal=true;}
   if(outputUrl)URL.revokeObjectURL(outputUrl);outputUrl=URL.createObjectURL(blob);
   previewImg.src=outputUrl;document.getElementById("beforeSize").textContent=formatBytes(selectedFile.size);document.getElementById("afterSize").textContent=formatBytes(blob.size);
   const diff=selectedFile.size-blob.size,percent=Math.round(Math.abs(diff)/selectedFile.size*100);
   document.getElementById("savedSize").textContent=diff>0?percent+"% smaller":diff<0?percent+"% larger":"Same size";
-  const ext=mime==="image/jpeg"?"jpg":mime==="image/png"?"png":"webp";
+  const ext=usedMime==="image/jpeg"?"jpg":usedMime==="image/png"?"png":"webp";
   downloadLink.href=outputUrl;downloadLink.download=selectedFile.name.replace(/\.[^.]+$/,"")+"-compressed."+ext;
   result.classList.add("visible");
-  showStatus(diff>0?"Compression complete. File size reduced by "+formatBytes(diff)+".":diff<0?"The converted file is larger than the original. Try WebP or lower quality.":"Compression complete. File size is unchanged.",diff>0?"success":"");
+  showStatus(keptOriginal?"This image is already small or optimized. No larger file was created; the original image is ready to download.":diff>0?"Compression complete. File size reduced by "+formatBytes(diff)+".":"Compression complete. File size is unchanged.",diff>0||keptOriginal?"success":"");
  }catch(error){showStatus(error.message||"Could not compress this image.","error")}
  finally{compressBtn.disabled=!selectedFile;compressBtn.textContent="Compress Image"}
 });
