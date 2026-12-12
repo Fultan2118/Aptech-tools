@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Page Delete — Aptech Computer Education Triveniganj</title>
+<meta name="description" content="Select and remove unwanted PDF pages, preview the remaining pages, and download the updated PDF in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<style>
+:root{--navy:#10234d;--blue:#2459d3;--ink:#14213b;--muted:#65738a;--line:#d7e0ee;--bg:#f2f6fc;--red:#dc3545;--green:#087f5b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:linear-gradient(180deg,#eaf2ff,#f8faff);color:var(--ink);min-height:100vh;line-height:1.5}
+.shell{max-width:1000px;margin:auto;padding:18px 14px 36px}
+header{background:linear-gradient(105deg,#0c1f48,#173d7d);color:#fff;padding:15px 18px;border-radius:16px 16px 0 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.mark{background:#09152e;border:1px solid #76a5ff;border-radius:9px;padding:6px 10px}.mark b{display:block;color:#ffd34e;font-weight:900}.mark small{font-size:9px;letter-spacing:1px}.brand h2{font-size:1rem}.brand p{font-size:.72rem;color:#c5d9ff}
+nav{display:flex;gap:7px;flex-wrap:wrap}nav a{color:white;text-decoration:none;background:#ffffff18;border:1px solid #ffffff35;border-radius:8px;padding:7px 11px;font-size:.8rem;font-weight:700}
+.hero{background:linear-gradient(135deg,#f5f8ff,#e6efff);border:1px solid #cbdaf5;padding:25px 18px;text-align:center}
+.heroMark{width:66px;height:66px;margin:0 auto 12px;border-radius:19px;background:linear-gradient(145deg,#fff,#e5edff);border:1px solid #bfd0f4;box-shadow:0 7px 18px #1d4ed81c;display:grid;place-items:center}
+.heroMark svg{width:36px;height:36px}
+.hero h1{font-size:clamp(1.55rem,4vw,2.1rem);color:var(--navy);font-weight:900}.hero p{color:var(--muted);font-size:.9rem;margin-top:5px}
+main{background:#f1f6ff;border:1px solid #cbdaf5;border-top:0;border-radius:0 0 16px 16px;padding:18px;display:grid;gap:15px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 5px 16px #10234d0a}
+.card h3{font-size:1rem;border-left:4px solid var(--blue);padding-left:9px;margin-bottom:12px}
+.drop{border:2px dashed #91b2ee;background:#f8fbff;border-radius:13px;padding:30px 16px;text-align:center;cursor:pointer;transition:.2s}.drop.drag{background:#edf4ff;border-color:var(--blue)}.up{width:48px;height:48px;border-radius:15px;background:#e7efff;color:var(--blue);display:grid;place-items:center;font-size:1.8rem;font-weight:500;margin:0 auto 8px}.drop h4{font-size:1.05rem;margin:5px 0}.drop p{font-size:.82rem;color:var(--muted);margin-bottom:12px}
+button{border:0;border-radius:9px;padding:10px 15px;font:700 .84rem Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .15s,filter .15s}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:linear-gradient(180deg,#326ce8,#2456c9);color:white;box-shadow:0 4px 10px #2459d32b}.soft{background:#eaf0fa;color:#263c61}.danger{background:#fff0f1;color:#b42332;border:1px solid #ffd1d5}.green{background:linear-gradient(180deg,#0e9a70,#087f5b);color:white}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.status{font-size:.78rem;color:#1e478f;background:#edf4ff;border:1px solid #cbdcf8;border-radius:30px;padding:6px 10px;display:inline-block}
+.fileinfo{font-size:.84rem;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}.note{font-size:.78rem;color:var(--muted);margin-top:9px}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;margin-top:14px}
+.page{position:relative;background:#f8faff;border:2px solid #dbe4f2;border-radius:11px;padding:9px;min-width:0;transition:.15s}
+.page.marked{border-color:#e66a75;background:#fff7f7;opacity:.75}
+.paper{height:205px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#eaf0f8;border-radius:6px;padding:6px}
+.paper canvas{display:block;max-width:100%;max-height:193px;width:auto;height:auto;box-shadow:0 2px 8px #0002;background:white}
+.pglabel{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:8px 0 5px;font-size:.76rem;font-weight:800}
+.page label{display:flex;align-items:center;gap:6px;font-size:.75rem;color:#a52b38;font-weight:700;cursor:pointer}
+.page input{width:16px;height:16px;accent-color:#dc3545}
+.deletedTag{font-size:.67rem;background:#ffe1e4;color:#ad2633;padding:3px 6px;border-radius:20px}
+.previewSummary{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#f5f8ff;border:1px solid #dce6f6;padding:11px 12px;border-radius:10px;font-size:.82rem;margin-top:12px}
+#downloadBtn{width:100%;padding:13px;font-size:.94rem;margin-top:12px}
+.progress{height:8px;background:#e5eaf2;border-radius:20px;overflow:hidden;margin-top:10px;display:none}.progress span{display:block;height:100%;width:0;background:#10a576;transition:width .2s}
+footer{text-align:center;color:#718096;font-size:.75rem;padding:16px}
+@media(max-width:600px){header{align-items:flex-start}.brand h2{font-size:.86rem}.pages{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:13px}.shell{padding:10px 9px 25px}.paper{height:180px}.paper canvas{max-height:168px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <div class="brand"><div class="mark"><b>Aptech</b><small>COMPUTER EDUCATION</small></div><div><h2>Aptech Computer Education Triveniganj</h2><p>Smart Student Utility Portal</p></div></div>
+ <nav><a href="https://fultan2118.github.io/Aptech-tools/">Home</a><a href="https://fultan2118.github.io/Aptech-tools/tools.html">All Tools</a></nav>
+</header>
+<section class="hero">
+ <div class="heroMark" aria-hidden="true">
+  <svg viewBox="0 0 48 48" fill="none"><path d="M12 8h16l9 9v23H12a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3Z" stroke="#2459d3" stroke-width="2.8" stroke-linejoin="round"/><path d="M28 8v10h9M16 25h17M16 31h12" stroke="#2459d3" stroke-width="2.8" stroke-linecap="round"/><path d="m30 29 7 7m0-7-7 7" stroke="#dc3545" stroke-width="3" stroke-linecap="round"/></svg>
+ </div>
+ <h1>PDF Page Delete</h1><p>Remove unwanted pages, review the remaining pages, then download your clean PDF.</p>
+</section>
+<main>
+ <section class="card">
+  <h3>1. Upload PDF</h3>
+  <div class="drop" id="drop"><div class="up">＋</div><h4>Choose a PDF file</h4><p>Tap to browse or drag and drop a PDF here</p><button class="primary" type="button" id="browse">Select PDF</button><input type="file" id="file" accept="application/pdf,.pdf" hidden></div>
+  <div class="fileinfo" id="fileInfo">No PDF selected. Your file is processed in this browser and is not uploaded to a server.</div>
+ </section>
+ <section class="card" id="previewCard" hidden>
+  <h3>2. Select pages to delete</h3>
+  <div class="actions"><button class="soft" id="clearBtn" type="button">Clear selection</button><button class="soft" id="allBtn" type="button">Select all pages</button><span class="status" id="count">0 pages marked</span></div>
+  <p class="note">Tick the pages you want to remove. Selected pages will be excluded from the final PDF.</p>
+  <div class="pages" id="pages"></div>
+ </section>
+ <section class="card" id="outputCard" hidden>
+  <h3>3. Preview remaining pages</h3>
+  <div class="previewSummary"><span id="removeSummary">0 pages will be deleted</span><strong id="keepSummary">0 pages will remain</strong></div>
+  <div class="pages" id="remainingPages"></div>
+  <button class="green" id="downloadBtn" type="button" disabled>Delete selected pages and download PDF</button>
+  <div class="progress" id="progress"><span id="bar"></span></div>
+  <div class="fileinfo" id="statusText" role="status" aria-live="polite"></div>
+ </section>
+</main>
+<footer>Aptech Computer Education Triveniganj · Free browser-based PDF utility</footer>
+</div>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const $=id=>document.getElementById(id);
+let sourceBytes=null,pdfDoc=null,totalPages=0,marked=new Set(),busy=false,baseName='document',renderToken=0;
+const fmt=n=>n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
+function update(){
+ const keep=totalPages-marked.size;
+ $('count').textContent=marked.size+' pages marked';
+ $('removeSummary').textContent=marked.size+' pages will be deleted';
+ $('keepSummary').textContent=keep+' pages will remain';
+ $('downloadBtn').disabled=!sourceBytes||busy||marked.size===0||keep<1;
+ document.querySelectorAll('.page[data-page]').forEach(el=>{const yes=marked.has(Number(el.dataset.page));el.classList.toggle('marked',yes);const cb=el.querySelector('input');if(cb)cb.checked=yes;const tag=el.querySelector('.deletedTag');if(tag)tag.hidden=!yes;});
+ renderRemaining();
+}
+function renderRemaining(){
+ const holder=$('remainingPages');holder.innerHTML='';
+ if(!pdfDoc)return;
+ const keep=[];for(let n=1;n<=totalPages;n++)if(!marked.has(n))keep.push(n);
+ if(!keep.length){holder.innerHTML='<div class="empty">Select at least one page to keep in the final PDF.</div>';return;}
+ keep.forEach(n=>{const card=document.createElement('div');card.className='page';const p=document.createElement('div');p.className='paper';const c=document.createElement('canvas');c.id='remain-'+n;p.append(c);const l=document.createElement('div');l.className='pglabel';l.innerHTML='<span>Final page '+(keep.indexOf(n)+1)+'</span><span>Original '+n+'</span>';card.append(p,l);holder.append(card);renderThumb(n,c,renderToken).catch(console.error);});
+}
+async function renderThumb(n,canvas,token){
+ const page=await pdfDoc.getPage(n);const vp0=page.getViewport({scale:1});const scale=Math.min(1.15,185/vp0.width,190/vp0.height);const vp=page.getViewport({scale});
+ canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);
+ await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
+}
+async function loadFile(file){
+ if(!file)return;
+ if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){alert('Please choose a PDF file.');return;}
+ if(file.size>100*1024*1024){alert('Please choose a PDF smaller than 100 MB.');return;}
+ $('fileInfo').textContent='Loading PDF preview…';$('previewCard').hidden=true;$('outputCard').hidden=true;sourceBytes=null;pdfDoc=null;marked.clear();
+ try{
+  const bytes=new Uint8Array(await file.arrayBuffer());const doc=await pdfjsLib.getDocument({data:bytes.slice()}).promise;
+  sourceBytes=bytes;pdfDoc=doc;totalPages=doc.numPages;baseName=file.name.replace(/\.pdf$/i,'')||'document';
+  $('fileInfo').textContent=file.name+' · '+totalPages+' pages · '+fmt(file.size);
+  $('previewCard').hidden=false;$('outputCard').hidden=false;
+  await buildPageCards();update();$('statusText').textContent='Preview ready. Mark the pages you want to remove.';
+ }catch(err){console.error(err);sourceBytes=null;pdfDoc=null;$('fileInfo').textContent='Could not open this PDF. It may be damaged, password-protected, or unsupported.';alert('Could not read this PDF. Try another PDF file.');}
+}
+async function buildPageCards(){
+ renderToken++;const holder=$('pages');holder.innerHTML='';
+ for(let n=1;n<=totalPages;n++){
+  const el=document.createElement('div');el.className='page';el.dataset.page=n;
+  const paper=document.createElement('div');paper.className='paper';const canvas=document.createElement('canvas');paper.append(canvas);
+  const label=document.createElement('div');label.className='pglabel';label.innerHTML='<span>Page '+n+'</span><span class="deletedTag" hidden>DELETE</span>';
+  const choice=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.setAttribute('aria-label','Mark page '+n+' for deletion');choice.append(cb,document.createTextNode('Delete this page'));
+  el.append(paper,label,choice);el.addEventListener('click',e=>{if(e.target!==cb){if(marked.has(n))marked.delete(n);else marked.add(n);}else{if(cb.checked)marked.add(n);else marked.delete(n);}update();});
+  cb.addEventListener('change',()=>{if(cb.checked)marked.add(n);else marked.delete(n);update();});
+  holder.append(el);await renderThumb(n,canvas,renderToken);
+ }
+}
+$('browse').addEventListener('click',e=>{$('file').click();});
+$('drop').addEventListener('click',e=>{if(e.target.id!=='browse'&&!e.target.closest('#browse'))$('file').click();});
+$('file').addEventListener('change',e=>loadFile(e.target.files[0]));
+['dragenter','dragover'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('drag');}));
+['dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.remove('drag');}));
+$('drop').addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+$('clearBtn').addEventListener('click',()=>{marked.clear();update();});
+$('allBtn').addEventListener('click',()=>{if(totalPages<2){alert('At least one page must remain in the PDF.');return;}marked=new Set(Array.from({length:totalPages-1},(_,i)=>i+1));update();});
+$('downloadBtn').addEventListener('click',async()=>{
+ if(!sourceBytes||busy)return;
+ const keep=[];for(let i=1;i<=totalPages;i++)if(!marked.has(i))keep.push(i);
+ if(!keep.length){alert('At least one page must remain.');return;}
+ busy=true;update();$('downloadBtn').textContent='Preparing PDF…';$('progress').style.display='block';$('bar').style.width='15%';$('statusText').textContent='Creating the updated PDF…';
+ try{
+  const input=await PDFLib.PDFDocument.load(sourceBytes);const output=await PDFLib.PDFDocument.create();
+  const copied=await output.copyPages(input,keep.map(n=>n-1));copied.forEach(p=>output.addPage(p));
+  $('bar').style.width='75%';const result=await output.save();const blob=new Blob([result],{type:'application/pdf'});const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=baseName+'-pages-deleted.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  $('bar').style.width='100%';$('statusText').textContent='Done. '+marked.size+' page(s) removed. The updated PDF has '+keep.length+' page(s).';
+ }catch(err){console.error(err);$('statusText').textContent='Could not create the PDF. The file may be damaged or password-protected.';alert('PDF could not be created. Try another file.');}
+ finally{busy=false;$('downloadBtn').textContent='Delete selected pages and download PDF';update();}
+});
+</script>
+</body>
+</html>
