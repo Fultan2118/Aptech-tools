@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172554">
+<title>Image Compressor - Aptech Tools</title>
+<meta name="description" content="Compress JPG, PNG and WebP images in your browser while keeping their original dimensions.">
+<style>
+:root{--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f3f6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+header{background:linear-gradient(120deg,#101b46,#2448a5 55%,#7c35bd);color:#fff;padding:23px 16px 30px}
+.wrap{width:min(760px,100%);margin:auto}header a{color:#dbeafe;text-decoration:none;font-size:13px;font-weight:700}
+header h1{font-size:28px;margin:15px 0 3px}header p{margin:0;color:#dbeafe;font-size:14px}
+main{padding:24px 14px 42px}.panel{max-width:690px;margin:-5px auto 0;background:#fff;border:1px solid #e5eaf5;border-radius:18px;padding:22px;box-shadow:0 14px 40px #1e3a8a12}
+.intro{font-size:14px;color:#526078;margin:0 0 18px}
+.upload-card{position:relative;overflow:hidden;text-align:center;padding:25px 16px 22px;border-radius:16px;background:linear-gradient(135deg,#0759d5 0%,#4f46e5 52%,#9333ea 100%);color:#fff;box-shadow:0 12px 28px #4f46e533}
+.upload-card:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#ffffff18;right:-65px;top:-95px}
+.upload-card:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:#ffffff12;left:-55px;bottom:-75px}
+.upload-icon{position:relative;width:62px;height:62px;margin:0 auto 12px;border-radius:19px;background:#ffffff25;border:1px solid #ffffff55;display:grid;place-items:center;font-size:30px}
+.upload-card strong{position:relative;display:block;font-size:19px;margin-bottom:5px}.upload-card small{position:relative;display:block;color:#e5eaff;font-size:12px}
+input[type=file]{display:none}.choose-file{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:190px;margin:18px 0 0;padding:14px 22px;border-radius:12px;background:#fff;color:#2445b6;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 5px 14px #17255435}
+.file-info{display:none;position:relative;margin:14px auto 0;max-width:100%;padding:10px 12px;border:1px solid #ffffff55;border-radius:10px;background:#ffffff20;color:#fff;font-size:13px;overflow-wrap:anywhere}.file-info.visible{display:block}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.field{min-width:0}.field label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}.field select{width:100%;padding:13px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-size:15px;color:var(--ink)}
+.quality{margin-top:18px;padding:15px;border:1px solid var(--line);border-radius:12px;background:#f8faff}.quality-top{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800}.quality input{width:100%;margin:14px 0 4px;accent-color:#4f46e5}.quality small{color:var(--muted);font-size:12px}
+button{width:100%;margin-top:18px;border:0;border-radius:11px;padding:14px 18px;background:linear-gradient(100deg,#2563eb,#6d3bd1);color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 7px 18px #4f46e533}button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.status{display:none;margin-top:15px;padding:12px 13px;border-radius:10px;background:#eff6ff;color:#1e40af;font-size:13px;overflow-wrap:anywhere}.status.error{display:block;background:#fff1f2;color:#be123c}.status.success{display:block;background:#ecfdf5;color:#047857}
+.result{display:none;margin-top:20px}.result.visible{display:block}.result h2{font-size:16px;margin:0 0 12px}.preview-img{display:block;max-width:100%;max-height:330px;margin:auto;border-radius:10px;border:1px solid var(--line);background:#f8fafc}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.stat{padding:12px 8px;border-radius:10px;background:#f1f5ff;text-align:center;min-width:0}.stat b{display:block;font-size:16px;color:#263f91;overflow-wrap:anywhere}.stat span{font-size:11px;color:var(--muted)}
+.download{display:block;text-align:center;text-decoration:none;margin-top:14px;padding:13px;border-radius:11px;background:#0f9f6e;color:white;font-size:14px;font-weight:800}
+.security{display:flex;gap:9px;align-items:flex-start;margin-top:17px;padding:12px;border-radius:10px;background:#eff6ff;color:#1e40af;font-size:12px;line-height:1.55}
+.note{font-size:12px;color:var(--muted);line-height:1.6;margin:15px 0 0}
+@media(max-width:520px){header h1{font-size:24px}.panel{padding:16px}.controls{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="./index.html">← Back to Aptech Tools</a><h1>Image Compressor</h1><p>Reduce image file size without changing its dimensions</p></div></header>
+<main><section class="panel">
+<p class="intro">Upload an image, choose the output format and quality, then download a smaller copy. The original width and height are preserved.</p>
+<section class="upload-card" aria-label="Upload image">
+<div class="upload-icon" aria-hidden="true">▧</div>
+<strong>Upload your image</strong>
+<small>JPG, PNG or WebP · Maximum 20 MB</small>
+<input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp">
+<label class="choose-file" for="imageFile">↑ &nbsp; Upload Image</label>
+<div class="file-info" id="fileInfo" aria-live="polite"></div>
+</section>
+<div class="controls">
+<div class="field"><label for="format">Output format</label><select id="format"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></div>
+<div class="field"><label for="quality">Compression quality</label><div style="font-size:13px;color:#64748b;padding:12px 2px">Higher quality = larger file</div></div>
+</div>
+<div class="quality"><div class="quality-top"><label for="qualityRange">Image quality</label><span id="qualityValue">75%</span></div><input id="qualityRange" type="range" min="10" max="100" value="75"><small id="qualityHint">Recommended: 70–85% for a good balance.</small></div>
+<button id="compressBtn" disabled>Compress Image</button>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<section class="result" id="result">
+<h2>Compressed image</h2><img id="previewImg" class="preview-img" alt="Compressed image preview">
+<div class="stats">
+<div class="stat"><b id="beforeSize">—</b><span>Original size</span></div>
+<div class="stat"><b id="afterSize">—</b><span>Compressed size</span></div>
+<div class="stat"><b id="savedSize">—</b><span>Size change</span></div>
+</div>
+<a class="download" id="downloadLink" href="#" download="compressed-image.jpg">↓ Download Compressed Image</a>
+</section>
+<div class="security"><span aria-hidden="true">🔒</span><span><b>Private processing:</b> Your image is processed locally in your browser. It is not uploaded to an Aptech server.</span></div>
+<p class="note">This tool keeps the original pixel dimensions. JPG and WebP support adjustable quality. PNG is lossless, so the quality slider does not affect PNG output and the file may not become smaller. Converting transparent images to JPG replaces transparency with a white background.</p>
+</section></main>
+<script>
+const fileInput=document.getElementById("imageFile"),fileInfo=document.getElementById("fileInfo"),formatSelect=document.getElementById("format"),qualityRange=document.getElementById("qualityRange"),qualityValue=document.getElementById("qualityValue"),qualityHint=document.getElementById("qualityHint"),compressBtn=document.getElementById("compressBtn"),statusBox=document.getElementById("status"),result=document.getElementById("result"),previewImg=document.getElementById("previewImg"),downloadLink=document.getElementById("downloadLink");
+let selectedFile=null,outputUrl=null;
+function showStatus(message,type=""){statusBox.textContent=message;statusBox.className="status"+(type?" "+type:"");statusBox.style.display="block"}
+function formatBytes(bytes){if(bytes<1024)return bytes+" B";if(bytes<1024*1024)return (bytes/1024).toFixed(1)+" KB";return (bytes/1024/1024).toFixed(2)+" MB"}
+function updateQuality(){qualityValue.textContent=qualityRange.value+"%";const png=formatSelect.value==="image/png";qualityRange.disabled=png;qualityHint.textContent=png?"PNG is lossless; quality setting does not apply.":"Recommended: 70–85% for a good balance."}
+qualityRange.addEventListener("input",updateQuality);formatSelect.addEventListener("change",updateQuality);updateQuality();
+fileInput.addEventListener("change",()=>{selectedFile=fileInput.files&&fileInput.files[0]?fileInput.files[0]:null;fileInfo.textContent=selectedFile?"Selected: "+selectedFile.name+" ("+formatBytes(selectedFile.size)+")":"";fileInfo.classList.toggle("visible",!!selectedFile);compressBtn.disabled=!selectedFile;result.classList.remove("visible");statusBox.style.display="none";if(outputUrl){URL.revokeObjectURL(outputUrl);outputUrl=null}});
+compressBtn.addEventListener("click",async()=>{
+ if(!selectedFile)return;
+ if(selectedFile.size>20*1024*1024){showStatus("Image must be 20 MB or less.","error");return}
+ if(!["image/jpeg","image/png","image/webp"].includes(selectedFile.type)){showStatus("Please select a JPG, PNG or WebP image.","error");return}
+ compressBtn.disabled=true;compressBtn.textContent="Compressing...";
+ try{
+  const image=new Image(),sourceUrl=URL.createObjectURL(selectedFile);
+  await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error("Could not read this image."));image.src=sourceUrl});
+  const canvas=document.createElement("canvas");canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+  const ctx=canvas.getContext("2d");if(!ctx)throw new Error("Your browser could not start image processing.");
+  const mime=formatSelect.value;if(mime==="image/jpeg"){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height)}
+  ctx.drawImage(image,0,0);URL.revokeObjectURL(sourceUrl);
+  const quality=Number(qualityRange.value)/100;
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,quality));
+  if(!blob)throw new Error("Could not create the compressed image. Try another format.");
+  if(outputUrl)URL.revokeObjectURL(outputUrl);outputUrl=URL.createObjectURL(blob);
+  previewImg.src=outputUrl;document.getElementById("beforeSize").textContent=formatBytes(selectedFile.size);document.getElementById("afterSize").textContent=formatBytes(blob.size);
+  const diff=selectedFile.size-blob.size,percent=Math.round(Math.abs(diff)/selectedFile.size*100);
+  document.getElementById("savedSize").textContent=diff>0?percent+"% smaller":diff<0?percent+"% larger":"Same size";
+  const ext=mime==="image/jpeg"?"jpg":mime==="image/png"?"png":"webp";
+  downloadLink.href=outputUrl;downloadLink.download=selectedFile.name.replace(/\.[^.]+$/,"")+"-compressed."+ext;
+  result.classList.add("visible");
+  showStatus(diff>0?"Compression complete. File size reduced by "+formatBytes(diff)+".":diff<0?"The converted file is larger than the original. Try WebP or lower quality.":"Compression complete. File size is unchanged.",diff>0?"success":"");
+ }catch(error){showStatus(error.message||"Could not compress this image.","error")}
+ finally{compressBtn.disabled=!selectedFile;compressBtn.textContent="Compress Image"}
+});
+window.addEventListener("beforeunload",()=>{if(outputUrl)URL.revokeObjectURL(outputUrl)});
+</script>
+</body></html>
