@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR Code Generator | Aptech Computer Education Triveniganj</title>
+<meta name="description" content="Create custom QR codes for links, text and Wi-Fi. Download your QR code as a PNG image.">
+<style>
+:root{--navy:#091a3b;--blue:#2563eb;--purple:#7c3aed;--ink:#172033;--muted:#64748b;--line:#dbe4f0;--bg:#f3f6fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+.top{background:var(--navy);color:#dbeafe;padding:8px 16px;font-size:12px;letter-spacing:.04em}
+header{background:#fff;border-bottom:1px solid var(--line)}.nav{max-width:1050px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;color:var(--navy)}.logo{background:var(--navy);color:#fbbf24;border:1px solid #3b82f6;border-radius:8px;padding:5px 10px;font-style:italic}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.08em}.back{color:var(--blue);font-weight:750;text-decoration:none}
+main{max-width:1050px;margin:34px auto;padding:0 20px 50px}.heading{text-align:center;margin-bottom:25px}.eyebrow{color:var(--purple);font-size:12px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}.heading h1{font-size:clamp(29px,5vw,42px);line-height:1.12;margin:8px 0;color:var(--navy)}.heading p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:20px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 35px #10234a0c}.panel h2{font-size:18px;margin:0 0 16px;color:var(--navy)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}.tab{border:1px solid var(--line);background:#f8faff;border-radius:10px;padding:10px 5px;font:700 13px inherit;color:#475569;cursor:pointer}.tab.active{background:linear-gradient(120deg,#2563eb,#7c3aed);border-color:transparent;color:#fff}
+.field{margin:14px 0}.field label{display:block;font-size:13px;font-weight:750;margin-bottom:6px;color:#334155}.field input,.field textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:12px 13px;font:inherit;outline:none;background:#fff}.field input:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}.field textarea{min-height:105px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{font-size:12px;color:var(--muted);margin-top:5px}
+input[type=color]{height:44px;padding:5px;cursor:pointer}input[type=range]{width:100%;accent-color:var(--blue)}
+.primary{width:100%;border:0;border-radius:11px;padding:14px 18px;background:linear-gradient(110deg,#2563eb,#7c3aed);color:white;font-size:15px;font-weight:850;cursor:pointer;box-shadow:0 8px 18px #4f46e533}.primary:hover{filter:brightness(1.06)}
+.preview{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:320px;justify-content:center;background:linear-gradient(145deg,#eff6ff,#f5f3ff);border:1px dashed #b8c8ed;border-radius:15px;padding:20px}.qr-frame{background:white;padding:14px;border-radius:13px;box-shadow:0 8px 24px #0f172a14;min-width:190px;min-height:190px;display:grid;place-items:center}.qr-frame canvas,.qr-frame img{max-width:100%;height:auto}.placeholder{color:#94a3b8;font-size:13px}.preview h3{margin:15px 0 3px;color:var(--navy)}.preview p{font-size:12px;color:var(--muted);margin:0}
+.download{margin-top:15px;width:100%;border:0;border-radius:10px;padding:13px;background:#0f9d70;color:white;font-weight:850;font-size:14px;cursor:pointer}.download:disabled{background:#94a3b8;cursor:not-allowed}
+.status{font-size:12px;color:#b42318;min-height:18px;margin-top:8px}.footnote{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
+@media(max-width:760px){main{margin-top:24px}.layout{grid-template-columns:1fr}.panel{padding:17px}.preview{min-height:280px}}
+@media(max-width:420px){.row{grid-template-columns:1fr}.tabs{gap:5px}.tab{font-size:12px}.nav{padding:12px 14px}.brand{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="top">APTECH COMPUTER EDUCATION TRIVENIGANJ <span style="float:right;color:#fbbf24">SMART DIGITAL TOOLS PORTAL</span></div>
+<header><div class="nav"><a class="brand" href="./index.html" style="text-decoration:none"><span class="logo">Aptech</span><span>Aptech Computer Education<small>TRIVENIGANJ · SUPAUL · BIHAR</small></span></a><a class="back" href="./index.html">← Back to Home</a></div></header>
+<main>
+<div class="heading"><div class="eyebrow">Free online tool</div><h1>QR Code Generator</h1><p>Create QR codes for websites, text messages and Wi-Fi networks.</p></div>
+<div class="layout">
+<section class="panel">
+<h2>Customize your QR code</h2>
+<div class="tabs" role="tablist" aria-label="QR content type">
+<button class="tab active" data-type="url" type="button">Website URL</button><button class="tab" data-type="text" type="button">Text</button><button class="tab" data-type="wifi" type="button">Wi-Fi</button>
+</div>
+<div id="urlFields">
+<div class="field"><label for="urlInput">Website URL</label><input id="urlInput" type="url" placeholder="https://example.com" value="https://example.com"><div class="hint">Enter the full website address.</div></div>
+</div>
+<div id="textFields" hidden>
+<div class="field"><label for="textInput">Your text</label><textarea id="textInput" placeholder="Type or paste your message here..."></textarea></div>
+</div>
+<div id="wifiFields" hidden>
+<div class="field"><label for="wifiName">Wi-Fi network name (SSID)</label><input id="wifiName" type="text" placeholder="Your Wi-Fi name"></div>
+<div class="row"><div class="field"><label for="wifiPassword">Wi-Fi password</label><input id="wifiPassword" type="text" placeholder="Password"></div><div class="field"><label for="wifiSecurity">Security</label><select id="wifiSecurity" style="width:100%;height:46px;border:1px solid #cbd5e1;border-radius:10px;padding:10px;font:inherit"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">No password</option></select></div></div>
+<label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#475569"><input id="wifiHidden" type="checkbox"> Hidden network</label>
+</div>
+<div class="row">
+<div class="field"><label for="qrColor">QR color</label><input id="qrColor" type="color" value="#102a63"></div>
+<div class="field"><label for="bgColor">Background color</label><input id="bgColor" type="color" value="#ffffff"></div>
+</div>
+<div class="field"><label for="qrSize">Image size: <span id="sizeLabel">256 × 256 px</span></label><input id="qrSize" type="range" min="160" max="600" step="40" value="256"></div>
+<button class="primary" id="generateBtn" type="button">Generate QR Code</button>
+<div class="status" id="status" aria-live="polite"></div>
+</section>
+<section class="panel">
+<h2>Your QR code</h2>
+<div class="preview"><div class="qr-frame" id="qrOutput"><span class="placeholder">Your QR code will appear here</span></div><h3 id="previewTitle">Ready to create</h3><p>Scan the QR code with a phone camera.</p></div>
+<button class="download" id="downloadBtn" type="button" disabled>Download QR Code (PNG)</button>
+<div class="footnote">Your content is processed in your browser. Nothing is uploaded to a server.</div>
+</section>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];let currentType='url';let qrReady=false;
+const byId=id=>document.getElementById(id);
+tabs.forEach(tab=>tab.addEventListener('click',()=>{currentType=tab.dataset.type;tabs.forEach(t=>t.classList.toggle('active',t===tab));byId('urlFields').hidden=currentType!=='url';byId('textFields').hidden=currentType!=='text';byId('wifiFields').hidden=currentType!=='wifi';byId('status').textContent='';}));
+byId('qrSize').addEventListener('input',()=>byId('sizeLabel').textContent=byId('qrSize').value+' × '+byId('qrSize').value+' px');
+function getContent(){
+ if(currentType==='url'){const v=byId('urlInput').value.trim();if(!v)return '';try{const u=new URL(v);if(!['http:','https:'].includes(u.protocol))return '';return u.href}catch{return ''}}
+ if(currentType==='text')return byId('textInput').value.trim();
+ const ssid=byId('wifiName').value.trim(),security=byId('wifiSecurity').value,password=byId('wifiPassword').value,hidden=byId('wifiHidden').checked;
+ if(!ssid)return '';const esc=s=>s.replace(/([\\;,:"])/g,'\\$1');
+ return 'WIFI:T:'+security+';S:'+esc(ssid)+';'+(security==='nopass'?'':'P:'+esc(password)+';')+'H:'+(hidden?'true':'false')+';;';
+}
+function generate(){
+ const content=getContent();byId('status').textContent='';
+ if(!content){byId('status').textContent=currentType==='url'?'Enter a valid website URL.':currentType==='wifi'?'Enter your Wi-Fi network name.':'Enter some text to generate a QR code.';return}
+ if(typeof QRCode==='undefined'){byId('status').textContent='QR library could not load. Check your internet connection and try again.';return}
+ const size=Number(byId('qrSize').value),dark=byId('qrColor').value,light=byId('bgColor').value,out=byId('qrOutput');out.innerHTML='';
+ try{new QRCode(out,{text:content,width:size,height:size,colorDark:dark,colorLight:light,correctLevel:QRCode.CorrectLevel.H});qrReady=true;byId('downloadBtn').disabled=false;byId('previewTitle').textContent='QR code generated';}
+ catch(e){qrReady=false;byId('downloadBtn').disabled=true;byId('status').textContent='This content is too long or could not be encoded. Try shorter text.';}
+}
+byId('generateBtn').addEventListener('click',generate);
+byId('downloadBtn').addEventListener('click',()=>{
+ if(!qrReady)return;const out=byId('qrOutput');let source=out.querySelector('canvas');if(!source){const img=out.querySelector('img');if(!img){byId('status').textContent='Generate the QR code again before downloading.';return}const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);source=c;}
+ const a=document.createElement('a');a.download='aptech-qr-code.png';a.href=source.toDataURL('image/png');a.click();
+});
+generate();
+</script>
+</body>
+</html>
