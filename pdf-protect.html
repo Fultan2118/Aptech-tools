@@ -11,12 +11,14 @@
 header{background:#111827;color:#fff;padding:18px 16px}header .wrap,main{max-width:850px;margin:auto}header a{color:#cbd5e1;text-decoration:none;font-size:14px}header h1{font-size:23px;margin:13px 0 4px}header p{margin:0;color:#cbd5e1;font-size:14px}
 main{padding:24px 15px 45px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 26px #0f172a0a}
 .intro{font-size:14px;line-height:1.6;color:var(--muted);margin:0 0 20px}
-.upload-card{border:1px solid #dbe3f0;background:linear-gradient(135deg,#f8faff,#eef3ff);border-radius:15px;padding:22px;text-align:center}
-.upload-icon{width:52px;height:52px;margin:0 auto 12px;border-radius:15px;background:#e0eaff;color:#3157d5;display:grid;place-items:center;font-size:25px}
-.upload-card strong{display:block;font-size:16px;margin-bottom:6px}.upload-card small{color:var(--muted);display:block}
+.upload-card{position:relative;overflow:hidden;border:0;background:linear-gradient(135deg,#4338ca 0%,#2563eb 52%,#06b6d4 100%);border-radius:20px;padding:28px 18px;text-align:center;color:#fff;box-shadow:0 12px 28px #2563eb35}
+.upload-card:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#ffffff14;right:-65px;top:-95px}
+.upload-icon{position:relative;width:64px;height:64px;margin:0 auto 14px;border-radius:20px;background:#ffffff24;color:#fff;display:grid;place-items:center;font-size:32px;border:1px solid #ffffff45}
+.upload-card strong{position:relative;display:block;font-size:19px;margin-bottom:7px;color:#fff}.upload-card small{position:relative;color:#e0f2fe;display:block;font-size:13px}
 input[type=file]{display:none}
-.choose-file{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:170px;margin:16px 0 0;padding:12px 20px;border-radius:9px;background:#3157d5;color:#fff;font-weight:700;font-size:14px;cursor:pointer;border:0}
-.file-info{display:none;margin:14px auto 0;max-width:100%;padding:10px 12px;border:1px solid #bfdbfe;border-radius:9px;background:#eff6ff;color:#1d4ed8;font-size:13px;overflow-wrap:anywhere}
+.choose-file{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;width:auto;min-width:190px;margin:20px 0 0;padding:14px 23px;border-radius:12px;background:#fff;color:#1d4ed8;font-weight:800;font-size:15px;cursor:pointer;border:0;box-shadow:0 5px 14px #17255435;transition:transform .15s,box-shadow .15s}
+.choose-file:active{transform:scale(.97);box-shadow:0 2px 7px #17255430}
+.file-info{display:none;position:relative;margin:15px auto 0;max-width:100%;padding:11px 13px;border:1px solid #ffffff55;border-radius:11px;background:#ffffff20;color:#fff;font-size:13px;overflow-wrap:anywhere}
 .file-info.visible{display:block}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
 .field{display:flex;flex-direction:column;gap:7px}.field label{font-size:13px;font-weight:700}.field input,.field select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:15px;background:#fff;color:var(--ink)}
@@ -37,7 +39,7 @@ button{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:14p
 <strong>Upload your PDF</strong>
 <small>Choose a PDF from your device · Maximum file size 30 MB</small>
 <input id="pdfFile" type="file" accept="application/pdf,.pdf">
-<button class="choose-file" id="chooseFileBtn" type="button">Choose PDF File</button>
+<label class="choose-file" id="chooseFileBtn" for="pdfFile"><span aria-hidden="true">↑</span> Upload PDF</label>
 <div class="file-info" id="fileName" aria-live="polite">No file selected</div>
 </section>
 <div class="grid">
@@ -60,9 +62,7 @@ import { createPdfToolkit } from "https://esm.sh/pdfstudio@0.4.0";
 const wasmUrl = "https://cdn.jsdelivr.net/npm/pdfstudio@0.4.0/dist/wasm/qpdf.wasm";
 const fileInput=document.getElementById("pdfFile");
 const fileName=document.getElementById("fileName");
-const chooseFileBtn=document.getElementById("chooseFileBtn");
 const protectBtn=document.getElementById("protectBtn");
-chooseFileBtn.addEventListener("click",()=>fileInput.click());
 const statusBox=document.getElementById("status");
 let selectedFile=null;
 let toolkitPromise=null;
