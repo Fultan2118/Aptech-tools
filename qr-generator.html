@@ -63,7 +63,7 @@ input[type=color]{height:44px;padding:5px;cursor:pointer}input[type=range]{width
 </section>
 </div>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 const tabs=[...document.querySelectorAll('.tab')];
 let currentType='url',qrReady=false,qrDataUrl='';
@@ -81,13 +81,26 @@ function getContent(){
  if(security!=='nopass'&&!password)return {error:'Enter the Wi-Fi password, or choose No password.'};
  return {value:'WIFI:T:'+security+';S:'+escapeWifi(ssid)+';'+(security==='nopass'?'':'P:'+escapeWifi(password)+';')+'H:'+(hidden?'true':'false')+';;'};
 }
-async function generate(){
+function generate(){
  const result=getContent();byId('status').textContent='';
  if(result.error){byId('status').textContent=result.error;return;}
- if(!window.QRCode||typeof QRCode.toCanvas!=='function'){byId('status').textContent='QR library did not load. Check internet and reload.';return;}
+ if(typeof window.QRCode!=='function'){byId('status').textContent='QR library load nahi hui. Page reload karein; agar phir bhi dikkat ho to batayein.';return;}
  resetPreview();
- try{const canvas=document.createElement('canvas');const size=Number(byId('qrSize').value);await QRCode.toCanvas(canvas,result.value,{width:size,margin:3,errorCorrectionLevel:'M',color:{dark:byId('qrColor').value,light:byId('bgColor').value}});output.innerHTML='';output.appendChild(canvas);qrDataUrl=canvas.toDataURL('image/png');qrReady=true;byId('downloadBtn').disabled=false;byId('previewTitle').textContent='QR code generated';}
- catch(e){resetPreview();byId('status').textContent='Could not create QR code. Try shorter text and darker QR color.';}
+ try{
+  const size=Number(byId('qrSize').value);
+  new QRCode(output,{text:result.value,width:size,height:size,colorDark:byId('qrColor').value,colorLight:byId('bgColor').value,correctLevel:QRCode.CorrectLevel.M});
+  const finish=()=>{
+   const canvas=output.querySelector('canvas');
+   const img=output.querySelector('img');
+   if(canvas){qrDataUrl=canvas.toDataURL('image/png');}
+   else if(img&&img.complete&&img.naturalWidth){const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);qrDataUrl=c.toDataURL('image/png');}
+   if(qrDataUrl){qrReady=true;byId('downloadBtn').disabled=false;byId('previewTitle').textContent='QR code generated';}
+  };
+  const image=output.querySelector('img');
+  if(image){image.onload=finish;if(image.complete)finish();}
+  else finish();
+  setTimeout(finish,250);
+ }catch(err){resetPreview();byId('status').textContent='QR code create nahi hua. Chhota text try karein.';}
 }
 byId('generateBtn').addEventListener('click',generate);
 byId('downloadBtn').addEventListener('click',()=>{if(!qrReady||!qrDataUrl)return;const a=document.createElement('a');a.download='aptech-qr-code.png';a.href=qrDataUrl;document.body.appendChild(a);a.click();a.remove();});
