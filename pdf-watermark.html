@@ -49,7 +49,7 @@ footer{text-align:center;color:#64748b;font-size:.75rem;padding:16px}
 <div class="field"><label for="position">Position</label><select id="position"><option value="center">Center</option><option value="top">Top</option><option value="bottom">Bottom</option></select></div>
 <div class="field"><label for="fontFamily">Font</label><select id="fontFamily"><option value="Arial">Arial</option><option value="Calibri, Arial">Calibri</option><option value="Georgia">Georgia</option><option value="Verdana">Verdana</option><option value="Noto Sans Devanagari, Arial">Hindi / Devanagari</option></select></div>
 </div><label class="check"><input id="repeat" type="checkbox"> Repeat watermark across the page (pattern)</label>
-<button class="green" id="applyBtn" type="button" disabled>Add Watermark &amp; Download PDF</button><div class="progress" id="progress"><span id="bar"></span></div><p class="status" id="status" role="status">Select a PDF and enter the watermark text.</p></section>
+<button class="green" id="applyBtn" type="button" disabled>Generate Preview</button><button class="primary" id="downloadBtn" type="button" disabled style="width:100%;margin-top:9px">Download Watermarked PDF</button><div class="progress" id="progress"><span id="bar"></span></div><p class="status" id="status" role="status">Select a PDF and enter the watermark text.</p><div id="previewWrap" style="display:none;margin-top:14px"><h4 style="margin:0 0 8px;color:#0b2559">PDF Preview</h4><iframe id="pdfPreview" title="Watermarked PDF preview" style="width:100%;height:620px;border:1px solid #cbd5e1;border-radius:9px;background:#e2e8f0"></iframe></div></section>
 </main>
 <footer>© 2026 Aptech Computer Education Triveniganj · Developed by Deepak Kumar</footer>
 </div>
@@ -76,18 +76,25 @@ function makeWatermark(page,text,settings){
  else{ctx.save();ctx.translate(x,y);ctx.rotate(settings.angle*Math.PI/180);ctx.fillText(text,0,0);ctx.restore();}
  return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not create watermark image')),'image/png'));
 }
+let previewBlob=null,previewUrl=null;
 document.getElementById('applyBtn').onclick=async()=>{
  if(!selected||busy)return;const text=document.getElementById('wmText').value.trim();if(!text){alert('Please enter watermark text.');return}
  if(!window.PDFLib){status.textContent='PDF engine could not load. Check your internet connection and refresh.';return}
  const size=Math.max(8,Math.min(120,Number(document.getElementById('fontSize').value)||36));
  const settings={size,color:document.getElementById('color').value,opacity:Number(document.getElementById('opacity').value)/100,angle:Number(document.getElementById('rotation').value),position:document.getElementById('position').value,font:document.getElementById('fontFamily').value,repeat:document.getElementById('repeat').checked};
- busy=true;apply.disabled=true;progress.style.display='block';bar.style.width='5%';
+ busy=true;apply.disabled=true;document.getElementById('downloadBtn').disabled=true;progress.style.display='block';bar.style.width='5%';
  try{
   status.textContent='Opening PDF…';const bytes=await selected.arrayBuffer();const pdf=await PDFLib.PDFDocument.load(bytes);const pages=pdf.getPages();
   for(let i=0;i<pages.length;i++){status.textContent='Adding watermark to page '+(i+1)+' of '+pages.length+'…';const png=await makeWatermark(pages[i],text,settings);const image=await pdf.embedPng(await png.arrayBuffer());pages[i].drawImage(image,{x:0,y:0,width:pages[i].getWidth(),height:pages[i].getHeight()});bar.style.width=Math.round((i+1)/pages.length*85)+'%';}
-  status.textContent='Preparing your watermarked PDF…';const out=await pdf.save();const blob=new Blob([out],{type:'application/pdf'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Aptech-Watermarked-PDF.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);bar.style.width='100%';status.textContent='Complete. Watermarked PDF downloaded ('+(blob.size/1024/1024).toFixed(2)+' MB).';
- }catch(err){console.error(err);status.textContent='Could not add watermark: '+(err.message||'Please check the PDF and try again.');}
- finally{busy=false;apply.disabled=!selected;setTimeout(()=>{progress.style.display='none';bar.style.width='0'},1800)}
+  status.textContent='Preparing preview…';const out=await pdf.save();previewBlob=new Blob([out],{type:'application/pdf'});
+  if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(previewBlob);
+  document.getElementById('pdfPreview').src=previewUrl;document.getElementById('previewWrap').style.display='block';document.getElementById('downloadBtn').disabled=false;
+  bar.style.width='100%';status.textContent='Preview ready. Check every page, then click Download Watermarked PDF.';
+ }catch(err){console.error(err);status.textContent='Could not create preview: '+(err.message||'Please check the PDF and try again.');}
+ finally{busy=false;apply.disabled=!selected;setTimeout(()=>{progress.style.display='none';bar.style.width='0'},1200)}
+};
+document.getElementById('downloadBtn').onclick=()=>{
+ if(!previewBlob)return;const url=URL.createObjectURL(previewBlob);const a=document.createElement('a');a.href=url;a.download='Aptech-Watermarked-PDF.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);status.textContent='Watermarked PDF downloaded ('+(previewBlob.size/1024/1024).toFixed(2)+' MB).';
 };
 })();
 </script>
