@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF Page Extractor | Aptech Computer Education Triveniganj</title>
+<meta name="description" content="Extract selected pages from PDF files, preview them, and download a new PDF.">
+<style>
+:root{--navy:#081735;--blue:#2563eb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f3f6fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Segoe UI,Arial,sans-serif;line-height:1.5}
+header{background:#fff;border-bottom:1px solid var(--line);padding:15px 18px;display:flex;align-items:center;gap:13px;position:sticky;top:0;z-index:5}
+.logo{background:var(--navy);border:2px solid #3b82f6;border-radius:10px;padding:8px 13px;color:#fbbf24;font-weight:800;font-style:italic;white-space:nowrap}
+.brand{font-size:15px;font-weight:800;color:var(--navy)}.brand small{display:block;color:var(--muted);font-weight:500;font-style:italic}
+main{max-width:980px;margin:25px auto;padding:0 15px}.hero{text-align:center;margin-bottom:20px}
+.hero-icon{width:78px;height:78px;border-radius:18px;background:linear-gradient(145deg,#ecfdf5,#d1fae5);color:#047857;display:grid;place-items:center;margin:0 auto 12px;border:1px solid #a7f3d0;box-shadow:0 8px 18px rgba(4,120,87,.12)}
+.hero-icon svg{width:46px;height:46px}h1{font-size:25px;margin:0 0 5px}.hero p{margin:0;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:15px 0;box-shadow:0 8px 24px rgba(15,23,42,.045)}
+.upload{border:2px dashed #9bb6ed;border-radius:13px;padding:25px 14px;text-align:center;background:#f8faff}
+.upload strong{display:block;font-size:17px}.upload p{margin:5px 0 13px;color:var(--muted);font-size:14px}
+button,.filebtn{border:0;border-radius:9px;background:var(--blue);color:#fff;padding:11px 18px;font:600 15px Segoe UI,Arial;cursor:pointer;display:inline-block}
+button:disabled{opacity:.45;cursor:not-allowed}input,select{font:inherit}input[type=file]{display:none}
+.file-name,.hint{font-size:13px;color:var(--muted);margin-top:9px;overflow-wrap:anywhere}
+h2{font-size:18px;margin:0 0 12px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#334155}
+.field input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.secondary{background:#e8eefb;color:#17356d}.green{background:#047857}
+.status{font-size:14px;color:#475569;margin-top:12px;min-height:22px}
+.preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px;margin-top:14px}
+.page{border:1px solid var(--line);border-radius:10px;padding:8px;background:#f8fafc;text-align:center}
+.page canvas{width:100%;height:auto;display:block;background:#fff;box-shadow:0 2px 6px #0001}
+.page span{display:block;font-size:12px;font-weight:700;margin-top:6px}
+.note{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;border-radius:10px;padding:11px 13px;font-size:13px}
+@media(max-width:600px){.settings{grid-template-columns:1fr}.panel{padding:15px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="logo">APTECH</div><div class="brand">Aptech Computer Education<small>Triveniganj · Student Utility Tools</small></div></header>
+<main>
+<section class="hero"><div class="hero-icon" aria-label="PDF page extractor icon"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11 4.5h17l9 9V41a2.5 2.5 0 0 1-2.5 2.5h-22A2.5 2.5 0 0 1 10 41V7a2.5 2.5 0 0 1 1-2.5Z" fill="white" stroke="currentColor" stroke-width="2.2"/><path d="M28 5v9h9" stroke="currentColor" stroke-width="2.2"/><path d="M16 21h16M16 26h16M16 31h7" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/><path d="m27 31 4 4 7-8" stroke="#059669" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>PDF Page Extractor</h1><p>Choose the pages you need, preview them, and save as a separate PDF.</p></section>
+<section class="panel"><div class="upload" id="drop"><strong>Select your PDF file</strong><p>Choose a PDF from your device (maximum 100 MB).</p><label class="filebtn" for="file">Browse PDF</label><input id="file" type="file" accept="application/pdf,.pdf"><div class="file-name" id="filename">No file selected</div></div></section>
+<section class="panel"><h2>Choose pages to extract</h2><div class="field"><label for="ranges">Page numbers or ranges</label><input id="ranges" type="text" placeholder="Example: 1, 3, 5-8, 12"><div class="hint">Enter page numbers separated by commas. Use a hyphen for a range, e.g. 2-5.</div></div><div class="actions"><button id="preview" disabled>Preview selected pages</button><button class="secondary" id="all" disabled>Select all pages</button></div><div class="status" id="status" role="status"></div></section>
+<section class="panel"><h2>Preview</h2><div class="note">Preview shows the selected pages in the order they will appear in the new PDF.</div><div class="preview-grid" id="previews"></div><div class="actions"><button class="green" id="download" disabled>Extract &amp; Download PDF</button></div></section>
+<p class="hint" style="text-align:center">Your PDF is processed in your browser. It is not uploaded to our server.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const fileInput=document.getElementById('file'),ranges=document.getElementById('ranges'),previewBtn=document.getElementById('preview'),allBtn=document.getElementById('all'),downloadBtn=document.getElementById('download'),statusEl=document.getElementById('status'),previews=document.getElementById('previews');
+let sourceBytes=null,pdfDoc=null,pageCount=0,selected=[];
+const say=t=>statusEl.textContent=t;
+fileInput.addEventListener('change',async()=>{const f=fileInput.files[0];if(!f)return;if(f.size>100*1024*1024){say('File is larger than 100 MB.');fileInput.value='';return}if(f.type!=='application/pdf'&&!f.name.toLowerCase().endsWith('.pdf')){say('Please select a PDF file.');return}
+try{say('Loading PDF...');sourceBytes=await f.arrayBuffer();pdfDoc=await pdfjsLib.getDocument({data:sourceBytes.slice(0)}).promise;pageCount=pdfDoc.numPages;document.getElementById('filename').textContent=f.name+' · '+pageCount+' pages';ranges.value='1-'+pageCount;previewBtn.disabled=false;allBtn.disabled=false;downloadBtn.disabled=true;previews.innerHTML='';say('PDF loaded. Enter the pages you want to extract.')}catch(e){say('Could not open this PDF. It may be damaged or password-protected.');sourceBytes=null;pdfDoc=null}});
+function parsePages(){if(!pdfDoc)throw Error('Select a PDF first.');const raw=ranges.value.trim();if(!raw)throw Error('Enter page numbers or ranges.');const set=new Set();for(const part of raw.split(',')){const p=part.trim();if(!p)continue;const m=p.match(/^(\d+)\s*(?:-\s*(\d+))?$/);if(!m)throw Error('Invalid page format: '+p);let a=Number(m[1]),b=m[2]?Number(m[2]):a;if(a<1||b<1||a>pageCount||b>pageCount)throw Error('Page numbers must be between 1 and '+pageCount+'.');if(a>b)[a,b]=[b,a];for(let n=a;n<=b;n++)set.add(n)}return [...set].sort((a,b)=>a-b)}
+previewBtn.addEventListener('click',async()=>{try{selected=parsePages();previews.innerHTML='';downloadBtn.disabled=true;say('Creating preview...');for(const n of selected){const page=await pdfDoc.getPage(n);const viewport=page.getViewport({scale:0.42});const canvas=document.createElement('canvas');canvas.width=viewport.width;canvas.height=viewport.height;await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;const card=document.createElement('div');card.className='page';card.append(canvas);const label=document.createElement('span');label.textContent='Original page '+n;card.append(label);previews.append(card)}downloadBtn.disabled=false;say(selected.length+' page(s) ready to extract.')}catch(e){say(e.message)}});
+allBtn.addEventListener('click',()=>{if(pdfDoc){ranges.value='1-'+pageCount;say('All '+pageCount+' pages selected.');}});
+downloadBtn.addEventListener('click',async()=>{try{selected=parsePages();downloadBtn.disabled=true;say('Extracting pages...');const {PDFDocument}=PDFLib;const src=await PDFDocument.load(sourceBytes);const out=await PDFDocument.create();const copied=await out.copyPages(src,selected.map(n=>n-1));copied.forEach(p=>out.addPage(p));const bytes=await out.save();const blob=new Blob([bytes],{type:'application/pdf'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='extracted-pages.pdf';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);say('Done. '+selected.length+' page(s) downloaded as extracted-pages.pdf.')}catch(e){say('Could not extract pages: '+e.message)}finally{downloadBtn.disabled=false}});
+</script>
+</body></html>
