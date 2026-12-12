@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 :root{--navy:#0b2559;--blue:#1d4ed8;--ink:#0f172a;--muted:#475569;--line:#cbd5e1}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -49,7 +50,7 @@ footer{text-align:center;color:#64748b;font-size:.75rem;padding:16px}
 <div class="field"><label for="position">Position</label><select id="position"><option value="center">Center</option><option value="top">Top</option><option value="bottom">Bottom</option></select></div>
 <div class="field"><label for="fontFamily">Font</label><select id="fontFamily"><option value="Arial">Arial</option><option value="Calibri, Arial">Calibri</option><option value="Georgia">Georgia</option><option value="Verdana">Verdana</option><option value="Noto Sans Devanagari, Arial">Hindi / Devanagari</option></select></div>
 </div><label class="check"><input id="repeat" type="checkbox"> Repeat watermark across the page (pattern)</label>
-<button class="green" id="applyBtn" type="button" disabled>Generate Preview</button><button class="primary" id="downloadBtn" type="button" disabled style="width:100%;margin-top:9px">Download Watermarked PDF</button><div class="progress" id="progress"><span id="bar"></span></div><p class="status" id="status" role="status">Select a PDF and enter the watermark text.</p><div id="previewWrap" style="display:none;margin-top:14px"><h4 style="margin:0 0 8px;color:#0b2559">PDF Preview</h4><iframe id="pdfPreview" title="Watermarked PDF preview" style="width:100%;height:620px;border:1px solid #cbd5e1;border-radius:9px;background:#e2e8f0"></iframe></div></section>
+<button class="green" id="applyBtn" type="button" disabled>Generate Preview</button><button class="primary" id="downloadBtn" type="button" disabled style="width:100%;margin-top:9px">Download Watermarked PDF</button><div class="progress" id="progress"><span id="bar"></span></div><p class="status" id="status" role="status">Select a PDF and enter the watermark text.</p><div id="previewWrap" style="display:none;margin-top:14px"><h4 style="margin:0 0 8px;color:#0b2559">PDF Preview</h4><p class="note" id="previewStatus">Rendering pages…</p><div id="pdfPreview" style="display:grid;gap:12px"></div></div></section>
 </main>
 <footer>© 2026 Aptech Computer Education Triveniganj · Developed by Deepak Kumar</footer>
 </div>
@@ -77,6 +78,22 @@ function makeWatermark(page,text,settings){
  return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not create watermark image')),'image/png'));
 }
 let previewBlob=null,previewUrl=null;
+async function renderPdfPreview(bytes){
+ const holder=document.getElementById('pdfPreview'),msg=document.getElementById('previewStatus');holder.innerHTML='';
+ if(!window.pdfjsLib)throw new Error('Preview engine could not load. Check your internet connection and refresh.');
+ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ const task=pdfjsLib.getDocument({data:bytes});const doc=await task.promise;
+ for(let n=1;n<=doc.numPages;n++){
+  msg.textContent='Rendering page '+n+' of '+doc.numPages+'…';
+  const page=await doc.getPage(n);const base=page.getViewport({scale:1});
+  const maxWidth=Math.max(280,Math.min(holder.clientWidth||700,900));const scale=Math.min(1.35,maxWidth/base.width);
+  const viewport=page.getViewport({scale});const canvas=document.createElement('canvas');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+  canvas.style.width='100%';canvas.style.height='auto';canvas.style.display='block';canvas.style.background='#fff';canvas.style.border='1px solid #cbd5e1';canvas.style.borderRadius='8px';canvas.style.boxShadow='0 2px 8px #0f172a12';
+  const wrap=document.createElement('div');const label=document.createElement('p');label.className='note';label.textContent='Page '+n+' of '+doc.numPages;wrap.appendChild(label);wrap.appendChild(canvas);holder.appendChild(wrap);
+  await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+ }
+ msg.textContent='Preview ready — '+doc.numPages+' page(s).';
+}
 document.getElementById('applyBtn').onclick=async()=>{
  if(!selected||busy)return;const text=document.getElementById('wmText').value.trim();if(!text){alert('Please enter watermark text.');return}
  if(!window.PDFLib){status.textContent='PDF engine could not load. Check your internet connection and refresh.';return}
@@ -88,7 +105,7 @@ document.getElementById('applyBtn').onclick=async()=>{
   for(let i=0;i<pages.length;i++){status.textContent='Adding watermark to page '+(i+1)+' of '+pages.length+'…';const png=await makeWatermark(pages[i],text,settings);const image=await pdf.embedPng(await png.arrayBuffer());pages[i].drawImage(image,{x:0,y:0,width:pages[i].getWidth(),height:pages[i].getHeight()});bar.style.width=Math.round((i+1)/pages.length*85)+'%';}
   status.textContent='Preparing preview…';const out=await pdf.save();previewBlob=new Blob([out],{type:'application/pdf'});
   if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(previewBlob);
-  document.getElementById('pdfPreview').src=previewUrl;document.getElementById('previewWrap').style.display='block';document.getElementById('downloadBtn').disabled=false;
+  document.getElementById('previewWrap').style.display='block';await renderPdfPreview(out);document.getElementById('downloadBtn').disabled=false;
   bar.style.width='100%';status.textContent='Preview ready. Check every page, then click Download Watermarked PDF.';
  }catch(err){console.error(err);status.textContent='Could not create preview: '+(err.message||'Please check the PDF and try again.');}
  finally{busy=false;apply.disabled=!selected;setTimeout(()=>{progress.style.display='none';bar.style.width='0'},1200)}
