@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Page Number | Aptech Computer Education Triveniganj</title>
+<meta name="description" content="Add page numbers to PDF files with custom position, alignment, starting number and format. Preview before downloading.">
+<style>
+:root{--navy:#081735;--blue:#2563eb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f3f6fc;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Segoe UI,Arial,sans-serif;line-height:1.5}
+header{background:#fff;border-bottom:1px solid var(--line);padding:15px 18px;display:flex;align-items:center;gap:13px;position:sticky;top:0;z-index:5}
+.logo{background:var(--navy);border:2px solid #3b82f6;border-radius:10px;padding:8px 13px;color:#fbbf24;font-weight:800;font-style:italic;white-space:nowrap}
+.brand{font-size:15px;font-weight:800;color:var(--navy)}.brand small{display:block;color:#64748b;font-weight:500;font-style:italic}
+main{max-width:980px;margin:25px auto;padding:0 15px}.hero{text-align:center;margin-bottom:20px}
+.hero-icon{width:72px;height:72px;border-radius:20px;background:#eef2ff;color:#294fc4;display:grid;place-items:center;margin:0 auto 12px;font-size:20px;font-weight:900;border:1px solid #dbe5ff}
+h1{font-size:25px;margin:0 0 5px}.hero p{margin:0;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:15px 0;box-shadow:0 8px 24px rgba(15,23,42,.045)}
+.upload{border:2px dashed #9bb6ed;border-radius:13px;padding:25px 14px;text-align:center;background:#f8faff}
+.upload strong{display:block;font-size:17px}.upload p{margin:5px 0 13px;color:var(--muted);font-size:14px}
+button,.filebtn{border:0;border-radius:9px;background:var(--blue);color:#fff;padding:11px 18px;font:600 15px inherit;cursor:pointer;display:inline-block}
+button:disabled{opacity:.45;cursor:not-allowed}input,select{font:inherit}
+input[type=file]{display:none}
+.file-name{font-size:13px;color:#475569;margin-top:10px;overflow-wrap:anywhere}
+h2{font-size:18px;margin:0 0 15px}
+.settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#334155}
+.field input[type=number],.field select{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#172033}
+.field input[type=color]{width:100%;height:42px;border:1px solid #cbd5e1;border-radius:8px;padding:4px;background:#fff}
+.hint{font-size:12px;color:var(--muted);margin-top:5px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.secondary{background:#e8eefb;color:#17346f}.dark{background:var(--navy)}
+.status{font-size:13px;color:#475569;margin-top:12px;min-height:20px}
+.preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.page{border:1px solid var(--line);border-radius:10px;background:#f8fafc;padding:8px;text-align:center}
+.page canvas{display:block;width:100%;height:auto;background:#fff;box-shadow:0 2px 8px #0001}
+.page span{display:block;font-size:12px;color:#475569;margin-top:6px}
+.hidden{display:none!important}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:600px){header{padding:12px}.brand{font-size:12px}.settings{grid-template-columns:1fr}main{margin-top:18px}.panel{padding:15px}.hero h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="logo">Aptech</div><div class="brand">APTECH COMPUTER EDUCATION TRIVENIGANJ<small>Smart AI &amp; Digital Utility Portal</small></div></header>
+<main>
+<section class="hero"><div class="hero-icon">PDF<br>№</div><h1>PDF Page Number</h1><p>Add page numbers to your PDF, customize the layout, preview, and download.</p></section>
+<section class="panel">
+ <div class="upload"><strong>Select your PDF file</strong><p>Choose a PDF from your device. Processing stays in your browser.</p><label class="filebtn" for="pdfFile">Choose PDF</label><input id="pdfFile" type="file" accept="application/pdf,.pdf"><div class="file-name" id="fileName">No file selected</div></div>
+</section>
+<section class="panel">
+ <h2>Page Number Settings</h2>
+ <div class="settings">
+  <div class="field"><label for="format">Number format</label><select id="format"><option value="plain">1, 2, 3</option><option value="total">Page 1 of 10</option></select></div>
+  <div class="field"><label for="start">Starting number</label><input id="start" type="number" min="0" max="999999" value="1"></div>
+  <div class="field"><label for="position">Position</label><select id="position"><option value="bottom">Bottom</option><option value="top">Top</option></select></div>
+  <div class="field"><label for="align">Alignment</label><select id="align"><option value="center">Center</option><option value="left">Left</option><option value="right">Right</option></select></div>
+  <div class="field"><label for="size">Font size (6–36)</label><input id="size" type="number" min="6" max="36" value="12"></div>
+  <div class="field"><label for="color">Font color</label><input id="color" type="color" value="#222222"></div>
+ </div>
+ <div class="actions"><button id="makeBtn" disabled>Add Page Numbers &amp; Preview</button><button id="resetBtn" class="secondary" type="button">Reset Settings</button></div>
+ <div class="status" id="status" aria-live="polite"></div>
+</section>
+<section class="panel hidden" id="previewPanel"><h2>Final PDF Preview</h2><div class="preview-grid" id="previewGrid"></div><div class="note" id="previewNote"></div><div class="actions"><button id="downloadBtn" class="dark" disabled>Download Numbered PDF</button></div></section>
+<p class="note">Your PDF is processed locally in this browser. The file is not uploaded to an Aptech server.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const $=id=>document.getElementById(id);
+let sourceBytes=null, outputBytes=null, sourceName='document.pdf', outputUrl=null;
+const fileInput=$('pdfFile');
+fileInput.addEventListener('change',async()=>{
+ const file=fileInput.files&&fileInput.files[0]; if(!file)return;
+ if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){setStatus('Please select a valid PDF file.');fileInput.value='';return;}
+ if(file.size>100*1024*1024){setStatus('File is larger than 100 MB.');fileInput.value='';return;}
+ try{sourceBytes=await file.arrayBuffer();sourceName=file.name;$('fileName').textContent=file.name+' • '+(file.size/1024/1024).toFixed(2)+' MB';$('makeBtn').disabled=false;$('previewPanel').classList.add('hidden');outputBytes=null;setStatus('PDF loaded. Set the options and create your preview.');}
+ catch(e){setStatus('Could not read this file. Please try another PDF.');}
+});
+function setStatus(msg){$('status').textContent=msg;}
+function hexRgb(hex){return{r:parseInt(hex.slice(1,3),16)/255,g:parseInt(hex.slice(3,5),16)/255,b:parseInt(hex.slice(5,7),16)/255};}
+$('makeBtn').addEventListener('click',async()=>{
+ if(!sourceBytes)return;
+ const size=Math.max(6,Math.min(36,Number($('size').value)||12));
+ const start=Math.max(0,Math.min(999999,Math.floor(Number($('start').value)||0)));
+ $('makeBtn').disabled=true;$('downloadBtn').disabled=true;setStatus('Adding page numbers and preparing preview…');
+ try{
+  const {PDFDocument,StandardFonts,rgb}=PDFLib;
+  const pdf=await PDFDocument.load(sourceBytes);
+  const pages=pdf.getPages(),font=await pdf.embedFont(StandardFonts.Helvetica),total=pages.length;
+  const color=hexRgb($('color').value),position=$('position').value,align=$('align').value,format=$('format').value;
+  pages.forEach((page,index)=>{
+   const {width,height}=page.getSize(),label=format==='total'?'Page '+(start+index)+' of '+(start+total-1):String(start+index);
+   const textWidth=font.widthOfTextAtSize(label,size),margin=28;
+   const x=align==='left'?margin:align==='right'?Math.max(margin,width-margin-textWidth):(width-textWidth)/2;
+   const y=position==='top'?height-margin-size:margin;
+   page.drawText(label,{x,y,size,font,color:rgb(color.r,color.g,color.b)});
+  });
+  outputBytes=await pdf.save();
+  await renderOutput(outputBytes);
+  $('previewPanel').classList.remove('hidden');$('previewNote').textContent=total+' page(s) • Preview the numbered pages before downloading.';$('downloadBtn').disabled=false;
+  setStatus('Page numbers added. Review the preview, then download.');$('previewPanel').scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(err){console.error(err);setStatus('Could not process this PDF. It may be encrypted or damaged.');}
+ finally{$('makeBtn').disabled=!sourceBytes;}
+});
+async function renderOutput(bytes){
+ const task=pdfjsLib.getDocument({data:bytes.slice(0)}),doc=await task.promise,grid=$('previewGrid');grid.innerHTML='';
+ const max=Math.min(doc.numPages,30);
+ for(let n=1;n<=max;n++){
+  const page=await doc.getPage(n),viewport=page.getViewport({scale:0.55}),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  canvas.width=viewport.width;canvas.height=viewport.height;await page.render({canvasContext:ctx,viewport}).promise;
+  const card=document.createElement('div');card.className='page';const label=document.createElement('span');label.textContent='Page '+n;card.append(canvas,label);grid.append(card);
+ }
+ if(doc.numPages>max){const more=document.createElement('p');more.className='note';more.textContent='Showing first 30 pages of '+doc.numPages+'. The downloaded PDF contains all pages.';grid.append(more);}
+}
+$('downloadBtn').addEventListener('click',()=>{
+ if(!outputBytes)return;
+ const blob=new Blob([outputBytes],{type:'application/pdf'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=sourceName.replace(/\.pdf$/i,'')+'-numbered.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+$('resetBtn').addEventListener('click',()=>{$('format').value='plain';$('start').value=1;$('position').value='bottom';$('align').value='center';$('size').value=12;$('color').value='#222222';setStatus('Settings reset.');});
+</script>
+</body>
+</html>
