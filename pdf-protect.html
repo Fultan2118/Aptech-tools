@@ -11,9 +11,13 @@
 header{background:#111827;color:#fff;padding:18px 16px}header .wrap,main{max-width:850px;margin:auto}header a{color:#cbd5e1;text-decoration:none;font-size:14px}header h1{font-size:23px;margin:13px 0 4px}header p{margin:0;color:#cbd5e1;font-size:14px}
 main{padding:24px 15px 45px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 26px #0f172a0a}
 .intro{font-size:14px;line-height:1.6;color:var(--muted);margin:0 0 20px}
-.drop{border:2px dashed #b9c6df;background:#f8faff;border-radius:13px;padding:25px 15px;text-align:center;cursor:pointer}
-.drop strong{display:block;margin-bottom:7px}.drop small{color:var(--muted)}input[type=file]{display:none}
-.file-name{font-size:13px;color:#3157d5;margin-top:10px;overflow-wrap:anywhere}
+.upload-card{border:1px solid #dbe3f0;background:linear-gradient(135deg,#f8faff,#eef3ff);border-radius:15px;padding:22px;text-align:center}
+.upload-icon{width:52px;height:52px;margin:0 auto 12px;border-radius:15px;background:#e0eaff;color:#3157d5;display:grid;place-items:center;font-size:25px}
+.upload-card strong{display:block;font-size:16px;margin-bottom:6px}.upload-card small{color:var(--muted);display:block}
+input[type=file]{display:none}
+.choose-file{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:170px;margin:16px 0 0;padding:12px 20px;border-radius:9px;background:#3157d5;color:#fff;font-weight:700;font-size:14px;cursor:pointer;border:0}
+.file-info{display:none;margin:14px auto 0;max-width:100%;padding:10px 12px;border:1px solid #bfdbfe;border-radius:9px;background:#eff6ff;color:#1d4ed8;font-size:13px;overflow-wrap:anywhere}
+.file-info.visible{display:block}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
 .field{display:flex;flex-direction:column;gap:7px}.field label{font-size:13px;font-weight:700}.field input,.field select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:15px;background:#fff;color:var(--ink)}
 .options{margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:12px}.options h2{font-size:15px;margin:0 0 12px}
@@ -28,8 +32,14 @@ button{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:14p
 <header><div class="wrap"><a href="./index.html">← Back to Aptech Tools</a><h1>PDF Protect</h1><p>Secure your PDF with a password</p></div></header>
 <main><section class="panel">
 <p class="intro">Add AES-256 password protection to a PDF. Set who can print, edit, or copy content. Your file is processed in this browser.</p>
-<label class="drop" for="pdfFile"><strong>Select a PDF file</strong><small>Tap here to browse · PDF only · Up to 30 MB</small><div class="file-name" id="fileName">No file selected</div></label>
+<section class="upload-card" aria-label="Choose PDF file">
+<div class="upload-icon" aria-hidden="true">↑</div>
+<strong>Upload your PDF</strong>
+<small>Choose a PDF from your device · Maximum file size 30 MB</small>
 <input id="pdfFile" type="file" accept="application/pdf,.pdf">
+<button class="choose-file" id="chooseFileBtn" type="button">Choose PDF File</button>
+<div class="file-info" id="fileName" aria-live="polite">No file selected</div>
+</section>
 <div class="grid">
 <div class="field"><label for="userPassword">Open password</label><input id="userPassword" type="password" autocomplete="new-password" placeholder="Enter password"></div>
 <div class="field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter password"></div>
@@ -50,14 +60,17 @@ import { createPdfToolkit } from "https://esm.sh/pdfstudio@0.4.0";
 const wasmUrl = "https://cdn.jsdelivr.net/npm/pdfstudio@0.4.0/dist/wasm/qpdf.wasm";
 const fileInput=document.getElementById("pdfFile");
 const fileName=document.getElementById("fileName");
+const chooseFileBtn=document.getElementById("chooseFileBtn");
 const protectBtn=document.getElementById("protectBtn");
+chooseFileBtn.addEventListener("click",()=>fileInput.click());
 const statusBox=document.getElementById("status");
 let selectedFile=null;
 let toolkitPromise=null;
 function showStatus(message,type=""){statusBox.textContent=message;statusBox.className="status"+(type?" "+type:"");statusBox.style.display="block"}
 fileInput.addEventListener("change",()=>{
  selectedFile=fileInput.files?.[0]||null;
- fileName.textContent=selectedFile?selectedFile.name:"No file selected";
+ fileName.textContent=selectedFile?("Selected: "+selectedFile.name):"No file selected";
+ fileName.classList.toggle("visible",!!selectedFile);
  protectBtn.disabled=!selectedFile;
  statusBox.style.display="none";
 });
