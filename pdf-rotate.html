@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Page Rotator — Aptech Computer Education Triveniganj</title>
+<meta name="description" content="Rotate individual PDF pages or all pages, preview the result, and download the corrected PDF in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<style>
+:root{--navy:#0b2559;--blue:#1d4ed8;--ink:#0f172a;--muted:#475569;--line:#cbd5e1;--bg:#eef6ff;--green:#059669}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:linear-gradient(180deg,#dceeff,#f8fbff);color:var(--ink);min-height:100vh;line-height:1.5}
+.shell{max-width:1000px;margin:auto;padding:18px 14px 36px}
+header{background:linear-gradient(90deg,#0b2559,#163a7a);color:#fff;padding:15px 18px;border-radius:14px 14px 0 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.mark{background:#0f172a;border:1px solid #60a5fa;border-radius:8px;padding:6px 10px}.mark b{display:block;color:#facc15;font-weight:900}.mark small{font-size:9px;letter-spacing:1px}.brand h2{font-size:1rem}.brand p{font-size:.72rem;color:#bfdbfe}
+nav{display:flex;gap:7px;flex-wrap:wrap}nav a{color:white;text-decoration:none;background:#ffffff18;border:1px solid #ffffff30;border-radius:7px;padding:7px 11px;font-size:.8rem;font-weight:700}
+.hero{background:#e8f3ff;border:1px solid #bfdbfe;padding:24px 18px;text-align:center}.hero .icon{font-size:2rem}.hero h1{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--navy);font-weight:900}.hero p{color:var(--muted);font-size:.9rem;margin-top:5px}
+main{background:#f0f6ff;border:1px solid #bfdbfe;border-top:0;border-radius:0 0 14px 14px;padding:18px;display:grid;gap:15px}
+.card{background:white;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 5px 15px #0f172a0b}
+.card h3{font-size:1rem;border-left:4px solid #2563eb;padding-left:9px;margin-bottom:12px}
+.drop{border:2px dashed #93c5fd;background:#f8fbff;border-radius:12px;padding:30px 16px;text-align:center;cursor:pointer;transition:.2s}.drop.drag{background:#eff6ff;border-color:var(--blue)}.drop .up{font-size:2rem;color:var(--blue)}.drop h4{font-size:1.05rem;margin:5px 0}.drop p{font-size:.82rem;color:var(--muted);margin-bottom:12px}
+button,.btn{border:0;border-radius:8px;padding:10px 14px;font:700 .84rem Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.primary{background:linear-gradient(#2563eb,#1d4ed8);color:white}.soft{background:#e2e8f0;color:#1e293b}.green{background:linear-gradient(#10b981,#059669);color:white}
+button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.status{font-size:.8rem;color:#1e40af;background:#eff6ff;border:1px solid #bfdbfe;border-radius:30px;padding:5px 10px;display:inline-block}
+.fileinfo{font-size:.84rem;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px;margin-top:14px}
+.page{background:#f8fafc;border:1px solid #dbe3ee;border-radius:10px;padding:9px;min-width:0;text-align:center}
+.paper{height:220px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#e9eef5;border-radius:6px;padding:7px}
+.paper canvas{display:block;max-width:100%;max-height:205px;width:auto;height:auto;box-shadow:0 2px 8px #0002;background:white}
+.pglabel{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0;font-size:.78rem;font-weight:800}
+.angle{font-size:.72rem;color:#1d4ed8;background:#dbeafe;padding:3px 7px;border-radius:20px}
+.page button{width:100%;padding:8px}
+.empty{text-align:center;color:var(--muted);padding:22px;border:1px dashed var(--line);border-radius:9px;font-size:.85rem}
+.note{font-size:.78rem;color:var(--muted);margin-top:9px}
+#downloadBtn{width:100%;padding:13px;font-size:.95rem;margin-top:12px}
+.progress{height:8px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin-top:10px;display:none}.progress span{display:block;height:100%;width:0;background:#10b981;transition:width .2s}
+footer{text-align:center;color:#64748b;font-size:.75rem;padding:16px}
+@media(max-width:600px){header{align-items:flex-start}.brand h2{font-size:.88rem}.pages{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:13px}.shell{padding:10px 9px 25px}.paper{height:190px}.paper canvas{max-height:175px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <div class="brand"><div class="mark"><b>Aptech</b><small>COMPUTER EDUCATION</small></div><div><h2>Aptech Computer Education Triveniganj</h2><p>Smart Student Utility Portal</p></div></div>
+ <nav><a href="https://fultan2118.github.io/Aptech-tools/">Home</a><a href="https://fultan2118.github.io/Aptech-tools/tools.html">All Tools</a></nav>
+</header>
+<section class="hero"><div class="icon">↻</div><h1>PDF Page Rotator</h1><p>Rotate individual pages or the complete PDF, check the preview, then download.</p></section>
+<main>
+ <section class="card">
+  <h3>1. Upload PDF</h3>
+  <div class="drop" id="drop"><div class="up">＋</div><h4>Choose a PDF file</h4><p>Tap to browse or drag and drop a PDF here</p><button class="primary" type="button" id="browse">Select PDF</button><input type="file" id="file" accept="application/pdf,.pdf" hidden></div>
+  <div class="fileinfo" id="fileInfo">No PDF selected. Your file is processed in this browser and is not uploaded to a server.</div>
+ </section>
+ <section class="card" id="previewCard" hidden>
+  <h3>2. Rotate pages and preview</h3>
+  <div class="actions"><button class="primary" id="allBtn" type="button">Rotate all pages +90°</button><button class="soft" id="resetBtn" type="button">Reset all rotations</button><span class="status" id="pageCount">0 pages</span></div>
+  <p class="note">Use the Rotate 90° button under any page to rotate only that page. Repeated taps rotate it by another 90 degrees.</p>
+  <div class="pages" id="pages"></div>
+ </section>
+ <section class="card" id="outputCard" hidden>
+  <h3>3. Download corrected PDF</h3>
+  <p class="fileinfo" style="margin-top:0">The downloaded PDF will keep the original page content and apply the rotations selected above.</p>
+  <button class="green" id="downloadBtn" type="button" disabled>Apply rotations and download PDF</button>
+  <div class="progress" id="progress"><span id="bar"></span></div>
+  <div class="fileinfo" id="statusText" role="status" aria-live="polite"></div>
+ </section>
+</main>
+<footer>Aptech Computer Education Triveniganj · Free browser-based PDF utility</footer>
+</div>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const $=id=>document.getElementById(id);
+let sourceBytes=null,pdfDoc=null,rotations=[],busy=false,fileName='document.pdf',renderToken=0;
+function setStatus(msg){$('statusText').textContent=msg;}
+function updateButtons(){const changed=rotations.some(v=>v!==0);$('downloadBtn').disabled=!sourceBytes||busy||!changed;}
+async function renderPage(n){
+ const token=renderToken;const page=await pdfDoc.getPage(n);const angle=rotations[n-1]||0;
+ const base=page.getViewport({scale:1,rotation:angle});const scale=Math.min(1.25,205/Math.max(base.width,base.height));const viewport=page.getViewport({scale,rotation:angle});
+ const canvas=$('canvas-'+n);if(!canvas||token!==renderToken)return;
+ canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+ await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+ const label=$('angle-'+n);if(label)label.textContent=angle+'°';
+}
+async function buildCards(){
+ renderToken++;const holder=$('pages');holder.innerHTML='';
+ for(let n=1;n<=pdfDoc.numPages;n++){
+  const el=document.createElement('div');el.className='page';
+  const paper=document.createElement('div');paper.className='paper';
+  const canvas=document.createElement('canvas');canvas.id='canvas-'+n;paper.append(canvas);
+  const label=document.createElement('div');label.className='pglabel';label.innerHTML='<span>Page '+n+'</span><span class="angle" id="angle-'+n+'">0°</span>';
+  const btn=document.createElement('button');btn.className='soft';btn.type='button';btn.textContent='↻ Rotate 90°';
+  btn.addEventListener('click',async()=>{rotations[n-1]=(rotations[n-1]+90)%360;btn.disabled=true;try{await renderPage(n);}catch(e){console.error(e);setStatus('Could not render page '+n+'.');}finally{btn.disabled=false;updateButtons();}});
+  el.append(paper,label,btn);holder.append(el);await renderPage(n);
+ }
+}
+async function loadFile(file){
+ if(!file)return;
+ if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){alert('Please choose a PDF file.');return;}
+ if(file.size>100*1024*1024){alert('Please choose a PDF smaller than 100 MB.');return;}
+ $('fileInfo').textContent='Loading PDF preview…';$('previewCard').hidden=true;$('outputCard').hidden=true;sourceBytes=null;pdfDoc=null;rotations=[];setStatus('');
+ try{
+  const buf=await file.arrayBuffer();const bytes=new Uint8Array(buf);
+  const doc=await pdfjsLib.getDocument({data:bytes.slice()}).promise;
+  sourceBytes=bytes;pdfDoc=doc;fileName=file.name.replace(/\.pdf$/i,'')||'document';rotations=Array(doc.numPages).fill(0);
+  $('fileInfo').textContent=file.name+' · '+doc.numPages+' pages · '+(file.size/1048576).toFixed(2)+' MB';
+  $('pageCount').textContent=doc.numPages+' pages';$('previewCard').hidden=false;$('outputCard').hidden=false;
+  await buildCards();setStatus('Preview ready. Rotate the pages you need to correct.');updateButtons();
+ }catch(err){console.error(err);sourceBytes=null;pdfDoc=null;$('fileInfo').textContent='Could not open this PDF. It may be damaged, password-protected, or unsupported.';alert('Could not read this PDF. Try another PDF file.');}
+}
+$('browse').addEventListener('click',()=>$('file').click());
+$('drop').addEventListener('click',e=>{if(e.target.id!=='browse')$('file').click();});
+$('file').addEventListener('change',e=>loadFile(e.target.files[0]));
+['dragenter','dragover'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('drag');}));
+['dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.remove('drag');}));
+$('drop').addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+$('allBtn').addEventListener('click',async()=>{if(!pdfDoc||busy)return;rotations=rotations.map(v=>(v+90)%360);$('allBtn').disabled=true;try{await buildCards();setStatus('All pages rotated by 90°. Check the preview before downloading.');}catch(e){console.error(e);setStatus('Preview could not be refreshed.');}finally{$('allBtn').disabled=false;updateButtons();}});
+$('resetBtn').addEventListener('click',async()=>{if(!pdfDoc||busy)return;rotations=rotations.map(()=>0);$('resetBtn').disabled=true;try{await buildCards();setStatus('All rotations reset to 0°.');}catch(e){console.error(e);setStatus('Preview could not be refreshed.');}finally{$('resetBtn').disabled=false;updateButtons();}});
+$('downloadBtn').addEventListener('click',async()=>{
+ if(!sourceBytes||busy)return;busy=true;updateButtons();$('downloadBtn').textContent='Preparing PDF…';$('progress').style.display='block';$('bar').style.width='20%';
+ try{
+  const out=await PDFLib.PDFDocument.load(sourceBytes,{ignoreEncryption:false});const pages=out.getPages();
+  pages.forEach((page,i)=>{const current=page.getRotation().angle||0;page.setRotation(PDFLib.degrees(((current+rotations[i])%360+360)%360));});
+  $('bar').style.width='75%';const bytes=await out.save();$('bar').style.width='100%';
+  const blob=new Blob([bytes],{type:'application/pdf'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=fileName+'-rotated.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  setStatus('Done. Your corrected PDF download has started.');
+ }catch(err){console.error(err);setStatus('Could not save this PDF. It may be password-protected or contain unsupported encryption.');}
+ finally{busy=false;$('downloadBtn').textContent='Apply rotations and download PDF';$('bar').style.width='0%';$('progress').style.display='none';updateButtons();}
+});
+</script>
+</body>
+</html>
