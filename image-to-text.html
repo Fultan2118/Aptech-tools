@@ -73,13 +73,12 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:16px 5px}
 </main>
 <footer>© Aptech Computer Triveniganj · Image to Text OCR</footer>
 </div>
-<script>
-const fileInput=document.getElementById('fileInput'),dropArea=document.getElementById('dropArea'),previewWrap=document.getElementById('previewWrap'),preview=document.getElementById('preview'),extractBtn=document.getElementById('extractBtn'),output=document.getElementById('output'),progressArea=document.getElementById('progressArea'),progressBar=document.getElementById('progressBar'),statusEl=document.getElementById('status'),wordCount=document.getElementById('wordCount');
-let selectedFile=null,worker=null,busy=false;
-function setFile(file){if(!file||!file.type.startsWith('image/')){alert('Please choose a valid image file.');return}selectedFile=file;preview.src=URL.createObjectURL(file);previewWrap.style.display='block';extractBtn.disabled=false;progressArea.hidden=true;statusEl.textContent='';}
+<script>const fileInput=document.getElementById('fileInput'),dropArea=document.getElementById('dropArea'),previewWrap=document.getElementById('previewWrap'),preview=document.getElementById('preview'),extractBtn=document.getElementById('extractBtn'),output=document.getElementById('output'),progressArea=document.getElementById('progressArea'),progressBar=document.getElementById('progressBar'),statusEl=document.getElementById('status'),wordCount=document.getElementById('wordCount');
+let selectedFile=null,worker=null,busy=false,previewUrl=null;
+function setFile(file){if(!file||!file.type.startsWith('image/')){alert('Please choose a valid image file.');return}selectedFile=file;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(file);preview.src=previewUrl;previewWrap.style.display='block';extractBtn.disabled=false;progressArea.hidden=true;statusEl.textContent='';}
 document.getElementById('chooseBtn').onclick=()=>fileInput.click();
 document.getElementById('changeBtn').onclick=()=>fileInput.click();
-document.getElementById('removeBtn').onclick=()=>{selectedFile=null;preview.src='';previewWrap.style.display='none';extractBtn.disabled=true;fileInput.value='';};
+document.getElementById('removeBtn').onclick=()=>{selectedFile=null;preview.src='';previewWrap.style.display='none';extractBtn.disabled=true;fileInput.value='';if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=null;};
 fileInput.onchange=e=>setFile(e.target.files[0]);
 dropArea.addEventListener('click',e=>{if(e.target.id!=='chooseBtn')fileInput.click()});
 dropArea.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileInput.click()}});
@@ -87,19 +86,38 @@ dropArea.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preve
 ['dragleave','drop'].forEach(n=>dropArea.addEventListener(n,e=>{e.preventDefault();dropArea.classList.remove('drag')}));
 dropArea.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
 function updateCount(){wordCount.textContent=output.value.length.toLocaleString()+' characters';}
+function prepareImage(file){
+ return new Promise((resolve,reject)=>{
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{
+   try{
+    const scale=Math.min(2.5,Math.max(1,1800/Math.max(img.naturalWidth,img.naturalHeight)));
+    const canvas=document.createElement('canvas');canvas.width=Math.round(img.naturalWidth*scale);canvas.height=Math.round(img.naturalHeight*scale);
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    const frame=ctx.getImageData(0,0,canvas.width,canvas.height),d=frame.data;
+    for(let i=0;i<d.length;i+=4){const gray=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];const enhanced=Math.max(0,Math.min(255,(gray-128)*1.35+128));d[i]=d[i+1]=d[i+2]=enhanced;}
+    ctx.putImageData(frame,0,0);canvas.toBlob(blob=>{URL.revokeObjectURL(url);if(blob)resolve(blob);else reject(new Error('Image preparation failed'));},'image/png');
+   }catch(err){URL.revokeObjectURL(url);reject(err)}
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Could not read image'))};img.src=url;
+ });
+}
 output.addEventListener('input',updateCount);
 extractBtn.onclick=async()=>{
  if(!selectedFile||busy)return;
- if(!window.Tesseract){statusEl.textContent='OCR library could not load. Check your internet connection and refresh.';progressArea.hidden=false;return}
- busy=true;extractBtn.disabled=true;progressArea.hidden=false;progressBar.style.width='0%';statusEl.textContent='Loading OCR engine and language data…';
+ if(!window.Tesseract){progressArea.hidden=false;statusEl.textContent='OCR library could not load. Check your internet connection and refresh.';return}
+ busy=true;extractBtn.disabled=true;progressArea.hidden=false;progressBar.style.width='0%';statusEl.textContent='Improving image quality…';
  try{
   const lang=document.getElementById('language').value;
-  if(worker){await worker.terminate();worker=null}
-  worker=await Tesseract.createWorker(lang,1,{logger:m=>{if(m.status){statusEl.textContent=m.status==='recognizing text'?'Recognizing text…':m.status+'…'}if(typeof m.progress==='number')progressBar.style.width=Math.round(m.progress*100)+'%';}});
-  const result=await worker.recognize(selectedFile);
-  output.value=(result.data.text||'').trim();updateCount();progressBar.style.width='100%';statusEl.textContent=output.value?'Text extraction complete. Check and correct the result.':'No readable text found. Try a clearer image.';
- }catch(err){console.error(err);statusEl.textContent='Could not extract text. Try again with a clearer image or another language.'}
- finally{busy=false;extractBtn.disabled=!selectedFile;if(worker){await worker.terminate();worker=null}}
+  const cleanImage=await prepareImage(selectedFile);
+  statusEl.textContent='Loading OCR language data…';
+  worker=await Tesseract.createWorker(lang,1,{logger:m=>{if(m.status){statusEl.textContent=m.status==='recognizing text'?'Reading text…':m.status==='loading language traineddata'?'Downloading language data…':m.status+'…'}if(typeof m.progress==='number')progressBar.style.width=Math.round(m.progress*100)+'%';}});
+  await worker.setParameters({tessedit_pageseg_mode:Tesseract.PSM.AUTO, preserve_interword_spaces:'1'});
+  const result=await worker.recognize(cleanImage);
+  output.value=(result.data.text||'').trim();updateCount();progressBar.style.width='100%';
+  statusEl.textContent=output.value?'Text extraction complete. Please check the result.':'No readable text found. Use a clear, straight image with good lighting.';
+ }catch(err){console.error(err);statusEl.textContent='OCR failed: '+(err.message||'Please check internet and try again.');}
+ finally{busy=false;extractBtn.disabled=!selectedFile;if(worker){try{await worker.terminate()}catch(e){}worker=null}}
 };
 document.getElementById('copyBtn').onclick=async()=>{if(!output.value){alert('There is no text to copy.');return}try{await navigator.clipboard.writeText(output.value);document.getElementById('copyBtn').textContent='Copied!';setTimeout(()=>document.getElementById('copyBtn').textContent='Copy Text',1500)}catch(e){output.select();document.execCommand('copy');alert('Text copied.')}};
 document.getElementById('downloadBtn').onclick=()=>{if(!output.value){alert('There is no text to download.');return}const blob=new Blob([output.value],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='aptech-extracted-text.txt';a.click();URL.revokeObjectURL(url)};
