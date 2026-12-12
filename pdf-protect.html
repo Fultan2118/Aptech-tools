@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>PDF Protect - Aptech Tools</title>
+<style>
+:root{--ink:#172033;--muted:#64748b;--line:#e2e8f0;--blue:#3157d5;--bg:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+header{background:#111827;color:#fff;padding:18px 16px}header .wrap,main{max-width:850px;margin:auto}header a{color:#cbd5e1;text-decoration:none;font-size:14px}header h1{font-size:23px;margin:13px 0 4px}header p{margin:0;color:#cbd5e1;font-size:14px}
+main{padding:24px 15px 45px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 26px #0f172a0a}
+.intro{font-size:14px;line-height:1.6;color:var(--muted);margin:0 0 20px}
+.drop{border:2px dashed #b9c6df;background:#f8faff;border-radius:13px;padding:25px 15px;text-align:center;cursor:pointer}
+.drop strong{display:block;margin-bottom:7px}.drop small{color:var(--muted)}input[type=file]{display:none}
+.file-name{font-size:13px;color:#3157d5;margin-top:10px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:13px;font-weight:700}.field input,.field select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:15px;background:#fff;color:var(--ink)}
+.options{margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:12px}.options h2{font-size:15px;margin:0 0 12px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px}.check{display:flex;align-items:center;gap:9px;font-size:13px;color:#334155}.check input{width:17px;height:17px;accent-color:var(--blue)}
+button{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:14px 18px;font-weight:700;font-size:15px;width:100%;margin-top:20px;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}
+.status{margin-top:15px;padding:12px;border-radius:9px;background:#f1f5f9;color:#334155;font-size:13px;line-height:1.5;display:none}.status.error{background:#fff1f2;color:#be123c}.status.success{background:#ecfdf5;color:#047857}
+.note{font-size:12px;line-height:1.6;color:var(--muted);margin-top:16px}.security{display:flex;gap:9px;align-items:flex-start;background:#eff6ff;border-radius:10px;padding:12px;margin-top:16px;font-size:12px;line-height:1.5;color:#1e40af}
+@media(max-width:560px){.grid,.checks{grid-template-columns:1fr}.panel{padding:16px}header h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="./index.html">← Back to Aptech Tools</a><h1>PDF Protect</h1><p>Secure your PDF with a password</p></div></header>
+<main><section class="panel">
+<p class="intro">Add AES-256 password protection to a PDF. Set who can print, edit, or copy content. Your file is processed in this browser.</p>
+<label class="drop" for="pdfFile"><strong>Select a PDF file</strong><small>Tap here to browse · PDF only · Up to 30 MB</small><div class="file-name" id="fileName">No file selected</div></label>
+<input id="pdfFile" type="file" accept="application/pdf,.pdf">
+<div class="grid">
+<div class="field"><label for="userPassword">Open password</label><input id="userPassword" type="password" autocomplete="new-password" placeholder="Enter password"></div>
+<div class="field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter password"></div>
+<div class="field"><label for="ownerPassword">Owner password (optional)</label><input id="ownerPassword" type="password" autocomplete="new-password" placeholder="Defaults to open password"></div>
+<div class="field"><label for="keyLength">Encryption strength</label><select id="keyLength"><option value="256">AES-256 (recommended)</option><option value="128">AES-128</option></select></div>
+</div>
+<div class="options"><h2>PDF permissions</h2><div class="grid" style="margin-top:0">
+<div class="field"><label for="print">Printing</label><select id="print"><option value="full">Allowed</option><option value="low">Low resolution only</option><option value="none">Not allowed</option></select></div>
+<div class="field"><label for="modify">Editing</label><select id="modify"><option value="all">Allowed</option><option value="annotate">Comments and forms only</option><option value="form">Forms only</option><option value="assembly">Page assembly only</option><option value="none">Not allowed</option></select></div>
+</div><div class="checks" style="margin-top:15px"><label class="check"><input id="extract" type="checkbox" checked> Allow copying text and images</label><label class="check"><input id="annotate" type="checkbox" checked> Allow comments and annotations</label></div></div>
+<div class="security"><span>🔒</span><span><b>Private processing:</b> PDF encryption runs locally in your browser using WebAssembly. The PDF is not uploaded to an Aptech server. Avoid forgetting your password; it cannot be recovered by this tool.</span></div>
+<button id="protectBtn" disabled>Protect PDF & Download</button>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<p class="note">Note: PDF permission restrictions are enforced by compliant PDF reader applications. A strong, unique password is recommended. Keep a safe copy of your password.</p>
+</section></main>
+<script type="module">
+import { createPdfToolkit } from "https://esm.sh/pdfstudio@0.4.0";
+const wasmUrl = "https://cdn.jsdelivr.net/npm/pdfstudio@0.4.0/dist/wasm/qpdf.wasm";
+const fileInput=document.getElementById("pdfFile");
+const fileName=document.getElementById("fileName");
+const protectBtn=document.getElementById("protectBtn");
+const statusBox=document.getElementById("status");
+let selectedFile=null;
+let toolkitPromise=null;
+function showStatus(message,type=""){statusBox.textContent=message;statusBox.className="status"+(type?" "+type:"");statusBox.style.display="block"}
+fileInput.addEventListener("change",()=>{
+ selectedFile=fileInput.files?.[0]||null;
+ fileName.textContent=selectedFile?selectedFile.name:"No file selected";
+ protectBtn.disabled=!selectedFile;
+ statusBox.style.display="none";
+});
+function getToolkit(){if(!toolkitPromise)toolkitPromise=createPdfToolkit({wasmUrl});return toolkitPromise}
+protectBtn.addEventListener("click",async()=>{
+ const userPassword=document.getElementById("userPassword").value;
+ const confirmPassword=document.getElementById("confirmPassword").value;
+ const ownerPassword=document.getElementById("ownerPassword").value||userPassword;
+ if(!selectedFile){showStatus("Please select a PDF file.","error");return}
+ if(selectedFile.size>30*1024*1024){showStatus("File size must be 30 MB or less.","error");return}
+ if(!userPassword){showStatus("Please enter an open password.","error");return}
+ if(userPassword.length<6){showStatus("Use a password with at least 6 characters.","error");return}
+ if(userPassword!==confirmPassword){showStatus("Passwords do not match. Please check again.","error");return}
+ if(ownerPassword.length<6){showStatus("Owner password must contain at least 6 characters.","error");return}
+ protectBtn.disabled=true;protectBtn.textContent="Protecting PDF...";
+ showStatus("Loading secure PDF engine. Keep this tab open...");
+ try{
+  const pdf=await getToolkit();
+  showStatus("Encrypting PDF with AES-"+document.getElementById("keyLength").value+"...");
+  const permissions={
+   print:document.getElementById("print").value,
+   modify:document.getElementById("modify").value,
+   extract:document.getElementById("extract").checked,
+   annotate:document.getElementById("annotate").checked
+  };
+  const locked=await pdf.lock(selectedFile,{
+   userPassword,ownerPassword,
+   keyLength:Number(document.getElementById("keyLength").value),
+   permissions
+  });
+  const blob=new Blob([locked],{type:"application/pdf"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  const base=selectedFile.name.replace(/\.pdf$/i,"");
+  a.href=url;a.download=base+"-protected.pdf";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  showStatus("PDF protected successfully. Your download should begin now.","success");
+ }catch(error){
+  console.error(error);
+  showStatus("Could not protect this PDF. Check that it is a valid, unencrypted PDF and try again. "+(error?.message||""),"error");
+ }finally{
+  protectBtn.disabled=!selectedFile;protectBtn.textContent="Protect PDF & Download";
+ }
+});
+</script>
+</body></html>
