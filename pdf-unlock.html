@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172554">
+<title>PDF Unlock - Aptech Tools</title>
+<meta name="description" content="Unlock a password-protected PDF in your browser using its password. Files stay on your device.">
+<style>
+:root{--navy:#101b46;--blue:#2563eb;--purple:#7c3aed;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f3f6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+header{background:linear-gradient(120deg,#101b46,#263f91 58%,#6d35b5);color:#fff;padding:23px 16px 30px}
+.wrap{width:min(720px,100%);margin:auto}header a{color:#dbeafe;text-decoration:none;font-size:13px;font-weight:700}
+header h1{font-size:28px;margin:15px 0 3px}header p{margin:0;color:#dbeafe;font-size:14px}
+main{padding:24px 14px 42px}.panel{max-width:650px;margin:-5px auto 0;background:#fff;border:1px solid #e5eaf5;border-radius:18px;padding:22px;box-shadow:0 14px 40px #1e3a8a12}
+.intro{font-size:14px;color:#526078;margin:0 0 18px}
+.upload-card{position:relative;overflow:hidden;text-align:center;padding:25px 16px 22px;border-radius:16px;background:linear-gradient(135deg,#0759d5 0%,#4f46e5 52%,#9333ea 100%);color:#fff;box-shadow:0 12px 28px #4f46e533}
+.upload-card:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#ffffff18;right:-65px;top:-95px}
+.upload-card:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:#ffffff12;left:-55px;bottom:-75px}
+.upload-icon{position:relative;width:62px;height:62px;margin:0 auto 12px;border-radius:19px;background:#ffffff25;border:1px solid #ffffff55;display:grid;place-items:center;font-size:30px}
+.upload-card strong{position:relative;display:block;font-size:19px;margin-bottom:5px}.upload-card small{position:relative;display:block;color:#e5eaff;font-size:12px}
+input[type=file]{display:none}.choose-file{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:190px;margin:18px 0 0;padding:14px 22px;border-radius:12px;background:#fff;color:#2445b6;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 5px 14px #17255435}
+.file-info{display:none;position:relative;margin:14px auto 0;max-width:100%;padding:10px 12px;border:1px solid #ffffff55;border-radius:10px;background:#ffffff20;color:#fff;font-size:13px;overflow-wrap:anywhere}.file-info.visible{display:block}
+.field{margin-top:20px}.field label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}.field input{width:100%;padding:13px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;outline:none}.field input:focus{border-color:#6366f1;box-shadow:0 0 0 3px #6366f11c}
+button{width:100%;margin-top:18px;border:0;border-radius:11px;padding:14px 18px;background:linear-gradient(100deg,#2563eb,#6d3bd1);color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 7px 18px #4f46e533}button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.status{display:none;margin-top:15px;padding:12px 13px;border-radius:10px;background:#eff6ff;color:#1e40af;font-size:13px;overflow-wrap:anywhere}.status.error{display:block;background:#fff1f2;color:#be123c}.status.success{display:block;background:#ecfdf5;color:#047857}
+.preview{display:none;margin-top:18px}.preview.visible{display:block}.preview h2{font-size:15px;margin:0 0 9px}.preview iframe{width:100%;height:480px;border:1px solid var(--line);border-radius:10px;background:#f8fafc}
+.security{display:flex;gap:9px;align-items:flex-start;margin-top:17px;padding:12px;border-radius:10px;background:#eff6ff;color:#1e40af;font-size:12px;line-height:1.55}
+.note{font-size:12px;color:var(--muted);line-height:1.6;margin:15px 0 0}
+@media(max-width:520px){header h1{font-size:24px}.panel{padding:16px}.preview iframe{height:390px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="./index.html">← Back to Aptech Tools</a><h1>PDF Unlock</h1><p>Remove PDF password protection with the correct password</p></div></header>
+<main><section class="panel">
+<p class="intro">Select a password-protected PDF, enter its password, and download an unlocked copy. This tool does not crack or guess passwords.</p>
+<section class="upload-card" aria-label="Upload PDF">
+<div class="upload-icon" aria-hidden="true">↑</div>
+<strong>Upload your PDF</strong>
+<small>Choose a password-protected PDF from your device · Maximum 30 MB</small>
+<input id="pdfFile" type="file" accept="application/pdf,.pdf">
+<label class="choose-file" for="pdfFile">↑ &nbsp; Upload PDF</label>
+<div class="file-info" id="fileInfo" aria-live="polite"></div>
+</section>
+<div class="field"><label for="pdfPassword">PDF password</label><input id="pdfPassword" type="password" autocomplete="current-password" placeholder="Enter the PDF's existing password"></div>
+<button id="unlockBtn" disabled>Unlock PDF &amp; Download</button>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div class="preview" id="preview"><h2>Unlocked PDF Preview</h2><iframe id="previewFrame" title="Unlocked PDF preview"></iframe></div>
+<div class="security"><span aria-hidden="true">🔒</span><span><b>Private processing:</b> Your PDF and password are processed locally in your browser using WebAssembly. They are not uploaded to an Aptech server.</span></div>
+<p class="note">Use this tool only for PDFs you own or are authorized to access. You must know the correct password. Very large or damaged PDFs may take longer or fail to process.</p>
+</section></main>
+<script type="module">
+import { createPdfToolkit } from "https://esm.sh/pdfstudio@0.4.0";
+const wasmUrl="https://cdn.jsdelivr.net/npm/pdfstudio@0.4.0/dist/wasm/qpdf.wasm";
+const fileInput=document.getElementById("pdfFile");
+const fileInfo=document.getElementById("fileInfo");
+const passwordInput=document.getElementById("pdfPassword");
+const unlockBtn=document.getElementById("unlockBtn");
+const statusBox=document.getElementById("status");
+const preview=document.getElementById("preview");
+const previewFrame=document.getElementById("previewFrame");
+let selectedFile=null,toolkitPromise=null,previewUrl=null;
+function showStatus(message,type=""){statusBox.textContent=message;statusBox.className="status"+(type?" "+type:"");statusBox.style.display="block"}
+function getToolkit(){if(!toolkitPromise)toolkitPromise=createPdfToolkit({wasmUrl});return toolkitPromise}
+fileInput.addEventListener("change",()=>{
+ selectedFile=fileInput.files?.[0]||null;
+ fileInfo.textContent=selectedFile?"Selected: "+selectedFile.name+" ("+(selectedFile.size/1024/1024).toFixed(2)+" MB)":"";
+ fileInfo.classList.toggle("visible",!!selectedFile);
+ unlockBtn.disabled=!selectedFile;
+ statusBox.style.display="none";preview.classList.remove("visible");
+ if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null}
+});
+unlockBtn.addEventListener("click",async()=>{
+ const password=passwordInput.value;
+ if(!selectedFile){showStatus("Please upload a PDF file.","error");return}
+ if(selectedFile.size>30*1024*1024){showStatus("File size must be 30 MB or less.","error");return}
+ if(!password){showStatus("Please enter the PDF password.","error");return}
+ unlockBtn.disabled=true;unlockBtn.textContent="Unlocking PDF...";
+ preview.classList.remove("visible");showStatus("Loading PDF engine. Keep this tab open...");
+ try{
+  const pdf=await getToolkit();
+  showStatus("Checking password and removing PDF protection...");
+  const unlocked=await pdf.unlock(selectedFile,{password});
+  const bytes=unlocked instanceof Uint8Array?unlocked:new Uint8Array(unlocked);
+  const blob=new Blob([bytes],{type:"application/pdf"});
+  previewUrl=URL.createObjectURL(blob);
+  previewFrame.src=previewUrl;
+  const a=document.createElement("a");
+  a.href=previewUrl;a.download=selectedFile.name.replace(/\.pdf$/i,"")+"-unlocked.pdf";
+  document.body.appendChild(a);a.click();a.remove();
+  preview.classList.add("visible");
+  showStatus("PDF unlocked successfully. Your download should begin now.","success");
+ }catch(error){
+  console.error(error);
+  const detail=String(error?.message||"");
+  showStatus(/password|encrypt|decrypt/i.test(detail)?"The password may be incorrect, or this PDF may not be supported. Check the password and try again.":"Could not unlock this PDF. Check the file and password, then try again. "+detail,"error");
+ }finally{
+  unlockBtn.disabled=!selectedFile;unlockBtn.textContent="Unlock PDF & Download";
+ }
+});
+window.addEventListener("beforeunload",()=>{if(previewUrl)URL.revokeObjectURL(previewUrl)});
+</script>
+</body></html>
