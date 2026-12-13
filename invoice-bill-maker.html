@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice & Bill Maker</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ color:#172033;
+}
+header{
+ background:#14213d;
+ color:white;
+ text-align:center;
+ padding:22px 10px;
+}
+header h1{margin:0}
+.container{
+ max-width:1100px;
+ margin:25px auto;
+ padding:15px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+ align-items:start;
+}
+.panel,.preview{
+ background:white;
+ padding:20px;
+ border-radius:12px;
+ box-shadow:0 5px 20px #0000000d;
+ min-width:0;
+}
+h3{color:#14213d;margin-top:5px}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.field{display:flex;flex-direction:column;gap:5px}
+.full{grid-column:1/-1}
+label{font-size:12px;font-weight:bold}
+input,textarea,select{
+ width:100%;
+ padding:10px;
+ border:1px solid #ccd5e1;
+ border-radius:7px;
+ font-size:14px;
+ font-family:inherit;
+}
+textarea{resize:vertical}
+hr{border:0;border-top:1px solid #e2e8f0;margin:20px 0}
+button{
+ border:0;
+ border-radius:7px;
+ padding:11px 15px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.primary{background:#2457d6;color:white}
+.secondary{background:#e8efff;color:#2149b5}
+.danger{background:#fee2e2;color:#b91c1c}
+.confirm{background:#b91c1c;color:white}
+
+.item-head,.item-row{
+ display:grid;
+ grid-template-columns:2fr 65px 90px 34px;
+ gap:6px;
+ margin-bottom:9px;
+}
+.item-head{
+ font-size:11px;
+ font-weight:bold;
+ color:#64748b;
+ margin-bottom:5px;
+}
+.item-row input{min-width:0;padding:9px 5px}
+.item-row .remove{
+ padding:0;
+ width:34px;
+ height:100%;
+ min-height:36px;
+ font-size:18px;
+ line-height:1;
+}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+
+.bill-top{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ border-bottom:2px solid #14213d;
+ padding-bottom:15px;
+}
+.bill-top h2{margin:0 0 7px;color:#14213d;overflow-wrap:anywhere}
+.bill-top p,.party p{margin:4px 0;font-size:12px;white-space:pre-line;overflow-wrap:anywhere}
+.bill-top p:empty,.party p:empty{display:none}
+.invoice-title{text-align:right;color:#2457d6;flex-shrink:0}
+.invoice-title h2{font-size:24px;color:#2457d6}
+.party{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+ padding:18px 0;
+}
+.party h4{margin:0 0 8px;font-size:12px;color:#64748b}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:#edf2f8;text-align:left}
+th,td{padding:9px 6px;border-bottom:1px solid #e2e8f0;overflow-wrap:anywhere}
+td:not(:first-child),th:not(:first-child){text-align:right}
+.totals{
+ max-width:260px;
+ margin:18px 0 0 auto;
+ font-size:13px;
+}
+.line{
+ display:flex;
+ justify-content:space-between;
+ padding:6px 0;
+ gap:10px;
+}
+.grand{
+ border-top:2px solid #14213d;
+ font-size:18px;
+ font-weight:bold;
+ padding-top:10px;
+}
+.notes{
+ border-top:1px solid #ddd;
+ margin-top:30px;
+ padding-top:12px;
+ font-size:12px;
+ white-space:pre-line;
+ overflow-wrap:anywhere;
+}
+.signature{text-align:right;margin-top:45px;font-size:12px}
+.signature strong{display:block;margin-top:35px}
+
+@media(max-width:800px){
+ .container{grid-template-columns:1fr}
+}
+@media(max-width:450px){
+ .grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .panel,.preview{padding:13px}
+ .item-head,.item-row{grid-template-columns:1.6fr 48px 72px 30px;gap:4px}
+ .item-row input{font-size:11px}
+ .item-row .remove{width:30px}
+}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:white}
+ header,.panel,.no-print{display:none!important}
+ .container{display:block;margin:0;padding:0;max-width:none}
+ .preview{padding:8mm;box-shadow:none;border:0}
+ tr{page-break-inside:avoid}
+ .totals,.signature{page-break-inside:avoid}
+ @page{size:A4;margin:10mm}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Invoice & Bill Maker</h1>
+<p>Create professional shop bills easily</p>
+</header>
+
+<div class="container">
+
+<section class="panel">
+
+<h3>Shop Details</h3>
+<div class="grid">
+<div class="field">
+<label for="shop">Shop Name</label>
+<input id="shop" value="Your Business Name">
+</div>
+<div class="field">
+<label for="phone">Mobile Number</label>
+<input id="phone" type="tel" placeholder="Mobile number">
+</div>
+<div class="field full">
+<label for="address">Shop Address</label>
+<textarea id="address"></textarea>
+</div>
+<div class="field">
+<label for="gstin">GSTIN</label>
+<input id="gstin" placeholder="Optional">
+</div>
+<div class="field">
+<label for="invoice">Invoice Number</label>
+<input id="invoice" value="INV-001">
+</div>
+<div class="field">
+<label for="date">Invoice Date</label>
+<input id="date" type="date">
+</div>
+</div>
+
+<hr>
+<h3>Customer Details</h3>
+<div class="grid">
+<div class="field">
+<label for="customer">Customer Name</label>
+<input id="customer" placeholder="Customer name">
+</div>
+<div class="field">
+<label for="customerPhone">Customer Mobile</label>
+<input id="customerPhone" type="tel" placeholder="Mobile number">
+</div>
+<div class="field full">
+<label for="customerAddress">Customer Address</label>
+<textarea id="customerAddress"></textarea>
+</div>
+</div>
+
+<hr>
+<h3>Items / Products</h3>
+<div class="item-head"><span>Item</span><span>Qty</span><span>Rate (₹)</span><span></span></div>
+<div id="items"></div>
+<button class="secondary" type="button" onclick="addItem()">+ Add Item</button>
+
+<hr>
+<h3>Tax & Payment</h3>
+<div class="grid">
+<div class="field">
+<label for="gst">GST Rate</label>
+<select id="gst">
+<option value="0">No GST (0%)</option>
+<option value="5">5%</option>
+<option value="12">12%</option>
+<option value="18">18%</option>
+<option value="28">28%</option>
+</select>
+</div>
+<div class="field">
+<label for="discount">Discount (₹)</label>
+<input id="discount" type="number" min="0" step="any" value="0">
+</div>
+<div class="field">
+<label for="paid">Amount Paid (₹)</label>
+<input id="paid" type="number" min="0" step="any" value="0">
+</div>
+<div class="field">
+<label for="payment">Payment Method</label>
+<select id="payment">
+<option>Cash</option>
+<option>UPI</option>
+<option>Card</option>
+<option>Bank Transfer</option>
+<option>Other</option>
+</select>
+</div>
+<div class="field full">
+<label for="notes">Notes / Terms</label>
+<textarea id="notes" placeholder="Thank you for your business."></textarea>
+</div>
+</div>
+
+<div class="actions">
+<button class="primary" type="button" onclick="window.print()">Print / Save PDF</button>
+<button class="secondary" type="button" id="resetBtn" onclick="resetBill()">Reset Bill</button>
+</div>
+
+</section>
+
+<section class="preview">
+<div id="paper">
+
+<div class="bill-top">
+<div>
+<h2 id="pShop">Your Business Name</h2>
+<p id="pAddress"></p>
+<p id="pPhone"></p>
+<p id="pGstin"></p>
+</div>
+<div class="invoice-title">
+<h2>INVOICE</h2>
+<p id="pInvoice"></p>
+<p id="pDate"></p>
+</div>
+</div>
+
+<div class="party">
+<div>
+<h4>BILL TO</h4>
+<p id="pCustomer">Customer Name</p>
+<p id="pCustomerPhone"></p>
+<p id="pCustomerAddress"></p>
+</div>
+<div>
+<h4>PAYMENT METHOD</h4>
+<p id="pPayment">Cash</p>
+</div>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qty</th>
+<th>Rate</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody id="pItems"></tbody>
+</table>
+
+<div class="totals">
+<div class="line">
+<span>Subtotal</span>
+<strong id="pSubtotal">₹0.00</strong>
+</div>
+<div class="line">
+<span>Discount</span>
+<strong id="pDiscount">₹0.00</strong>
+</div>
+<div class="line">
+<span id="pGstLabel">GST (0%)</span>
+<strong id="pGst">₹0.00</strong>
+</div>
+<div class="line grand">
+<span>Total</span>
+<strong id="pTotal">₹0.00</strong>
+</div>
+<div class="line">
+<span>Paid</span>
+<strong id="pPaid">₹0.00</strong>
+</div>
+<div class="line">
+<span id="pBalanceLabel">Balance Due</span>
+<strong id="pBalance">₹0.00</strong>
+</div>
+</div>
+
+<div class="notes" id="pNotes">
+Thank you for your business.
+</div>
+
+<div class="signature">
+For <span id="pSign">Your Business Name</span>
+<strong>Authorized Signature</strong>
+</div>
+
+</div>
+</section>
+
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+function money(n){
+ return "₹"+(Number(n)||0).toLocaleString("en-IN",{
+ minimumFractionDigits:2,
+ maximumFractionDigits:2
+ });
+}
+
+function round2(n){
+ return Math.round((n+Number.EPSILON)*100)/100;
+}
+
+function fmtDate(v){
+ // yyyy-mm-dd  ->  dd-mm-yyyy
+ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+ return m?m[3]+"-"+m[2]+"-"+m[1]:v;
+}
+
+function todayISO(){
+ const t=new Date();
+ return t.getFullYear()+"-"+
+  String(t.getMonth()+1).padStart(2,"0")+"-"+
+  String(t.getDate()).padStart(2,"0");
+}
+
+function addItem(){
+ const row=document.createElement("div");
+ row.className="item-row";
+
+ row.innerHTML=`
+ <input class="name" placeholder="Item name" aria-label="Item name">
+ <input class="qty" type="number" min="0" step="any" value="1" aria-label="Quantity">
+ <input class="rate" type="number" min="0" step="any" value="0" aria-label="Rate">
+ <button class="danger remove" type="button" aria-label="Remove item">×</button>
+ `;
+
+ row.querySelectorAll("input").forEach(input=>{
+ input.addEventListener("input",update);
+ });
+
+ row.querySelector(".remove").onclick=()=>{
+ if($("items").children.length>1){
+ row.remove();
+ }else{
+ row.querySelector(".name").value="";
+ row.querySelector(".qty").value=1;
+ row.querySelector(".rate").value=0;
+ }
+ update();
+ };
+
+ $("items").appendChild(row);
+ update();
+}
+
+function value(id){
+ return $(id).value.trim();
+}
+
+function update(){
+
+ let subtotal=0;
+ const rows=[...$("items").children];
+
+ $("pItems").innerHTML="";
+
+ rows.forEach(row=>{
+ const name=row.querySelector(".name").value.trim()||"—";
+ const qty=Math.max(0,Number(row.querySelector(".qty").value)||0);
+ const rate=Math.max(0,Number(row.querySelector(".rate").value)||0);
+ const amount=round2(qty*rate);
+
+ subtotal+=amount;
+
+ const tr=document.createElement("tr");
+ [name,qty,money(rate),money(amount)].forEach(text=>{
+ const td=document.createElement("td");
+ td.textContent=text;
+ tr.appendChild(td);
+ });
+ $("pItems").appendChild(tr);
+ });
+
+ subtotal=round2(subtotal);
+
+ const gstRate=Number(value("gst"))||0;
+
+ // Discount subtotal se zyada nahi ho sakta; GST discount ke BAAD ke amount par lagta hai
+ const discount=Math.min(subtotal,Math.max(0,Number(value("discount"))||0));
+ const taxable=round2(subtotal-discount);
+ const gst=round2(taxable*gstRate/100);
+ const total=round2(taxable+gst);
+
+ const paid=Math.max(0,Number(value("paid"))||0);
+ const diff=round2(total-paid);
+ const balance=Math.abs(diff);
+
+ $("pShop").textContent=value("shop")||"Your Business Name";
+ $("pAddress").textContent=value("address");
+ $("pPhone").textContent=value("phone")?"Phone: "+value("phone"):"";
+ $("pGstin").textContent=value("gstin")?"GSTIN: "+value("gstin"):"";
+
+ $("pInvoice").textContent="Invoice: "+value("invoice");
+ $("pDate").textContent=value("date")?"Date: "+fmtDate(value("date")):"";
+
+ $("pCustomer").textContent=value("customer")||"Customer Name";
+ $("pCustomerPhone").textContent=value("customerPhone")?"Phone: "+value("customerPhone"):"";
+ $("pCustomerAddress").textContent=value("customerAddress");
+ $("pPayment").textContent=value("payment");
+ $("pSign").textContent=value("shop")||"Your Business Name";
+
+ $("pSubtotal").textContent=money(subtotal);
+ $("pDiscount").textContent=discount>0?"− "+money(discount):money(0);
+ $("pGstLabel").textContent="GST ("+gstRate+"%)";
+ $("pGst").textContent=money(gst);
+ $("pTotal").textContent=money(total);
+ $("pPaid").textContent=money(paid);
+ $("pBalanceLabel").textContent=diff<0?"Return to Customer":"Balance Due";
+ $("pBalance").textContent=money(balance);
+ $("pNotes").textContent=value("notes")||"Thank you for your business.";
+}
+
+[
+ "shop","phone","address","gstin","invoice","date",
+ "customer","customerPhone","customerAddress",
+ "gst","discount","paid","payment","notes"
+].forEach(id=>{
+ $(id).addEventListener("input",update);
+ $(id).addEventListener("change",update);
+});
+
+// confirm() ki jagah two-step button (confirm() kai jagah block ho jata hai)
+let resetTimer=null;
+function resetBill(){
+ const btn=$("resetBtn");
+
+ if(!btn.dataset.armed){
+ btn.dataset.armed="1";
+ btn.textContent="Click again to confirm";
+ btn.className="confirm";
+ resetTimer=setTimeout(disarmReset,3000);
+ return;
+ }
+
+ disarmReset();
+
+ [
+ "phone","address","gstin","customer","customerPhone",
+ "customerAddress","notes"
+ ].forEach(id=>$(id).value="");
+
+ $("date").value=todayISO();
+ $("shop").value="Your Business Name";
+ $("invoice").value="INV-001";
+ $("gst").value="0";
+ $("discount").value="0";
+ $("paid").value="0";
+ $("payment").value="Cash";
+
+ $("items").innerHTML="";
+ addItem();
+ update();
+}
+
+function disarmReset(){
+ const btn=$("resetBtn");
+ clearTimeout(resetTimer);
+ delete btn.dataset.armed;
+ btn.textContent="Reset Bill";
+ btn.className="secondary";
+}
+
+$("date").value=todayISO();
+
+addItem();
+update();
+</script>
+
+</body>
+</html>
