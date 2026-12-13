@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biodata Maker — Clean Single-Page A4 Biodata Generator</title>
+  <meta name="description" content="Free online Biodata Maker for everyone. Create a clean single-page A4 personal, academic, or marriage biodata with live preview and instant PDF download." />
+  <!-- html2canvas + jsPDF alag se (zyada reliable, offset bug nahi aata) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --navy-dark: #0a1931;
+      --navy-primary: #102a54;
+      --navy-accent: #1e4287;
+      --gold-start: #f5b915;
+      --gold-end: #d99100;
+      --gold-text: #1a1200;
+      --bg-page: #eef2f8;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #dce4f0;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(10, 25, 49, 0.08);
+      --bio-accent: #102a54;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.45;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
+      color: #ffffff;
+      padding: 16px 24px;
+      box-shadow: 0 4px 16px rgba(10, 25, 49, 0.25);
+      border-bottom: 3px solid var(--gold-start);
+    }
+
+    .header-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-box { display: flex; align-items: center; gap: 14px; }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold-start), var(--gold-end));
+      color: var(--navy-dark);
+      font-weight: 900;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(245, 185, 21, 0.35);
+    }
+
+    .brand-info h1 { font-size: 20px; font-weight: 800; letter-spacing: 0.3px; color: #ffffff; }
+    .brand-info p { font-size: 12px; color: #cbd5e1; }
+
+    .header-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(245, 185, 21, 0.45);
+      color: #fde68a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1320px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .step-tag {
+      background: var(--navy-primary);
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .field { margin-bottom: 11px; }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-main);
+      background: #fff;
+    }
+
+    textarea { resize: vertical; min-height: 54px; }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--navy-primary);
+      box-shadow: 0 0 0 3px rgba(16, 42, 84, 0.12);
+    }
+
+    .repeater-item {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .btn-small {
+      background: #e0e7ff;
+      color: #1e3a8a;
+      border: 1px solid #c7d2fe;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-small:hover { background: #c7d2fe; }
+
+    .btn-remove {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      float: right;
+    }
+
+    .photo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-start) 0%, var(--gold-end) 100%);
+      color: var(--gold-text);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(217, 145, 0, 0.35);
+      transition: 0.2s;
+    }
+    .btn-gold:hover { transform: translateY(-1px); filter: brightness(1.04); }
+    .btn-gold:disabled { opacity: 0.7; cursor: wait; }
+
+    .btn-download {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: var(--navy-primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-download:hover { background: var(--navy-dark); }
+
+    .btn-reset {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ===== A4 Preview ===== */
+    .preview-stage {
+      background: #cbd5e1;
+      border-radius: 12px;
+      padding: 18px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: flex-start;
+      border: 1px solid #94a3b8;
+    }
+
+    /* margin:0 auto => jab jagah ho to center, warna left se scroll hota hai (cut nahi hota) */
+    .a4-sheet {
+      width: 794px;
+      min-height: 1123px;
+      flex-shrink: 0;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #1e293b;
+      padding: 24px 28px;
+      box-shadow: 0 12px 32px rgba(10, 25, 49, 0.25);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bio-outer-frame {
+      border: 2px solid var(--bio-accent);
+      padding: 20px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bio-top-banner {
+      text-align: center;
+      border-bottom: 2px solid var(--bio-accent);
+      padding-bottom: 10px;
+    }
+
+    .bio-heading {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--bio-accent);
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .bio-sub-heading { font-size: 12px; font-weight: 600; color: #475569; margin-top: 3px; }
+
+    .bio-profile-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .bio-photo {
+      width: 96px;
+      height: 114px;
+      object-fit: cover;
+      border: 2px solid var(--bio-accent);
+      border-radius: 5px;
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .bio-section-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #ffffff;
+      background: var(--bio-accent);
+      padding: 5px 10px;
+      border-radius: 3px;
+      margin-bottom: 6px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .bio-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+
+    .bio-table td {
+      padding: 4px 6px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    .bio-table td.lbl { font-weight: 700; color: #1e293b; width: 34%; }
+    .bio-table td.sep { width: 3%; font-weight: 700; color: #475569; }
+    .bio-table td.val { color: #0f172a; font-weight: 500; }
+
+    .bio-edu-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+
+    .bio-edu-table th {
+      background: #f1f5f9;
+      color: var(--bio-accent);
+      font-weight: 800;
+      text-align: left;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .bio-edu-table td { padding: 5px 8px; border: 1px solid #cbd5e1; color: #1e293b; }
+
+    .bio-declaration { padding-top: 6px; font-size: 12px; color: #334155; line-height: 1.4; }
+
+    .bio-sign-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 18px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+      margin-top: 28px;
+    }
+    footer strong { color: var(--navy-dark); }
+
+    /* ===== Print: sirf A4 sheet, ek page ===== */
+    @page { size: A4 portrait; margin: 8mm; }
+
+    @media print {
+      html, body { background: #ffffff !important; min-height: 0; display: block; }
+      header, .editor-col, .preview-top-bar, footer { display: none !important; }
+      main, .workspace { display: block; margin: 0; padding: 0; max-width: 100%; }
+      .preview-card { border: none; box-shadow: none; padding: 0; margin: 0; background: none; }
+      .preview-stage {
+        background: none;
+        border: none;
+        padding: 0;
+        overflow: visible;
+        display: block;
+      }
+      .a4-sheet {
+        box-shadow: none;
+        width: 100%;
+        min-height: 0;
+        height: 280mm;
+        margin: 0;
+        padding: 0;
+        page-break-inside: avoid;
+      }
+      .bio-outer-frame { height: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-wrap">
+      <div class="brand-box">
+        <div class="brand-logo">BM</div>
+        <div class="brand-info">
+          <h1>Biodata Maker</h1>
+          <p>Clean Single-Page A4 Biodata Builder • 100% Browser Processing</p>
+        </div>
+      </div>
+      <div class="header-badge">🔒 No Server Upload • 1-Page PDF Ready</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="workspace">
+      <!-- Left Form Column -->
+      <div class="editor-col">
+        <!-- 1. Personal Details -->
+        <div class="card">
+          <div class="section-title">
+            <span><span class="step-tag">1</span> Personal Information</span>
+            <select id="themeSelect" style="width:auto;padding:4px 8px;font-size:12px;">
+              <option value="#102a54">Classic Navy</option>
+              <option value="#7c2d12">Maroon Traditional</option>
+              <option value="#1e293b">Corporate Slate</option>
+              <option value="#0f5132">Emerald Green</option>
+            </select>
+          </div>
+
+          <div class="photo-row">
+            <label class="btn-small" style="cursor:pointer;">
+              📷 Upload Passport Photo
+              <input type="file" id="photoInput" accept="image/*" hidden />
+            </label>
+            <button type="button" id="removePhotoBtn" class="btn-small" style="background:#fee2e2;color:#b91c1c;border-color:#fecaca;display:none;">Remove Photo</button>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Document Title</label>
+              <select id="docTitleSelect">
+                <option value="BIODATA" selected>BIODATA</option>
+                <option value="PERSONAL BIODATA">PERSONAL BIODATA</option>
+                <option value="MARRIAGE BIODATA">MARRIAGE BIODATA</option>
+                <option value="CURRICULUM VITAE">CURRICULUM VITAE</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Full Name</label>
+              <input type="text" id="fullName" placeholder="Enter Full Name" value="Nitish Baniya" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Date of Birth</label>
+              <input type="text" id="dob" placeholder="DD/MM/YYYY" value="12/05/2003" />
+            </div>
+            <div class="field">
+              <label>Gender</label>
+              <input type="text" id="gender" value="Male" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Height / Complexion (Optional)</label>
+              <input type="text" id="height" placeholder="e.g. 5 ft 8 in / Fair" value="" />
+            </div>
+            <div class="field">
+              <label>Blood Group (Optional)</label>
+              <input type="text" id="bloodGroup" placeholder="e.g. O+" value="" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Marital Status</label>
+              <input type="text" id="maritalStatus" value="Unmarried" />
+            </div>
+            <div class="field">
+              <label>Nationality / Religion</label>
+              <input type="text" id="nationality" value="Indian / Hindu" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Languages Known</label>
+              <input type="text" id="languages" value="Hindi, English" />
+            </div>
+            <div class="field">
+              <label>Hobbies / Interests</label>
+              <input type="text" id="hobbies" value="Reading, Computer Learning" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Family & Contact Details -->
+        <div class="card">
+          <div class="section-title">
+            <span><span class="step-tag">2</span> Family &amp; Contact Details</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Father's Name</label>
+              <input type="text" id="fatherName" placeholder="Enter Father's Name" value="" />
+            </div>
+            <div class="field">
+              <label>Father's Occupation</label>
+              <input type="text" id="fatherOcc" placeholder="e.g. Business / Farmer / Service" value="" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Mother's Name</label>
+              <input type="text" id="motherName" placeholder="Enter Mother's Name" value="" />
+            </div>
+            <div class="field">
+              <label>Mother's Occupation</label>
+              <input type="text" id="motherOcc" placeholder="e.g. Homemaker" value="Homemaker" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Mobile Number</label>
+              <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" value="+91 98765 43210" />
+            </div>
+            <div class="field">
+              <label>Email Address</label>
+              <input type="email" id="email" placeholder="name@example.com" value="nitish.baniya@example.com" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:0;">
+            <label>Permanent Address</label>
+            <textarea id="address" placeholder="City, District, State, PIN">New Delhi, India</textarea>
+          </div>
+        </div>
+
+        <!-- 3. Education & Skills -->
+        <div class="card">
+          <div class="section-title">
+            <span><span class="step-tag">3</span> Education &amp; Skills</span>
+            <button type="button" class="btn-small" id="addEduBtn">+ Add Row</button>
+          </div>
+
+          <div id="eduList"></div>
+
+          <div class="field">
+            <label>Computer / Key Skills</label>
+            <input type="text" id="skills" value="MS Office (Word, Excel, PowerPoint), Accounting, Internet" />
+          </div>
+
+          <div class="field">
+            <label>Occupation / Current Status</label>
+            <input type="text" id="occupation" value="Student / Job Seeker" />
+          </div>
+
+          <button type="button" class="btn-gold" id="downloadPdfBtn">⬇ Download Biodata (1-Page PDF)</button>
+          <button type="button" class="btn-download" id="printBtn">🖨 Print Biodata</button>
+          <button type="button" class="btn-reset" id="clearAllBtn">Clear All Fields</button>
+        </div>
+      </div>
+
+      <!-- Right Live Preview Column -->
+      <div class="card preview-card">
+        <div class="section-title preview-top-bar">
+          <span>Live Single-Page A4 Preview</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-small" id="topDownloadPdfBtn">Download PDF</button>
+            <button type="button" class="btn-small" id="topPrintBtn">Print</button>
+          </div>
+        </div>
+
+        <div class="preview-stage">
+          <div class="a4-sheet" id="a4Sheet">
+            <div class="bio-outer-frame">
+              <div class="bio-top-banner">
+                <div class="bio-heading" id="pvDocTitle">BIODATA</div>
+                <div class="bio-sub-heading" id="pvTopSub">Personal &amp; Academic Profile</div>
+              </div>
+
+              <!-- Personal Details -->
+              <div>
+                <div class="bio-section-title">Personal Details</div>
+                <div class="bio-profile-row">
+                  <table class="bio-table" id="pvPersonalTable"></table>
+                  <img id="pvPhoto" class="bio-photo" alt="Candidate Photo" />
+                </div>
+              </div>
+
+              <!-- Family Details -->
+              <div id="pvFamilyWrap">
+                <div class="bio-section-title">Family Background</div>
+                <table class="bio-table" id="pvFamilyTable"></table>
+              </div>
+
+              <!-- Educational Qualification -->
+              <div id="pvEduWrap">
+                <div class="bio-section-title">Educational Qualification</div>
+                <table class="bio-edu-table">
+                  <thead>
+                    <tr>
+                      <th>Qualification / Exam</th>
+                      <th>Board / University / Institute</th>
+                      <th>Year</th>
+                      <th>Marks / Grade</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pvEduBody"></tbody>
+                </table>
+              </div>
+
+              <!-- Skills & Contact -->
+              <div>
+                <div class="bio-section-title">Skills &amp; Contact Information</div>
+                <table class="bio-table" id="pvContactTable"></table>
+              </div>
+
+              <div class="bio-declaration">
+                <strong>Declaration:</strong> I hereby declare that the information given above is true and correct to the best of my knowledge and belief.
+                <div class="bio-sign-row">
+                  <span>Place: <span id="pvPlace">New Delhi</span> &nbsp;|&nbsp; Date: _____________</span>
+                  <span id="pvSignName">(Nitish Baniya)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <strong>Biodata Maker</strong> • 100% Client-Side Browser Processing • No Server Upload
+  </footer>
+
+  <script>
+    const eduList = document.getElementById('eduList');
+
+    let eduData = [
+      { exam: 'Graduation / Diploma', board: 'University / Institute', year: '2025', marks: '72%' },
+      { exam: 'Intermediate (10+2)', board: 'State / Central Board', year: '2022', marks: '75%' },
+      { exam: 'Matriculation (10th)', board: 'State / Central Board', year: '2020', marks: '78%' }
+    ];
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderEduInputs() {
+      eduList.innerHTML = '';
+      eduData.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'repeater-item';
+        div.innerHTML = `
+          <button type="button" class="btn-remove" onclick="removeEdu(${idx})">Remove</button>
+          <div class="grid-2" style="margin-top:14px;">
+            <div class="field">
+              <label>Exam / Course</label>
+              <input type="text" value="${escapeHtml(item.exam)}" oninput="updateEdu(${idx}, 'exam', this.value)" />
+            </div>
+            <div class="field">
+              <label>Board / University / Institute</label>
+              <input type="text" value="${escapeHtml(item.board)}" oninput="updateEdu(${idx}, 'board', this.value)" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field" style="margin-bottom:0;">
+              <label>Year</label>
+              <input type="text" value="${escapeHtml(item.year)}" oninput="updateEdu(${idx}, 'year', this.value)" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Marks / Grade</label>
+              <input type="text" value="${escapeHtml(item.marks)}" oninput="updateEdu(${idx}, 'marks', this.value)" />
+            </div>
+          </div>
+        `;
+        eduList.appendChild(div);
+      });
+    }
+
+    window.updateEdu = (i, key, val) => { eduData[i][key] = val; updatePreview(); };
+    window.removeEdu = (i) => { eduData.splice(i, 1); renderEduInputs(); updatePreview(); };
+
+    document.getElementById('addEduBtn').addEventListener('click', () => {
+      eduData.push({ exam: '', board: '', year: '', marks: '' });
+      renderEduInputs();
+      updatePreview();
+    });
+
+    function buildTableRows(pairs) {
+      return pairs
+        .filter(p => p[1] && p[1].trim() !== '')
+        .map(p => `<tr><td class="lbl">${p[0]}</td><td class="sep">:</td><td class="val">${escapeHtml(p[1].trim())}</td></tr>`)
+        .join('');
+    }
+
+    function updatePreview() {
+      const docTitle = document.getElementById('docTitleSelect').value;
+      const name = document.getElementById('fullName').value.trim() || 'YOUR NAME';
+      const address = document.getElementById('address').value.trim();
+
+      document.getElementById('pvDocTitle').textContent = docTitle;
+      document.getElementById('pvTopSub').textContent = 'Personal & Academic Profile';
+      document.getElementById('pvSignName').textContent = `(${name})`;
+      document.getElementById('pvPlace').textContent = address ? address.split(',')[0] : '________________';
+
+      const personalRows = [
+        ['Full Name', name],
+        ['Date of Birth', document.getElementById('dob').value],
+        ['Gender', document.getElementById('gender').value],
+        ['Height / Complexion', document.getElementById('height').value],
+        ['Blood Group', document.getElementById('bloodGroup').value],
+        ['Marital Status', document.getElementById('maritalStatus').value],
+        ['Nationality / Religion', document.getElementById('nationality').value],
+        ['Languages Known', document.getElementById('languages').value],
+        ['Hobbies / Interests', document.getElementById('hobbies').value]
+      ];
+      document.getElementById('pvPersonalTable').innerHTML = buildTableRows(personalRows);
+
+      const familyRows = [
+        ["Father's Name", document.getElementById('fatherName').value],
+        ["Father's Occupation", document.getElementById('fatherOcc').value],
+        ["Mother's Name", document.getElementById('motherName').value],
+        ["Mother's Occupation", document.getElementById('motherOcc').value]
+      ];
+      const familyHtml = buildTableRows(familyRows);
+      document.getElementById('pvFamilyWrap').style.display = familyHtml ? 'block' : 'none';
+      document.getElementById('pvFamilyTable').innerHTML = familyHtml;
+
+      const validEdu = eduData.filter(e => e.exam || e.board);
+      document.getElementById('pvEduWrap').style.display = validEdu.length ? 'block' : 'none';
+      document.getElementById('pvEduBody').innerHTML = validEdu.map(e => `
+        <tr>
+          <td><strong>${escapeHtml(e.exam)}</strong></td>
+          <td>${escapeHtml(e.board)}</td>
+          <td>${escapeHtml(e.year)}</td>
+          <td>${escapeHtml(e.marks)}</td>
+        </tr>
+      `).join('');
+
+      const contactRows = [
+        ['Current Occupation', document.getElementById('occupation').value],
+        ['Computer / Key Skills', document.getElementById('skills').value],
+        ['Mobile Number', document.getElementById('phone').value],
+        ['Email Address', document.getElementById('email').value],
+        ['Permanent Address', address]
+      ];
+      document.getElementById('pvContactTable').innerHTML = buildTableRows(contactRows);
+    }
+
+    /* ===== FIXED PDF DOWNLOAD =====
+       Sheet ko screen par (0,0) par position:fixed wrapper me clone karte hain
+       (off-screen -10000px nahi), phir html2canvas + jsPDF se seedha A4 page banate hain. */
+    async function downloadBiodataPdf() {
+      const btns = [document.getElementById('downloadPdfBtn'), document.getElementById('topDownloadPdfBtn')];
+      const candidateName = (document.getElementById('fullName').value.trim() || 'Biodata').replace(/[^a-zA-Z0-9_-]+/g, '_');
+      const sourceEl = document.getElementById('a4Sheet');
+
+      if (typeof html2canvas === 'undefined' || !window.jspdf) {
+        alert('PDF library load nahi hui. Internet check karein ya Print -> Save as PDF use karein.');
+        return;
+      }
+
+      const oldLabel = btns[0].textContent;
+      btns.forEach(b => b.disabled = true);
+      btns[0].textContent = 'Creating PDF...';
+
+      const wrapper = document.createElement('div');
+      wrapper.style.cssText = 'position:fixed;left:0;top:0;width:794px;background:#ffffff;z-index:-1;pointer-events:none;';
+
+      const clone = sourceEl.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.style.cssText = 'width:794px;min-height:1123px;margin:0;box-shadow:none;display:flex;flex-direction:column;background:#ffffff;';
+
+      wrapper.appendChild(clone);
+      document.body.appendChild(wrapper);
+
+      try {
+        await new Promise(r => setTimeout(r, 120)); // layout settle
+
+        const canvas = await html2canvas(clone, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          x: 0,
+          y: 0,
+          scrollX: 0,
+          scrollY: 0,
+          windowWidth: 794
+        });
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+        const pageW = 210, pageH = 297;
+
+        // Content ko page me fit karo (ek hi page rahe)
+        let imgW = pageW;
+        let imgH = pageW * canvas.height / canvas.width;
+        if (imgH > pageH) {
+          imgH = pageH;
+          imgW = pageH * canvas.width / canvas.height;
+        }
+        const offsetX = (pageW - imgW) / 2;
+
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.98), 'JPEG', offsetX, 0, imgW, imgH);
+        pdf.save(`${candidateName}_Biodata.pdf`);
+      } catch (err) {
+        console.error(err);
+        alert('PDF banane me dikkat aayi. Print -> Save as PDF try karein.');
+      } finally {
+        if (wrapper.parentNode) document.body.removeChild(wrapper);
+        btns.forEach(b => b.disabled = false);
+        btns[0].textContent = oldLabel;
+      }
+    }
+
+    // Photo Upload
+    const photoInput = document.getElementById('photoInput');
+    const pvPhoto = document.getElementById('pvPhoto');
+    const removePhotoBtn = document.getElementById('removePhotoBtn');
+
+    photoInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          pvPhoto.src = ev.target.result;
+          pvPhoto.style.display = 'block';
+          removePhotoBtn.style.display = 'inline-block';
+        };
+        reader.readAsDataURL(e.target.files[0]);
+      }
+    });
+
+    removePhotoBtn.addEventListener('click', () => {
+      photoInput.value = '';
+      pvPhoto.removeAttribute('src');
+      pvPhoto.style.display = 'none';
+      removePhotoBtn.style.display = 'none';
+    });
+
+    // Theme Selector
+    document.getElementById('themeSelect').addEventListener('change', (e) => {
+      document.documentElement.style.setProperty('--bio-accent', e.target.value);
+    });
+
+    // Bind Inputs
+    const fieldIds = [
+      'docTitleSelect', 'fullName', 'dob', 'gender', 'height', 'bloodGroup',
+      'maritalStatus', 'nationality', 'languages', 'hobbies',
+      'fatherName', 'fatherOcc', 'motherName', 'motherOcc',
+      'phone', 'email', 'address', 'skills', 'occupation'
+    ];
+    fieldIds.forEach(id => {
+      document.getElementById(id).addEventListener('input', updatePreview);
+      document.getElementById(id).addEventListener('change', updatePreview);
+    });
+
+    document.getElementById('downloadPdfBtn').addEventListener('click', downloadBiodataPdf);
+    document.getElementById('topDownloadPdfBtn').addEventListener('click', downloadBiodataPdf);
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    document.getElementById('topPrintBtn').addEventListener('click', () => window.print());
+
+    document.getElementById('clearAllBtn').addEventListener('click', () => {
+      fieldIds.forEach(id => {
+        if (id !== 'docTitleSelect') document.getElementById(id).value = '';
+      });
+      eduData = [];
+      renderEduInputs();
+      updatePreview();
+    });
+
+    renderEduInputs();
+    updatePreview();
+  </script>
+</body>
+</html>
