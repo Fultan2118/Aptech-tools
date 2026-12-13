@@ -12,11 +12,16 @@
 .layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.panel{background:#fff;border:1px solid #e1e8f4;border-radius:18px;padding:20px;box-shadow:0 10px 28px #1e293b0b}.panel h2{font-size:18px;margin:0 0 16px;color:#182653}.upload{border:2px dashed #91aefb;background:linear-gradient(135deg,#f3f7ff,#effcff);border-radius:16px;padding:26px 15px;text-align:center}.upload .upicon{font-size:34px}.upload h3{margin:8px 0 4px}.upload p{font-size:13px;color:#64748b;margin:0 0 15px}.btn{border:0;border-radius:11px;padding:12px 17px;font-weight:800;cursor:pointer;font-size:14px}.primary{background:linear-gradient(110deg,#315cf5,#06a6d5);color:white;box-shadow:0 6px 15px #315cf533}.soft{background:#eaf0ff;color:#2446b6}.green{background:linear-gradient(110deg,#059669,#10b981);color:white}.field{margin:15px 0}.field label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}.field select,.field input[type=number]{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px;background:#fbfdff;font:inherit;color:#172033}.field input[type=range]{width:100%;accent-color:#315cf5}.colors{display:flex;gap:9px;flex-wrap:wrap}.swatch{width:34px;height:34px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #b8c4d8;cursor:pointer}.swatch.active{box-shadow:0 0 0 3px #315cf5}.preview{min-height:390px;background:repeating-conic-gradient(#eef2f7 0% 25%,#fff 0% 50%) 50%/20px 20px;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden}.preview canvas{max-width:100%;max-height:470px;height:auto;width:auto;box-shadow:0 9px 25px #0f172a35;background:white}.placeholder{color:#8492a8;text-align:center;font-size:14px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.actions .btn{flex:1}.hint{font-size:12px;color:#64748b;line-height:1.5;margin-top:12px}.status{font-size:13px;color:#0f766e;font-weight:700;min-height:20px;margin-top:10px}.footer{text-align:center;color:#64748b;font-size:12px;padding:22px 8px}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.top{padding:14px}.preview{min-height:300px}.wrap{padding:12px}.panel{padding:16px}}
 </style>
+<style>
+.count-control{display:flex;align-items:center;gap:12px;margin:14px 0}.count-control button{width:42px;height:38px;border:1px solid #cbd5e1;border-radius:10px;background:#eef3ff;color:#2345b7;font-size:22px;font-weight:900;cursor:pointer}.count-control output{min-width:34px;text-align:center;font-size:18px;font-weight:900}.print-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.print-options .field{margin:8px 0}.sheet-preview{background:#e9edf5;border:1px solid #d8e0ec;border-radius:13px;padding:12px;max-height:540px;overflow:auto;text-align:center}.sheet-preview canvas{max-width:100%;height:auto;background:#fff;box-shadow:0 5px 20px #17203330}.stepbar{display:flex;justify-content:space-around;gap:5px;padding:12px;margin:0 0 16px;background:#fff;border:1px solid #e1e8f4;border-radius:12px;color:#267c75;font-size:12px;font-weight:800}.stepbar span{white-space:nowrap}.section-full{grid-column:1/-1}.sheet-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.sheet-actions .btn{flex:1}.tiny{font-size:12px;color:#64748b}
+@media(max-width:560px){.print-options{grid-template-columns:1fr}.stepbar{font-size:10px;flex-wrap:wrap}.count-control{justify-content:center}}
+</style>
+
 </head>
 <body>
 <div class="wrap">
 <header class="top"><div class="brand">APTECH <small>COMPUTER EDUCATION • TRIVENIGANJ</small></div><a href="./index.html">← Main Website</a></header>
-<section class="hero"><div class="icon">✦</div><h1>Ultra Photo Maker</h1><p>Create and download one passport-size photo separately.</p></section>
+<section class="hero"><div class="icon">✦</div><h1>Ultra Photo Maker</h1><p>Create one photo, set the number of copies with + / −, and print a ready-to-cut sheet.</p></section>
 <main class="layout">
 <section class="panel">
 <h2>1. Upload & Customize</h2>
@@ -42,7 +47,7 @@
 <script>
 (() => {
 const fileInput=document.getElementById('fileInput'),chooseBtn=document.getElementById('chooseBtn'),dropZone=document.getElementById('dropZone'),preview=document.getElementById('preview'),downloadBtn=document.getElementById('downloadBtn'),status=document.getElementById('status'),size=document.getElementById('size'),zoom=document.getElementById('zoom'),vertical=document.getElementById('vertical'),horizontal=document.getElementById('horizontal');
-let img=null,bg='#ffffff',fileName='Ultra-Photo.jpg';
+let img=null,bg='#ffffff',fileName='Ultra-Photo.jpg',copies=1,sheetCanvas=null;
 const presets={'35x45':[35,45],'2x2':[50.8,50.8],'25x35':[25,35]};
 function dimensions(){if(size.value==='custom')return [Math.max(10,Math.min(100,Number(document.getElementById('customW').value)||35)),Math.max(10,Math.min(150,Number(document.getElementById('customH').value)||45))];return presets[size.value]}
 function render(){
@@ -53,7 +58,7 @@ function render(){
  const base=Math.max(w/img.naturalWidth,h/img.naturalHeight),scale=base*Number(zoom.value)/100,dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
  const dx=(w-dw)/2+(Number(horizontal.value)/100)*w,dy=(h-dh)/2+(Number(vertical.value)/100)*h;
  c.save();c.beginPath();c.rect(0,0,w,h);c.clip();c.drawImage(img,dx,dy,dw,dh);c.restore();
- preview.replaceChildren(canvas);downloadBtn.disabled=false;status.textContent='Preview ready · '+mmW+' × '+mmH+' mm · 300 DPI';
+ preview.replaceChildren(canvas);downloadBtn.disabled=false;status.textContent='Preview ready · '+mmW+' × '+mmH+' mm · 300 DPI';document.getElementById('generateSheet').disabled=false;document.getElementById('layoutInfo').textContent=copies+' photo(s) requested · '+document.getElementById('paperSize').value+' paper';
  downloadBtn.onclick=()=>{canvas.toBlob(blob=>{if(!blob){status.textContent='Could not create image. Try another photo.';return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=fileName;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)},'image/jpeg',.96)};
 }
 function loadFile(file){if(!file)return;if(!file.type.startsWith('image/')){status.textContent='Please select a JPG, PNG or WEBP image.';return}const reader=new FileReader();reader.onload=()=>{const image=new Image();image.onload=()=>{img=image;fileName=(file.name.replace(/\.[^.]+$/,'')||'Photo')+'-Ultra.jpg';zoom.value=100;vertical.value=0;horizontal.value=0;render()};image.onerror=()=>status.textContent='Image could not be opened.';image.src=reader.result};reader.onerror=()=>status.textContent='Could not read this file.';reader.readAsDataURL(file)}
@@ -61,7 +66,33 @@ chooseBtn.addEventListener('click',()=>fileInput.click());dropZone.addEventListe
 dropZone.addEventListener('dragover',e=>{e.preventDefault();dropZone.style.borderColor='#315cf5'});dropZone.addEventListener('dragleave',()=>dropZone.style.borderColor='#91aefb');dropZone.addEventListener('drop',e=>{e.preventDefault();dropZone.style.borderColor='#91aefb';loadFile(e.dataTransfer.files[0])});
 document.querySelectorAll('#colors .swatch').forEach(b=>b.addEventListener('click',()=>{bg=b.dataset.color;document.querySelectorAll('#colors .swatch').forEach(x=>x.classList.toggle('active',x===b));render()}));
 [size,zoom,vertical,horizontal,document.getElementById('customW'),document.getElementById('customH')].forEach(el=>el.addEventListener('input',()=>{document.getElementById('customFields').style.display=size.value==='custom'?'block':'none';render()}));
+
 document.getElementById('resetBtn').addEventListener('click',()=>{zoom.value=100;vertical.value=0;horizontal.value=0;render()});
+const countOut=document.getElementById('copyCount');
+function setCopies(n){copies=Math.max(1,Math.min(200,n));countOut.textContent=copies;document.getElementById('layoutInfo').textContent=copies+' photo(s) requested · '+document.getElementById('paperSize').value+' paper';if(sheetCanvas){sheetCanvas=null;document.getElementById('sheetPreview').innerHTML='<div class="placeholder">Count changed. Generate the sheet again.</div>';document.getElementById('downloadSheet').disabled=true;document.getElementById('printSheet').disabled=true}}
+document.getElementById('minusCopies').addEventListener('click',()=>setCopies(copies-1));
+document.getElementById('plusCopies').addEventListener('click',()=>setCopies(copies+1));
+['paperSize','orientation','photoBorder'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{document.getElementById('layoutInfo').textContent=copies+' photo(s) requested · '+document.getElementById('paperSize').value+' paper';sheetCanvas=null;document.getElementById('downloadSheet').disabled=true;document.getElementById('printSheet').disabled=true}));
+function makeSheet(){
+ if(!img){status.textContent='First upload a photo.';return}
+ const paper=document.getElementById('paperSize').value,orient=document.getElementById('orientation').value;
+ const sizes={'4x6':[4,6],'5x7':[5,7],'A4':[8.27,11.69],'A3':[11.69,16.54]};
+ let [pw,ph]=sizes[paper];if(orient==='landscape')[pw,ph]=[ph,pw];
+ const dpi=300,W=Math.round(pw*dpi),H=Math.round(ph*dpi),[mmW,mmH]=dimensions();
+ let photoW=Math.round(mmW/25.4*dpi),photoH=Math.round(mmH/25.4*dpi);
+ if(photoW>W-40||photoH>H-40){status.textContent='Photo size is too large for this paper size.';return}
+ const margin=Math.round(.18*dpi),gap=Math.round(.12*dpi),cols=Math.max(1,Math.floor((W-2*margin+gap)/(photoW+gap))),rows=Math.max(1,Math.floor((H-2*margin+gap)/(photoH+gap)));
+ const fit=cols*rows;if(copies>fit){status.textContent='This paper fits '+fit+' photos only. Choose a larger paper or smaller photo size.';return}
+ const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const c=canvas.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,W,H);
+ const zoomFactor=Number(zoom.value)/100,base=Math.max(photoW/img.naturalWidth,photoH/img.naturalHeight),scale=base*zoomFactor,dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
+ const startX=Math.round((W-(cols*photoW+(cols-1)*gap))/2),startY=margin;
+ for(let i=0;i<copies;i++){const x=startX+(i%cols)*(photoW+gap),y=startY+Math.floor(i/cols)*(photoH+gap);c.fillStyle=bg;c.fillRect(x,y,photoW,photoH);c.save();c.beginPath();c.rect(x,y,photoW,photoH);c.clip();c.drawImage(img,x+(photoW-dw)/2+(Number(horizontal.value)/100)*photoW,y+(photoH-dh)/2+(Number(vertical.value)/100)*photoH,dw,dh);c.restore();if(document.getElementById('photoBorder').checked){c.strokeStyle='#64748b';c.lineWidth=3;c.strokeRect(x+1,y+1,photoW-2,photoH-2)}}
+ sheetCanvas=canvas;document.getElementById('sheetPreview').replaceChildren(canvas);document.getElementById('layoutInfo').textContent=copies+' photo(s) requested · '+cols+' × '+rows+' grid · '+paper+' '+orient+' · '+fit+' spaces available';document.getElementById('downloadSheet').disabled=false;document.getElementById('printSheet').disabled=false;status.textContent='Print sheet generated successfully.';
+}
+document.getElementById('generateSheet').addEventListener('click',makeSheet);
+document.getElementById('downloadSheet').addEventListener('click',()=>{if(!sheetCanvas)return;const a=document.createElement('a');a.download='Ultra-Photo-Sheet-'+copies+'-copies.jpg';a.href=sheetCanvas.toDataURL('image/jpeg',.96);a.click()});
+document.getElementById('printSheet').addEventListener('click',()=>{if(!sheetCanvas)return;const data=sheetCanvas.toDataURL('image/jpeg',.96),w=window.open('','_blank');if(!w){status.textContent='Allow pop-ups to print the sheet.';return}w.document.write('<html><head><title>Print Photo Sheet</title><style>@page{size:'+document.getElementById('paperSize').value+';margin:0}body{margin:0}img{width:100%;height:100%;object-fit:contain}</style></head><body><img src="'+data+'" onload="window.print()"></body></html>');w.document.close()});
+
 })();
 </script>
 </body>
