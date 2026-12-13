@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultra Photo Maker | Aptech Computer Education</title>
+<style>
+:root{--navy:#101b46;--blue:#315cf5;--cyan:#06b6d4;--ink:#172033;--muted:#64748b;--line:#dce4f1;--bg:#f3f6ff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 0%,#dbeafe 0,transparent 34%),linear-gradient(135deg,#f5f7ff,#edfaff);min-height:100vh}
+.wrap{max-width:1050px;margin:auto;padding:22px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(110deg,#101b46,#243d91);color:white;padding:17px 22px;border-radius:18px;box-shadow:0 12px 30px #1e3a8a30}.brand{font-weight:900;letter-spacing:.5px}.brand small{display:block;font-size:10px;letter-spacing:2px;color:#b9d5ff}.top a{color:white;text-decoration:none;background:#ffffff1c;border:1px solid #ffffff35;padding:9px 13px;border-radius:10px;font-size:13px}
+.hero{text-align:center;padding:30px 12px 22px}.icon{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#315cf5,#06b6d4);color:white;font-size:29px;box-shadow:0 10px 25px #315cf540}.hero h1{font-size:clamp(28px,5vw,42px);margin:12px 0 5px;color:#14265d}.hero p{margin:0;color:#64748b}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.panel{background:#fff;border:1px solid #e1e8f4;border-radius:18px;padding:20px;box-shadow:0 10px 28px #1e293b0b}.panel h2{font-size:18px;margin:0 0 16px;color:#182653}.upload{border:2px dashed #91aefb;background:linear-gradient(135deg,#f3f7ff,#effcff);border-radius:16px;padding:26px 15px;text-align:center}.upload .upicon{font-size:34px}.upload h3{margin:8px 0 4px}.upload p{font-size:13px;color:#64748b;margin:0 0 15px}.btn{border:0;border-radius:11px;padding:12px 17px;font-weight:800;cursor:pointer;font-size:14px}.primary{background:linear-gradient(110deg,#315cf5,#06a6d5);color:white;box-shadow:0 6px 15px #315cf533}.soft{background:#eaf0ff;color:#2446b6}.green{background:linear-gradient(110deg,#059669,#10b981);color:white}.field{margin:15px 0}.field label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}.field select,.field input[type=number]{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px;background:#fbfdff;font:inherit;color:#172033}.field input[type=range]{width:100%;accent-color:#315cf5}.colors{display:flex;gap:9px;flex-wrap:wrap}.swatch{width:34px;height:34px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #b8c4d8;cursor:pointer}.swatch.active{box-shadow:0 0 0 3px #315cf5}.preview{min-height:390px;background:repeating-conic-gradient(#eef2f7 0% 25%,#fff 0% 50%) 50%/20px 20px;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden}.preview canvas{max-width:100%;max-height:470px;height:auto;width:auto;box-shadow:0 9px 25px #0f172a35;background:white}.placeholder{color:#8492a8;text-align:center;font-size:14px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.actions .btn{flex:1}.hint{font-size:12px;color:#64748b;line-height:1.5;margin-top:12px}.status{font-size:13px;color:#0f766e;font-weight:700;min-height:20px;margin-top:10px}.footer{text-align:center;color:#64748b;font-size:12px;padding:22px 8px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.top{padding:14px}.preview{min-height:300px}.wrap{padding:12px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">APTECH <small>COMPUTER EDUCATION • TRIVENIGANJ</small></div><a href="./index.html">← Main Website</a></header>
+<section class="hero"><div class="icon">✦</div><h1>Ultra Photo Maker</h1><p>Create and download one passport-size photo separately.</p></section>
+<main class="layout">
+<section class="panel">
+<h2>1. Upload & Customize</h2>
+<div class="upload" id="dropZone"><div class="upicon">⬆</div><h3>Choose Your Photo</h3><p>JPG, PNG or WEBP • Select one image</p><input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" hidden><button class="btn primary" id="chooseBtn" type="button">Upload Photo</button></div>
+<div class="field"><label for="size">Photo Size</label><select id="size"><option value="35x45">Indian Passport — 3.5 × 4.5 cm</option><option value="2x2">Visa / Square — 2 × 2 inch</option><option value="25x35">Small — 2.5 × 3.5 cm</option><option value="custom">Custom Size (mm)</option></select></div>
+<div id="customFields" style="display:none"><div class="field"><label for="customW">Width (mm)</label><input id="customW" type="number" min="10" max="100" value="35"></div><div class="field"><label for="customH">Height (mm)</label><input id="customH" type="number" min="10" max="150" value="45"></div></div>
+<div class="field"><label>Background Color</label><div class="colors" id="colors"><button class="swatch active" data-color="#ffffff" style="background:#fff" aria-label="White"></button><button class="swatch" data-color="#dbeafe" style="background:#dbeafe" aria-label="Light blue"></button><button class="swatch" data-color="#b9dcff" style="background:#b9dcff" aria-label="Blue"></button><button class="swatch" data-color="#e5e7eb" style="background:#e5e7eb" aria-label="Light grey"></button><button class="swatch" data-color="#fce7c5" style="background:#fce7c5" aria-label="Cream"></button></div></div>
+<div class="field"><label for="zoom">Zoom: <span id="zoomLabel">100%</span></label><input id="zoom" type="range" min="80" max="180" value="100"></div>
+<div class="field"><label for="vertical">Vertical Position: <span id="verticalLabel">0</span></label><input id="vertical" type="range" min="-30" max="30" value="0"></div>
+<div class="field"><label for="horizontal">Horizontal Position: <span id="horizontalLabel">0</span></label><input id="horizontal" type="range" min="-30" max="30" value="0"></div>
+<div class="actions"><button class="btn soft" id="resetBtn" type="button">Reset Adjustments</button></div>
+<div class="status" id="status" role="status"></div>
+</section>
+<section class="panel">
+<h2>2. Single Photo Preview</h2>
+<div class="preview" id="preview"><div class="placeholder">Upload a photo to see preview here.</div></div>
+<div class="actions"><button class="btn green" id="downloadBtn" type="button" disabled>↓ Download Single Photo (JPG)</button></div>
+<p class="hint">Output is generated at 300 DPI. The photo is processed in your browser; it is not uploaded to a server. Final acceptance requirements may differ by application or visa authority.</p>
+</section>
+</main>
+<footer class="footer">Aptech Computer Education, Triveniganj · Ultra Photo Maker</footer>
+</div>
+<script>
+(() => {
+const fileInput=document.getElementById('fileInput'),chooseBtn=document.getElementById('chooseBtn'),dropZone=document.getElementById('dropZone'),preview=document.getElementById('preview'),downloadBtn=document.getElementById('downloadBtn'),status=document.getElementById('status'),size=document.getElementById('size'),zoom=document.getElementById('zoom'),vertical=document.getElementById('vertical'),horizontal=document.getElementById('horizontal');
+let img=null,bg='#ffffff',fileName='Ultra-Photo.jpg';
+const presets={'35x45':[35,45],'2x2':[50.8,50.8],'25x35':[25,35]};
+function dimensions(){if(size.value==='custom')return [Math.max(10,Math.min(100,Number(document.getElementById('customW').value)||35)),Math.max(10,Math.min(150,Number(document.getElementById('customH').value)||45))];return presets[size.value]}
+function render(){
+ document.getElementById('zoomLabel').textContent=zoom.value+'%';document.getElementById('verticalLabel').textContent=vertical.value;document.getElementById('horizontalLabel').textContent=horizontal.value;
+ if(!img)return;
+ const [mmW,mmH]=dimensions(),w=Math.round(mmW/25.4*300),h=Math.round(mmH/25.4*300),canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+ const c=canvas.getContext('2d');c.fillStyle=bg;c.fillRect(0,0,w,h);
+ const base=Math.max(w/img.naturalWidth,h/img.naturalHeight),scale=base*Number(zoom.value)/100,dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
+ const dx=(w-dw)/2+(Number(horizontal.value)/100)*w,dy=(h-dh)/2+(Number(vertical.value)/100)*h;
+ c.save();c.beginPath();c.rect(0,0,w,h);c.clip();c.drawImage(img,dx,dy,dw,dh);c.restore();
+ preview.replaceChildren(canvas);downloadBtn.disabled=false;status.textContent='Preview ready · '+mmW+' × '+mmH+' mm · 300 DPI';
+ downloadBtn.onclick=()=>{canvas.toBlob(blob=>{if(!blob){status.textContent='Could not create image. Try another photo.';return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=fileName;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)},'image/jpeg',.96)};
+}
+function loadFile(file){if(!file)return;if(!file.type.startsWith('image/')){status.textContent='Please select a JPG, PNG or WEBP image.';return}const reader=new FileReader();reader.onload=()=>{const image=new Image();image.onload=()=>{img=image;fileName=(file.name.replace(/\.[^.]+$/,'')||'Photo')+'-Ultra.jpg';zoom.value=100;vertical.value=0;horizontal.value=0;render()};image.onerror=()=>status.textContent='Image could not be opened.';image.src=reader.result};reader.onerror=()=>status.textContent='Could not read this file.';reader.readAsDataURL(file)}
+chooseBtn.addEventListener('click',()=>fileInput.click());dropZone.addEventListener('click',e=>{if(e.target!==chooseBtn)fileInput.click()});fileInput.addEventListener('change',()=>{loadFile(fileInput.files[0]);fileInput.value=''});
+dropZone.addEventListener('dragover',e=>{e.preventDefault();dropZone.style.borderColor='#315cf5'});dropZone.addEventListener('dragleave',()=>dropZone.style.borderColor='#91aefb');dropZone.addEventListener('drop',e=>{e.preventDefault();dropZone.style.borderColor='#91aefb';loadFile(e.dataTransfer.files[0])});
+document.querySelectorAll('#colors .swatch').forEach(b=>b.addEventListener('click',()=>{bg=b.dataset.color;document.querySelectorAll('#colors .swatch').forEach(x=>x.classList.toggle('active',x===b));render()}));
+[size,zoom,vertical,horizontal,document.getElementById('customW'),document.getElementById('customH')].forEach(el=>el.addEventListener('input',()=>{document.getElementById('customFields').style.display=size.value==='custom'?'block':'none';render()}));
+document.getElementById('resetBtn').addEventListener('click',()=>{zoom.value=100;vertical.value=0;horizontal.value=0;render()});
+})();
+</script>
+</body>
+</html>
