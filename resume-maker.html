@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume &amp; Biodata Maker — Aptech Computer Education</title>
+  <meta name="description" content="Free online Resume & Biodata Maker built by a student of Aptech Computer Education. Create a clean A4 CV with live preview and instant PDF download." />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    :root {
+      --navy-dark: #0a1931;
+      --navy-primary: #102a54;
+      --navy-accent: #1e4287;
+      --gold-start: #f5b915;
+      --gold-end: #d99100;
+      --gold-text: #1a1200;
+      --bg-page: #eef2f8;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #dce4f0;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(10, 25, 49, 0.08);
+      --cv-accent: #102a54;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    /* Dark Navy Blue Header */
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
+      color: #ffffff;
+      padding: 16px 24px;
+      box-shadow: 0 4px 16px rgba(10, 25, 49, 0.25);
+      border-bottom: 3px solid var(--gold-start);
+    }
+
+    .header-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold-start), var(--gold-end));
+      color: var(--navy-dark);
+      font-weight: 900;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(245, 185, 21, 0.35);
+    }
+
+    .brand-info h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+    }
+
+    .brand-info p {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .header-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(245, 185, 21, 0.45);
+      color: #fde68a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Workspace Layout */
+    main {
+      max-width: 1320px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 470px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .step-tag {
+      background: var(--navy-primary);
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-main);
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 68px;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--navy-primary);
+      box-shadow: 0 0 0 3px rgba(16, 42, 84, 0.12);
+    }
+
+    .repeater-item {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .btn-small {
+      background: #e0e7ff;
+      color: #1e3a8a;
+      border: 1px solid #c7d2fe;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-small:hover {
+      background: #c7d2fe;
+    }
+
+    .btn-remove {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      float: right;
+    }
+
+    .photo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-start) 0%, var(--gold-end) 100%);
+      color: var(--gold-text);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(217, 145, 0, 0.35);
+      transition: 0.2s;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    .btn-download {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: var(--navy-primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-download:hover {
+      background: var(--navy-dark);
+    }
+
+    .btn-reset {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Live A4 Resume Sheet Preview */
+    .preview-stage {
+      background: #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+      border: 1px solid #94a3b8;
+    }
+
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      color: #1e293b;
+      padding: 16mm 18mm;
+      box-shadow: 0 12px 32px rgba(10, 25, 49, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 3px solid var(--cv-accent);
+      padding-bottom: 12px;
+    }
+
+    .cv-name {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--cv-accent);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .cv-role {
+      font-size: 14px;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .cv-contact {
+      font-size: 12px;
+      color: #334155;
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .cv-photo {
+      width: 88px;
+      height: 106px;
+      object-fit: cover;
+      border: 2px solid var(--cv-accent);
+      border-radius: 6px;
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .cv-section-head {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--cv-accent);
+      background: #f1f5f9;
+      padding: 5px 10px;
+      border-left: 4px solid var(--cv-accent);
+      margin-bottom: 8px;
+    }
+
+    .cv-text {
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.55;
+    }
+
+    .cv-entry {
+      margin-bottom: 9px;
+    }
+
+    .cv-entry-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .cv-entry-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .cv-entry-desc {
+      font-size: 12px;
+      color: #334155;
+      margin-top: 2px;
+    }
+
+    .cv-skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cv-skill-tag {
+      background: #eef2ff;
+      color: var(--cv-accent);
+      border: 1px solid #cbd5e1;
+      padding: 3px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .cv-personal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .cv-personal-table td {
+      padding: 4px 6px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .cv-personal-table td:first-child {
+      font-weight: 700;
+      color: #334155;
+      width: 34%;
+    }
+
+    .cv-declaration {
+      margin-top: auto;
+      padding-top: 12px;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .cv-sign-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 24px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+      margin-top: 28px;
+    }
+
+    footer strong {
+      color: var(--navy-dark);
+    }
+
+    /* Clean Print Styling */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      header, .editor-col, .preview-top-bar, footer {
+        display: none !important;
+      }
+      main, .workspace {
+        display: block;
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+      .preview-card {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+      }
+      .preview-stage {
+        background: none;
+        border: none;
+        padding: 0;
+      }
+      .a4-sheet {
+        box-shadow: none;
+        width: 100%;
+        min-height: auto;
+        padding: 10mm 12mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-wrap">
+      <div class="brand-box">
+        <div class="brand-logo">RM</div>
+        <div class="brand-info">
+          <h1>Resume &amp; Biodata Maker</h1>
+          <p>Student Project • Aptech Computer Education • 100% Browser-Based</p>
+        </div>
+      </div>
+      <div class="header-badge">Aptech Computer Education Student Utility</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="workspace">
+      <!-- Left Form Column -->
+      <div class="editor-col">
+        <!-- 1. Basic & Contact Details -->
+        <div class="card">
+          <div class="section-title">
+            <span><span class="step-tag">1</span> Personal &amp; Contact Information</span>
+            <select id="themeSelect" style="width:auto;padding:4px 8px;font-size:12px;">
+              <option value="#102a54">Classic Navy</option>
+              <option value="#1e293b">Corporate Slate</option>
+              <option value="#0f5132">Emerald Green</option>
+            </select>
+          </div>
+
+          <div class="photo-row">
+            <label class="btn-small" style="cursor:pointer;">
+              📷 Upload Photo (Optional)
+              <input type="file" id="photoInput" accept="image/*" hidden />
+            </label>
+            <button type="button" id="removePhotoBtn" class="btn-small" style="background:#fee2e2;color:#b91c1c;border-color:#fecaca;display:none;">Remove Photo</button>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Full Name</label>
+              <input type="text" id="fullName" placeholder="e.g. Nitish Baniya" value="Nitish Baniya" />
+            </div>
+            <div class="field">
+              <label>Job Title / Target Role</label>
+              <input type="text" id="jobTitle" placeholder="e.g. Computer Operator & Office Assistant" value="Computer Operator & Office Assistant" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Mobile Number</label>
+              <input type="tel" id="phone" placeholder="+91 98765 43210" value="+91 98765 43210" />
+            </div>
+            <div class="field">
+              <label>Email Address</label>
+              <input type="email" id="email" placeholder="example@email.com" value="nitish.baniya@example.com" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Address / Location</label>
+            <input type="text" id="address" placeholder="City, District, State, PIN" value="Triveniganj, Supaul, Bihar" />
+          </div>
+
+          <div class="field">
+            <label>Career Objective / Summary</label>
+            <textarea id="objective">Motivated student of Aptech Computer Education with practical training in office applications, accounting software, typing, and digital documentation, seeking an opportunity to grow and contribute effectively.</textarea>
+          </div>
+        </div>
+
+        <!-- 2. Education -->
+        <div class="card">
+          <div class="section-title">
+            <span><span class="step-tag">2</span> Educational Qualification</span>
+            <button type="button" class="btn-small" id="addEduBtn">+ Add Education</button>
+          </div>
+          <div id="eduList"></div>
+        </div>
+
+        <!-- 3. Work Experience -->
+        <div class="card">
+          <div class="section-title">
+            <span><span class="step-tag">3</span> Work Experience</span>
+            <button type="button" class="btn-small" id="addExpBtn">+ Add Experience</button>
+          </div>
+          <div id="expList"></div>
+        </div>
+
+        <!-- 4. Skills & Biodata Details -->
+        <div class="card">
+          <div class="section-title">
+            <span><span class="step-tag">4</span> Skills &amp; Personal Details</span>
+          </div>
+
+          <div class="field">
+            <label>Key Skills (Comma separated)</label>
+            <input type="text" id="skillsInput" value="MS Office (Word, Excel, PowerPoint), Tally, Data Entry, Typing, Internet & Email" />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Father's Name</label>
+              <input type="text" id="fatherName" value="" />
+            </div>
+            <div class="field">
+              <label>Date of Birth</label>
+              <input type="text" id="dob" value="" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Gender &amp; Marital Status</label>
+              <input type="text" id="genderMarital" value="Male / Unmarried" />
+            </div>
+            <div class="field">
+              <label>Languages Known</label>
+              <input type="text" id="languages" value="Hindi, English" />
+            </div>
+          </div>
+
+          <button type="button" class="btn-gold" id="downloadPdfBtn">⬇ Download Resume (PDF)</button>
+          <button type="button" class="btn-download" id="printBtn">🖨 Print Resume</button>
+          <button type="button" class="btn-reset" id="clearAllBtn">Clear All Fields</button>
+        </div>
+      </div>
+
+      <!-- Right Live Preview Column -->
+      <div class="card preview-card">
+        <div class="section-title preview-top-bar">
+          <span>Live A4 Resume Preview</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-small" id="topDownloadPdfBtn">Download PDF</button>
+            <button type="button" class="btn-small" id="topPrintBtn">Print</button>
+          </div>
+        </div>
+
+        <div class="preview-stage">
+          <div class="a4-sheet" id="a4Sheet">
+            <div class="cv-header">
+              <div>
+                <div class="cv-name" id="pvName">NITISH BANIYA</div>
+                <div class="cv-role" id="pvRole">Computer Operator &amp; Office Assistant</div>
+                <div class="cv-contact">
+                  <span id="pvPhone">📞 +91 98765 43210</span>
+                  <span id="pvEmail">✉️ nitish.baniya@example.com</span>
+                  <span id="pvAddress">📍 Triveniganj, Supaul, Bihar</span>
+                </div>
+              </div>
+              <img id="pvPhoto" class="cv-photo" alt="Candidate Photo" />
+            </div>
+
+            <div id="pvObjectiveWrap">
+              <div class="cv-section-head">Career Objective</div>
+              <p class="cv-text" id="pvObjective"></p>
+            </div>
+
+            <div id="pvEduWrap">
+              <div class="cv-section-head">Educational Qualification</div>
+              <div id="pvEduList"></div>
+            </div>
+
+            <div id="pvExpWrap">
+              <div class="cv-section-head">Work Experience</div>
+              <div id="pvExpList"></div>
+            </div>
+
+            <div id="pvSkillsWrap">
+              <div class="cv-section-head">Key Skills</div>
+              <div class="cv-skills-list" id="pvSkillsList"></div>
+            </div>
+
+            <div id="pvPersonalWrap">
+              <div class="cv-section-head">Personal Details</div>
+              <table class="cv-personal-table" id="pvPersonalTable"></table>
+            </div>
+
+            <div class="cv-declaration">
+              <strong>Declaration:</strong> I hereby declare that all the information furnished above is true and correct to the best of my knowledge and belief.
+              <div class="cv-sign-row">
+                <span>Date: _______________</span>
+                <span id="pvSignName">(Nitish Baniya)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Built by a Student of <strong>Aptech Computer Education</strong> • 100% Client-Side Browser Processing
+  </footer>
+
+  <script>
+    const eduList = document.getElementById('eduList');
+    const expList = document.getElementById('expList');
+
+    let eduData = [
+      { degree: 'Computer Diploma Course', institute: 'Aptech Computer Education', year: '2026', score: 'Pursuing / Completed' },
+      { degree: 'Intermediate (10+2)', institute: 'Bihar School Examination Board', year: '2024', score: '' }
+    ];
+
+    let expData = [
+      { role: 'Computer & Office Trainee', company: 'Aptech Computer Education Lab Practice', duration: '2025 – Present', desc: 'Hands-on practice in document formatting, spreadsheet management, basic accounting, and digital tools.' }
+    ];
+
+    function renderEduInputs() {
+      eduList.innerHTML = '';
+      eduData.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'repeater-item';
+        div.innerHTML = `
+          <button type="button" class="btn-remove" onclick="removeEdu(${idx})">Remove</button>
+          <div class="grid-2" style="margin-top:14px;">
+            <div class="field">
+              <label>Course / Degree</label>
+              <input type="text" value="${escapeHtml(item.degree)}" oninput="updateEdu(${idx}, 'degree', this.value)" />
+            </div>
+            <div class="field">
+              <label>Board / University / Institute</label>
+              <input type="text" value="${escapeHtml(item.institute)}" oninput="updateEdu(${idx}, 'institute', this.value)" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field" style="margin-bottom:0;">
+              <label>Passing Year</label>
+              <input type="text" value="${escapeHtml(item.year)}" oninput="updateEdu(${idx}, 'year', this.value)" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Percentage / Grade</label>
+              <input type="text" value="${escapeHtml(item.score)}" oninput="updateEdu(${idx}, 'score', this.value)" />
+            </div>
+          </div>
+        `;
+        eduList.appendChild(div);
+      });
+    }
+
+    function renderExpInputs() {
+      expList.innerHTML = '';
+      expData.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'repeater-item';
+        div.innerHTML = `
+          <button type="button" class="btn-remove" onclick="removeExp(${idx})">Remove</button>
+          <div class="grid-2" style="margin-top:14px;">
+            <div class="field">
+              <label>Job Role / Position</label>
+              <input type="text" value="${escapeHtml(item.role)}" oninput="updateExp(${idx}, 'role', this.value)" />
+            </div>
+            <div class="field">
+              <label>Organization / Company</label>
+              <input type="text" value="${escapeHtml(item.company)}" oninput="updateExp(${idx}, 'company', this.value)" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Duration</label>
+            <input type="text" value="${escapeHtml(item.duration)}" oninput="updateExp(${idx}, 'duration', this.value)" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Key Responsibilities</label>
+            <textarea oninput="updateExp(${idx}, 'desc', this.value)">${escapeHtml(item.desc)}</textarea>
+          </div>
+        `;
+        expList.appendChild(div);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    window.updateEdu = (i, key, val) => { eduData[i][key] = val; updatePreview(); };
+    window.removeEdu = (i) => { eduData.splice(i, 1); renderEduInputs(); updatePreview(); };
+    window.updateExp = (i, key, val) => { expData[i][key] = val; updatePreview(); };
+    window.removeExp = (i) => { expData.splice(i, 1); renderExpInputs(); updatePreview(); };
+
+    document.getElementById('addEduBtn').addEventListener('click', () => {
+      eduData.push({ degree: '', institute: '', year: '', score: '' });
+      renderEduInputs();
+      updatePreview();
+    });
+
+    document.getElementById('addExpBtn').addEventListener('click', () => {
+      expData.push({ role: '', company: '', duration: '', desc: '' });
+      renderExpInputs();
+      updatePreview();
+    });
+
+    function updatePreview() {
+      const name = document.getElementById('fullName').value.trim() || 'YOUR NAME';
+      const role = document.getElementById('jobTitle').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const objective = document.getElementById('objective').value.trim();
+
+      document.getElementById('pvName').textContent = name;
+      document.getElementById('pvSignName').textContent = `(${name})`;
+      document.getElementById('pvRole').textContent = role;
+      document.getElementById('pvRole').style.display = role ? 'block' : 'none';
+
+      document.getElementById('pvPhone').textContent = phone ? `📞 ${phone}` : '';
+      document.getElementById('pvEmail').textContent = email ? `✉️ ${email}` : '';
+      document.getElementById('pvAddress').textContent = address ? `📍 ${address}` : '';
+
+      document.getElementById('pvObjectiveWrap').style.display = objective ? 'block' : 'none';
+      document.getElementById('pvObjective').textContent = objective;
+
+      // Education Preview
+      const pvEduWrap = document.getElementById('pvEduWrap');
+      const pvEduList = document.getElementById('pvEduList');
+      const validEdu = eduData.filter(e => e.degree || e.institute);
+      pvEduWrap.style.display = validEdu.length ? 'block' : 'none';
+      pvEduList.innerHTML = validEdu.map(e => `
+        <div class="cv-entry">
+          <div class="cv-entry-top">
+            <span>${escapeHtml(e.degree)}</span>
+            <span>${escapeHtml(e.year)} ${e.score ? '• ' + escapeHtml(e.score) : ''}</span>
+          </div>
+          <div class="cv-entry-sub">${escapeHtml(e.institute)}</div>
+        </div>
+      `).join('');
+
+      // Experience Preview
+      const pvExpWrap = document.getElementById('pvExpWrap');
+      const pvExpList = document.getElementById('pvExpList');
+      const validExp = expData.filter(x => x.role || x.company);
+      pvExpWrap.style.display = validExp.length ? 'block' : 'none';
+      pvExpList.innerHTML = validExp.map(x => `
+        <div class="cv-entry">
+          <div class="cv-entry-top">
+            <span>${escapeHtml(x.role)}</span>
+            <span>${escapeHtml(x.duration)}</span>
+          </div>
+          <div class="cv-entry-sub">${escapeHtml(x.company)}</div>
+          ${x.desc ? `<div class="cv-entry-desc">${escapeHtml(x.desc)}</div>` : ''}
+        </div>
+      `).join('');
+
+      // Skills Preview
+      const skillsRaw = document.getElementById('skillsInput').value;
+      const skills = skillsRaw.split(',').map(s => s.trim()).filter(Boolean);
+      document.getElementById('pvSkillsWrap').style.display = skills.length ? 'block' : 'none';
+      document.getElementById('pvSkillsList').innerHTML = skills.map(s => `<span class="cv-skill-tag">${escapeHtml(s)}</span>`).join('');
+
+      // Personal Details Table
+      const rows = [
+        ['Father\'s Name', document.getElementById('fatherName').value.trim()],
+        ['Date of Birth', document.getElementById('dob').value.trim()],
+        ['Gender / Marital Status', document.getElementById('genderMarital').value.trim()],
+        ['Languages Known', document.getElementById('languages').value.trim()]
+      ].filter(r => r[1]);
+
+      document.getElementById('pvPersonalWrap').style.display = rows.length ? 'block' : 'none';
+      document.getElementById('pvPersonalTable').innerHTML = rows.map(r => `
+        <tr><td>${r[0]}</td><td>${escapeHtml(r[1])}</td></tr>
+      `).join('');
+    }
+
+    function downloadResumePdf() {
+      const candidateName = (document.getElementById('fullName').value.trim() || 'Resume').replace(/[^a-zA-Z0-9_-]+/g, '_');
+      const element = document.getElementById('a4Sheet');
+
+      if (typeof html2pdf === 'undefined') {
+        window.print();
+        return;
+      }
+
+      const opt = {
+        margin: 0,
+        filename: `${candidateName}_Resume.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      html2pdf().set(opt).from(element).save();
+    }
+
+    function triggerPrint() {
+      window.print();
+    }
+
+    // Photo Upload
+    const photoInput = document.getElementById('photoInput');
+    const pvPhoto = document.getElementById('pvPhoto');
+    const removePhotoBtn = document.getElementById('removePhotoBtn');
+
+    photoInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          pvPhoto.src = ev.target.result;
+          pvPhoto.style.display = 'block';
+          removePhotoBtn.style.display = 'inline-block';
+        };
+        reader.readAsDataURL(e.target.files[0]);
+      }
+    });
+
+    removePhotoBtn.addEventListener('click', () => {
+      photoInput.value = '';
+      pvPhoto.src = '';
+      pvPhoto.style.display = 'none';
+      removePhotoBtn.style.display = 'none';
+    });
+
+    // Theme Selector
+    document.getElementById('themeSelect').addEventListener('change', (e) => {
+      document.documentElement.style.setProperty('--cv-accent', e.target.value);
+    });
+
+    // Bind live input listeners
+    ['fullName', 'jobTitle', 'phone', 'email', 'address', 'objective', 'skillsInput', 'fatherName', 'dob', 'genderMarital', 'languages'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updatePreview);
+    });
+
+    document.getElementById('downloadPdfBtn').addEventListener('click', downloadResumePdf);
+    document.getElementById('topDownloadPdfBtn').addEventListener('click', downloadResumePdf);
+    document.getElementById('printBtn').addEventListener('click', triggerPrint);
+    document.getElementById('topPrintBtn').addEventListener('click', triggerPrint);
+
+    document.getElementById('clearAllBtn').addEventListener('click', () => {
+      ['fullName', 'jobTitle', 'phone', 'email', 'address', 'objective', 'skillsInput', 'fatherName', 'dob', 'genderMarital', 'languages'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      eduData = [];
+      expData = [];
+      renderEduInputs();
+      renderExpInputs();
+      updatePreview();
+    });
+
+    renderEduInputs();
+    renderExpInputs();
+    updatePreview();
+  </script>
+</body>
+</html>
