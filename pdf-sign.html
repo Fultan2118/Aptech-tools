@@ -13,7 +13,7 @@ header{background:#fff;border-bottom:1px solid var(--line)}.nav{max-width:1100px
 .brand{display:flex;align-items:center;gap:10px;font-weight:850;color:var(--navy)}.logo{background:var(--navy);color:#fbbf24;border:1px solid #3b82f6;border-radius:8px;padding:5px 10px;font-style:italic}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.08em}.back{color:var(--blue);font-weight:750;text-decoration:none}
 main{max-width:1100px;margin:32px auto;padding:0 20px 50px}.heading{text-align:center;margin-bottom:24px}.eyebrow{color:var(--purple);font-size:12px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}.heading h1{font-size:clamp(29px,5vw,42px);line-height:1.12;margin:8px 0;color:var(--navy)}.heading p{color:var(--muted);margin:0}
 .layout{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 12px 35px #10234a0c}.panel h2{font-size:18px;margin:0 0 15px;color:var(--navy)}
-.upload{display:flex;align-items:center;justify-content:center;gap:10px;min-height:78px;padding:15px;border:2px dashed #9bb5ec;border-radius:13px;background:linear-gradient(120deg,#eff6ff,#f5f3ff);color:#1d4ed8;font-weight:800;cursor:pointer;text-align:center}.upload input{display:none}.file-input-hidden{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.filename{font-size:12px;color:var(--muted);margin:7px 2px 14px;overflow-wrap:anywhere}
+.upload{display:flex;align-items:center;justify-content:center;gap:10px;min-height:78px;padding:15px;border:2px dashed #9bb5ec;border-radius:13px;background:linear-gradient(120deg,#eff6ff,#f5f3ff);color:#1d4ed8;font-weight:800;cursor:pointer;text-align:center;position:relative}.upload input{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.filename{font-size:12px;color:var(--muted);margin:7px 2px 14px;overflow-wrap:anywhere}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}.tab{border:1px solid var(--line);background:#f8faff;border-radius:10px;padding:10px;font:700 13px inherit;color:#475569;cursor:pointer}.tab.active{background:linear-gradient(110deg,#2563eb,#7c3aed);color:white;border-color:transparent}
 .field{margin:13px 0}.field label{display:block;font-size:13px;font-weight:750;margin-bottom:6px;color:#334155}.field input:not([type=range]):not([type=file]),.field select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;font:inherit;background:#fff}.hint{font-size:12px;color:var(--muted);margin-top:5px}
 .pad-wrap{border:1px solid var(--line);border-radius:12px;background:#f8fafc;padding:9px}.pad{display:block;width:100%;height:145px;background:white;border:1px solid #dbe4f0;border-radius:8px;touch-action:none;cursor:crosshair}
@@ -31,7 +31,7 @@ main{max-width:1100px;margin:32px auto;padding:0 20px 50px}.heading{text-align:c
 <div class="layout">
 <section class="panel">
 <h2>1. Upload your PDF</h2>
-<label class="upload pdf-upload">＋ Upload PDF File<input class="file-input-hidden" id="pdfFile" type="file" accept="application/pdf,.pdf"></label>
+<label class="upload pdf-upload">＋ Upload PDF File<input id="pdfFile" type="file" accept="application/pdf,.pdf"></label>
 <div class="filename" id="pdfName">No PDF selected</div>
 <h2>2. Create your signature</h2>
 <div class="tabs"><button class="tab active" id="drawTab" type="button">Draw Signature</button><button class="tab" id="uploadTab" type="button">Upload Signature</button></div>
