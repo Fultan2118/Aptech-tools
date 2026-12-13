@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ultra Passport Photo Maker — Passport Size Photo Sheet Generator</title>
+  <meta name="description" content="Create multiple passport size photo print sheets (A4, 4x6, 5x7, A3) with custom copies, cutting border, and 300 DPI download. 100% browser-based." />
+  <style>
+    :root {
+      --navy-dark: #0a1931;
+      --navy-primary: #102a54;
+      --navy-accent: #1e4287;
+      --gold-start: #f5b915;
+      --gold-end: #d99100;
+      --gold-text: #1a1200;
+      --bg-page: #eef2f8;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #dce4f0;
+      --success: #0d9458;
+      --danger: #dc2626;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(10, 25, 49, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    /* Dark Navy Blue Header */
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
+      color: #ffffff;
+      padding: 16px 24px;
+      box-shadow: 0 4px 16px rgba(10, 25, 49, 0.25);
+      border-bottom: 3px solid var(--gold-start);
+    }
+
+    .header-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold-start), var(--gold-end));
+      color: var(--navy-dark);
+      font-weight: 900;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(245, 185, 21, 0.35);
+    }
+
+    .brand-info h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+    }
+
+    .brand-info p {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .header-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(245, 185, 21, 0.45);
+      color: #fde68a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1240px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* White Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .step-tag {
+      background: var(--navy-primary);
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+
+    /* 1. Upload Photo */
+    .upload-area {
+      border: 2px dashed #94a3b8;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 20px 14px;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .upload-area.dragover {
+      border-color: var(--navy-primary);
+      background: #eff6ff;
+    }
+
+    .btn-upload {
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+      color: #ffffff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+      transition: 0.2s;
+    }
+
+    .btn-upload:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+    }
+
+    .upload-hint {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .photo-preview-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .photo-preview-frame {
+      width: 140px;
+      height: 170px;
+      border-radius: 10px;
+      border: 2px solid var(--navy-primary);
+      background: #fff;
+      padding: 4px;
+      box-shadow: 0 4px 14px rgba(10, 25, 49, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #uploadedPreviewImg {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    /* 2. Photo Copies Counter */
+    .counter-wrap {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-color);
+      text-align: center;
+    }
+
+    .counter-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .counter-control {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #f1f5f9;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-qty {
+      width: 40px;
+      height: 40px;
+      border: none;
+      border-radius: 10px;
+      font-size: 22px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.15s;
+      color: #fff;
+    }
+
+    .btn-minus {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      box-shadow: 0 3px 8px rgba(220, 38, 38, 0.25);
+    }
+
+    .btn-minus:hover {
+      background: #991b1b;
+    }
+
+    .btn-plus {
+      background: linear-gradient(135deg, #10b981, #047857);
+      box-shadow: 0 3px 8px rgba(5, 150, 105, 0.25);
+    }
+
+    .btn-plus:hover {
+      background: #065f46;
+    }
+
+    #copiesInput {
+      width: 74px;
+      height: 40px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy-dark);
+      border: 2px solid var(--navy-primary);
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .quick-copies {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .chip-btn {
+      background: #e2e8f0;
+      border: none;
+      color: var(--navy-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .chip-btn:hover {
+      background: var(--navy-primary);
+      color: #fff;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #fff;
+    }
+
+    select:focus, input[type="number"]:focus {
+      outline: none;
+      border-color: var(--navy-primary);
+      box-shadow: 0 0 0 3px rgba(16, 42, 84, 0.12);
+    }
+
+    .custom-size-grid {
+      display: none;
+      grid-template-columns: 1fr 1fr 0.9fr;
+      gap: 8px;
+      margin-top: 10px;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Segmented Radio Buttons */
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .seg-btn {
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s;
+    }
+
+    .seg-btn.active {
+      background: var(--navy-primary);
+      color: #ffffff;
+      border-color: var(--navy-primary);
+    }
+
+    /* Golden Generate Sheet Button */
+    .btn-generate {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-start) 0%, var(--gold-end) 100%);
+      color: var(--gold-text);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(217, 145, 0, 0.35);
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-generate:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+      box-shadow: 0 8px 22px rgba(217, 145, 0, 0.45);
+    }
+
+    /* Right Workspace: Sheet Live Preview */
+    .sheet-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .grid-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stat-badge {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--navy-primary);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .alert-box {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .info-box {
+      display: none;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .sheet-stage {
+      background: #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+      min-height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      border: 1px solid #94a3b8;
+    }
+
+    #sheetCanvas {
+      background: #ffffff;
+      max-width: 100%;
+      max-height: 620px;
+      height: auto;
+      width: auto;
+      box-shadow: 0 12px 32px rgba(10, 25, 49, 0.25);
+      border-radius: 2px;
+      display: none;
+    }
+
+    .empty-stage-msg {
+      text-align: center;
+      color: #334155;
+      max-width: 360px;
+    }
+
+    .empty-stage-msg strong {
+      display: block;
+      font-size: 16px;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
+    }
+
+    .empty-stage-msg p {
+      font-size: 13px;
+    }
+
+    /* Action Buttons (Download & Print) */
+    .action-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .action-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-action {
+      padding: 12px 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-action:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-single {
+      background: #e0e7ff;
+      color: #1e3a8a;
+      border: 1px solid #c7d2fe;
+    }
+
+    .btn-single:hover:not(:disabled) {
+      background: #c7d2fe;
+    }
+
+    .btn-full {
+      background: var(--navy-primary);
+      color: #ffffff;
+    }
+
+    .btn-full:hover:not(:disabled) {
+      background: var(--navy-dark);
+    }
+
+    .btn-print {
+      background: #0d9458;
+      color: #ffffff;
+    }
+
+    .btn-print:hover:not(:disabled) {
+      background: #047857;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+      margin-top: 28px;
+    }
+
+    footer strong {
+      color: var(--navy-dark);
+    }
+
+    /* Print Media Query */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printArea, #printArea * {
+        visibility: visible;
+      }
+      #printArea {
+        position: fixed;
+        inset: 0;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+      }
+      #printImg {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+    }
+
+    #printArea {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-wrap">
+      <div class="brand-box">
+        <div class="brand-logo">UP</div>
+        <div class="brand-info">
+          <h1>Ultra Passport Photo Maker</h1>
+          <p>Multiple Passport Size Photo Sheet Generator • 300 DPI Print Ready</p>
+        </div>
+      </div>
+      <div class="header-badge">🔒 100% Browser Processing • No Server Upload</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="layout-grid">
+      <!-- Left Control Panel -->
+      <div>
+        <!-- Card 1: Upload Photo & Photo Copies Counter -->
+        <div class="card">
+          <div class="section-title">
+            <span><span class="step-tag">1</span> Upload Photo &amp; Copies</span>
+          </div>
+
+          <div class="upload-area" id="dropArea">
+            <button type="button" class="btn-upload" id="uploadTriggerBtn">
+              📷 Upload Photo
+            </button>
+            <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden />
+            <span class="upload-hint">Supports JPG, PNG &amp; WEBP • Drag and drop photo here</span>
+
+            <div class="photo-preview-box" id="previewContainer">
+              <div class="photo-preview-frame">
+                <img id="uploadedPreviewImg" alt="Uploaded Photo Preview" />
+              </div>
+              <span id="fileNameLabel" style="font-size:12px;color:#475569;font-weight:600;"></span>
+            </div>
+          </div>
+
+          <!-- 2. Photo Copies Counter -->
+          <div class="counter-wrap">
+            <span class="counter-label">Photo Copies Counter (Select 1 to 200 Photos)</span>
+            <div class="counter-control">
+              <button type="button" class="btn-qty btn-minus" id="minusBtn" title="Decrease copies">−</button>
+              <input type="number" id="copiesInput" value="30" min="1" max="200" />
+              <button type="button" class="btn-qty btn-plus" id="plusBtn" title="Increase copies">+</button>
+            </div>
+            <div class="quick-copies">
+              <button type="button" class="chip-btn" data-qty="6">6</button>
+              <button type="button" class="chip-btn" data-qty="12">12</button>
+              <button type="button" class="chip-btn" data-qty="15">15</button>
+              <button type="button" class="chip-btn" data-qty="30">30 (A4)</button>
+              <button type="button" class="chip-btn" data-qty="48">48 (Small)</button>
+              <button type="button" class="chip-btn" data-qty="100">100</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Photo Size, Paper Size, Orientation & Border -->
+        <div class="card">
+          <div class="section-title">
+            <span><span class="step-tag">2</span> Sheet &amp; Photo Settings</span>
+          </div>
+
+          <!-- 3. Photo Size -->
+          <div class="form-group">
+            <label for="photoSizeSelect">Photo Size</label>
+            <select id="photoSizeSelect">
+              <option value="indian" selected>Indian Passport: 3.5 × 4.5 cm (30 on A4)</option>
+              <option value="visa">Visa Photo: 2 × 2 inch (15 on A4)</option>
+              <option value="small">Small Photo: 2.5 × 3.5 cm (48 on A4)</option>
+              <option value="custom">Custom Size</option>
+            </select>
+
+            <div class="custom-size-grid" id="customSizeBox">
+              <div>
+                <label for="customW" style="font-size:11px;">Width</label>
+                <input type="number" id="customW" value="3.5" step="0.1" min="0.5" max="30" />
+              </div>
+              <div>
+                <label for="customH" style="font-size:11px;">Height</label>
+                <input type="number" id="customH" value="4.5" step="0.1" min="0.5" max="30" />
+              </div>
+              <div>
+                <label for="customUnit" style="font-size:11px;">Unit</label>
+                <select id="customUnit">
+                  <option value="cm" selected>cm</option>
+                  <option value="inch">inch</option>
+                  <option value="mm">mm</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Paper Size -->
+          <div class="form-group">
+            <label for="paperSizeSelect">Paper Size</label>
+            <select id="paperSizeSelect">
+              <option value="a4" selected>A4 Sheet (210 × 297 mm)</option>
+              <option value="4x6">4 × 6 inch (Photo Paper)</option>
+              <option value="5x7">5 × 7 inch (Photo Paper)</option>
+              <option value="a3">A3 Sheet (297 × 420 mm)</option>
+            </select>
+          </div>
+
+          <!-- 6. Orientation & 7. Photo Border -->
+          <div class="two-col" style="margin-bottom: 16px;">
+            <div>
+              <label style="display:block;font-size:13px;font-weight:700;color:var(--navy-dark);margin-bottom:6px;">Orientation</label>
+              <div class="seg-group" id="orientationGroup">
+                <button type="button" class="seg-btn active" data-val="portrait">Portrait</button>
+                <button type="button" class="seg-btn" data-val="landscape">Landscape</button>
+              </div>
+            </div>
+
+            <div>
+              <label style="display:block;font-size:13px;font-weight:700;color:var(--navy-dark);margin-bottom:6px;">Photo Border</label>
+              <div class="seg-group" id="borderGroup">
+                <button type="button" class="seg-btn active" data-val="on">Border ON</button>
+                <button type="button" class="seg-btn" data-val="off">Border OFF</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. Golden Generate Sheet Button -->
+          <button type="button" class="btn-generate" id="generateBtn">
+            ✨ Generate Sheet
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Preview & Export Panel -->
+      <div class="card">
+        <div class="section-title">
+          <span><span class="step-tag">3</span> Live Print Sheet Preview</span>
+          <span style="font-size:12px;color:var(--text-muted);font-weight:600;">300 DPI Print Quality</span>
+        </div>
+
+        <div class="sheet-header-bar">
+          <div class="grid-stats">
+            <span class="stat-badge" id="statGrid">Grid: —</span>
+            <span class="stat-badge" id="statPlaced">Placed: —</span>
+            <span class="stat-badge" id="statCapacity">Max Capacity: —</span>
+          </div>
+        </div>
+
+        <div class="alert-box" id="capacityWarning"></div>
+        <div class="info-box" id="sheetSuccessInfo"></div>
+
+        <div class="sheet-stage">
+          <div class="empty-stage-msg" id="emptyStageMsg">
+            <strong>Live Sheet Preview Will Appear Here</strong>
+            <p>Upload a photo on the left, choose the number of copies, and click the golden <b>Generate Sheet</b> button.</p>
+          </div>
+          <canvas id="sheetCanvas"></canvas>
+        </div>
+
+        <!-- 9. Download & Print -->
+        <div class="action-bar">
+          <button type="button" class="btn-action btn-single" id="dlSingleBtn" disabled>
+            ⬇ Download Single Photo (JPG)
+          </button>
+          <button type="button" class="btn-action btn-full" id="dlSheetBtn" disabled>
+            ⬇ Download Full Sheet (JPG)
+          </button>
+          <button type="button" class="btn-action btn-print" id="printSheetBtn" disabled>
+            🖨 Print Sheet
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="printArea">
+    <img id="printImg" alt="Print Sheet" />
+  </div>
+
+  <footer>
+    <strong>Ultra Passport Photo Maker</strong> • 100% Client-Side Browser Processing • No Server Upload
+  </footer>
+
+  <script>
+    const DPI = 300;
+    const MM_PER_INCH = 25.4;
+
+    // DOM Elements
+    const dropArea = document.getElementById('dropArea');
+    const uploadTriggerBtn = document.getElementById('uploadTriggerBtn');
+    const photoInput = document.getElementById('photoInput');
+    const previewContainer = document.getElementById('previewContainer');
+    const uploadedPreviewImg = document.getElementById('uploadedPreviewImg');
+    const fileNameLabel = document.getElementById('fileNameLabel');
+
+    const minusBtn = document.getElementById('minusBtn');
+    const plusBtn = document.getElementById('plusBtn');
+    const copiesInput = document.getElementById('copiesInput');
+
+    const photoSizeSelect = document.getElementById('photoSizeSelect');
+    const customSizeBox = document.getElementById('customSizeBox');
+    const customW = document.getElementById('customW');
+    const customH = document.getElementById('customH');
+    const customUnit = document.getElementById('customUnit');
+    const paperSizeSelect = document.getElementById('paperSizeSelect');
+
+    const generateBtn = document.getElementById('generateBtn');
+    const sheetCanvas = document.getElementById('sheetCanvas');
+    const ctx = sheetCanvas.getContext('2d');
+    const emptyStageMsg = document.getElementById('emptyStageMsg');
+
+    const statGrid = document.getElementById('statGrid');
+    const statPlaced = document.getElementById('statPlaced');
+    const statCapacity = document.getElementById('statCapacity');
+    const capacityWarning = document.getElementById('capacityWarning');
+    const sheetSuccessInfo = document.getElementById('sheetSuccessInfo');
+
+    const dlSingleBtn = document.getElementById('dlSingleBtn');
+    const dlSheetBtn = document.getElementById('dlSheetBtn');
+    const printSheetBtn = document.getElementById('printSheetBtn');
+    const printImg = document.getElementById('printImg');
+
+    let sourceImage = null;
+    let orientation = 'portrait';
+    let borderEnabled = true;
+
+    // Upload Photo Handlers
+    uploadTriggerBtn.addEventListener('click', () => photoInput.click());
+
+    dropArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropArea.classList.add('dragover');
+    });
+
+    dropArea.addEventListener('dragleave', () => dropArea.classList.remove('dragover'));
+
+    dropArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropArea.classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleImageUpload(e.dataTransfer.files[0]);
+      }
+    });
+
+    photoInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        handleImageUpload(e.target.files[0]);
+      }
+    });
+
+    function handleImageUpload(file) {
+      const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+      if (!validTypes.includes(file.type)) {
+        alert('Please upload a valid JPG, PNG, or WEBP image.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          sourceImage = img;
+          uploadedPreviewImg.src = ev.target.result;
+          fileNameLabel.textContent = `${file.name} (${img.width}×${img.height}px)`;
+          previewContainer.style.display = 'flex';
+          generateSheet();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Photo Copies Counter [ - ] 1 [ + ] (1 to 200)
+    function updateCopies(val) {
+      let num = parseInt(val, 10);
+      if (isNaN(num) || num < 1) num = 1;
+      if (num > 200) num = 200;
+      copiesInput.value = num;
+      if (sourceImage) generateSheet();
+    }
+
+    minusBtn.addEventListener('click', () => updateCopies(parseInt(copiesInput.value, 10) - 1));
+    plusBtn.addEventListener('click', () => updateCopies(parseInt(copiesInput.value, 10) + 1));
+    copiesInput.addEventListener('change', () => updateCopies(copiesInput.value));
+
+    document.querySelectorAll('.chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        updateCopies(btn.dataset.qty);
+      });
+    });
+
+    // Photo Size Selection & Auto Recommended Count
+    photoSizeSelect.addEventListener('change', () => {
+      const val = photoSizeSelect.value;
+      customSizeBox.style.display = val === 'custom' ? 'grid' : 'none';
+
+      if (paperSizeSelect.value === 'a4') {
+        if (val === 'indian') copiesInput.value = 30;
+        if (val === 'visa') copiesInput.value = 15;
+        if (val === 'small') copiesInput.value = 48;
+      }
+      if (sourceImage) generateSheet();
+    });
+
+    [customW, customH, customUnit, paperSizeSelect].forEach(el => {
+      el.addEventListener('change', () => {
+        if (sourceImage) generateSheet();
+      });
+    });
+
+    // Orientation Toggle
+    document.querySelectorAll('#orientationGroup .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#orientationGroup .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        orientation = btn.dataset.val;
+        if (sourceImage) generateSheet();
+      });
+    });
+
+    // Photo Border Toggle
+    document.querySelectorAll('#borderGroup .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#borderGroup .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        borderEnabled = btn.dataset.val === 'on';
+        if (sourceImage) generateSheet();
+      });
+    });
+
+    // Convert mm to pixels at 300 DPI
+    function mmToPx(mm) {
+      return Math.round((mm / MM_PER_INCH) * DPI);
+    }
+
+    function getPhotoDimensionsMm() {
+      const mode = photoSizeSelect.value;
+      if (mode === 'indian') return { w: 35, h: 45, label: '3.5 × 4.5 cm' };
+      if (mode === 'visa') return { w: 2 * MM_PER_INCH, h: 2 * MM_PER_INCH, label: '2 × 2 inch' };
+      if (mode === 'small') return { w: 25, h: 35, label: '2.5 × 3.5 cm' };
+
+      const wVal = Math.max(0.5, parseFloat(customW.value) || 3.5);
+      const hVal = Math.max(0.5, parseFloat(customH.value) || 4.5);
+      const unit = customUnit.value;
+
+      if (unit === 'cm') return { w: wVal * 10, h: hVal * 10, label: `${wVal} × ${hVal} cm` };
+      if (unit === 'inch') return { w: wVal * MM_PER_INCH, h: hVal * MM_PER_INCH, label: `${wVal} × ${hVal} inch` };
+      return { w: wVal, h: hVal, label: `${wVal} × ${hVal} mm` };
+    }
+
+    function getPaperDimensionsMm() {
+      const p = paperSizeSelect.value;
+      let w = 210, h = 297, name = 'A4';
+
+      if (p === '4x6') { w = 4 * MM_PER_INCH; h = 6 * MM_PER_INCH; name = '4×6 inch'; }
+      else if (p === '5x7') { w = 5 * MM_PER_INCH; h = 7 * MM_PER_INCH; name = '5×7 inch'; }
+      else if (p === 'a3') { w = 297; h = 420; name = 'A3'; }
+
+      if (orientation === 'landscape') {
+        return { w: h, h: w, name: `${name} Landscape` };
+      }
+      return { w, h, name: `${name} Portrait` };
+    }
+
+    // Draw center-cropped photo onto target rect (no stretching)
+    function drawCroppedPhoto(targetCtx, img, dx, dy, dw, dh) {
+      const srcRatio = img.width / img.height;
+      const dstRatio = dw / dh;
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+
+      if (srcRatio > dstRatio) {
+        sw = img.height * dstRatio;
+        sx = (img.width - sw) / 2;
+      } else {
+        sh = img.width / dstRatio;
+        sy = (img.height - sh) / 2;
+      }
+
+      targetCtx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+    }
+
+    // Generate Sheet Core Logic
+    function generateSheet() {
+      if (!sourceImage) {
+        alert('Please upload a photo first using the "Upload Photo" button.');
+        return;
+      }
+
+      const requestedCopies = Math.min(200, Math.max(1, parseInt(copiesInput.value, 10) || 1));
+      const photoMm = getPhotoDimensionsMm();
+      const paperMm = getPaperDimensionsMm();
+
+      const sheetW = mmToPx(paperMm.w);
+      const sheetH = mmToPx(paperMm.h);
+      const photoW = mmToPx(photoMm.w);
+      const photoH = mmToPx(photoMm.h);
+
+      // Optimal outer margin and cutting gap (calibrated so A4 holds 30 Indian, 15 Visa, 48 Small)
+      const marginMm = 4.0;
+      const gapMm = 2.2;
+      const marginPx = mmToPx(marginMm);
+      const gapPx = mmToPx(gapMm);
+
+      const availW = sheetW - marginPx * 2;
+      const availH = sheetH - marginPx * 2;
+
+      const cols = Math.floor((availW + gapPx) / (photoW + gapPx));
+      const rows = Math.floor((availH + gapPx) / (photoH + gapPx));
+
+      capacityWarning.style.display = 'none';
+      sheetSuccessInfo.style.display = 'none';
+
+      if (cols < 1 || rows < 1) {
+        sheetCanvas.style.display = 'none';
+        emptyStageMsg.style.display = 'block';
+        capacityWarning.textContent = `⚠️ Selected photo size (${photoMm.label}) does not fit on ${paperMm.name}. Please select a larger paper size or smaller photo size.`;
+        capacityWarning.style.display = 'block';
+        statGrid.textContent = 'Grid: 0 × 0';
+        statPlaced.textContent = 'Placed: 0';
+        statCapacity.textContent = 'Max Capacity: 0';
+        dlSingleBtn.disabled = true;
+        dlSheetBtn.disabled = true;
+        printSheetBtn.disabled = true;
+        return;
+      }
+
+      const maxCapacity = cols * rows;
+      const placedCount = Math.min(requestedCopies, maxCapacity);
+
+      // Setup high-res canvas
+      sheetCanvas.width = sheetW;
+      sheetCanvas.height = sheetH;
+
+      // White paper background
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, sheetW, sheetH);
+
+      // Center grid horizontally on paper, top-aligned with balanced margin
+      const usedCols = Math.min(cols, placedCount);
+      const usedRows = Math.ceil(placedCount / cols);
+      const totalGridW = cols * photoW + (cols - 1) * gapPx;
+      const startX = Math.max(marginPx, Math.floor((sheetW - totalGridW) / 2));
+      const startY = marginPx;
+
+      let drawn = 0;
+      for (let r = 0; r < rows && drawn < placedCount; r++) {
+        for (let c = 0; c < cols && drawn < placedCount; c++) {
+          const x = startX + c * (photoW + gapPx);
+          const y = startY + r * (photoH + gapPx);
+
+          drawCroppedPhoto(ctx, sourceImage, x, y, photoW, photoH);
+
+          // Thin cutting line border
+          if (borderEnabled) {
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = Math.max(2, Math.round(DPI / 150));
+            ctx.strokeRect(x, y, photoW, photoH);
+          }
+
+          drawn++;
+        }
+      }
+
+      // Show canvas
+      emptyStageMsg.style.display = 'none';
+      sheetCanvas.style.display = 'block';
+
+      statGrid.textContent = `Grid: ${cols} Columns × ${rows} Rows`;
+      statPlaced.textContent = `Placed: ${placedCount} Photos`;
+      statCapacity.textContent = `Sheet Capacity: ${maxCapacity} Photos`;
+
+      if (requestedCopies > maxCapacity) {
+        const extraSheets = Math.ceil(requestedCopies / maxCapacity);
+        capacityWarning.textContent = `⚠️ Insufficient space on one sheet: ${paperMm.name} holds up to ${maxCapacity} photos. You selected ${requestedCopies} copies (${extraSheets} sheets needed)—${placedCount} photos generated on this sheet.`;
+        capacityWarning.style.display = 'block';
+      } else {
+        sheetSuccessInfo.textContent = `✅ Ready: ${placedCount} photos (${photoMm.label}) arranged in a ${usedRows}×${usedCols} layout on ${paperMm.name} with cutting gaps.`;
+        sheetSuccessInfo.style.display = 'block';
+      }
+
+      dlSingleBtn.disabled = false;
+      dlSheetBtn.disabled = false;
+      printSheetBtn.disabled = false;
+    }
+
+    generateBtn.addEventListener('click', generateSheet);
+
+    // Download Single Photo (JPG - 300 DPI)
+    dlSingleBtn.addEventListener('click', () => {
+      if (!sourceImage) return;
+      const photoMm = getPhotoDimensionsMm();
+      const singleCanvas = document.createElement('canvas');
+      singleCanvas.width = mmToPx(photoMm.w);
+      singleCanvas.height = mmToPx(photoMm.h);
+      const sCtx = singleCanvas.getContext('2d');
+
+      sCtx.fillStyle = '#ffffff';
+      sCtx.fillRect(0, 0, singleCanvas.width, singleCanvas.height);
+      drawCroppedPhoto(sCtx, sourceImage, 0, 0, singleCanvas.width, singleCanvas.height);
+
+      if (borderEnabled) {
+        sCtx.strokeStyle = '#334155';
+        sCtx.lineWidth = 2;
+        sCtx.strokeRect(0, 0, singleCanvas.width, singleCanvas.height);
+      }
+
+      const link = document.createElement('a');
+      link.download = `single-photo-${photoSizeSelect.value}.jpg`;
+      link.href = singleCanvas.toDataURL('image/jpeg', 0.96);
+      link.click();
+    });
+
+    // Download Full Sheet (JPG - 300 DPI)
+    dlSheetBtn.addEventListener('click', () => {
+      if (!sourceImage) return;
+      const link = document.createElement('a');
+      link.download = `ultra-photo-sheet-${paperSizeSelect.value}-${copiesInput.value}pcs.jpg`;
+      link.href = sheetCanvas.toDataURL('image/jpeg', 0.96);
+      link.click();
+    });
+
+    // Print Sheet
+    printSheetBtn.addEventListener('click', () => {
+      if (!sourceImage) return;
+      printImg.src = sheetCanvas.toDataURL('image/jpeg', 0.98);
+      printImg.onload = () => {
+        window.print();
+      };
+    });
+  </script>
+</body>
+</html>
