@@ -1,78 +1,685 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Text / Word Counter & Case Converter</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#172033;font-family:Arial,sans-serif}header{background:#14264b;color:#fff;padding:24px max(18px,calc((100% - 1050px)/2))}h1{font-size:25px;margin:0}header p{margin:7px 0 0;color:#cbd5e1;font-size:14px}.wrap{max-width:1050px;margin:24px auto;padding:0 16px}.panel{background:#fff;border:1px solid #e1e7f0;border-radius:15px;padding:20px;box-shadow:0 8px 25px #15213a0a}label{display:block;font-weight:700;font-size:14px;margin-bottom:9px}textarea{width:100%;min-height:270px;resize:vertical;border:1px solid #cbd5e1;border-radius:11px;padding:15px;font:15px/1.6 Arial,sans-serif;color:#172033;outline:none}textarea:focus{border-color:#3972e8;box-shadow:0 0 0 3px #3972e81c}.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:16px 0}.stat{background:#f2f6ff;border:1px solid #e1eaff;border-radius:10px;padding:12px;text-align:center}.stat strong{display:block;font-size:23px;color:#2457d6}.stat span{font-size:12px;color:#64748b}.section-title{font-size:15px;margin:20px 0 10px}.buttons{display:flex;flex-wrap:wrap;gap:9px}.btn{border:0;border-radius:9px;padding:11px 14px;font-size:13px;font-weight:700;cursor:pointer;background:#e9efff;color:#2149a5}.btn.primary{background:#2457d6;color:#fff}.btn.dark{background:#172033;color:#fff}.btn:active{transform:translateY(1px)}.bottom{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.hint{color:#64748b;font-size:12px;line-height:1.5;margin:12px 0 0}@media(max-width:760px){.stats{grid-template-columns:repeat(3,1fr)}header{padding:20px 16px}.panel{padding:15px}}@media(max-width:380px){.stats{grid-template-columns:repeat(2,1fr)}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text &amp; Word Counter + Case Converter</title>
+  <meta name="description" content="Free browser-based Word Counter, Character Counter, Case Converter, and Text Cleaner. 100% client-side processing with zero server upload." />
+  <style>
+    :root {
+      --navy-dark: #0a1931;
+      --navy-primary: #102a54;
+      --navy-accent: #1e4287;
+      --gold-start: #f5b915;
+      --gold-end: #d99100;
+      --gold-text: #1a1200;
+      --bg-page: #eef2f8;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #dce4f0;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(10, 25, 49, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
+      color: #ffffff;
+      padding: 16px 24px;
+      box-shadow: 0 4px 16px rgba(10, 25, 49, 0.25);
+      border-bottom: 3px solid var(--gold-start);
+    }
+
+    .header-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold-start), var(--gold-end));
+      color: var(--navy-dark);
+      font-weight: 900;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(245, 185, 21, 0.35);
+    }
+
+    .brand-info h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+    }
+
+    .brand-info p {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .header-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(245, 185, 21, 0.45);
+      color: #fde68a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1240px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(10, 25, 49, 0.05);
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy-primary);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .timer-btn {
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #c7d2fe;
+      background: #e0e7ff;
+      color: #1e3a8a;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .timer-btn:hover {
+      background: #c7d2fe;
+    }
+
+    .stat-value.running {
+      color: #d99100;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 360px;
+      padding: 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-main);
+      resize: vertical;
+      background: #ffffff;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--navy-primary);
+      box-shadow: 0 0 0 3px rgba(16, 42, 84, 0.12);
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .toast-msg {
+      color: #0f5132;
+      background: #d1e7dd;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+    }
+
+    .btn {
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.18s;
+    }
+
+    .btn-primary {
+      background: var(--navy-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-dark);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-start), var(--gold-end));
+      color: var(--gold-text);
+      font-weight: 800;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.04);
+    }
+
+    .btn-soft {
+      background: #e0e7ff;
+      color: #1e3a8a;
+      border-color: #c7d2fe;
+    }
+
+    .btn-soft:hover {
+      background: #c7d2fe;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    .tool-group {
+      margin-bottom: 18px;
+    }
+
+    .tool-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .tool-group-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--navy-primary);
+      margin-bottom: 9px;
+    }
+
+    .tool-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .tool-btn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .tool-btn:hover {
+      background: #eef2ff;
+      border-color: var(--navy-primary);
+      color: var(--navy-primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+      margin-top: 28px;
+    }
+
+    footer strong {
+      color: var(--navy-dark);
+    }
+  </style>
 </head>
 <body>
-<header><h1>Text / Word Counter &amp; Case Converter</h1><p>Count text instantly and change letter case with one click.</p></header>
-<main class="wrap"><section class="panel">
-<label for="textInput">Enter or paste your text</label>
-<textarea id="textInput" placeholder="Start typing or paste your text here..."></textarea>
-<div class="stats" aria-live="polite">
-<div class="stat"><strong id="words">0</strong><span>Words</span></div>
-<div class="stat"><strong id="chars">0</strong><span>Characters</span></div>
-<div class="stat"><strong id="noSpaces">0</strong><span>Without spaces</span></div>
-<div class="stat"><strong id="sentences">0</strong><span>Sentences</span></div>
-<div class="stat"><strong id="paragraphs">0</strong><span>Paragraphs</span></div>
-<div class="stat"><strong id="reading">0 min</strong><span>Reading time</span></div>
-</div>
-<h2 class="section-title">Change Case</h2>
-<div class="buttons">
-<button class="btn primary" data-case="upper">UPPERCASE</button>
-<button class="btn" data-case="lower">lowercase</button>
-<button class="btn" data-case="title">Title Case</button>
-<button class="btn" data-case="sentence">Sentence case</button>
-<button class="btn" data-case="alternating">aLtErNaTiNg cAsE</button>
-</div>
-<h2 class="section-title">Text Tools</h2>
-<div class="buttons">
-<button class="btn" id="spaces">Remove Extra Spaces</button>
-<button class="btn" id="trim">Trim Lines</button>
-<button class="btn" id="copy">Copy Text</button>
-<button class="btn" id="download">Download .TXT</button>
-<button class="btn dark" id="clear">Clear Text</button>
-</div>
-<p class="hint">Your text is processed locally in your browser. It is not uploaded to a server. Reading time is an estimate based on 200 words per minute.</p>
-</section></main>
-<script>
-(function(){
-const input=document.getElementById('textInput');
-const out={words:document.getElementById('words'),chars:document.getElementById('chars'),noSpaces:document.getElementById('noSpaces'),sentences:document.getElementById('sentences'),paragraphs:document.getElementById('paragraphs'),reading:document.getElementById('reading')};
-function count(){
-const t=input.value;
-const words=t.trim()?t.trim().split(/\s+/u).length:0;
-const sentences=(t.match(/[.!?]+(?=\s|$)/g)||[]).length;
-const paragraphs=t.trim()?t.trim().split(/\n\s*\n/).filter(x=>x.trim()).length:0;
-out.words.textContent=words.toLocaleString();
-out.chars.textContent=t.length.toLocaleString();
-out.noSpaces.textContent=t.replace(/\s/g,'').length.toLocaleString();
-out.sentences.textContent=sentences.toLocaleString();
-out.paragraphs.textContent=paragraphs.toLocaleString();
-out.reading.textContent=words?Math.max(1,Math.ceil(words/200))+' min':'0 min';
-}
-function titleCase(s){return s.toLowerCase().replace(/\b([\p{L}\p{N}])/gu,m=>m.toUpperCase())}
-function sentenceCase(s){return s.toLowerCase().replace(/(^\s*|[.!?]\s+)([\p{L}])/gu,(m,a,b)=>a+b.toUpperCase())}
-document.querySelectorAll('[data-case]').forEach(btn=>btn.addEventListener('click',()=>{
-const s=input.value;switch(btn.dataset.case){
-case'upper':input.value=s.toUpperCase();break;
-case'lower':input.value=s.toLowerCase();break;
-case'title':input.value=titleCase(s);break;
-case'sentence':input.value=sentenceCase(s);break;
-case'alternating':input.value=Array.from(s).map((ch,i)=>/[a-z]/i.test(ch)?(i%2===0?ch.toLowerCase():ch.toUpperCase()):ch).join('');break;
-}count();input.focus();
-}));
-document.getElementById('spaces').addEventListener('click',()=>{input.value=input.value.replace(/\s+/g,' ').trim();count()});
-document.getElementById('trim').addEventListener('click',()=>{input.value=input.value.split('\n').map(x=>x.trim()).join('\n').trim();count()});
-document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(input.value);alert('Text copied.')}catch(e){input.select();document.execCommand('copy');alert('Text copied.')}});
-document.getElementById('download').addEventListener('click',()=>{const blob=new Blob([input.value],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='text.txt';a.click();URL.revokeObjectURL(url)});
-document.getElementById('clear').addEventListener('click',()=>{input.value='';count();input.focus()});
-input.addEventListener('input',count);count();
-})();
-</script>
+
+  <header>
+    <div class="header-wrap">
+      <div class="brand-box">
+        <div class="brand-logo">TC</div>
+        <div class="brand-info">
+          <h1>Word Counter &amp; Case Converter</h1>
+          <p>Instant Text Analysis, Case Formatting &amp; Cleanup • 100% Browser-Based</p>
+        </div>
+      </div>
+      <div class="header-badge">🔒 Private • No Server Upload</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="statWords">0</div>
+        <div class="stat-label">Words</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statChars">0</div>
+        <div class="stat-label">Characters</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statNoSpaces">0</div>
+        <div class="stat-label">No Spaces</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statSentences">0</div>
+        <div class="stat-label">Sentences</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statParagraphs">0</div>
+        <div class="stat-label">Paragraphs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statReadTime">1s</div>
+        <div class="stat-label">Read Time</div>
+        <button type="button" class="timer-btn" id="readTimerBtn">⏸ Pause</button>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Enter or Paste Your Text</span>
+          <div class="top-actions">
+            <button type="button" class="btn btn-soft" id="sampleBtn">Load Sample</button>
+            <button type="button" class="btn btn-primary" id="copyBtn">📋 Copy Text</button>
+            <button type="button" class="btn btn-gold" id="downloadBtn">⬇ Download .TXT</button>
+            <button type="button" class="btn btn-danger" id="clearBtn">Clear</button>
+          </div>
+        </div>
+
+        <textarea id="textInput" placeholder="Type or paste your application, notice, essay, or paragraph here..."></textarea>
+
+        <div class="status-bar">
+          <span>Lines: <strong id="statLines">0</strong></span>
+          <span class="toast-msg" id="toastMsg">Copied to clipboard!</span>
+        </div>
+      </div>
+
+      <div class="card" id="toolsPanel">
+        <div class="tool-group">
+          <div class="tool-group-title">Case Converter</div>
+          <div class="tool-btn-grid">
+            <button type="button" class="tool-btn" data-action="upper">UPPERCASE</button>
+            <button type="button" class="tool-btn" data-action="lower">lowercase</button>
+            <button type="button" class="tool-btn" data-action="title">Title Case</button>
+            <button type="button" class="tool-btn" data-action="sentence">Sentence case</button>
+            <button type="button" class="tool-btn" data-action="capitalize">Capitalize Words</button>
+            <button type="button" class="tool-btn" data-action="toggle">tOGGLE cASE</button>
+          </div>
+        </div>
+
+        <div class="tool-group">
+          <div class="tool-group-title">Text Cleanup &amp; Formatting</div>
+          <div class="tool-btn-list">
+            <button type="button" class="tool-btn" data-action="trimSpaces">✨ Remove Extra Spaces</button>
+            <button type="button" class="tool-btn" data-action="removeEmptyLines">🧹 Remove Blank Lines</button>
+            <button type="button" class="tool-btn" data-action="removeDuplicates">🔁 Remove Duplicate Lines</button>
+            <button type="button" class="tool-btn" data-action="sortAZ">🔼 Sort Lines (A → Z)</button>
+            <button type="button" class="tool-btn" data-action="sortZA">🔽 Sort Lines (Z → A)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <strong>Word Counter &amp; Case Converter</strong> • 100% Client-Side Browser Processing • Zero Data Stored
+  </footer>
+
+  <script>
+    (function () {
+      const textInput = document.getElementById('textInput');
+      const toastMsg = document.getElementById('toastMsg');
+      const toolsPanel = document.getElementById('toolsPanel');
+
+      let toastTimer = null;
+      function showToast(message) {
+        if (!toastMsg) return;
+        toastMsg.textContent = message;
+        toastMsg.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastMsg.classList.remove('show'), 2000);
+      }
+
+      // ---- Read Time live stopwatch: page khulte hi 1s se start ----
+      const readTimerBtn = document.getElementById('readTimerBtn');
+      const readValueEl = document.getElementById('statReadTime');
+      let elapsed = 1;
+      let readInterval = null;
+
+      function formatRead(s) {
+        if (s < 60) return s + 's';
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return r ? `${m}m ${r}s` : `${m}m`;
+      }
+
+      function startReadTimer() {
+        if (readInterval) return;
+        readValueEl.classList.add('running');
+        readTimerBtn.textContent = '⏸ Pause';
+        readValueEl.textContent = formatRead(elapsed);
+        readInterval = setInterval(() => {
+          elapsed += 1;
+          readValueEl.textContent = formatRead(elapsed);
+        }, 1000);
+      }
+
+      function pauseReadTimer() {
+        clearInterval(readInterval);
+        readInterval = null;
+        readValueEl.classList.remove('running');
+        readTimerBtn.textContent = '▶ Resume';
+      }
+
+      readTimerBtn.addEventListener('click', () => {
+        if (readInterval) pauseReadTimer(); else startReadTimer();
+      });
+
+      function updateStats() {
+        if (!textInput) return;
+        const text = textInput.value || '';
+        const trimmed = text.trim();
+
+        const words = trimmed ? trimmed.split(/\s+/).length : 0;
+        const chars = text.length;
+        const noSpaces = text.replace(/\s/g, '').length;
+        const sentences = trimmed ? trimmed.split(/[.!?]+/).filter(s => s.trim().length > 0).length : 0;
+
+        // FIXED: paragraph = text block separated by one or more blank lines
+        const paragraphs = trimmed ? trimmed.split(/\r?\n\s*\r?\n/).filter(p => p.trim().length > 0).length : 0;
+
+        const lines = text === '' ? 0 : text.split(/\r?\n/).length;
+
+        document.getElementById('statWords').textContent = words;
+        document.getElementById('statChars').textContent = chars;
+        document.getElementById('statNoSpaces').textContent = noSpaces;
+        document.getElementById('statSentences').textContent = sentences;
+        document.getElementById('statParagraphs').textContent = paragraphs;
+        document.getElementById('statLines').textContent = lines;
+      }
+
+      function toTitleCase(str) {
+        const minorWords = new Set(['a', 'an', 'the', 'and', 'but', 'or', 'for', 'nor', 'on', 'at', 'to', 'from', 'by', 'in', 'of']);
+        return str.toLowerCase().replace(/\b\w+\b/g, (word, index) => {
+          if (index > 0 && minorWords.has(word)) return word;
+          return word.charAt(0).toUpperCase() + word.slice(1);
+        });
+      }
+
+      function toSentenceCase(str) {
+        return str.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, c => c.toUpperCase());
+      }
+
+      function toCapitalizeWords(str) {
+        return str.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+      }
+
+      function toToggleCase(str) {
+        return str.split('').map(ch => ch === ch.toUpperCase() ? ch.toLowerCase() : ch.toUpperCase()).join('');
+      }
+
+      function applyAction(action) {
+        if (!textInput) return;
+        let val = textInput.value || '';
+        if (!val.trim()) {
+          showToast('Please enter some text first.');
+          return;
+        }
+
+        switch (action) {
+          case 'upper':
+            val = val.toUpperCase();
+            break;
+          case 'lower':
+            val = val.toLowerCase();
+            break;
+          case 'title':
+            val = toTitleCase(val);
+            break;
+          case 'sentence':
+            val = toSentenceCase(val);
+            break;
+          case 'capitalize':
+            val = toCapitalizeWords(val);
+            break;
+          case 'toggle':
+            val = toToggleCase(val);
+            break;
+          case 'trimSpaces':
+            val = val.replace(/[ \t]+/g, ' ').replace(/^ +| +$/gm, '');
+            break;
+          case 'removeEmptyLines':
+            val = val.split(/\r?\n/).filter(line => line.trim() !== '').join('\n');
+            break;
+          case 'removeDuplicates': {
+            const seen = new Set();
+            val = val.split(/\r?\n/).filter(line => {
+              const key = line.trim();
+              if (seen.has(key)) return false;
+              seen.add(key);
+              return true;
+            }).join('\n');
+            break;
+          }
+          case 'sortAZ':
+            val = val.split(/\r?\n/).sort((a, b) => a.localeCompare(b)).join('\n');
+            break;
+          case 'sortZA':
+            val = val.split(/\r?\n/).sort((a, b) => b.localeCompare(a)).join('\n');
+            break;
+          default:
+            return;
+        }
+
+        textInput.value = val;
+        updateStats();
+        showToast('Text updated!');
+      }
+
+      if (toolsPanel) {
+        toolsPanel.addEventListener('click', (e) => {
+          const btn = e.target.closest('.tool-btn');
+          if (btn && btn.dataset.action) {
+            applyAction(btn.dataset.action);
+          }
+        });
+      }
+
+      if (textInput) {
+        ['input', 'keyup', 'change', 'paste'].forEach(evt => {
+          textInput.addEventListener(evt, () => setTimeout(updateStats, 0));
+        });
+      }
+
+      document.getElementById('copyBtn').addEventListener('click', async () => {
+        if (!textInput || !textInput.value) {
+          showToast('Nothing to copy.');
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(textInput.value);
+          showToast('Copied to clipboard!');
+        } catch {
+          textInput.focus();
+          textInput.select();
+          document.execCommand('copy');
+          showToast('Copied to clipboard!');
+        }
+      });
+
+      document.getElementById('downloadBtn').addEventListener('click', () => {
+        if (!textInput || !textInput.value) {
+          showToast('Enter text before downloading.');
+          return;
+        }
+        const blob = new Blob([textInput.value], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'formatted-text.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded formatted-text.txt');
+      });
+
+      document.getElementById('sampleBtn').addEventListener('click', () => {
+        textInput.value = 'To,\nThe Branch Manager,\nState Bank of India\n\nSubject: Application for Updating Mobile Number in Bank Account.\n\nRespected Sir/Madam,\nI am Nitish Baniya, holding a savings account in your branch. Kindly update my new mobile number in my bank account records at your earliest convenience.\n\nThanking you,\nYours faithfully,\nNitish Baniya';
+        updateStats();
+        showToast('Sample text loaded.');
+      });
+
+      document.getElementById('clearBtn').addEventListener('click', () => {
+        textInput.value = '';
+        updateStats();
+        showToast('Cleared.');
+      });
+
+      updateStats();
+      startReadTimer();
+    })();
+  </script>
 </body>
 </html>
