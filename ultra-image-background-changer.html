@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultra Image Background Changer</title>
+<style>
+:root{--blue:#2457d6;--ink:#172033;--muted:#667085;--line:#e4e8f0;--bg:#f4f6fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px 16px;text-align:center}
+header h1{font-size:23px;margin:0 0 6px}header p{margin:0;color:var(--muted);font-size:13px}
+main{max-width:920px;margin:24px auto;padding:0 14px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 20px #1720330a}
+.upload{border:2px dashed #b9c7e8;border-radius:14px;padding:28px 14px;text-align:center;background:#f9fbff;cursor:pointer}
+.upload strong{display:block;font-size:16px;margin-bottom:7px}.upload small{color:var(--muted)}
+input[type=file]{display:none}.btn{border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer;background:var(--blue);color:white}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.secondary{background:#edf1fa;color:#26344e}.btn.dark{background:#202b40}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.status{margin-top:13px;color:#475467;font-size:13px;min-height:18px}.progress{height:7px;background:#edf0f5;border-radius:9px;overflow:hidden;margin-top:8px;display:none}.progress span{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.preview{min-height:280px;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background-color:#f7f8fa;background-image:linear-gradient(45deg,#e9edf3 25%,transparent 25%),linear-gradient(-45deg,#e9edf3 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e9edf3 75%),linear-gradient(-45deg,transparent 75%,#e9edf3 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
+.preview h3{font-size:14px;margin:0 0 10px;align-self:flex-start}.preview img{max-width:100%;max-height:330px;object-fit:contain}
+.controls{margin-top:18px;padding-top:17px;border-top:1px solid var(--line)}.controls h3{font-size:15px;margin:0 0 12px}.colors{display:flex;gap:10px;flex-wrap:wrap}.swatch{width:38px;height:38px;border-radius:9px;border:2px solid #d0d5dd;cursor:pointer}.swatch.active{outline:3px solid #8eabff;outline-offset:2px}.custom{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:13px;color:#475467}.custom input{width:42px;height:34px;border:0;background:none;cursor:pointer}
+.note{font-size:12px;color:#667085;line-height:1.5;margin-top:18px}
+@media(max-width:650px){.workspace{grid-template-columns:1fr}.panel{padding:14px}header h1{font-size:20px}}
+</style>
+</head>
+<body>
+<header><h1>Ultra Image Background Changer</h1><p>Photo ka background remove karein aur naya colour lagayein</p></header>
+<main><section class="panel">
+<label class="upload" for="fileInput"><strong>＋ Photo Upload Karein</strong><small>JPG, PNG ya WEBP image select karein</small></label>
+<input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp">
+<div class="actions"><button class="btn" id="removeBtn" disabled>Remove Background</button><button class="btn secondary" id="resetBtn">Reset</button></div>
+<div class="status" id="status">Pehle apni photo upload karein.</div><div class="progress" id="progress"><span id="bar"></span></div>
+<div class="workspace">
+<div class="preview"><h3>Original Photo</h3><img id="original" alt="Original preview" hidden></div>
+<div class="preview" id="resultBox"><h3>New Background Preview</h3><img id="result" alt="Edited preview" hidden></div>
+</div>
+<div class="controls"><h3>Background Colour</h3>
+<div class="colors" id="colors">
+<button class="swatch active" data-color="#ffffff" style="background:#ffffff" aria-label="White"></button>
+<button class="swatch" data-color="#1683e8" style="background:#1683e8" aria-label="Blue"></button>
+<button class="swatch" data-color="#e53935" style="background:#e53935" aria-label="Red"></button>
+<button class="swatch" data-color="#16a05a" style="background:#16a05a" aria-label="Green"></button>
+<button class="swatch" data-color="#d9e7f5" style="background:#d9e7f5" aria-label="Light blue"></button>
+<button class="swatch" data-color="#f5d9dc" style="background:#f5d9dc" aria-label="Light pink"></button>
+</div>
+<label class="custom">Custom colour <input type="color" id="customColor" value="#ffffff"></label>
+<div class="actions"><button class="btn dark" id="downloadBtn" disabled>Download Photo (PNG)</button></div>
+</div>
+<p class="note">Background removal browser mein AI model se hota hai. Pehli baar model load hone mein samay lag sakta hai aur internet connection zaroori hai. Behtar result ke liye clear, well-lit photo use karein.</p>
+</section></main>
+<script type="module">
+const fileInput=document.getElementById('fileInput'),original=document.getElementById('original'),result=document.getElementById('result'),statusEl=document.getElementById('status'),removeBtn=document.getElementById('removeBtn'),downloadBtn=document.getElementById('downloadBtn'),progress=document.getElementById('progress'),bar=document.getElementById('bar'),resultBox=document.getElementById('resultBox');
+let sourceFile=null,originalUrl=null,cutoutUrl=null,cutoutImage=null,bgColor='#ffffff',removeBackgroundFn=null,busy=false;
+const say=t=>statusEl.textContent=t;
+function setProgress(v){progress.style.display='block';bar.style.width=Math.max(0,Math.min(100,v))+'%'}
+function showResult(){if(!cutoutImage)return;const canvas=document.createElement('canvas');canvas.width=cutoutImage.naturalWidth;canvas.height=cutoutImage.naturalHeight;const ctx=canvas.getContext('2d');ctx.fillStyle=bgColor;ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(cutoutImage,0,0);result.src=canvas.toDataURL('image/png');result.hidden=false;downloadBtn.disabled=false}
+fileInput.addEventListener('change',()=>{const f=fileInput.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){say('Valid image file select karein.');return}sourceFile=f;if(originalUrl)URL.revokeObjectURL(originalUrl);originalUrl=URL.createObjectURL(f);original.src=originalUrl;original.hidden=false;cutoutImage=null;cutoutUrl=null;result.hidden=true;downloadBtn.disabled=true;removeBtn.disabled=false;say('Photo upload ho gayi. Ab Remove Background par click karein.');});
+async function loadEngine(){if(removeBackgroundFn)return removeBackgroundFn;say('AI background remover load ho raha hai...');const mod=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm');removeBackgroundFn=mod.removeBackground;return removeBackgroundFn}
+removeBtn.addEventListener('click',async()=>{if(!sourceFile||busy)return;busy=true;removeBtn.disabled=true;setProgress(3);try{const remove=await loadEngine();say('AI model download aur photo processing ho rahi hai. Pehli baar kuch samay lag sakta hai...');const blob=await remove(sourceFile,{progress:(key,current,total)=>{if(total>0){const p=Math.round(current/total*85);setProgress(Math.max(5,p));say('Processing: '+key+' '+p+'%')}}});if(cutoutUrl)URL.revokeObjectURL(cutoutUrl);cutoutUrl=URL.createObjectURL(blob);cutoutImage=new Image();cutoutImage.onload=()=>{showResult();setProgress(100);say('Background remove ho gaya. Ab colour select karke download karein.');busy=false;removeBtn.disabled=false};cutoutImage.onerror=()=>{throw new Error('Processed image open nahi ho payi')};cutoutImage.src=cutoutUrl;}catch(e){console.error(e);say('Background remove nahi ho paya. Internet check karke page reload karein aur dobara try karein.');progress.style.display='none';busy=false;removeBtn.disabled=false;}});
+function chooseColor(c){bgColor=c;document.querySelectorAll('.swatch').forEach(b=>b.classList.toggle('active',b.dataset.color===c));if(cutoutImage)showResult()}
+document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>chooseColor(b.dataset.color)));
+document.getElementById('customColor').addEventListener('input',e=>{document.querySelectorAll('.swatch').forEach(b=>b.classList.remove('active'));chooseColor(e.target.value)});
+downloadBtn.addEventListener('click',()=>{if(!cutoutImage)return;const a=document.createElement('a');a.href=result.src;a.download='ultra-background-changed.png';a.click()});
+document.getElementById('resetBtn').addEventListener('click',()=>{fileInput.value='';if(originalUrl)URL.revokeObjectURL(originalUrl);if(cutoutUrl)URL.revokeObjectURL(cutoutUrl);sourceFile=null;originalUrl=null;cutoutUrl=null;cutoutImage=null;original.hidden=true;result.hidden=true;removeBtn.disabled=true;downloadBtn.disabled=true;progress.style.display='none';setProgress(0);chooseColor('#ffffff');say('Pehle apni photo upload karein.')});
+</script>
+</body></html>
