@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF Sign | Aptech Computer Education Triveniganj</title>
+<meta name="description" content="Add your handwritten or uploaded signature to a PDF and download the signed document.">
+<style>
+:root{--navy:#091a3b;--blue:#2563eb;--purple:#7c3aed;--ink:#172033;--muted:#64748b;--line:#dbe4f0;--bg:#f3f6fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+.top{background:var(--navy);color:#dbeafe;padding:8px 16px;font-size:12px;letter-spacing:.04em}
+header{background:#fff;border-bottom:1px solid var(--line)}.nav{max-width:1100px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;color:var(--navy)}.logo{background:var(--navy);color:#fbbf24;border:1px solid #3b82f6;border-radius:8px;padding:5px 10px;font-style:italic}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.08em}.back{color:var(--blue);font-weight:750;text-decoration:none}
+main{max-width:1100px;margin:32px auto;padding:0 20px 50px}.heading{text-align:center;margin-bottom:24px}.eyebrow{color:var(--purple);font-size:12px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}.heading h1{font-size:clamp(29px,5vw,42px);line-height:1.12;margin:8px 0;color:var(--navy)}.heading p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 12px 35px #10234a0c}.panel h2{font-size:18px;margin:0 0 15px;color:var(--navy)}
+.upload{display:flex;align-items:center;justify-content:center;gap:10px;min-height:78px;padding:15px;border:2px dashed #9bb5ec;border-radius:13px;background:linear-gradient(120deg,#eff6ff,#f5f3ff);color:#1d4ed8;font-weight:800;cursor:pointer;text-align:center}.upload input{display:none}.filename{font-size:12px;color:var(--muted);margin:7px 2px 14px;overflow-wrap:anywhere}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}.tab{border:1px solid var(--line);background:#f8faff;border-radius:10px;padding:10px;font:700 13px inherit;color:#475569;cursor:pointer}.tab.active{background:linear-gradient(110deg,#2563eb,#7c3aed);color:white;border-color:transparent}
+.field{margin:13px 0}.field label{display:block;font-size:13px;font-weight:750;margin-bottom:6px;color:#334155}.field input:not([type=range]):not([type=file]),.field select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;font:inherit;background:#fff}.hint{font-size:12px;color:var(--muted);margin-top:5px}
+.pad-wrap{border:1px solid var(--line);border-radius:12px;background:#f8fafc;padding:9px}.pad{display:block;width:100%;height:145px;background:white;border:1px solid #dbe4f0;border-radius:8px;touch-action:none;cursor:crosshair}
+.actions{display:flex;gap:9px;margin-top:9px}.small{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;font-weight:700;color:#334155;cursor:pointer}.primary{width:100%;border:0;border-radius:11px;padding:14px 18px;background:linear-gradient(110deg,#2563eb,#7c3aed);color:white;font-size:15px;font-weight:850;cursor:pointer;box-shadow:0 8px 18px #4f46e533;margin-top:10px}.primary:disabled{background:#94a3b8;box-shadow:none;cursor:not-allowed}
+.preview-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}.preview-tools select{padding:8px;border:1px solid var(--line);border-radius:8px}.page-area{min-height:430px;display:grid;place-items:center;padding:15px;background:linear-gradient(145deg,#eff6ff,#f5f3ff);border:1px dashed #b8c8ed;border-radius:14px;overflow:auto}.page-stage{position:relative;display:inline-block;max-width:100%;line-height:0;box-shadow:0 5px 20px #0f172a18;background:white}.page-stage canvas{display:block;max-width:100%;height:auto}.marker{position:absolute;border:2px dashed #2563eb;background:#2563eb1c;color:#1d4ed8;font-size:11px;font-weight:800;padding:5px 8px;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap}
+.status{font-size:12px;color:#b42318;min-height:20px;margin-top:9px}.note{font-size:12px;color:var(--muted);margin-top:13px}.hidden{display:none!important}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.page-area{min-height:300px}.panel{padding:17px}}@media(max-width:420px){.nav{padding:12px 14px}.brand{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="top">APTECH COMPUTER EDUCATION TRIVENIGANJ <span style="float:right;color:#fbbf24">SMART DIGITAL TOOLS PORTAL</span></div>
+<header><div class="nav"><a class="brand" href="./index.html" style="text-decoration:none"><span class="logo">Aptech</span><span>Aptech Computer Education<small>TRIVENIGANJ · SUPAUL · BIHAR</small></span></a><a class="back" href="./index.html">← Back to Home</a></div></header>
+<main>
+<div class="heading"><div class="eyebrow">Free online tool</div><h1>PDF Sign</h1><p>Add a handwritten or uploaded signature to your PDF document.</p></div>
+<div class="layout">
+<section class="panel">
+<h2>1. Upload your PDF</h2>
+<label class="upload"><span>＋ Upload PDF file</span><input id="pdfFile" type="file" accept="application/pdf"></label>
+<div class="filename" id="pdfName">No PDF selected</div>
+<h2>2. Create your signature</h2>
+<div class="tabs"><button class="tab active" id="drawTab" type="button">Draw Signature</button><button class="tab" id="uploadTab" type="button">Upload Signature</button></div>
+<div id="drawPanel"><div class="pad-wrap"><canvas class="pad" id="signaturePad" width="700" height="290"></canvas></div><div class="actions"><button class="small" id="clearPad" type="button">Clear signature</button></div><div class="hint">Draw with your finger or mouse inside the box.</div></div>
+<div id="uploadPanel" class="hidden"><label class="upload"><span>＋ Upload signature image (PNG)</span><input id="signatureFile" type="file" accept="image/png,image/jpeg"></label><div class="filename" id="signatureName">No signature image selected</div></div>
+<div class="field"><label for="sigWidth">Signature width: <span id="widthLabel">25%</span></label><input id="sigWidth" type="range" min="10" max="60" value="25" style="width:100%;accent-color:#2563eb"></div>
+<button class="primary" id="prepareBtn" type="button">Load PDF Preview</button>
+<div class="status" id="status" aria-live="polite"></div>
+</section>
+<section class="panel">
+<h2>3. Place your signature</h2>
+<div class="preview-tools"><label style="font-size:13px;font-weight:700">PDF page <select id="pageSelect" disabled><option>—</option></select></label><span class="hint">Tap/click on the page to position</span></div>
+<div class="page-area" id="pageArea"><div class="hint">Your PDF page preview will appear here.</div></div>
+<button class="primary" id="downloadBtn" type="button" disabled>Apply Signature & Download PDF</button>
+<div class="note">Your PDF and signature are processed in your browser. Do not close this page while processing.</div>
+</section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let pdfBytes=null,pdfDoc=null,pdfJsDoc=null,pageNumber=1,signatureMode='draw',signatureImage=null,hasPosition=false,posX=.72,posY=.82,pdfLibReady=false,pdfJsReady=false;
+function loadScript(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error('Library load failed'));document.head.appendChild(s);});}
+async function loadLibraries(){
+ if(!pdfLibReady){let ok=false;for(const src of ['https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js','https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js']){try{await loadScript(src);if(window.PDFLib){pdfLibReady=true;ok=true;break;}}catch(e){}}if(!ok)throw new Error('PDF processing library could not load.');}
+ if(!pdfJsReady){let ok=false;for(const src of ['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js']){try{await loadScript(src);if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';pdfJsReady=true;ok=true;break;}}catch(e){}}if(!ok)throw new Error('PDF preview library could not load.');}
+}
+const pad=$('signaturePad'),ctx=pad.getContext('2d');ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#102a63';let drawing=false,drawn=false;
+function point(e){const r=pad.getBoundingClientRect();return {x:(e.clientX-r.left)*pad.width/r.width,y:(e.clientY-r.top)*pad.height/r.height};}
+pad.addEventListener('pointerdown',e=>{drawing=true;drawn=true;pad.setPointerCapture(e.pointerId);const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y);});
+pad.addEventListener('pointermove',e=>{if(!drawing)return;const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>pad.addEventListener(ev,()=>drawing=false));
+$('clearPad').addEventListener('click',()=>{ctx.clearRect(0,0,pad.width,pad.height);drawn=false;});
+$('drawTab').onclick=()=>{signatureMode='draw';$('drawTab').classList.add('active');$('uploadTab').classList.remove('active');$('drawPanel').classList.remove('hidden');$('uploadPanel').classList.add('hidden');};
+$('uploadTab').onclick=()=>{signatureMode='upload';$('uploadTab').classList.add('active');$('drawTab').classList.remove('active');$('uploadPanel').classList.remove('hidden');$('drawPanel').classList.add('hidden');};
+$('pdfFile').addEventListener('change',e=>{const f=e.target.files[0];pdfBytes=null;pdfDoc=null;pdfJsDoc=null;hasPosition=false;$('downloadBtn').disabled=true;$('pageArea').innerHTML='<div class="hint">Load PDF Preview to view the page.</div>';$('pdfName').textContent=f?f.name:'No PDF selected';if(f&&f.type!=='application/pdf'){$('status').textContent='Please select a PDF file.';e.target.value='';$('pdfName').textContent='No PDF selected';}});
+$('signatureFile').addEventListener('change',e=>{const f=e.target.files[0];signatureImage=null;$('signatureName').textContent=f?f.name:'No signature image selected';if(!f)return;const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>signatureImage=img;img.src=reader.result;};reader.readAsDataURL(f);});
+$('sigWidth').addEventListener('input',()=>{$('widthLabel').textContent=$('sigWidth').value+'%';});
+async function renderPage(n){
+ const page=await pdfJsDoc.getPage(n),vp=page.getViewport({scale:1.25}),canvas=document.createElement('canvas'),c=canvas.getContext('2d');canvas.width=vp.width;canvas.height=vp.height;await page.render({canvasContext:c,viewport:vp}).promise;
+ const stage=document.createElement('div');stage.className='page-stage';stage.appendChild(canvas);const marker=document.createElement('div');marker.className='marker';marker.id='signatureMarker';marker.textContent='Signature';marker.style.left=(posX*100)+'%';marker.style.top=(posY*100)+'%';stage.appendChild(marker);stage.addEventListener('click',e=>{const r=stage.getBoundingClientRect();posX=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));posY=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));hasPosition=true;marker.style.left=(posX*100)+'%';marker.style.top=(posY*100)+'%';});$('pageArea').replaceChildren(stage);
+}
+$('pageSelect').addEventListener('change',async()=>{pageNumber=Number($('pageSelect').value);try{await renderPage(pageNumber);}catch(e){$('status').textContent='Could not render this PDF page.';}});
+$('prepareBtn').addEventListener('click',async()=>{
+ const f=$('pdfFile').files[0];if(!f){$('status').textContent='Please upload a PDF first.';return;}
+ if(signatureMode==='draw'&&!drawn){$('status').textContent='Please draw your signature first.';return;}
+ if(signatureMode==='upload'&&!signatureImage){$('status').textContent='Please upload a signature image first.';return;}
+ $('status').textContent='Loading PDF preview...';$('prepareBtn').disabled=true;
+ try{await loadLibraries();pdfBytes=await f.arrayBuffer();pdfJsDoc=await pdfjsLib.getDocument({data:pdfBytes.slice(0)}).promise;pdfDoc=await PDFLib.PDFDocument.load(pdfBytes);pageNumber=1;$('pageSelect').innerHTML='';for(let i=1;i<=pdfJsDoc.numPages;i++)$('pageSelect').add(new Option(i+' of '+pdfJsDoc.numPages,i));$('pageSelect').disabled=false;await renderPage(1);$('downloadBtn').disabled=false;$('status').textContent='Preview ready. Click on the page to choose signature position.';}catch(e){$('status').textContent=e.message||'Unable to open this PDF. It may be password-protected.';}finally{$('prepareBtn').disabled=false;}
+});
+$('downloadBtn').addEventListener('click',async()=>{
+ if(!pdfDoc||!pdfBytes)return;
+ let pngBytes;
+ try{
+  if(signatureMode==='draw'){const tmp=document.createElement('canvas');tmp.width=pad.width;tmp.height=pad.height;const t=tmp.getContext('2d');t.fillStyle='#fff';t.fillRect(0,0,tmp.width,tmp.height);t.drawImage(pad,0,0);pngBytes=await (await fetch(tmp.toDataURL('image/png'))).arrayBuffer();}
+  else{const cv=document.createElement('canvas');cv.width=signatureImage.naturalWidth;cv.height=signatureImage.naturalHeight;cv.getContext('2d').drawImage(signatureImage,0,0);pngBytes=await (await fetch(cv.toDataURL('image/png'))).arrayBuffer();}
+  const doc=await PDFLib.PDFDocument.load(pdfBytes),png=await doc.embedPng(pngBytes),pages=doc.getPages(),page=pages[pageNumber-1],size=page.getSize(),w=size.width*(Number($('sigWidth').value)/100),h=w*(png.height/png.width);
+  const x=Math.max(0,Math.min(size.width-w,posX*size.width-w/2)),y=Math.max(0,Math.min(size.height-h,(1-posY)*size.height-h/2));
+  page.drawImage(png,{x,y,width:w,height:h});const bytes=await doc.save(),blob=new Blob([bytes],{type:'application/pdf'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='aptech-signed.pdf';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);$('status').textContent='Signed PDF downloaded.';
+ }catch(e){$('status').textContent='Could not sign this PDF. Please try another PDF or signature image.';}
+});
+</script>
+</body>
+</html>
