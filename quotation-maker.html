@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quotation Maker</title>
+<style>
+:root{--ink:#172033;--muted:#64748b;--line:#dbe2ea;--blue:#2457d6;--pale:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:#eef2f7;color:var(--ink);font:15px/1.5 Arial, sans-serif}
+header{background:#172b4d;color:white;padding:22px 16px;text-align:center}header h1{margin:0;font-size:25px}header p{margin:5px 0 0;color:#d8e2f2}
+.wrap{max-width:1100px;margin:22px auto;padding:0 14px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+button{border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;background:var(--blue);color:white}
+button.secondary{background:#e5eaf2;color:#26344a}button.danger{background:#b42318;color:white}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel,.paper{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 3px 12px #1720330b}
+h2{font-size:17px;margin:0 0 13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:700;color:#475569}
+input,textarea,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;background:white;color:var(--ink)}textarea{resize:vertical;min-height:70px}
+input:focus,textarea:focus{outline:2px solid #b8ccff;border-color:var(--blue)}
+.items{width:100%;border-collapse:collapse;margin-top:8px;min-width:540px}.table-scroll{overflow-x:auto}
+.items th,.items td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}.items th{font-size:12px;color:#526078;background:#f7f9fc}
+.items input{min-width:65px;padding:8px}.items .desc{min-width:150px}.items .num{width:85px}.items .remove{padding:7px 10px}
+.totals{margin:14px 0 0 auto;max-width:310px}.totalrow{display:flex;justify-content:space-between;padding:5px 0;color:#475569}.totalrow.final{border-top:2px solid var(--ink);margin-top:6px;padding-top:10px;font-weight:800;font-size:19px;color:var(--ink)}
+.paper-head{display:flex;justify-content:space-between;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:15px;margin-bottom:15px}.paper-head h2{font-size:24px;margin:0}.logo{max-width:100px;max-height:70px;object-fit:contain}.muted{color:var(--muted);font-size:13px}.quote-meta{text-align:right}.quote-meta strong{font-size:20px}
+.preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.preview-grid h3{font-size:13px;margin:0 0 5px}.preview-items{width:100%;border-collapse:collapse;margin-top:18px}.preview-items th,.preview-items td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}.preview-items th{background:#f4f6fa;font-size:12px}
+.notes{margin-top:22px;font-size:13px;white-space:pre-wrap}.footer{text-align:center;color:var(--muted);font-size:12px;margin:18px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr}.paper{padding:13px}.preview-grid{gap:10px}}
+@media print{body{background:white}.no-print,header,.panel.editor{display:none!important}.wrap{margin:0;padding:0;max-width:none}.layout{display:block}.paper{border:0;box-shadow:none;border-radius:0;padding:0}.paper-head{margin-top:0}.footer{display:none}.paper{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><h1>Quotation Maker</h1><p>Professional quotation banayein, print karein aur PDF save karein</p></header>
+<div class="wrap">
+<div class="toolbar no-print">
+<button onclick="addItem()">+ Add Item</button>
+<button onclick="window.print()">Print / Save PDF</button>
+<button class="secondary" onclick="resetForm()">Reset</button>
+</div>
+<div class="layout">
+<section class="panel editor no-print">
+<h2>Business Details</h2>
+<div class="fields">
+<div class="field full"><label>Business / Shop Name</label><input id="business" placeholder="Your Business Name" oninput="update()"></div>
+<div class="field"><label>Phone</label><input id="phone" placeholder="+91..." oninput="update()"></div>
+<div class="field"><label>Email</label><input id="email" placeholder="name@example.com" oninput="update()"></div>
+<div class="field full"><label>Business Address</label><textarea id="address" placeholder="Full address" oninput="update()"></textarea></div>
+<div class="field"><label>GSTIN (Optional)</label><input id="gstin" placeholder="GST number" oninput="update()"></div>
+<div class="field"><label>Upload Logo</label><input id="logoInput" type="file" accept="image/*" onchange="loadLogo(event)"></div>
+</div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h2>Quotation Details</h2>
+<div class="fields">
+<div class="field"><label>Quotation Number</label><input id="qno" value="QT-001" oninput="update()"></div>
+<div class="field"><label>Date</label><input id="qdate" type="date" oninput="update()"></div>
+<div class="field"><label>Valid Until</label><input id="valid" type="date" oninput="update()"></div>
+<div class="field"><label>Customer Name</label><input id="customer" placeholder="Customer name" oninput="update()"></div>
+<div class="field full"><label>Customer Address / Contact</label><textarea id="customerInfo" placeholder="Address, phone or email" oninput="update()"></textarea></div>
+</div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h2>Items / Services</h2>
+<div class="table-scroll"><table class="items"><thead><tr><th>Description</th><th>Qty</th><th>Rate (₹)</th><th>Amount</th><th></th></tr></thead><tbody id="itemRows"></tbody></table></div>
+<div class="fields" style="margin-top:15px">
+<div class="field"><label>GST (%)</label><input id="tax" type="number" min="0" max="100" value="18" oninput="update()"></div>
+<div class="field"><label>Discount (₹)</label><input id="discount" type="number" min="0" value="0" oninput="update()"></div>
+<div class="field full"><label>Notes / Terms & Conditions</label><textarea id="notes" placeholder="Quotation validity, delivery terms, payment terms..." oninput="update()"></textarea></div>
+</div>
+</section>
+<section class="paper" id="preview">
+<div class="paper-head"><div><img id="logoPreview" class="logo" hidden><h2 id="pBusiness">Your Business Name</h2><div class="muted" id="pAddress"></div><div class="muted" id="pContact"></div><div class="muted" id="pGstin"></div></div><div class="quote-meta"><strong>QUOTATION</strong><div id="pQno">QT-001</div><div class="muted" id="pDate"></div><div class="muted" id="pValid"></div></div></div>
+<div class="preview-grid"><div><h3>QUOTATION FOR</h3><div id="pCustomer">Customer name</div><div class="muted" id="pCustomerInfo"></div></div><div><h3>SUBJECT</h3><div>Estimate for the items / services listed below.</div></div></div>
+<table class="preview-items"><thead><tr><th>#</th><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody id="pItems"></tbody></table>
+<div class="totals"><div class="totalrow"><span>Subtotal</span><strong id="pSub">₹0.00</strong></div><div class="totalrow"><span id="pTaxLabel">GST (18%)</span><strong id="pTax">₹0.00</strong></div><div class="totalrow"><span>Discount</span><strong id="pDiscount">− ₹0.00</strong></div><div class="totalrow final"><span>Grand Total</span><strong id="pTotal">₹0.00</strong></div></div>
+<div class="notes" id="pNotes"></div>
+<div style="margin-top:55px;display:flex;justify-content:space-between;gap:20px;font-size:13px"><div>Customer's Signature</div><div style="text-align:right">For <span id="pSign">Your Business Name</span><br><br>Authorized Signatory</div></div>
+</section>
+</div>
+<div class="footer no-print">Quotation Maker</div>
+</div>
+<script>
+let logoData='';
+const money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function addItem(desc='',qty=1,rate=0){const tr=document.createElement('tr');tr.innerHTML='<td><input class="desc" placeholder="Item / service" value="'+escapeAttr(desc)+'" oninput="update()"></td><td><input class="num qty" type="number" min="0" step="any" value="'+qty+'" oninput="update()"></td><td><input class="num rate" type="number" min="0" step="any" value="'+rate+'" oninput="update()"></td><td class="amount">₹0.00</td><td><button class="danger remove" type="button" onclick="this.closest(\'tr\').remove();update()">×</button></td>';document.getElementById('itemRows').appendChild(tr);update()}
+function escapeAttr(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function val(id){return document.getElementById(id).value.trim()}
+function update(){
+ const rows=[...document.querySelectorAll('#itemRows tr')];let sub=0;const out=[];
+ rows.forEach((r,i)=>{const d=r.querySelector('.desc').value;const q=Number(r.querySelector('.qty').value)||0;const rate=Number(r.querySelector('.rate').value)||0;const amount=q*rate;sub+=amount;r.querySelector('.amount').textContent=money(amount);out.push('<tr><td>'+(i+1)+'</td><td>'+escapeHtml(d||'—')+'</td><td>'+q+'</td><td>'+money(rate)+'</td><td>'+money(amount)+'</td></tr>')});
+ const taxRate=Math.max(0,Number(val('tax'))||0),discount=Math.max(0,Number(val('discount'))||0),tax=sub*taxRate/100,total=Math.max(0,sub+tax-discount);
+ set('pBusiness',val('business')||'Your Business Name');set('pAddress',val('address'));set('pContact',[val('phone'),val('email')].filter(Boolean).join(' | '));set('pGstin',val('gstin')?'GSTIN: '+val('gstin'):'');set('pQno',val('qno'));set('pDate',val('qdate')?'Date: '+formatDate(val('qdate')):'');set('pValid',val('valid')?'Valid Until: '+formatDate(val('valid')):'');set('pCustomer',val('customer')||'Customer name');set('pCustomerInfo',val('customerInfo'));set('pItems',out.join('')||'<tr><td colspan="5" style="text-align:center;color:#64748b">Add items to your quotation</td></tr>');set('pSub',money(sub));set('pTaxLabel','GST ('+taxRate+'%)');set('pTax',money(tax));set('pDiscount','− '+money(discount));set('pTotal',money(total));set('pNotes',val('notes')?'Notes / Terms & Conditions\n'+val('notes'):'');set('pSign',val('business')||'Your Business Name');
+}
+function set(id,t){document.getElementById(id).textContent=t}
+function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function formatDate(s){return new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}
+function loadLogo(e){const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{logoData=reader.result;const img=document.getElementById('logoPreview');img.src=logoData;img.hidden=false};reader.readAsDataURL(f)}
+function resetForm(){if(!confirm('Saari details reset kar dein?'))return;document.querySelectorAll('.editor input:not([type=file]),.editor textarea').forEach(x=>x.value='');document.getElementById('tax').value=18;document.getElementById('discount').value=0;document.getElementById('qno').value='QT-001';document.getElementById('qdate').value=new Date().toISOString().slice(0,10);document.getElementById('valid').value='';document.getElementById('itemRows').innerHTML='';document.getElementById('logoPreview').hidden=true;document.getElementById('logoInput').value='';logoData='';addItem();update()}
+document.getElementById('qdate').value=new Date().toISOString().slice(0,10);addItem();
+</script>
+</body>
+</html>
