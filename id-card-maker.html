@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ID Card Maker | Aptech Tools</title>
+<style>
+:root{--blue:#2457d6;--ink:#172033;--muted:#64748b;--line:#dce3ef;--bg:#f4f7fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px 22px}
+header h1{margin:0;font-size:23px}header p{margin:6px 0 0;color:var(--muted);font-size:14px}
+main{max-width:1100px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:minmax(280px,390px) 1fr;gap:22px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 28px #1720330a}
+h2{font-size:18px;margin:0 0 16px}label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;font:14px Arial;background:#fff}
+input:focus,textarea:focus,select:focus{outline:2px solid #c7d7ff;border-color:var(--blue)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:9px;padding:12px 16px;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:#e9efff;color:#1e40af}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.preview-wrap{display:flex;align-items:center;justify-content:center;min-height:480px;background:#eef2f8;border:1px dashed #cbd5e1;border-radius:12px;padding:24px;overflow:auto}
+.idcard{width:340px;height:214px;background:white;border-radius:13px;overflow:hidden;box-shadow:0 12px 35px #17203326;position:relative;border:1px solid #d7deea;flex-shrink:0}
+.top{height:54px;background:linear-gradient(110deg,#183f9f,#3274ed);color:white;display:flex;align-items:center;padding:9px 13px;gap:10px}
+.logo{width:35px;height:35px;border-radius:50%;background:#fff;color:#2457d6;display:grid;place-items:center;font-weight:800;font-size:11px;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+.org{font-size:12px;font-weight:800;line-height:1.25}.org small{display:block;font-size:8px;font-weight:500;opacity:.9;margin-top:2px}
+.bodycard{display:flex;gap:13px;padding:15px 15px 8px}.photo{width:82px;height:100px;border:1px solid #d8deea;border-radius:5px;object-fit:cover;background:#edf1f7}
+.details{flex:1;min-width:0}.person{font-size:17px;font-weight:800;color:#173d91;margin:2px 0 9px;overflow-wrap:anywhere}
+.info{font-size:10px;line-height:1.7;color:#334155}.info b{color:#172033}
+.bottom{position:absolute;bottom:0;left:0;right:0;background:#f0f4ff;border-top:1px solid #dce6ff;padding:6px 12px;display:flex;justify-content:space-between;font-size:8px;color:#27478e}
+.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 0 0}
+@media(max-width:760px){main{grid-template-columns:1fr}.preview-wrap{min-height:300px;padding:14px}.panel{padding:16px}}
+@media print{body{background:white}header,.form-panel,.preview-title,.hint{display:none!important}main{display:block;margin:0;padding:0}.preview-panel{border:0;box-shadow:none;padding:0}.preview-wrap{border:0;background:white;padding:0;min-height:0}.idcard{box-shadow:none}}
+</style>
+</head>
+<body>
+<header><h1>ID Card Maker</h1><p>Create a simple ID card, preview it live, and print or save it as PDF.</p></header>
+<main>
+<section class="panel form-panel">
+<h2>Enter ID Card Details</h2>
+<label>Institution / Company Name</label><input id="org" placeholder="e.g. Aptech Computer Education" value="YOUR INSTITUTION NAME">
+<label>Tagline / Department</label><input id="tagline" placeholder="e.g. Student Identity Card" value="IDENTITY CARD">
+<label>Full Name</label><input id="name" placeholder="Enter full name">
+<div class="grid2"><div><label>ID Number</label><input id="idno" placeholder="ID-2026-001"></div><div><label>Course / Designation</label><input id="course" placeholder="e.g. ADCA"></div></div>
+<div class="grid2"><div><label>Mobile Number</label><input id="mobile" placeholder="Mobile number"></div><div><label>Blood Group</label><input id="blood" placeholder="Optional"></div></div>
+<label>Address</label><textarea id="address" rows="2" placeholder="Address"></textarea>
+<label>Photo</label><input id="photo" type="file" accept="image/*">
+<label>Institution Logo (optional)</label><input id="logoFile" type="file" accept="image/*">
+<div class="actions"><button class="primary" id="print">Print / Save PDF</button><button class="secondary" id="reset" type="button">Reset</button></div>
+<p class="hint">Tip: Select “Save as PDF” in your browser’s print destination to save the card. Print layout is sized for the ID card preview.</p>
+</section>
+<section class="panel preview-panel">
+<h2 class="preview-title">Live Preview</h2>
+<div class="preview-wrap">
+<div class="idcard" id="card">
+<div class="top"><div class="logo" id="logo">ID</div><div class="org"><span id="pOrg">YOUR INSTITUTION NAME</span><small id="pTag">IDENTITY CARD</small></div></div>
+<div class="bodycard"><img class="photo" id="pPhoto" alt="Photo preview"><div class="details"><div class="person" id="pName">YOUR NAME</div><div class="info"><div><b>ID:</b> <span id="pId">—</span></div><div><b>Course:</b> <span id="pCourse">—</span></div><div><b>Mobile:</b> <span id="pMobile">—</span></div><div><b>Blood:</b> <span id="pBlood">—</span></div><div><b>Address:</b> <span id="pAddress">—</span></div></div></div></div>
+<div class="bottom"><span>AUTHORIZED IDENTITY CARD</span><span>IF FOUND, PLEASE RETURN</span></div>
+</div></div>
+<p class="hint">Your details appear on the card as you type. Use a clear portrait photo for best results.</p>
+</section>
+</main>
+<script>
+const fields={org:'pOrg',tagline:'pTag',name:'pName',idno:'pId',course:'pCourse',mobile:'pMobile',blood:'pBlood',address:'pAddress'};
+Object.entries(fields).forEach(([id,target])=>{const el=document.getElementById(id);el.addEventListener('input',()=>document.getElementById(target).textContent=el.value.trim()|| (id==='name'?'YOUR NAME':'—'));});
+function loadImage(input,target,placeholder){const file=input.files&&input.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Please select an image file.');input.value='';return;}const reader=new FileReader();reader.onload=()=>{if(target==='pPhoto'){document.getElementById(target).src=reader.result;}else{document.getElementById('logo').innerHTML='<img alt="Logo" src="'+reader.result+'">';}};reader.readAsDataURL(file);}
+document.getElementById('photo').addEventListener('change',function(){loadImage(this,'pPhoto');});
+document.getElementById('logoFile').addEventListener('change',function(){loadImage(this,'logo');});
+document.getElementById('print').addEventListener('click',()=>window.print());
+document.getElementById('reset').addEventListener('click',()=>{document.querySelectorAll('.form-panel input:not([type=file]),.form-panel textarea').forEach(e=>e.value='');document.querySelectorAll('.form-panel input[type=file]').forEach(e=>e.value='');Object.entries(fields).forEach(([id,target])=>document.getElementById(target).textContent=id==='name'?'YOUR NAME':'—');document.getElementById('pOrg').textContent='YOUR INSTITUTION NAME';document.getElementById('pTag').textContent='IDENTITY CARD';document.getElementById('pPhoto').removeAttribute('src');document.getElementById('logo').textContent='ID';});
+</script>
+</body>
+</html>
