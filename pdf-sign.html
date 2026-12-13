@@ -31,7 +31,7 @@ main{max-width:1100px;margin:32px auto;padding:0 20px 50px}.heading{text-align:c
 <div class="layout">
 <section class="panel">
 <h2>1. Upload your PDF</h2>
-<button class="upload" id="choosePdfBtn" type="button" style="width:100%;font:inherit">＋ Upload PDF File</button><input class="file-input-hidden" id="pdfFile" type="file" accept=".pdf,application/pdf">
+<label class="upload pdf-upload">＋ Upload PDF File<input class="file-input-hidden" id="pdfFile" type="file" accept="application/pdf,.pdf"></label>
 <div class="filename" id="pdfName">No PDF selected</div>
 <h2>2. Create your signature</h2>
 <div class="tabs"><button class="tab active" id="drawTab" type="button">Draw Signature</button><button class="tab" id="uploadTab" type="button">Upload Signature</button></div>
@@ -58,7 +58,7 @@ async function loadLibraries(){
  if(!pdfLibReady){let ok=false;for(const src of ['https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js','https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js']){try{await loadScript(src);if(window.PDFLib){pdfLibReady=true;ok=true;break;}}catch(e){}}if(!ok)throw new Error('PDF processing library could not load.');}
  if(!pdfJsReady){let ok=false;for(const src of ['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js']){try{await loadScript(src);if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';pdfJsReady=true;ok=true;break;}}catch(e){}}if(!ok)throw new Error('PDF preview library could not load.');}
 }
-$('choosePdfBtn').addEventListener('click',()=> $('pdfFile').click());\nconst pad=$('signaturePad'),ctx=pad.getContext('2d');ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#102a63';let drawing=false,drawn=false;
+const pad=$('signaturePad'),ctx=pad.getContext('2d');ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#102a63';let drawing=false,drawn=false;
 function point(e){const r=pad.getBoundingClientRect();return {x:(e.clientX-r.left)*pad.width/r.width,y:(e.clientY-r.top)*pad.height/r.height};}
 pad.addEventListener('pointerdown',e=>{drawing=true;drawn=true;pad.setPointerCapture(e.pointerId);const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y);});
 pad.addEventListener('pointermove',e=>{if(!drawing)return;const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();});
