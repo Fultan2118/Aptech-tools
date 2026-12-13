@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quotation Maker | कोटेशन मेकर</title>
+<style>
+:root{--navy:#14284b;--red:#c8102e;--gold:#d9a521;--bg:#eef1f6;--card:#fff;--line:#d8deea;--txt:#1d2433;--mut:#6a7388}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,"Noto Sans Devanagari",Arial,sans-serif;background:var(--bg);color:var(--txt)}
+header.top{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:4px solid var(--red)}
+header.top h1{margin:0;font-size:20px}
+header.top small{opacity:.8;display:block;font-weight:400;font-size:12px;margin-top:2px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:9px 14px;font-weight:600;font-size:14px}
+.b-red{background:var(--red);color:#fff}.b-gold{background:var(--gold);color:#222}.b-light{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.wrap{display:grid;grid-template-columns:minmax(320px,440px) 1fr;gap:18px;padding:18px;max-width:1500px;margin:auto;align-items:start}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h2{margin:0 0 10px;font-size:15px;color:var(--navy);display:flex;align-items:center;gap:6px}
+.card h2 span{background:var(--red);color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+label{display:block;font-size:12px;color:var(--mut);margin:8px 0 3px}
+input,textarea,select{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--txt)}
+input:focus,textarea:focus,select:focus{outline:2px solid #9db4e6;border-color:#9db4e6}
+textarea{resize:vertical;min-height:62px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.logo-row{display:flex;align-items:center;gap:10px}
+.logo-prev{width:64px;height:64px;border:1px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mut);overflow:hidden;flex:none;background:#fafbfd}
+.logo-prev img{max-width:100%;max-height:100%}
+.item{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px;background:#fafbfd}
+.item .g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px}
+.item .top{display:flex;gap:6px;align-items:center}
+.item .top input{flex:1}
+.item .del{background:#fde8ea;color:var(--red);padding:7px 10px}
+.item .amt{font-size:12px;color:var(--mut);margin-top:6px;text-align:right}
+.hint{font-size:12px;color:var(--mut);margin-top:6px}
+/* Preview */
+.stage{overflow:hidden;display:flex;justify-content:center}
+.scaler{transform-origin:top left}
+.sheet{width:210mm;min-height:297mm;background:#fff;box-shadow:0 4px 24px rgba(20,40,75,.18);padding:12mm 13mm;position:relative;font-size:12.5px;line-height:1.45;color:#1a1f2b;display:flex;flex-direction:column}
+.sheet::before{content:"";position:absolute;left:0;right:0;top:0;height:7mm;background:linear-gradient(90deg,var(--navy) 75%,var(--red) 75%)}
+.sheet .inner{margin-top:6mm;flex:1;display:flex;flex-direction:column}
+.hd{display:flex;justify-content:space-between;gap:14px;border-bottom:2px solid var(--navy);padding-bottom:10px}
+.hd .l{display:flex;gap:12px;align-items:center}
+.hd .logo{width:70px;height:70px;object-fit:contain}
+.hd h2{margin:0;font-size:21px;color:var(--navy)}
+.hd .sub{color:#4a5368;font-size:11.5px;white-space:pre-line}
+.hd .r{text-align:right}
+.hd .r .t{font-size:24px;font-weight:800;color:var(--red);letter-spacing:1px;line-height:1.1}
+.hd .r .t small{display:block;font-size:13px;color:var(--navy);letter-spacing:0}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.box{border:1px solid #cfd6e4;border-radius:6px;padding:8px 10px}
+.box h4{margin:0 0 4px;font-size:11px;text-transform:uppercase;color:var(--red);letter-spacing:.5px}
+.box .nm{font-weight:700;font-size:13.5px}
+.box div{white-space:pre-line}
+table.it{width:100%;border-collapse:collapse;margin-top:2px}
+table.it th{background:var(--navy);color:#fff;text-align:left;padding:6px 7px;font-size:11.5px}
+table.it td{padding:6px 7px;border-bottom:1px solid #e1e6f0;vertical-align:top}
+table.it tbody tr:nth-child(even){background:#f6f8fc}
+.n{text-align:right;white-space:nowrap}.c{text-align:center}
+.tot{display:flex;justify-content:space-between;gap:16px;margin-top:12px;align-items:flex-start}
+.words{flex:1;font-size:11.5px;color:#3a4358}
+.words b{color:var(--navy)}
+table.sum{width:76mm;border-collapse:collapse;flex:none}
+table.sum td{padding:4px 8px}
+table.sum tr.g td{background:var(--navy);color:#fff;font-weight:800;font-size:14px}
+.terms{margin-top:14px;font-size:11.5px}
+.terms h4{margin:0 0 3px;color:var(--navy);font-size:12px}
+.terms div{white-space:pre-line;color:#3a4358}
+.sig{margin-top:auto;padding-top:26px;display:flex;justify-content:space-between;align-items:flex-end;font-size:11.5px}
+.sig .s{text-align:center;min-width:55mm;border-top:1px solid #333;padding-top:4px}
+.foot{margin-top:10px;text-align:center;font-size:10.5px;color:#6a7388;border-top:1px dashed #cfd6e4;padding-top:6px}
+.ph{color:#a2aabb}
+@media(max-width:980px){.wrap{grid-template-columns:1fr}}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  header.top,.panel,.hide-print{display:none!important}
+  .wrap{display:block;padding:0;max-width:none}
+  .stage{overflow:visible;display:block}
+  .scaler{transform:none!important;height:auto!important;width:auto!important}
+  .sheet{box-shadow:none;width:210mm;min-height:296mm;margin:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>📄 Quotation Maker | कोटेशन मेकर<small>ग्राहक को सामान या सेवा की कीमत बताने के लिए · Price quotation for customers</small></h1>
+  <div class="actions">
+    <button class="b-light" onclick="fillSample()">Sample भरें</button>
+    <button class="b-light" onclick="resetAll()">Reset</button>
+    <button class="b-gold" onclick="doPrint()">🖨 Print (A4)</button>
+    <button class="b-red" id="pdfBtn" onclick="downloadPDF()">⬇ PDF Download</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="panel">
+    <div class="card">
+      <h2><span>1</span> दुकान / Business की जानकारी</h2>
+      <div class="logo-row">
+        <div class="logo-prev" id="logoPrev">Logo</div>
+        <div style="flex:1">
+          <input type="file" id="logoFile" accept="image/*">
+          <button class="b-light" style="margin-top:6px;padding:5px 10px;font-size:12px" onclick="clearLogo()">Logo हटाएँ</button>
+        </div>
+      </div>
+      <label>दुकान / व्यवसाय का नाम (Business Name)</label>
+      <input id="bName" placeholder="जैसे: Sharma Computers">
+      <label>पता (Address)</label>
+      <textarea id="bAddr" placeholder="दुकान का पूरा पता"></textarea>
+      <div class="row2">
+        <div><label>मोबाइल (Phone)</label><input id="bPhone"></div>
+        <div><label>ईमेल (Email)</label><input id="bEmail"></div>
+      </div>
+      <label>GSTIN (वैकल्पिक / optional)</label>
+      <input id="bGst" maxlength="15" style="text-transform:uppercase">
+      <div class="hint">यह जानकारी इसी ब्राउज़र में सेव रहेगी, कहीं अपलोड नहीं होती।</div>
+    </div>
+
+    <div class="card">
+      <h2><span>2</span> कोटेशन विवरण / Quotation Details</h2>
+      <div class="row2">
+        <div><label>कोटेशन नं. (Quotation No.)</label><input id="qNo"></div>
+        <div><label>दिनांक (Date)</label><input type="date" id="qDate"></div>
+      </div>
+      <label>वैधता तक (Valid Till)</label>
+      <input type="date" id="qValid">
+    </div>
+
+    <div class="card">
+      <h2><span>3</span> ग्राहक की जानकारी / Customer</h2>
+      <label>ग्राहक का नाम (Customer Name)</label>
+      <input id="cName">
+      <label>पता (Address)</label>
+      <textarea id="cAddr"></textarea>
+      <div class="row2">
+        <div><label>मोबाइल (Phone)</label><input id="cPhone"></div>
+        <div><label>GSTIN (वैकल्पिक)</label><input id="cGst" maxlength="15" style="text-transform:uppercase"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span>4</span> सामान / सेवा, मात्रा और रेट</h2>
+      <div id="items"></div>
+      <button class="b-red" onclick="addItem()">＋ आइटम जोड़ें (Add Item)</button>
+    </div>
+
+    <div class="card">
+      <h2><span>5</span> GST और Discount</h2>
+      <div class="row2">
+        <div>
+          <label>GST दर (GST Rate)</label>
+          <select id="gstRate">
+            <option value="0">0% (GST नहीं)</option>
+            <option value="5">5%</option>
+            <option value="12">12%</option>
+            <option value="18" selected>18%</option>
+            <option value="28">28%</option>
+            <option value="custom">Custom…</option>
+          </select>
+          <input id="gstCustom" type="number" min="0" step="0.01" placeholder="GST %" style="display:none;margin-top:6px">
+        </div>
+        <div>
+          <label>GST प्रकार (Type)</label>
+          <select id="gstType">
+            <option value="cs">CGST + SGST (राज्य के अंदर)</option>
+            <option value="i">IGST (दूसरे राज्य)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label>Discount प्रकार</label>
+          <select id="dType"><option value="p">प्रतिशत (%)</option><option value="a">रुपये (₹)</option></select>
+        </div>
+        <div><label>Discount मान</label><input id="dVal" type="number" min="0" step="0.01" value="0"></div>
+      </div>
+      <div class="hint">क्रम: Subtotal − Discount = Taxable Amount, फिर उस पर GST जुड़ेगा।</div>
+    </div>
+
+    <div class="card">
+      <h2><span>6</span> शर्तें और नोट / Terms</h2>
+      <textarea id="terms" style="min-height:90px"></textarea>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="scaler" id="scaler">
+      <div class="sheet" id="sheet"><div class="inner" id="inner"></div></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var KEY='fultan_quotation_biz_v1';
+  var logo='';
+  var items=[{d:'',q:1,u:'Nos',r:0}];
+  var DEF_TERMS="1. यह कोटेशन ऊपर दी गई वैधता तिथि तक मान्य है। (Valid till the date mentioned above.)\n2. भुगतान: 50% एडवांस, शेष डिलीवरी पर। (Payment: 50% advance, balance on delivery.)\n3. कीमतें बिना सूचना बदल सकती हैं। (Prices are subject to change without notice.)";
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function num(v){var n=parseFloat(v);return isFinite(n)&&n>0?n:0}
+  function inr(n){return '₹ '+Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function fmtDate(s){if(!s)return '';var p=s.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:s}
+  function iso(d){var m=d.getMonth()+1,dd=d.getDate();return d.getFullYear()+'-'+(m<10?'0'+m:m)+'-'+(dd<10?'0'+dd:dd)}
+
+  var ones=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+  var tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+  function two(n){return n<20?ones[n]:tens[Math.floor(n/10)]+(n%10?' '+ones[n%10]:'')}
+  function three(n){var s='';if(n>=100){s=ones[Math.floor(n/100)]+' Hundred';n%=100;if(n)s+=' '}return s+(n?two(n):'')}
+  function words(n){
+    n=Math.round(n);if(n===0)return 'Zero';
+    var out=[],cr=Math.floor(n/10000000);n%=10000000;
+    var lk=Math.floor(n/100000);n%=100000;
+    var th=Math.floor(n/1000);n%=1000;
+    if(cr)out.push(three(cr)+' Crore');
+    if(lk)out.push(two(lk)+' Lakh');
+    if(th)out.push(two(th)+' Thousand');
+    if(n)out.push(three(n));
+    return out.join(' ');
+  }
+
+  function gstRate(){return $('gstRate').value==='custom'?num($('gstCustom').value):num($('gstRate').value)}
+
+  function calc(){
+    var sub=0;items.forEach(function(i){sub+=num(i.q)*num(i.r)});
+    var dv=num($('dVal').value),disc=$('dType').value==='p'?sub*Math.min(dv,100)/100:Math.min(dv,sub);
+    var tax=sub-disc,rate=gstRate(),gst=tax*rate/100,tot=tax+gst,fin=Math.round(tot);
+    return {sub:sub,disc:disc,dv:dv,tax:tax,rate:rate,gst:gst,tot:tot,fin:fin,ro:fin-tot};
+  }
+
+  function ph(v,p){return v?esc(v):'<span class="ph">'+p+'</span>'}
+
+  function render(){
+    var c=calc(),gt=$('gstType').value;
+    var rows='';
+    items.forEach(function(i,k){
+      var amt=num(i.q)*num(i.r);
+      rows+='<tr><td class="c">'+(k+1)+'</td><td>'+(i.d?esc(i.d).replace(/\n/g,'<br>'):'<span class="ph">आइटम / सेवा का विवरण</span>')+'</td><td class="n">'+(num(i.q)||0)+' '+esc(i.u)+'</td><td class="n">'+inr(num(i.r))+'</td><td class="n">'+inr(amt)+'</td></tr>';
+    });
+    var sum='<tr><td>Subtotal / उप-योग</td><td class="n">'+inr(c.sub)+'</td></tr>';
+    if(c.disc>0)sum+='<tr><td>Discount / छूट'+($('dType').value==='p'?' ('+c.dv+'%)':'')+'</td><td class="n">− '+inr(c.disc)+'</td></tr>'+
+      '<tr><td>Taxable Amount</td><td class="n">'+inr(c.tax)+'</td></tr>';
+    if(c.rate>0){
+      if(gt==='cs'){var h=c.gst/2;sum+='<tr><td>CGST ('+(c.rate/2)+'%)</td><td class="n">'+inr(h)+'</td></tr><tr><td>SGST ('+(c.rate/2)+'%)</td><td class="n">'+inr(h)+'</td></tr>'}
+      else sum+='<tr><td>IGST ('+c.rate+'%)</td><td class="n">'+inr(c.gst)+'</td></tr>';
+    }
+    if(Math.abs(c.ro)>0.004)sum+='<tr><td>Round Off</td><td class="n">'+(c.ro<0?'− ':'+ ')+inr(Math.abs(c.ro))+'</td></tr>';
+    sum+='<tr class="g"><td>Final Amount</td><td class="n">'+inr(c.fin)+'</td></tr>';
+
+    var bGst=$('bGst').value.trim(),cGst=$('cGst').value.trim();
+    var terms=$('terms').value.trim();
+    $('inner').innerHTML=
+    '<div class="hd"><div class="l">'+(logo?'<img class="logo" src="'+logo+'" alt="">':'')+
+      '<div><h2>'+ph($('bName').value,'आपकी दुकान / Business का नाम')+'</h2>'+
+      '<div class="sub">'+esc($('bAddr').value)+(($('bPhone').value||$('bEmail').value)?'\n'+[$('bPhone').value&&'📞 '+$('bPhone').value,$('bEmail').value&&'✉ '+$('bEmail').value].filter(Boolean).map(esc).join('  |  '):'')+(bGst?'\nGSTIN: '+esc(bGst.toUpperCase()):'')+'</div></div></div>'+
+      '<div class="r"><div class="t">QUOTATION<small>कोटेशन</small></div></div></div>'+
+    '<div class="meta">'+
+      '<div class="box"><h4>Quotation To / ग्राहक</h4><div class="nm">'+ph($('cName').value,'ग्राहक का नाम')+'</div><div>'+esc($('cAddr').value)+($('cPhone').value?'\n📞 '+esc($('cPhone').value):'')+(cGst?'\nGSTIN: '+esc(cGst.toUpperCase()):'')+'</div></div>'+
+      '<div class="box"><h4>Details / विवरण</h4><div><b>कोटेशन नं.:</b> '+esc($('qNo').value)+'\n<b>दिनांक:</b> '+fmtDate($('qDate').value)+'\n<b>वैध तिथि तक:</b> '+fmtDate($('qValid').value)+'</div></div>'+
+    '</div>'+
+    '<table class="it"><thead><tr><th class="c" style="width:9mm">#</th><th>Description / विवरण</th><th class="n" style="width:24mm">Qty / मात्रा</th><th class="n" style="width:28mm">Rate / रेट</th><th class="n" style="width:30mm">Amount / राशि</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<div class="tot"><div class="words"><b>Amount in words:</b><br>Rupees '+words(c.fin)+' Only</div><table class="sum">'+sum+'</table></div>'+
+    (terms?'<div class="terms"><h4>शर्तें / Terms &amp; Conditions</h4><div>'+esc(terms)+'</div></div>':'')+
+    '<div class="sig"><div>धन्यवाद! / Thank you for your enquiry.</div><div class="s">Authorised Signature<br>अधिकृत हस्ताक्षर</div></div>'+
+    '<div class="foot">यह एक कोटेशन है, टैक्स इनवॉइस नहीं। / This is a quotation, not a tax invoice.</div>';
+    fit();
+  }
+
+  function fit(){
+    var st=$('stage'),sc=$('scaler'),sh=$('sheet');
+    sc.style.transform='none';sc.style.height='auto';
+    var w=sh.offsetWidth,avail=st.clientWidth,s=Math.min(1,avail/w);
+    sc.style.transform='scale('+s+')';
+    sc.style.height=(sh.offsetHeight*s)+'px';
+    sc.style.width=(w*s)+'px';
+  }
+
+  function itemsUI(){
+    var h='';
+    items.forEach(function(i,k){
+      h+='<div class="item"><div class="top"><input data-k="'+k+'" data-f="d" placeholder="सामान / सेवा का नाम" value="'+esc(i.d)+'"><button class="del" data-del="'+k+'" title="हटाएँ">✕</button></div>'+
+      '<div class="g"><div><label>मात्रा (Qty)</label><input type="number" min="0" step="any" data-k="'+k+'" data-f="q" value="'+esc(i.q)+'"></div>'+
+      '<div><label>इकाई (Unit)</label><input data-k="'+k+'" data-f="u" value="'+esc(i.u)+'" list="units"></div>'+
+      '<div><label>रेट (₹)</label><input type="number" min="0" step="any" data-k="'+k+'" data-f="r" value="'+esc(i.r)+'"></div></div>'+
+      '<div class="amt" id="amt'+k+'">राशि: '+inr(num(i.q)*num(i.r))+'</div></div>';
+    });
+    $('items').innerHTML=h+'<datalist id="units"><option>Nos</option><option>Pcs</option><option>Kg</option><option>Ltr</option><option>Mtr</option><option>Sq.ft</option><option>Hrs</option><option>Month</option><option>Service</option></datalist>';
+  }
+
+  $('items').addEventListener('input',function(e){
+    var t=e.target,k=t.getAttribute('data-k'),f=t.getAttribute('data-f');
+    if(k===null)return;
+    items[k][f]=t.value;
+    var a=$('amt'+k);if(a)a.textContent='राशि: '+inr(num(items[k].q)*num(items[k].r));
+    render();
+  });
+  $('items').addEventListener('click',function(e){
+    var k=e.target.getAttribute('data-del');
+    if(k===null)return;
+    if(items.length>1)items.splice(k,1);else items=[{d:'',q:1,u:'Nos',r:0}];
+    itemsUI();render();
+  });
+  window.addItem=function(){items.push({d:'',q:1,u:'Nos',r:0});itemsUI();render();
+    var ins=$('items').querySelectorAll('input[data-f="d"]');if(ins.length)ins[ins.length-1].focus();};
+
+  $('gstRate').addEventListener('change',function(){$('gstCustom').style.display=this.value==='custom'?'block':'none';render()});
+  ['bName','bAddr','bPhone','bEmail','bGst','qNo','qDate','qValid','cName','cAddr','cPhone','cGst','gstCustom','gstType','dType','dVal','terms'].forEach(function(id){
+    $(id).addEventListener('input',function(){render();if(id.charAt(0)==='b')saveBiz()});
+    $(id).addEventListener('change',render);
+  });
+
+  function saveBiz(){
+    try{localStorage.setItem(KEY,JSON.stringify({n:$('bName').value,a:$('bAddr').value,p:$('bPhone').value,e:$('bEmail').value,g:$('bGst').value,l:logo,t:$('terms').value}))}catch(x){}
+  }
+  function loadBiz(){
+    try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(!o)return;
+      $('bName').value=o.n||'';$('bAddr').value=o.a||'';$('bPhone').value=o.p||'';$('bEmail').value=o.e||'';$('bGst').value=o.g||'';logo=o.l||'';if(o.t)$('terms').value=o.t;
+    }catch(x){}
+  }
+  $('terms').addEventListener('input',saveBiz);
+
+  function logoUI(){$('logoPrev').innerHTML=logo?'<img src="'+logo+'" alt="">':'Logo'}
+  $('logoFile').addEventListener('change',function(){
+    var f=this.files[0];if(!f)return;
+    var r=new FileReader();
+    r.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var m=300,s=Math.min(1,m/Math.max(img.width,img.height)),cv=document.createElement('canvas');
+        cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);
+        cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+        logo=cv.toDataURL('image/png');logoUI();saveBiz();render();
+      };
+      img.src=r.result;
+    };
+    r.readAsDataURL(f);
+  });
+  window.clearLogo=function(){logo='';$('logoFile').value='';logoUI();saveBiz();render()};
+
+  function newNo(){var d=new Date(),y=String(d.getFullYear()).slice(2),m=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);return 'QT-'+y+m+dd+'-01'}
+  function setDates(){var d=new Date(),v=new Date();v.setDate(v.getDate()+15);$('qDate').value=iso(d);$('qValid').value=iso(v);$('qNo').value=newNo()}
+
+  window.fillSample=function(){
+    $('cName').value='Rajesh Kumar';$('cAddr').value='Main Road, Sitamarhi, Bihar';$('cPhone').value='9876543210';
+    items=[{d:'Desktop Computer (i5, 8GB RAM, 512GB SSD)',q:2,u:'Nos',r:32500},{d:'Laser Printer',q:1,u:'Nos',r:9800},{d:'Installation & Setup Service',q:1,u:'Service',r:1500}];
+    $('dType').value='p';$('dVal').value=5;
+    if(!$('bName').value)$('bName').value='Your Business Name';
+    itemsUI();render();
+  };
+  window.resetAll=function(){
+    if(!confirm('सारी जानकारी हटाएँ? (दुकान की सेव की हुई जानकारी भी हट जाएगी)'))return;
+    try{localStorage.removeItem(KEY)}catch(x){}
+    ['bName','bAddr','bPhone','bEmail','bGst','cName','cAddr','cPhone','cGst'].forEach(function(id){$(id).value=''});
+    logo='';logoUI();items=[{d:'',q:1,u:'Nos',r:0}];$('dVal').value=0;$('gstRate').value='18';$('gstCustom').style.display='none';
+    $('terms').value=DEF_TERMS;setDates();itemsUI();render();
+  };
+
+  window.doPrint=function(){window.print()};
+
+  window.downloadPDF=function(){
+    var btn=$('pdfBtn');
+    if(typeof html2pdf==='undefined'){alert('PDF library लोड नहीं हुई (इंटरनेट जाँचें)। Print दबाकर "Save as PDF" चुनें।');window.print();return}
+    var name=($('qNo').value||'Quotation').replace(/[^\w\-]+/g,'_')+'.pdf';
+    var holder=document.createElement('div');
+    holder.style.cssText='position:fixed;left:-10000px;top:0;width:210mm';
+    var clone=$('sheet').cloneNode(true);
+    clone.style.boxShadow='none';clone.style.margin='0';
+    holder.appendChild(clone);document.body.appendChild(holder);
+    btn.disabled=true;var old=btn.textContent;btn.textContent='बन रहा है…';
+    html2pdf().set({margin:0,filename:name,image:{type:'jpeg',quality:.98},html2canvas:{scale:2,useCORS:true,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['tr']}})
+      .from(clone).save().then(function(){cleanup()}).catch(function(){cleanup();alert('PDF नहीं बन पाई। Print → Save as PDF का उपयोग करें।')});
+    function cleanup(){document.body.removeChild(holder);btn.disabled=false;btn.textContent=old}
+  };
+
+  window.addEventListener('resize',fit);
+  window.addEventListener('beforeprint',function(){var sc=$('scaler');sc.style.transform='none'});
+  window.addEventListener('afterprint',fit);
+
+  $('terms').value=DEF_TERMS;
+  loadBiz();setDates();logoUI();itemsUI();render();
+})();
+</script>
+</body>
+</html>
