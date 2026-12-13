@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Text / Word Counter & Case Converter</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#172033;font-family:Arial,sans-serif}header{background:#14264b;color:#fff;padding:24px max(18px,calc((100% - 1050px)/2))}h1{font-size:25px;margin:0}header p{margin:7px 0 0;color:#cbd5e1;font-size:14px}.wrap{max-width:1050px;margin:24px auto;padding:0 16px}.panel{background:#fff;border:1px solid #e1e7f0;border-radius:15px;padding:20px;box-shadow:0 8px 25px #15213a0a}label{display:block;font-weight:700;font-size:14px;margin-bottom:9px}textarea{width:100%;min-height:270px;resize:vertical;border:1px solid #cbd5e1;border-radius:11px;padding:15px;font:15px/1.6 Arial,sans-serif;color:#172033;outline:none}textarea:focus{border-color:#3972e8;box-shadow:0 0 0 3px #3972e81c}.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:16px 0}.stat{background:#f2f6ff;border:1px solid #e1eaff;border-radius:10px;padding:12px;text-align:center}.stat strong{display:block;font-size:23px;color:#2457d6}.stat span{font-size:12px;color:#64748b}.section-title{font-size:15px;margin:20px 0 10px}.buttons{display:flex;flex-wrap:wrap;gap:9px}.btn{border:0;border-radius:9px;padding:11px 14px;font-size:13px;font-weight:700;cursor:pointer;background:#e9efff;color:#2149a5}.btn.primary{background:#2457d6;color:#fff}.btn.dark{background:#172033;color:#fff}.btn:active{transform:translateY(1px)}.bottom{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.hint{color:#64748b;font-size:12px;line-height:1.5;margin:12px 0 0}@media(max-width:760px){.stats{grid-template-columns:repeat(3,1fr)}header{padding:20px 16px}.panel{padding:15px}}@media(max-width:380px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>Text / Word Counter &amp; Case Converter</h1><p>Count text instantly and change letter case with one click.</p></header>
+<main class="wrap"><section class="panel">
+<label for="textInput">Enter or paste your text</label>
+<textarea id="textInput" placeholder="Start typing or paste your text here..."></textarea>
+<div class="stats" aria-live="polite">
+<div class="stat"><strong id="words">0</strong><span>Words</span></div>
+<div class="stat"><strong id="chars">0</strong><span>Characters</span></div>
+<div class="stat"><strong id="noSpaces">0</strong><span>Without spaces</span></div>
+<div class="stat"><strong id="sentences">0</strong><span>Sentences</span></div>
+<div class="stat"><strong id="paragraphs">0</strong><span>Paragraphs</span></div>
+<div class="stat"><strong id="reading">0 min</strong><span>Reading time</span></div>
+</div>
+<h2 class="section-title">Change Case</h2>
+<div class="buttons">
+<button class="btn primary" data-case="upper">UPPERCASE</button>
+<button class="btn" data-case="lower">lowercase</button>
+<button class="btn" data-case="title">Title Case</button>
+<button class="btn" data-case="sentence">Sentence case</button>
+<button class="btn" data-case="alternating">aLtErNaTiNg cAsE</button>
+</div>
+<h2 class="section-title">Text Tools</h2>
+<div class="buttons">
+<button class="btn" id="spaces">Remove Extra Spaces</button>
+<button class="btn" id="trim">Trim Lines</button>
+<button class="btn" id="copy">Copy Text</button>
+<button class="btn" id="download">Download .TXT</button>
+<button class="btn dark" id="clear">Clear Text</button>
+</div>
+<p class="hint">Your text is processed locally in your browser. It is not uploaded to a server. Reading time is an estimate based on 200 words per minute.</p>
+</section></main>
+<script>
+(function(){
+const input=document.getElementById('textInput');
+const out={words:document.getElementById('words'),chars:document.getElementById('chars'),noSpaces:document.getElementById('noSpaces'),sentences:document.getElementById('sentences'),paragraphs:document.getElementById('paragraphs'),reading:document.getElementById('reading')};
+function count(){
+const t=input.value;
+const words=t.trim()?t.trim().split(/\s+/u).length:0;
+const sentences=(t.match(/[.!?]+(?=\s|$)/g)||[]).length;
+const paragraphs=t.trim()?t.trim().split(/\n\s*\n/).filter(x=>x.trim()).length:0;
+out.words.textContent=words.toLocaleString();
+out.chars.textContent=t.length.toLocaleString();
+out.noSpaces.textContent=t.replace(/\s/g,'').length.toLocaleString();
+out.sentences.textContent=sentences.toLocaleString();
+out.paragraphs.textContent=paragraphs.toLocaleString();
+out.reading.textContent=words?Math.max(1,Math.ceil(words/200))+' min':'0 min';
+}
+function titleCase(s){return s.toLowerCase().replace(/\b([\p{L}\p{N}])/gu,m=>m.toUpperCase())}
+function sentenceCase(s){return s.toLowerCase().replace(/(^\s*|[.!?]\s+)([\p{L}])/gu,(m,a,b)=>a+b.toUpperCase())}
+document.querySelectorAll('[data-case]').forEach(btn=>btn.addEventListener('click',()=>{
+const s=input.value;switch(btn.dataset.case){
+case'upper':input.value=s.toUpperCase();break;
+case'lower':input.value=s.toLowerCase();break;
+case'title':input.value=titleCase(s);break;
+case'sentence':input.value=sentenceCase(s);break;
+case'alternating':input.value=Array.from(s).map((ch,i)=>/[a-z]/i.test(ch)?(i%2===0?ch.toLowerCase():ch.toUpperCase()):ch).join('');break;
+}count();input.focus();
+}));
+document.getElementById('spaces').addEventListener('click',()=>{input.value=input.value.replace(/\s+/g,' ').trim();count()});
+document.getElementById('trim').addEventListener('click',()=>{input.value=input.value.split('\n').map(x=>x.trim()).join('\n').trim();count()});
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(input.value);alert('Text copied.')}catch(e){input.select();document.execCommand('copy');alert('Text copied.')}});
+document.getElementById('download').addEventListener('click',()=>{const blob=new Blob([input.value],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='text.txt';a.click();URL.revokeObjectURL(url)});
+document.getElementById('clear').addEventListener('click',()=>{input.value='';count();input.focus()});
+input.addEventListener('input',count);count();
+})();
+</script>
+</body>
+</html>
