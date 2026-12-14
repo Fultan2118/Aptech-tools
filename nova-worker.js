@@ -59,7 +59,7 @@ export default {
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
             contents,
-            generationConfig: { temperature: 0.8, maxOutputTokens: 900 }
+            generationConfig: { maxOutputTokens: 900 }
           })
         }
       );
