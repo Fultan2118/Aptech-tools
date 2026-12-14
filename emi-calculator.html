@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243a">
+<title>EMI Calculator - Fultan Tools</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#17283b;--muted:#68788b;--line:#dce4ed;--blue:#1769d2;--blue2:#eaf2ff;--green:#16845b;--orange:#e18a22}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#10243a,#174b78);color:#fff;padding:25px 16px 32px;text-align:center}header h1{margin:0;font-size:clamp(24px,5vw,34px)}header p{margin:6px 0 0;color:#d9e7f5}
+main{width:min(1050px,94%);margin:-15px auto 35px}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 7px 22px #16324a0c}
+h2{font-size:19px;margin:0 0 15px}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.field label{display:block;font-weight:650;font-size:13px;margin-bottom:6px}.field input,.field select{width:100%;padding:12px;border:1px solid #cbd6e2;border-radius:9px;font:inherit;color:var(--ink);background:#fff;outline:none}.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769d21a}.hint{font-size:12px;color:var(--muted);margin-top:5px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button{border:0;border-radius:9px;padding:11px 17px;font:600 14px inherit;cursor:pointer;background:var(--blue);color:#fff}button.secondary{background:var(--blue2);color:#174b88}button:active{transform:translateY(1px)}
+.results{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:14px}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:clamp(17px,3vw,23px);margin-top:4px;overflow-wrap:anywhere}.metric.primary{background:var(--blue2);border-color:#cbdfff}.metric.primary strong{color:#1459ad}
+.chartrow{display:flex;align-items:center;gap:12px;margin:12px 0}.chartlabel{width:100px;font-size:13px;color:var(--muted)}.track{height:13px;background:#edf1f5;border-radius:20px;overflow:hidden;flex:1;display:flex}.principal{background:#1769d2}.interest{background:#e49a36}.chartvalue{width:105px;text-align:right;font-size:13px;font-weight:650}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.tablewrap{overflow:auto;max-height:460px;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{position:sticky;top:0;background:#f1f5fa;color:#42566c}th:first-child,td:first-child{text-align:center}tr:last-child td{border-bottom:0}.note{font-size:12px;color:var(--muted);margin:12px 0 0}
+@media(max-width:720px){.fields{grid-template-columns:1fr 1fr}.results{grid-template-columns:1fr 1fr}.panel{padding:16px}.chartlabel{width:78px}.chartvalue{width:85px;font-size:12px}}
+@media(max-width:420px){.fields{grid-template-columns:1fr}.chartlabel{width:70px}}
+@media print{body{background:#fff}header{background:#fff;color:#111;padding:10px}header p{color:#444}main{width:100%;margin:0}.panel{box-shadow:none;break-inside:avoid}.actions{display:none}.tablewrap{max-height:none;overflow:visible}table{font-size:10px;min-width:0}th,td{padding:5px}}
+</style>
+</head>
+<body>
+<header><h1>EMI Calculator</h1><p>Calculate your monthly loan instalment and repayment schedule</p></header>
+<main>
+<section class="panel">
+<h2>Loan Details</h2>
+<div class="fields">
+<div class="field"><label for="amount">Loan Amount (₹)</label><input id="amount" type="number" min="1" step="any" value="500000" inputmode="decimal"></div>
+<div class="field"><label for="rate">Annual Interest Rate (%)</label><input id="rate" type="number" min="0" max="100" step="0.01" value="9.5" inputmode="decimal"></div>
+<div class="field"><label for="tenure">Loan Tenure</label><input id="tenure" type="number" min="1" max="600" step="1" value="5" inputmode="numeric"></div>
+<div class="field"><label for="unit">Tenure Unit</label><select id="unit"><option value="years">Years</option><option value="months">Months</option></select></div>
+<div class="field"><label for="start">First EMI Month (optional)</label><input id="start" type="month"></div>
+</div>
+<div class="actions"><button id="calculate">Calculate EMI</button><button class="secondary" id="reset" type="button">Reset</button></div>
+<p class="note">Calculation uses a standard reducing-balance monthly EMI formula. Actual lender figures may differ due to fees, dates, and lender-specific rounding.</p>
+</section>
+<section class="panel" aria-live="polite">
+<h2>Loan Summary</h2>
+<div class="results">
+<div class="metric primary"><span>Monthly EMI</span><strong id="emi">₹0</strong></div>
+<div class="metric"><span>Principal Amount</span><strong id="principalTotal">₹0</strong></div>
+<div class="metric"><span>Total Interest</span><strong id="interestTotal">₹0</strong></div>
+<div class="metric"><span>Total Payment</span><strong id="paymentTotal">₹0</strong></div>
+</div>
+</section>
+<section class="panel">
+<h2>Principal vs Interest</h2>
+<div class="chartrow"><div class="chartlabel">Principal</div><div class="track"><div class="principal" id="principalBar" style="width:0%"></div></div><div class="chartvalue" id="principalPct">0%</div></div>
+<div class="chartrow"><div class="chartlabel">Interest</div><div class="track"><div class="interest" id="interestBar" style="width:0%"></div></div><div class="chartvalue" id="interestPct">0%</div></div>
+<div class="legend"><span><i class="dot" style="background:#1769d2"></i>Principal</span><span><i class="dot" style="background:#e49a36"></i>Interest</span></div>
+</section>
+<section class="panel">
+<h2>Loan Repayment Schedule</h2>
+<div class="actions" style="margin:0 0 14px"><button class="secondary" id="csv" type="button">Download CSV</button><button class="secondary" id="print" type="button">Print Schedule</button></div>
+<div class="tablewrap"><table><thead><tr><th>Month</th><th>EMI</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody id="schedule"><tr><td colspan="5" style="text-align:center">Enter loan details and calculate EMI.</td></tr></tbody></table></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let rows=[];
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calculate(){
+ const P=Number($('amount').value), annual=Number($('rate').value), raw=Number($('tenure').value);
+ const months=$('unit').value==='years'?raw*12:raw;
+ if(!Number.isFinite(P)||P<=0||!Number.isFinite(annual)||annual<0||annual>100||!Number.isInteger(months)||months<1||months>600){alert('Please enter a valid loan amount, interest rate (0–100%) and tenure (1–600 months).');return}
+ const r=annual/1200;
+ const emi=r===0?P/months:P*r*Math.pow(1+r,months)/(Math.pow(1+r,months)-1);
+ let balance=P,totalInterest=0,totalPrincipal=0;
+ rows=[];
+ const start=$('start').value;
+ for(let i=1;i<=months;i++){
+  const interest=balance*r;
+  let principal=Math.min(balance,emi-interest);
+  let payment=principal+interest;
+  if(i===months){principal=balance;payment=principal+interest}
+  balance=Math.max(0,balance-principal);
+  totalInterest+=interest;totalPrincipal+=principal;
+  let monthLabel='Month '+i;
+  if(start){const d=new Date(start+'-01T00:00:00');d.setMonth(d.getMonth()+i-1);monthLabel=d.toLocaleDateString('en-IN',{month:'short',year:'numeric'})}
+  rows.push({month:monthLabel,emi:payment,principal,interest,balance});
+ }
+ const total=totalPrincipal+totalInterest, pPct=total?totalPrincipal/total*100:0, iPct=total?totalInterest/total*100:0;
+ $('emi').textContent=money(emi);$('principalTotal').textContent=money(P);$('interestTotal').textContent=money(totalInterest);$('paymentTotal').textContent=money(total);
+ $('principalBar').style.width=pPct+'%';$('interestBar').style.width=iPct+'%';$('principalPct').textContent=pPct.toFixed(1)+'%';$('interestPct').textContent=iPct.toFixed(1)+'%';
+ $('schedule').innerHTML=rows.map((x,i)=>'<tr><td>'+(i+1)+' · '+x.month+'</td><td>'+money(x.emi)+'</td><td>'+money(x.principal)+'</td><td>'+money(x.interest)+'</td><td>'+money(x.balance)+'</td></tr>').join('');
+}
+$('calculate').addEventListener('click',calculate);
+$('reset').addEventListener('click',()=>{$('amount').value=500000;$('rate').value=9.5;$('tenure').value=5;$('unit').value='years';$('start').value='';calculate()});
+$('csv').addEventListener('click',()=>{if(!rows.length){alert('Please calculate EMI first.');return}const lines=[['Month','EMI','Principal','Interest','Outstanding Balance'],...rows.map(x=>[x.month,x.emi.toFixed(2),x.principal.toFixed(2),x.interest.toFixed(2),x.balance.toFixed(2)])];const csv=lines.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='emi-repayment-schedule.csv';a.click();URL.revokeObjectURL(a.href)});
+$('print').addEventListener('click',()=>{if(!rows.length){alert('Please calculate EMI first.');return}window.print()});
+calculate();
+</script>
+</body>
+</html>
