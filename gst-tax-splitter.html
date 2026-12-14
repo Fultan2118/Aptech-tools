@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Calculate GST, CGST, SGST and IGST with inclusive and exclusive tax options.">
+<title>GST Tax Splitter</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:#14213d;color:#fff;text-align:center;padding:24px 14px}
+header h1{margin:0;font-size:27px}header p{margin:8px 0 0;color:#dbe5f5}
+.wrap{max-width:900px;margin:25px auto;padding:0 14px;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.panel,.result{background:#fff;border-radius:13px;padding:21px;box-shadow:0 5px 20px #0000000d;min-width:0}
+h2{font-size:18px;color:#14213d;margin:0 0 18px}
+.field{margin-bottom:15px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:#fff;color:#172033}
+input:focus,select:focus{outline:2px solid #93c5fd;border-color:#2563eb}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{border:1px solid #dbe3ee;border-radius:9px;padding:11px;display:flex;gap:8px;align-items:flex-start;font-size:13px;cursor:pointer}
+.choice input{width:auto;margin:1px 0 0}
+button{border:0;border-radius:8px;padding:12px 15px;font-weight:700;font-size:14px;cursor:pointer}
+.primary{background:#2457d6;color:#fff}.secondary{background:#e8efff;color:#2149b5}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.amount{font-size:29px;font-weight:800;color:#14213d;margin:4px 0 18px;overflow-wrap:anywhere}
+.sub{font-size:12px;color:#64748b}
+.line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e8edf4;font-size:14px}
+.line strong{text-align:right;overflow-wrap:anywhere}
+.line.total{font-size:17px;border-top:2px solid #14213d;border-bottom:0;margin-top:7px;padding-top:16px}
+.tax-split{background:#f8fafc;border-radius:9px;padding:4px 12px;margin-top:14px}
+.note{font-size:12px;line-height:1.5;color:#64748b;margin-top:15px}
+.error{color:#b91c1c;font-size:12px;min-height:16px}
+@media(max-width:700px){.wrap{grid-template-columns:1fr}.panel,.result{padding:17px}header h1{font-size:24px}}
+@media print{body{background:#fff}header{padding:12px}.wrap{display:block;margin:12px auto}.panel,.actions,.no-print{display:none!important}.result{box-shadow:none;border:1px solid #ddd}.amount{font-size:24px}}
+</style>
+</head>
+<body>
+<header><h1>GST Tax Splitter</h1><p>Calculate GST, CGST, SGST and IGST instantly</p></header>
+<main class="wrap">
+<section class="panel">
+<h2>Enter Amount & Tax Details</h2>
+<div class="field"><label for="amount">Amount (₹)</label><input id="amount" type="number" min="0" step="0.01" value="1000" inputmode="decimal"></div>
+<div class="field"><label for="rate">GST Rate</label><select id="rate"><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option><option value="custom">Custom rate</option></select></div>
+<div class="field" id="customWrap" hidden><label for="customRate">Custom GST Rate (%)</label><input id="customRate" type="number" min="0" max="100" step="0.01" value="18"></div>
+<div class="field"><label>Amount Type</label><div class="options">
+<label class="choice"><input type="radio" name="mode" value="exclusive" checked><span><b>Exclusive</b><br>GST will be added</span></label>
+<label class="choice"><input type="radio" name="mode" value="inclusive"><span><b>Inclusive</b><br>GST is included</span></label>
+</div></div>
+<div class="field"><label>Transaction Type</label><div class="options">
+<label class="choice"><input type="radio" name="place" value="intra" checked><span><b>Intra-state</b><br>CGST + SGST</span></label>
+<label class="choice"><input type="radio" name="place" value="inter"><span><b>Inter-state</b><br>IGST</span></label>
+</div></div>
+<div class="error" id="error" role="alert"></div>
+<div class="actions"><button class="primary" id="reset" type="button">Reset</button><button class="secondary" id="print" type="button">Print Result</button></div>
+</section>
+<section class="result" aria-live="polite">
+<h2>GST Calculation Result</h2>
+<div class="sub" id="resultLabel">Final amount payable</div>
+<div class="amount" id="grandTotal">₹1,180.00</div>
+<div class="line"><span>Entered Amount</span><strong id="entered">₹1,000.00</strong></div>
+<div class="line"><span>Taxable Value</span><strong id="taxable">₹1,000.00</strong></div>
+<div class="line"><span>GST Rate</span><strong id="rateOut">18%</strong></div>
+<div class="line"><span>Total GST</span><strong id="gst">₹180.00</strong></div>
+<div class="tax-split">
+<div class="line" id="cgstRow"><span>CGST</span><strong id="cgst">₹90.00</strong></div>
+<div class="line" id="sgstRow"><span>SGST</span><strong id="sgst">₹90.00</strong></div>
+<div class="line" id="igstRow" hidden><span>IGST</span><strong id="igst">₹180.00</strong></div>
+</div>
+<div class="line total"><span>Final Amount</span><strong id="total">₹1,180.00</strong></div>
+<p class="note" id="explain">GST is calculated on the entered amount. CGST and SGST are split equally for an intra-state transaction.</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const round=n=>Math.round((n+Number.EPSILON)*100)/100;
+function selected(name){return document.querySelector('input[name="'+name+'"]:checked').value}
+function calculate(){
+ const amount=Number($('amount').value);
+ const rate=$('rate').value==='custom'?Number($('customRate').value):Number($('rate').value);
+ const error=$('error');
+ if($('amount').value.trim()===''||!Number.isFinite(amount)||amount<0){error.textContent='Please enter a valid non-negative amount.';return}
+ if(!Number.isFinite(rate)||rate<0||rate>100){error.textContent='GST rate must be between 0% and 100%.';return}
+ error.textContent='';
+ const inclusive=selected('mode')==='inclusive';
+ const interstate=selected('place')==='inter';
+ const taxable=inclusive?(amount/(1+rate/100)):amount;
+ const gst=inclusive?(amount-taxable):(amount*rate/100);
+ const total=inclusive?amount:(amount+gst);
+ const cgst=interstate?0:gst/2,sgst=interstate?0:gst/2,igst=interstate?gst:0;
+ $('resultLabel').textContent=inclusive?'Final amount (GST included)':'Final amount payable';
+ $('grandTotal').textContent=money(total);
+ $('entered').textContent=money(amount);
+ $('taxable').textContent=money(round(taxable));
+ $('rateOut').textContent=rate+'%';
+ $('gst').textContent=money(round(gst));
+ $('cgst').textContent=money(round(cgst));
+ $('sgst').textContent=money(round(sgst));
+ $('igst').textContent=money(round(igst));
+ $('total').textContent=money(round(total));
+ $('cgstRow').hidden=interstate;$('sgstRow').hidden=interstate;$('igstRow').hidden=!interstate;
+ $('explain').textContent=(inclusive?'GST has been extracted from the entered inclusive amount. ':'GST has been added to the entered taxable amount. ')+(interstate?'For an inter-state supply, the full tax is shown as IGST.':'For an intra-state supply, GST is divided equally into CGST and SGST.');
+}
+['amount','rate','customRate'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='rate')$('customWrap').hidden=$('rate').value!=='custom';calculate()}));
+document.querySelectorAll('input[name="mode"],input[name="place"]').forEach(el=>el.addEventListener('change',calculate));
+$('reset').addEventListener('click',()=>{$('amount').value='1000';$('rate').value='18';$('customRate').value='18';$('customWrap').hidden=true;document.querySelector('input[name="mode"][value="exclusive"]').checked=true;document.querySelector('input[name="place"][value="intra"]').checked=true;calculate()});
+$('print').addEventListener('click',()=>window.print());
+calculate();
+</script>
+</body>
+</html>
