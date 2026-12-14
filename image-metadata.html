@@ -1,14 +1,219 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Image Metadata Viewer & Remover | Aptech Tools</title><meta name="description" content="View image EXIF details and remove private metadata locally."><style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6fc;color:#172033;font:15px/1.5 Arial,sans-serif}header{background:#0a1a45;padding:15px;color:white}header a{color:white;text-decoration:none;font-weight:bold}.wrap{max-width:960px;margin:auto;padding:22px 16px 40px}h1,h2{color:#0a1a45}h1{font-size:clamp(24px,4vw,34px);margin:0}.sub{color:#64748b}.panel{background:white;border:1px solid #dce4f0;border-radius:13px;padding:18px;margin:16px 0}.drop{border:2px dashed #9db3d3;border-radius:10px;padding:25px;text-align:center;background:#f8faff}.drop strong{display:block;font-size:18px}input{margin-top:12px;max-width:100%}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{background:#f7f9fd;padding:10px;border-radius:8px;overflow-wrap:anywhere}.key{font-size:12px;color:#64748b}.val{font-weight:600}.preview{display:block;max-width:100%;max-height:300px;margin:14px auto}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button{border:0;border-radius:8px;padding:11px 15px;font-weight:bold;background:#2563eb;color:white}.danger{background:#b42318}.secondary{background:#e8efff;color:#1744a3}.status{color:#53647c;font-size:13px;margin-top:10px}.note{background:#fff7e5;color:#74510b;padding:12px;border-radius:8px;font-size:13px;margin-top:15px}.hidden{display:none}@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:14px}}</style></head><body>
-<header><div class="wrap" style="padding:0"><a href="./index.html">APTECH TOOLS</a><a style="float:right" href="./tools.html">All Tools</a></div></header><main class="wrap"><h1>Image Metadata Viewer & Remover</h1><p class="sub">फोटो की जानकारी देखें और निजी Metadata हटाकर साफ़ फोटो डाउनलोड करें।</p>
-<section class="panel"><div class="drop"><strong>अपनी फोटो चुनें</strong>JPG, PNG या WebP फाइल चुनें। फोटो आपके ब्राउज़र में ही प्रोसेस होगी।<br><input id="file" type="file" accept="image/jpeg,image/png,image/webp"></div><div id="status" class="status">अभी कोई फोटो चुनी नहीं गई है।</div><img id="preview" class="preview hidden" alt="Selected image preview"></section>
-<section id="details" class="panel hidden"><h2>Image Details</h2><div id="info" class="grid"></div><h2 style="margin-top:20px">EXIF / Camera Metadata</h2><div id="exif" class="grid"></div><div class="actions"><button id="remove" class="danger">Remove Metadata & Download</button><button id="refresh" class="secondary">दूसरी फोटो चुनें</button></div><div class="note">Camera, Date और GPS की जानकारी तभी दिखेगी जब फोटो में वह Metadata मौजूद हो। Screenshot या WhatsApp फोटो में यह जानकारी अक्सर नहीं रहती। Metadata हटाने पर फोटो दोबारा encode होगी।</div></section></main>
-<script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/full.umd.js"></script><script>
-const $=id=>document.getElementById(id);let file=null,url=null;
-function item(target,k,v){if(v===undefined||v===null||v==="")return;let d=document.createElement("div");d.className="item";let a=document.createElement("div");a.className="key";a.textContent=k;let b=document.createElement("div");b.className="val";b.textContent=String(v);d.append(a,b);target.append(d)}
-$("file").addEventListener("change",async e=>{let f=e.target.files[0];if(!f)return;if(!["image/jpeg","image/png","image/webp"].includes(f.type)){$("status").textContent="केवल JPG, PNG या WebP चुनें।";return}file=f;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);$("preview").src=url;$("preview").classList.remove("hidden");$("details").classList.remove("hidden");$("info").replaceChildren();$("exif").replaceChildren();$("status").textContent="जानकारी पढ़ी जा रही है…";
-let img=new Image();img.onload=async()=>{item($("info"),"File Name",f.name);item($("info"),"File Type",f.type);item($("info"),"File Size",(f.size/1024).toFixed(1)+" KB");item($("info"),"Width",img.naturalWidth+" px");item($("info"),"Height",img.naturalHeight+" px");item($("info"),"Last Modified",new Date(f.lastModified).toLocaleString());
-try{if(!window.exifr)throw 0;let d=await exifr.parse(f,{gps:true});let lat=Number(d?.latitude),lon=Number(d?.longitude);let gpsValid=Number.isFinite(lat)&&Number.isFinite(lon)&&lat>=-90&&lat<=90&&lon>=-180&&lon<=180;let fields=[["Camera Make",d?.Make],["Camera Model",d?.Model],["Date Taken",d?.DateTimeOriginal||d?.CreateDate],["Lens",d?.LensModel],["Focal Length",d?.FocalLength?d.FocalLength+" mm":null],["Aperture",d?.FNumber?"f/"+d.FNumber:null],["ISO",d?.ISO],["Software",d?.Software]];fields.forEach(([k,v])=>item($("exif"),k,v instanceof Date?v.toLocaleString():v));if(gpsValid){item($("exif"),"GPS Latitude",lat);item($("exif"),"GPS Longitude",lon);let a=document.createElement("a");a.href="https://www.google.com/maps?q="+lat+","+lon;a.target="_blank";a.rel="noopener";a.textContent="View GPS location on map";let x=document.createElement("div");x.className="item";x.append(a);$("exif").append(x)}else{item($("exif"),"GPS Location","उपलब्ध नहीं है")}if(!$("exif").children.length)item($("exif"),"EXIF Metadata","इस फोटो में EXIF जानकारी नहीं मिली।")}catch(_){item($("exif"),"EXIF Metadata","जानकारी उपलब्ध नहीं है या पढ़ी नहीं जा सकी।")}$("status").textContent="फोटो की जानकारी तैयार है।"};img.onerror=()=>$("status").textContent="फोटो खोली नहीं जा सकी।";img.src=url});
-$("remove").addEventListener("click",()=>{if(!file)return;let img=new Image();img.onload=()=>{let c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext("2d").drawImage(img,0,0);let type=file.type;c.toBlob(blob=>{if(!blob){$("status").textContent="Clean image नहीं बन सकी।";return}let u=URL.createObjectURL(blob),a=document.createElement("a"),base=file.name.replace(/\.[^.]+$/,"");a.href=u;a.download=base+"-metadata-removed."+(type==="image/png"?"png":type==="image/webp"?"webp":"jpg");a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);$("status").textContent="Metadata हटाकर नई फोटो डाउनलोड हो गई। मूल फोटो सुरक्षित है।"},type,type==="image/jpeg"?.95:undefined)};img.src=url});
-$("refresh").addEventListener("click",()=>{$("file").value="";$("details").classList.add("hidden");$("preview").classList.add("hidden");$("status").textContent="दूसरी फोटो चुनें।";file=null});
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Metadata Viewer & Remover | Aptech Computer Education Triveniganj</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--tx:#1b2438;--mu:#5d6b85;--pr:#1558d6;--ac:#e8f0fe;--bd:#dbe3f0;--ok:#16794a;--wr:#b42318}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+header{background:var(--pr);color:#fff;padding:14px 16px;text-align:center}
+header small{opacity:.85;display:block}
+main{max-width:920px;margin:18px auto;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:16px}
+h1{font-size:1.3rem;margin:0 0 4px}h2{font-size:1.05rem;margin:0 0 10px;color:var(--pr)}
+p.mu,.mu{color:var(--mu);font-size:.92rem}p.mu{margin:0 0 12px}
+#drop{border:2px dashed var(--pr);background:var(--ac);border-radius:12px;padding:30px 12px;text-align:center;cursor:pointer}
+#drop.on{background:#d3e3fd}
+button,.btn{background:var(--pr);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:.95rem;cursor:pointer}
+button.sec{background:var(--ac);color:var(--pr)}
+#work{display:none}
+.grid{display:grid;grid-template-columns:200px 1fr;gap:16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+#prev{max-width:100%;max-height:240px;border-radius:8px;border:1px solid var(--bd);display:block;margin:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td{padding:6px 8px;border-bottom:1px solid var(--bd);vertical-align:top;word-break:break-word}
+td:first-child{color:var(--mu);width:40%}
+h3{font-size:.92rem;margin:14px 0 4px;color:var(--tx)}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:.78rem;background:var(--ac);color:var(--pr);margin:2px 3px 2px 0}
+.warn{color:var(--wr);font-weight:600}.good{color:var(--ok);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+select,input[type=range]{padding:6px;border-radius:6px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+footer{text-align:center;color:var(--mu);font-size:.82rem;padding:14px}
+a{color:var(--pr)}
+</style>
+</head>
+<body>
+<header><strong>Aptech Computer Education Triveniganj</strong><small>Free Online Tools</small></header>
+<main>
+<div class="card">
+<h1>🛡️ Image Metadata Viewer & Remover</h1>
+<p class="mu">View the hidden data inside your photo — location (GPS), camera, lens, settings and dates — and remove it with one click. <b>Everything runs in your browser; your photo is never uploaded.</b></p>
+<div id="drop"><div style="font-size:2rem">📷</div><b>Drop a photo here or tap to select</b><br><span class="mu">JPG, PNG, WebP</span></div>
+<input type="file" id="file" accept="image/*" hidden>
+</div>
+
+<div id="work">
+<div class="card grid">
+<div><img id="prev" alt="Preview"></div>
+<div><h2>File Information</h2><table id="t-basic"></table><div id="risk" style="margin-top:10px"></div></div>
+</div>
+
+<div class="card"><h2>📍 Location (GPS)</h2><table id="t-gps"></table>
+<div id="maplink"></div><div id="addr"></div></div>
+
+<div class="card"><h2>📸 Camera Details</h2>
+<h3>Camera & Lens</h3><table id="t-cam"></table>
+<h3>Shooting Settings</h3><table id="t-set"></table>
+<h3>Date & Time</h3><table id="t-date"></table>
+<h3>Image, Author & Software</h3><table id="t-img"></table></div>
+
+<div class="card"><h2>🗂️ Hidden Data Blocks</h2><div id="blocks"></div></div>
+
+<div class="card">
+<h2>🧹 Remove Metadata</h2>
+<p class="mu">The photo is redrawn on a clean canvas, so all metadata (GPS, camera, dates, software) is stripped.</p>
+<div class="row">
+<label>Format: <select id="fmt"><option value="same">Same as original</option><option value="image/jpeg">JPG</option><option value="image/png">PNG (lossless)</option><option value="image/webp">WebP</option></select></label>
+<label>Quality: <input type="range" id="q" min="50" max="100" value="92"> <span id="qv">92</span>%</label>
+</div>
+<div class="row"><button id="go">Remove Metadata</button><a id="dl" class="btn" style="display:none;text-decoration:none">⬇️ Download Clean Photo</a><button class="sec" id="reset">New Photo</button></div>
+<div id="res"></div>
+</div>
+</div>
+</main>
+<footer>Created/Developed by Deepak Kumar · Aptech Computer Education Triveniganj</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAMES={0x010E:'Description',0x010F:'Camera Make',0x0110:'Camera Model',0x0112:'Orientation',0x0131:'Software',0x0132:'Modified Date',0x013B:'Artist / Author',0x011A:'X Resolution',0x011B:'Y Resolution',0x0128:'Resolution Unit',0x8298:'Copyright',0x829A:'Exposure Time (Shutter)',0x829D:'Aperture (F-Number)',0x8822:'Exposure Program',0x8827:'ISO',0x9003:'Date Taken',0x9004:'Date Digitized',0x9010:'Time Zone (Modified)',0x9011:'Time Zone (Taken)',0x9201:'Shutter Speed Value',0x9202:'Aperture Value',0x9203:'Brightness',0x9204:'Exposure Compensation',0x9205:'Max Aperture',0x9206:'Subject Distance',0x9207:'Metering Mode',0x9208:'Light Source',0x9209:'Flash',0x920A:'Focal Length',0x9286:'User Comment',0x9290:'Sub-sec (Modified)',0x9291:'Sub-sec (Taken)',0xA001:'Color Space',0xA002:'Width (EXIF)',0xA003:'Height (EXIF)',0xA402:'Exposure Mode',0xA403:'White Balance',0xA404:'Digital Zoom',0xA405:'Focal Length (35mm)',0xA406:'Scene Type',0xA420:'Image Unique ID',0xA430:'Camera Owner',0xA431:'Body Serial Number',0xA432:'Lens Specification',0xA433:'Lens Make',0xA434:'Lens Model',0xA435:'Lens Serial Number'};
+const GROUPS={'t-cam':[0x010F,0x0110,0xA434,0xA433,0xA432,0xA435,0xA431,0xA430],
+'t-set':[0x829A,0x829D,0x8827,0x8822,0x9204,0x9205,0x9207,0x9209,0x920A,0xA405,0xA403,0xA402,0xA406,0x9208,0xA404,0x9201,0x9202,0x9203,0x9206,0xA001],
+'t-date':[0x9003,0x9004,0x0132,0x9011,0x9010,0x9291,0x9290],
+'t-img':[0x010E,0x013B,0x8298,0x9286,0x0131,0x0112,0x011A,0x011B,0x0128,0xA002,0xA003,0xA420]};
+const ENUM={0x0112:{1:'Normal',2:'Mirrored',3:'Rotated 180°',6:'Rotated 90° CW',8:'Rotated 270° CW'},0x8822:{0:'Not defined',1:'Manual',2:'Normal program',3:'Aperture priority',4:'Shutter priority',5:'Creative',6:'Action',7:'Portrait',8:'Landscape'},0x9207:{0:'Unknown',1:'Average',2:'Center-weighted',3:'Spot',4:'Multi-spot',5:'Pattern',6:'Partial'},0x9208:{0:'Unknown',1:'Daylight',2:'Fluorescent',3:'Tungsten',4:'Flash',9:'Fine weather',10:'Cloudy',11:'Shade'},0xA403:{0:'Auto',1:'Manual'},0xA402:{0:'Auto',1:'Manual',2:'Auto bracket'},0xA406:{0:'Standard',1:'Landscape',2:'Portrait',3:'Night'},0xA001:{1:'sRGB',65535:'Uncalibrated'},0x0128:{2:'inches',3:'cm'}};
+const SZ={1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8};
+let file=null,imgURL=null,gpsPos=null;
+
+function tiff(v,s){
+ const le=v.getUint16(s)===0x4949,g16=o=>v.getUint16(o,le),g32=o=>v.getUint32(o,le),gs32=o=>v.getInt32(o,le);
+ const out={ifd:{},gps:{}};
+ function val(t,c,o){
+  if(t===2){let r='';for(let i=0;i<c;i++){const b=v.getUint8(o+i);if(!b)break;r+=String.fromCharCode(b)}return r.trim()}
+  if(t===7){if(c>8&&c<256){let r='';for(let i=8;i<c;i++){const b=v.getUint8(o+i);if(b>31&&b<127)r+=String.fromCharCode(b)}return r||'[binary]'}return c>8?'[binary]':v.getUint8(o)}
+  const a=[];for(let i=0;i<Math.min(c,8);i++){
+   if(t===1)a.push(v.getUint8(o+i));else if(t===3)a.push(g16(o+i*2));else if(t===4)a.push(g32(o+i*4));else if(t===9)a.push(gs32(o+i*4));
+   else if(t===5){const d=g32(o+i*8+4);a.push(d?g32(o+i*8)/d:0)}else if(t===10){const d=gs32(o+i*8+4);a.push(d?gs32(o+i*8)/d:0)}}
+  return a.length===1?a[0]:a;
+ }
+ function ifd(off,tgt,depth){
+  if(depth>3||s+off+2>v.byteLength)return;
+  const n=g16(s+off);
+  for(let i=0;i<n;i++){
+   const e=s+off+2+i*12;if(e+12>v.byteLength)break;
+   const tag=g16(e),t=g16(e+2),c=g32(e+4),sz=(SZ[t]||1)*c;
+   const vo=sz>4?s+g32(e+8):e+8;
+   if(tag===0x8769&&tgt===out.ifd){ifd(g32(e+8),out.ifd,depth+1);continue}
+   if(tag===0x8825&&tgt===out.ifd){ifd(g32(e+8),out.gps,depth+1);continue}
+   if(vo+sz>v.byteLength||tag===0xA005||tag===0x927C||tag===0x9000||tag===0xA000)continue;
+   try{tgt[tag]=val(t,c,vo)}catch(x){}
+  }
+ }
+ ifd(g32(s+4),out.ifd,0);
+ return out;
+}
+function parseJPEG(buf){
+ const v=new DataView(buf);if(v.byteLength<4||v.getUint16(0)!==0xFFD8)return null;
+ let o=2,blocks=[],ex=null;
+ while(o<v.byteLength-4){
+  if(v.getUint8(o)!==0xFF)break;const m=v.getUint8(o+1);if(m===0xDA||m===0xD9)break;
+  const l=v.getUint16(o+2);let name=null;
+  if(m===0xE0)name='JFIF (basic header)';
+  else if(m===0xE1){if(v.getUint32(o+4)===0x45786966){name='EXIF (camera & GPS data)';try{ex=tiff(v,o+10)}catch(e){}}else name='XMP (Adobe / extended data)'}
+  else if(m===0xE2)name='ICC colour profile';
+  else if(m===0xED)name='Photoshop / IPTC data';
+  else if(m===0xFE)name='Comment';
+  if(name)blocks.push(name+' — '+l+' bytes');
+  o+=2+l;
+ }
+ return{ex,blocks};
+}
+function parsePNG(buf){
+ const v=new DataView(buf);if(v.byteLength<8||v.getUint32(0)!==0x89504E47)return null;
+ let o=8,blocks=[],ex=null;const nm={tEXt:'Text',iTXt:'Text (XMP)',zTXt:'Compressed text',eXIf:'EXIF',iCCP:'ICC colour profile',tIME:'Modified time'};
+ while(o+8<=v.byteLength){
+  const l=v.getUint32(o);let t='';for(let i=4;i<8;i++)t+=String.fromCharCode(v.getUint8(o+i));
+  if(nm[t])blocks.push(nm[t]+' ['+t+'] — '+l+' bytes');
+  if(t==='eXIf'){try{ex=tiff(v,o+8)}catch(e){}}
+  if(t==='IDAT')break;o+=12+l;
+ }
+ return{ex,blocks};
+}
+function fmtv(tag,x){
+ if(ENUM[tag]&&ENUM[tag][x]!==undefined)return ENUM[tag][x];
+ if(tag===0x9209&&typeof x==='number')return (x&1)?'Flash fired':'Flash did not fire';
+ if(Array.isArray(x))x=x.map(n=>typeof n==='number'?+n.toFixed(3):n).join(', ');
+ if(tag===0x829A&&typeof x==='number')return x>=1?x+' s':'1/'+Math.round(1/x)+' s';
+ if(tag===0x829D)return 'f/'+(+x).toFixed(1);
+ if(tag===0x9202||tag===0x9205)return 'f/'+Math.pow(2,x/2).toFixed(1);
+ if(tag===0x9201)return '1/'+Math.round(Math.pow(2,x))+' s';
+ if(tag===0x920A||tag===0xA405)return x+' mm';
+ if(tag===0x9204)return (x>0?'+':'')+x+' EV';
+ if(tag===0x9206)return x+' m';
+ return x;
+}
+const dms=(a,ref)=>{if(!Array.isArray(a)||a.length<3)return null;let d=a[0]+a[1]/60+a[2]/3600;return(ref==='S'||ref==='W')?-d:d};
+const toDMS=(d,p,n)=>{const a=Math.abs(d),D=Math.floor(a),M=Math.floor((a-D)*60),S=((a-D)*60-M)*60;return D+'° '+M+"' "+S.toFixed(2)+'" '+(d>=0?p:n)};
+function fill(id,rows,empty){$(id).innerHTML=rows.length?rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join(''):`<tr><td colspan="2" class="mu">${empty||'Not found in this photo'}</td></tr>`}
+const sizeFmt=b=>b>1048576?(b/1048576).toFixed(2)+' MB':(b/1024).toFixed(1)+' KB';
+
+async function load(f){
+ if(!f||!f.type.startsWith('image/'))return alert('Please choose an image file');
+ file=f;if(imgURL)URL.revokeObjectURL(imgURL);imgURL=URL.createObjectURL(f);
+ $('prev').src=imgURL;$('work').style.display='block';$('dl').style.display='none';$('res').innerHTML='';$('addr').innerHTML='';
+ const buf=await f.arrayBuffer();
+ const info=parseJPEG(buf)||parsePNG(buf)||{ex:null,blocks:[]};
+ const im=new Image();im.src=imgURL;await im.decode().catch(()=>{});
+ fill('t-basic',[['File Name',f.name],['Type',f.type],['Size',sizeFmt(f.size)],['Dimensions',im.naturalWidth+' × '+im.naturalHeight+' px'],['Last Modified (file)',new Date(f.lastModified).toLocaleString()]]);
+ const ex=info.ex,ifd=(ex&&ex.ifd)||{},gps=(ex&&ex.gps)||{};let total=0;
+ for(const id in GROUPS){const r=[];GROUPS[id].forEach(k=>{if(ifd[k]!==undefined&&ifd[k]!=='')r.push([NAMES[k],fmtv(k,ifd[k])])});total+=r.length;fill(id,r)}
+ const lat=dms(gps[2],gps[1]),lon=dms(gps[4],gps[3]),g=[];gpsPos=null;
+ if(lat!==null&&lon!==null){
+  gpsPos=[lat,lon];
+  g.push(['Latitude',lat.toFixed(6)+'  ('+toDMS(lat,'N','S')+')'],['Longitude',lon.toFixed(6)+'  ('+toDMS(lon,'E','W')+')']);
+  if(gps[6]!==undefined)g.push(['Altitude',(+gps[6]).toFixed(1)+' m '+(gps[5]===1?'below sea level':'above sea level')]);
+  if(gps[17]!==undefined)g.push(['Direction',(+gps[17]).toFixed(1)+'°']);
+  if(gps[13]!==undefined)g.push(['Speed',(+gps[13]).toFixed(1)+' '+({K:'km/h',M:'mph',N:'knots'}[gps[12]]||'')]);
+  if(gps[29])g.push(['GPS Date',gps[29]]);
+  if(Array.isArray(gps[7]))g.push(['GPS Time (UTC)',gps[7].map(n=>String(Math.floor(n)).padStart(2,'0')).join(':')]);
+  if(gps[27]&&gps[27]!=='[binary]')g.push(['Method',gps[27]]);
+ }
+ fill('t-gps',g,'No GPS location stored in this photo');
+ $('maplink').innerHTML=g.length?`<div class="row"><a target="_blank" rel="noopener" href="https://www.google.com/maps?q=${lat},${lon}">🗺️ Open in Google Maps</a><button class="sec" id="geo">📍 Get Address</button></div><div class="mu">“Get Address” sends only the coordinates to OpenStreetMap to find the place name.</div>`:'';
+ if(g.length)$('geo').onclick=geo;
+ $('blocks').innerHTML=info.blocks.length?info.blocks.map(b=>`<span class="tag">${esc(b)}</span>`).join(''):'<span class="good">✅ No extra blocks found</span>';
+ $('risk').innerHTML=g.length?'<span class="warn">⚠️ This photo contains your GPS location! Remove it before sharing.</span>':(total||info.blocks.length>1?'<span class="warn">⚠️ This photo contains metadata (camera / dates / software).</span>':'<span class="good">✅ No private metadata found.</span>');
+}
+async function geo(){
+ const el=$('addr');el.innerHTML='<p class="mu">Finding address…</p>';
+ try{
+  const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${gpsPos[0]}&lon=${gpsPos[1]}`);
+  const j=await r.json();
+  el.innerHTML=j&&j.display_name?`<p><b>Address:</b> ${esc(j.display_name)}</p>`:'<p class="warn">Address not found.</p>';
+ }catch(e){el.innerHTML='<p class="warn">Could not fetch the address. Check your internet connection.</p>'}
+}
+$('go').onclick=async()=>{
+ if(!file)return;
+ let type=$('fmt').value;if(type==='same')type=['image/jpeg','image/png','image/webp'].includes(file.type)?file.type:'image/jpeg';
+ const bmp=await createImageBitmap(file),c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;
+ const x=c.getContext('2d');if(type==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}
+ x.drawImage(bmp,0,0);
+ c.toBlob(b=>{
+  const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[type];
+  const a=$('dl');if(a._u)URL.revokeObjectURL(a._u);a._u=URL.createObjectURL(b);
+  a.href=a._u;a.download=file.name.replace(/\.[^.]+$/,'')+'_clean.'+ext;a.style.display='inline-block';
+  $('res').innerHTML=`<p class="good">✅ Metadata removed successfully!</p><p class="mu">Original: ${sizeFmt(file.size)} → Clean: ${sizeFmt(b.size)}</p>`;
+ },type,$('q').value/100);
+};
+$('q').oninput=e=>$('qv').textContent=e.target.value;
+$('reset').onclick=()=>{$('work').style.display='none';$('file').value='';file=null};
+const d=$('drop');d.onclick=()=>$('file').click();
+$('file').onchange=e=>load(e.target.files[0]);
+['dragover','dragenter'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add('on')}));
+['dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove('on')}));
+d.addEventListener('drop',e=>load(e.dataTransfer.files[0]));
+</script>
+</body>
+</html>
