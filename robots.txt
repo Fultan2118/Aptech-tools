@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fultan2118.github.io/Aptech-tools/sitemap.xml
