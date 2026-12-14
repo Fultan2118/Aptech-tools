@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aptech Computer Education — Online Signature Resizer &amp; KB Compressor</title>
+  <meta name="description" content="Aptech Computer Education browser-based Signature Resizer for SSC, Bihar Exams, Banking, and online forms with custom pixels, DPI metadata, ink enhancement, auto-crop and target KB compression." />
+  <style>
+    :root {
+      --navy-dark: #0a1931;
+      --navy-primary: #102a54;
+      --navy-accent: #1e4287;
+      --gold-start: #f5b915;
+      --gold-end: #d99100;
+      --gold-text: #1a1200;
+      --bg-page: #eef2f8;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #dce4f0;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(10, 25, 49, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
+      color: #ffffff;
+      padding: 16px 24px;
+      box-shadow: 0 4px 16px rgba(10, 25, 49, 0.25);
+      border-bottom: 3px solid var(--gold-start);
+    }
+
+    .header-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-box { display: flex; align-items: center; gap: 14px; }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold-start), var(--gold-end));
+      color: var(--navy-dark);
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(245, 185, 21, 0.35);
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fde68a;
+      margin-bottom: 2px;
+    }
+
+    .brand-info h1 { font-size: 19.5px; font-weight: 800; color: #ffffff; }
+    .brand-info p { font-size: 12px; color: #cbd5e1; }
+
+    .header-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(245, 185, 21, 0.45);
+      color: #fde68a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1240px;
+      width: 100%;
+      margin: 22px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .preset-bar {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .preset-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--navy-primary);
+      color: #ffffff;
+      border-color: var(--navy-primary);
+    }
+
+    .preset-note {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .card-head h2 { font-size: 16px; font-weight: 800; color: var(--navy-dark); }
+
+    .spec-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #e0e7ff;
+      color: #1e3a8a;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .upload-zone {
+      display: block;
+      border: 2px dashed #94a3b8;
+      background: #f8fafc;
+      border-radius: 11px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .upload-zone:hover,
+    .upload-zone.drag {
+      border-color: var(--navy-primary);
+      background: #eff6ff;
+    }
+
+    .upload-zone strong {
+      display: block;
+      font-size: 14px;
+      color: var(--navy-dark);
+      margin-bottom: 3px;
+    }
+
+    .upload-zone span { font-size: 12px; color: var(--text-muted); }
+
+    .preview-stage {
+      background: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 20px 14px;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .preview-stage canvas {
+      background: #ffffff;
+      border: 2px solid var(--navy-primary);
+      box-shadow: 0 6px 18px rgba(10, 25, 49, 0.16);
+      max-width: 100%;
+      height: auto;
+    }
+
+    .meta-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .meta-chip {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--navy-dark);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .meta-chip.ok { background: #d1e7dd; border-color: #a3cfbb; color: #0f5132; }
+    .meta-chip.bad { background: #f8d7da; border-color: #f1aeb5; color: #842029; }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .field-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-box label { font-size: 11.5px; font-weight: 700; color: var(--navy-dark); }
+
+    .field-box input,
+    .field-box select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      background: #ffffff;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      cursor: pointer;
+    }
+
+    .toggle-row input { width: 17px; height: 17px; accent-color: var(--navy-primary); }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .ctrl-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+
+    .ctrl-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 4px;
+    }
+
+    .ctrl-box input[type="range"] { width: 100%; accent-color: var(--navy-primary); }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.18s;
+      flex: 1;
+      text-align: center;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-start), var(--gold-end));
+      color: var(--gold-text);
+    }
+    .btn-gold:hover { filter: brightness(1.04); }
+
+    .btn-soft {
+      background: #e0e7ff;
+      color: #1e3a8a;
+      border-color: #c7d2fe;
+      flex: 0 0 auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+      margin-top: 28px;
+    }
+
+    footer strong { color: var(--navy-dark); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-wrap">
+      <div class="brand-box">
+        <div class="brand-logo">APTECH</div>
+        <div class="brand-info">
+          <div class="brand-sub">Aptech Computer Education</div>
+          <h1>Online Signature Resizer &amp; KB Compressor</h1>
+          <p>Exact Pixels, Clean White Paper Background, Ink Boost &amp; Target KB Control</p>
+        </div>
+      </div>
+      <div class="header-badge">🔒 100% Client-Side • Zero Server Upload</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="preset-bar">
+      <div class="preset-tabs" id="presetTabs">
+        <button type="button" class="tab-btn active" data-preset="ssc">SSC / Railway (140×60 • ≤ 20 KB)</button>
+        <button type="button" class="tab-btn" data-preset="bihar">Bihar Exams / BSSC (200×80 • ≤ 30 KB)</button>
+        <button type="button" class="tab-btn" data-preset="bank">Banking / IBPS (140×60 • ≤ 20 KB)</button>
+        <button type="button" class="tab-btn" data-preset="pan">PAN NSDL (354×157 • ≤ 20 KB)</button>
+        <button type="button" class="tab-btn" data-preset="custom">Custom Size</button>
+      </div>
+      <div class="preset-note" id="presetNote">Active: SSC / Railway — 140 × 60 px | 200 DPI | Max 20 KB</div>
+    </div>
+
+    <div class="workspace">
+      <!-- LEFT: UPLOAD & LIVE PREVIEW -->
+      <div class="card">
+        <div class="card-head">
+          <h2>1. Upload &amp; Live Signature Preview</h2>
+          <span class="spec-tag" id="specTag">140 × 60 px • 200 DPI • ≤ 20 KB</span>
+        </div>
+
+        <label class="upload-zone" id="uploadZone" for="signFile">
+          <strong>✍️ Click to Upload Signature Image</strong>
+          <span>Supports JPG, PNG, WebP • Drag &amp; drop bhi chalega • Auto-crop &amp; ink enhancement</span>
+          <input type="file" id="signFile" accept="image/*" hidden />
+        </label>
+
+        <div class="preview-stage">
+          <canvas id="signCanvas" width="140" height="60"></canvas>
+          <div class="meta-strip">
+            <span class="meta-chip" id="dimChip">140 × 60 px</span>
+            <span class="meta-chip" id="dpiChip">200 DPI</span>
+            <span class="meta-chip ok" id="kbChip">0 KB</span>
+            <span class="meta-chip" id="fmtChip">JPEG</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-soft" id="resetBtn">Reset Adjustments</button>
+          <button type="button" class="btn btn-gold" id="downloadBtn">⬇ Download Resized Signature</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: DIMENSIONS & ENHANCEMENT CONTROLS -->
+      <div class="card">
+        <div class="card-head">
+          <h2>2. Dimensions, KB &amp; Ink Settings</h2>
+          <span class="spec-tag">Custom Controls</span>
+        </div>
+
+        <div class="specs-grid">
+          <div class="field-box">
+            <label for="sigWidth">Width (Pixels)</label>
+            <input type="number" id="sigWidth" min="40" max="1200" value="140" />
+          </div>
+          <div class="field-box">
+            <label for="sigHeight">Height (Pixels)</label>
+            <input type="number" id="sigHeight" min="20" max="800" value="60" />
+          </div>
+          <div class="field-box">
+            <label for="sigMaxKb">Max File Size Limit (KB)</label>
+            <input type="number" id="sigMaxKb" min="5" max="200" step="1" value="20" />
+          </div>
+          <div class="field-box">
+            <label for="sigDpi">Embedded DPI (JPEG)</label>
+            <select id="sigDpi">
+              <option value="100">100 DPI</option>
+              <option value="200" selected>200 DPI</option>
+              <option value="300">300 DPI</option>
+              <option value="600">600 DPI</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <label for="inkMode">Ink Style</label>
+            <select id="inkMode">
+              <option value="black" selected>Crisp Black Ink (Recommended)</option>
+              <option value="blue">Deep Blue Ink</option>
+              <option value="original">Original Color</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <label for="outFormat">Output Format</label>
+            <select id="outFormat">
+              <option value="jpeg" selected>JPEG (.jpg)</option>
+              <option value="png">PNG (.png)</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="toggle-row" for="autoCrop">
+          <span>Auto-Crop Extra White Space (Signature ko bada karo)</span>
+          <input type="checkbox" id="autoCrop" checked />
+        </label>
+
+        <label class="toggle-row" for="fillKb">
+          <span>File Size Target KB tak Bharo (20 KB set karo to ~20 KB aaye)</span>
+          <input type="checkbox" id="fillKb" checked />
+        </label>
+
+        <label class="toggle-row" for="cleanPaper">
+          <span>Auto-Clean Paper Background (Pure White)</span>
+          <input type="checkbox" id="cleanPaper" checked />
+        </label>
+
+        <div class="sliders-grid">
+          <div class="ctrl-box">
+            <label><span>Zoom</span><span id="zoomVal">100%</span></label>
+            <input type="range" id="zoomRange" min="40" max="240" value="100" />
+          </div>
+          <div class="ctrl-box">
+            <label><span>Ink Darkness / Contrast</span><span id="contrastVal">135%</span></label>
+            <input type="range" id="contrastRange" min="80" max="220" value="135" />
+          </div>
+          <div class="ctrl-box">
+            <label><span>Rotate / Straighten</span><span id="rotateVal">0°</span></label>
+            <input type="range" id="rotateRange" min="-15" max="15" step="0.5" value="0" />
+          </div>
+          <div class="ctrl-box">
+            <label><span>Paper Threshold</span><span id="threshVal">185</span></label>
+            <input type="range" id="threshRange" min="130" max="235" value="185" />
+          </div>
+          <div class="ctrl-box">
+            <label><span>Move Horizontal (X)</span><span id="xVal">0</span></label>
+            <input type="range" id="xRange" min="-180" max="180" value="0" />
+          </div>
+          <div class="ctrl-box">
+            <label><span>Move Vertical (Y)</span><span id="yVal">0</span></label>
+            <input type="range" id="yRange" min="-120" max="120" value="0" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <strong>Aptech Computer Education</strong> • Online Signature Resizer &amp; KB Compressor • 100% Client-Side Browser Processing
+  </footer>
+
+  <script>
+    (function () {
+      const PRESETS = {
+        ssc:    { w: 140, h: 60,  dpi: 200, maxKb: 20, name: 'SSC / Railway' },
+        bihar:  { w: 200, h: 80,  dpi: 200, maxKb: 30, name: 'Bihar Exams / BSSC' },
+        bank:   { w: 140, h: 60,  dpi: 200, maxKb: 20, name: 'Banking / IBPS' },
+        pan:    { w: 354, h: 157, dpi: 200, maxKb: 20, name: 'PAN NSDL' },
+        custom: { w: 180, h: 70,  dpi: 200, maxKb: 25, name: 'Custom Size' }
+      };
+
+      const MAX_SRC = 2200;      // source image longest side cap (speed)
+      const PREVIEW_MAX = 420;   // preview display width (CSS px)
+
+      let srcCanvas = null;      // full-res (capped) copy of uploaded image
+      let cropCache = { key: '', canvas: null };
+      let outputBlob = null;
+      let baseName = 'Signature';
+      let renderToken = 0;
+      let timer = null;
+
+      const $ = (id) => document.getElementById(id);
+      const canvas = $('signCanvas');
+      const sigWidth = $('sigWidth');
+      const sigHeight = $('sigHeight');
+      const sigMaxKb = $('sigMaxKb');
+      const sigDpi = $('sigDpi');
+      const inkMode = $('inkMode');
+      const outFormat = $('outFormat');
+      const cleanPaper = $('cleanPaper');
+      const autoCrop = $('autoCrop');
+      const fillKb = $('fillKb');
+      const zoomRange = $('zoomRange');
+      const contrastRange = $('contrastRange');
+      const rotateRange = $('rotateRange');
+      const threshRange = $('threshRange');
+      const xRange = $('xRange');
+      const yRange = $('yRange');
+
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+      /* ---------- JPEG DPI (JFIF header) ---------- */
+      function setJpegDpi(arrayBuffer, dpi) {
+        const bytes = new Uint8Array(arrayBuffer);
+        const limit = Math.min(bytes.length - 18, 64);
+        for (let i = 0; i < limit; i++) {
+          if (
+            bytes[i] === 0xFF && bytes[i + 1] === 0xE0 &&
+            bytes[i + 4] === 0x4A && bytes[i + 5] === 0x46 &&
+            bytes[i + 6] === 0x49 && bytes[i + 7] === 0x46 && bytes[i + 8] === 0x00
+          ) {
+            bytes[i + 11] = 1; // units = dots per inch
+            bytes[i + 12] = (dpi >> 8) & 0xFF;
+            bytes[i + 13] = dpi & 0xFF;
+            bytes[i + 14] = (dpi >> 8) & 0xFF;
+            bytes[i + 15] = dpi & 0xFF;
+            break;
+          }
+        }
+        return new Blob([bytes], { type: 'image/jpeg' });
+      }
+
+      const toBlob = (c, type, q) => new Promise(res => c.toBlob(res, type, q));
+
+      /* ---------- File size padding (target KB tak) ---------- */
+      // JPEG: COM (comment) segments APP0 ke baad daalte hain — image bilkul same rehti hai
+      function padJpeg(bytes, targetBytes) {
+        const need = targetBytes - bytes.length;
+        if (need < 4) return new Blob([bytes], { type: 'image/jpeg' });
+        let pos = 2;
+        if (bytes[2] === 0xFF && bytes[3] === 0xE0) pos = 4 + ((bytes[4] << 8) | bytes[5]);
+        const parts = [bytes.subarray(0, pos)];
+        let remaining = need;
+        while (remaining >= 4) {
+          const dataLen = Math.min(65533, remaining - 4);
+          const seg = new Uint8Array(4 + dataLen);
+          seg[0] = 0xFF; seg[1] = 0xFE;
+          const L = dataLen + 2;
+          seg[2] = (L >> 8) & 0xFF; seg[3] = L & 0xFF;
+          seg.fill(0x20, 4);
+          parts.push(seg);
+          remaining -= seg.length;
+        }
+        parts.push(bytes.subarray(pos));
+        return new Blob(parts, { type: 'image/jpeg' });
+      }
+
+      let crcTable = null;
+      function crc32(buf) {
+        if (!crcTable) {
+          crcTable = new Uint32Array(256);
+          for (let n = 0; n < 256; n++) {
+            let c = n;
+            for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+            crcTable[n] = c >>> 0;
+          }
+        }
+        let c = 0xFFFFFFFF;
+        for (let i = 0; i < buf.length; i++) c = crcTable[(c ^ buf[i]) & 0xFF] ^ (c >>> 8);
+        return (c ^ 0xFFFFFFFF) >>> 0;
+      }
+
+      // PNG: IEND se pehle tEXt chunk
+      function padPng(bytes, targetBytes) {
+        const need = targetBytes - bytes.length;
+        if (need < 20) return new Blob([bytes], { type: 'image/png' });
+        const dataLen = need - 12;
+        const chunk = new Uint8Array(12 + dataLen);
+        const dv = new DataView(chunk.buffer);
+        dv.setUint32(0, dataLen);
+        chunk.set([0x74, 0x45, 0x58, 0x74], 4); // 'tEXt'
+        chunk.set([0x43, 0x6F, 0x6D, 0x6D, 0x65, 0x6E, 0x74, 0x00], 8); // 'Comment\0'
+        chunk.fill(0x20, 16, 8 + dataLen);
+        dv.setUint32(8 + dataLen, crc32(chunk.subarray(4, 8 + dataLen)));
+        const iend = bytes.length - 12;
+        return new Blob([bytes.subarray(0, iend), chunk, bytes.subarray(iend)], { type: 'image/png' });
+      }
+
+      /* ---------- Output blob with KB target ---------- */
+      async function buildOutputBlob(target, maxKb, dpi, format, token) {
+        const limitBytes = Math.floor(maxKb * 1024);
+        const targetBytes = limitBytes - 150; // thoda margin, taki limit cross na ho
+
+        if (format === 'png') {
+          const raw = await toBlob(target, 'image/png');
+          if (token !== renderToken || !raw) return null;
+          if (!fillKb.checked) return raw;
+          return padPng(new Uint8Array(await raw.arrayBuffer()), targetBytes);
+        }
+
+        let low = 0.05, high = 0.98;
+        let best = null;
+
+        const top = await toBlob(target, 'image/jpeg', high);
+        if (token !== renderToken) return null;
+        if (top.size <= limitBytes) {
+          best = top;
+        } else {
+          for (let step = 0; step < 9; step++) {
+            const mid = (low + high) / 2;
+            const b = await toBlob(target, 'image/jpeg', mid);
+            if (token !== renderToken) return null;
+            if (b.size <= limitBytes) { best = b; low = mid; } else { high = mid; }
+          }
+          if (!best) best = await toBlob(target, 'image/jpeg', 0.05);
+        }
+
+        const withDpi = await setJpegDpi(await best.arrayBuffer(), dpi).arrayBuffer();
+        const bytes = new Uint8Array(withDpi);
+        if (!fillKb.checked) return new Blob([bytes], { type: 'image/jpeg' });
+        return padJpeg(bytes, targetBytes);
+      }
+
+      /* ---------- Smooth downscale (step-down halving) ---------- */
+      function resizeSmooth(src, tw, th) {
+        tw = Math.max(1, Math.round(tw));
+        th = Math.max(1, Math.round(th));
+        let cur = src, cw = src.width, ch = src.height;
+        while (cw / 2 >= tw && ch / 2 >= th) {
+          const nw = Math.ceil(cw / 2), nh = Math.ceil(ch / 2);
+          const c = document.createElement('canvas');
+          c.width = nw; c.height = nh;
+          const x = c.getContext('2d');
+          x.imageSmoothingEnabled = true;
+          x.imageSmoothingQuality = 'high';
+          x.drawImage(cur, 0, 0, nw, nh);
+          cur = c; cw = nw; ch = nh;
+        }
+        const out = document.createElement('canvas');
+        out.width = tw; out.height = th;
+        const ox = out.getContext('2d');
+        ox.imageSmoothingEnabled = true;
+        ox.imageSmoothingQuality = 'high';
+        ox.drawImage(cur, 0, 0, tw, th);
+        return out;
+      }
+
+      /* ---------- Auto-crop to ink bounding box ---------- */
+      function getCropped(thresh) {
+        const key = (autoCrop.checked ? 'c' : 'n') + '|' + thresh;
+        if (cropCache.key === key && cropCache.canvas) return cropCache.canvas;
+
+        let result = srcCanvas;
+        if (autoCrop.checked) {
+          const sw = srcCanvas.width, sh = srcCanvas.height;
+          const d = srcCanvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, sw, sh).data;
+          const inkLimit = thresh - 25; // paper shadow se bachne ke liye thoda strict
+          let minX = sw, minY = sh, maxX = -1, maxY = -1;
+          for (let y = 0; y < sh; y++) {
+            for (let x = 0; x < sw; x++) {
+              const i = (y * sw + x) * 4;
+              const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+              if (lum < inkLimit) {
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+              }
+            }
+          }
+          if (maxX > minX && maxY > minY) {
+            const padX = Math.round((maxX - minX) * 0.04) + 2;
+            const padY = Math.round((maxY - minY) * 0.10) + 2;
+            const x0 = Math.max(0, minX - padX);
+            const y0 = Math.max(0, minY - padY);
+            const x1 = Math.min(sw, maxX + padX + 1);
+            const y1 = Math.min(sh, maxY + padY + 1);
+            const c = document.createElement('canvas');
+            c.width = x1 - x0; c.height = y1 - y0;
+            c.getContext('2d').drawImage(srcCanvas, x0, y0, c.width, c.height, 0, 0, c.width, c.height);
+            result = c;
+          }
+        }
+        cropCache = { key, canvas: result };
+        return result;
+      }
+
+      /* ---------- Contrast + ink + paper cleaning ---------- */
+      function processInkAndPaper(ctx, w, h) {
+        const mode = inkMode.value;
+        const doClean = cleanPaper.checked;
+        const thresh = Number(threshRange.value);
+        const c = Number(contrastRange.value) / 100;
+        const bright = 15; // ~ brightness(106%)
+
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const d = imgData.data;
+
+        for (let i = 0; i < d.length; i += 4) {
+          // Contrast (har channel par) — ctx.filter ki jagah, taki Safari par bhi chale
+          const r = clamp((d[i]     - 128) * c + 128 + bright, 0, 255);
+          const g = clamp((d[i + 1] - 128) * c + 128 + bright, 0, 255);
+          const b = clamp((d[i + 2] - 128) * c + 128 + bright, 0, 255);
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+
+          if (doClean && lum >= thresh) {
+            d[i] = d[i + 1] = d[i + 2] = 255;
+          } else if (mode === 'black') {
+            const v = lum * 0.7;
+            d[i] = d[i + 1] = d[i + 2] = v;
+          } else if (mode === 'blue') {
+            const ink = Math.max(0, 255 - lum);
+            d[i]     = Math.max(10,  255 - ink * 0.95);
+            d[i + 1] = Math.max(35,  255 - ink * 0.82);
+            d[i + 2] = Math.max(130, 255 - ink * 0.35);
+          } else {
+            d[i] = r; d[i + 1] = g; d[i + 2] = b;
+          }
+          d[i + 3] = 255;
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+
+      function drawPlaceholder(w, h) {
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.strokeRect(2, 2, w - 4, h - 4);
+        ctx.fillStyle = '#64748b';
+        ctx.font = 'bold 12px Segoe UI, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Signature Preview', w / 2, h / 2);
+      }
+
+      function updatePreviewSize(w) {
+        // Chhota output bhi preview mein saaf dikhe — integer multiple se bada karo
+        const k = Math.max(1, Math.floor(PREVIEW_MAX / w));
+        canvas.style.width = (w * k) + 'px';
+      }
+
+      /* ---------- Main render ---------- */
+      async function renderSignature() {
+        const token = ++renderToken;
+
+        const w = clamp(Math.round(Number(sigWidth.value) || 140), 40, 1200);
+        const h = clamp(Math.round(Number(sigHeight.value) || 60), 20, 800);
+        const maxKb = Math.max(4, Number(sigMaxKb.value) || 20);
+        const dpi = Number(sigDpi.value) || 200;
+        const fmt = outFormat.value;
+
+        const zoom = Number(zoomRange.value) / 100;
+        const angle = (Number(rotateRange.value) * Math.PI) / 180;
+        const offX = Number(xRange.value);
+        const offY = Number(yRange.value);
+        const thresh = Number(threshRange.value);
+
+        $('zoomVal').textContent = Math.round(zoom * 100) + '%';
+        $('contrastVal').textContent = contrastRange.value + '%';
+        $('rotateVal').textContent = rotateRange.value + '°';
+        $('threshVal').textContent = thresh;
+        $('xVal').textContent = offX;
+        $('yVal').textContent = offY;
+
+        $('specTag').textContent = `${w} × ${h} px • ${dpi} DPI • ≤ ${maxKb} KB`;
+        $('dimChip').textContent = `${w} × ${h} px`;
+        $('dpiChip').textContent = fmt === 'jpeg' ? `${dpi} DPI` : 'PNG';
+        $('fmtChip').textContent = fmt === 'jpeg' ? 'JPEG' : 'PNG';
+
+        canvas.width = w;
+        canvas.height = h;
+        updatePreviewSize(w);
+
+        const kbChip = $('kbChip');
+
+        if (!srcCanvas) {
+          drawPlaceholder(w, h);
+          kbChip.textContent = '0 KB';
+          kbChip.className = 'meta-chip ok';
+          outputBlob = null;
+          return;
+        }
+
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        const src = getCropped(thresh);
+        const scale = Math.min(w / src.width, h / src.height) * zoom;
+        const dw = Math.max(1, src.width * scale);
+        const dh = Math.max(1, src.height * scale);
+        const scaled = resizeSmooth(src, dw, dh);
+
+        ctx.save();
+        ctx.translate(w / 2 + offX, h / 2 + offY);
+        ctx.rotate(angle);
+        ctx.drawImage(scaled, -dw / 2, -dh / 2, dw, dh);
+        ctx.restore();
+
+        processInkAndPaper(ctx, w, h);
+
+        const blob = await buildOutputBlob(canvas, maxKb, dpi, fmt, token);
+        if (token !== renderToken || !blob) return; // naya render shuru ho chuka hai
+
+        outputBlob = blob;
+        const actualKb = blob.size / 1024;
+        kbChip.textContent = actualKb.toFixed(1) + ' KB';
+        kbChip.className = actualKb <= maxKb ? 'meta-chip ok' : 'meta-chip bad';
+      }
+
+      function scheduleRender() {
+        clearTimeout(timer);
+        timer = setTimeout(renderSignature, 40);
+      }
+
+      /* ---------- Presets ---------- */
+      function setActiveTab(key) {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.preset === key);
+        });
+      }
+
+      function updateNote(key) {
+        const p = PRESETS[key];
+        const w = sigWidth.value, h = sigHeight.value;
+        const dpi = sigDpi.value, kb = sigMaxKb.value;
+        $('presetNote').textContent = key === 'custom'
+          ? `Active: Custom Size — ${w} × ${h} px | ${dpi} DPI | Max ${kb} KB`
+          : `Active: ${p.name} — ${p.w} × ${p.h} px | ${p.dpi} DPI | Max ${p.maxKb} KB`;
+      }
+
+      $('presetTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        const key = btn.dataset.preset;
+        const p = PRESETS[key];
+        setActiveTab(key);
+        sigWidth.value = p.w;
+        sigHeight.value = p.h;
+        sigDpi.value = String(p.dpi);
+        sigMaxKb.value = p.maxKb;
+        updateNote(key);
+        renderSignature();
+      });
+
+      // Manual change par automatically "Custom Size" tab active
+      [sigWidth, sigHeight, sigMaxKb, sigDpi].forEach(el => {
+        el.addEventListener('input', () => {
+          setActiveTab('custom');
+          updateNote('custom');
+        });
+      });
+
+      /* ---------- File loading (click + drag & drop) ---------- */
+      function loadFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          alert('Please select a valid image file (JPG, PNG, WebP).');
+          return;
+        }
+        baseName = (file.name || 'Signature').replace(/\.[^.]+$/, '').replace(/[^\w\-]+/g, '_') || 'Signature';
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const ratio = Math.min(1, MAX_SRC / Math.max(img.naturalWidth, img.naturalHeight));
+          const c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(img.naturalWidth * ratio));
+          c.height = Math.max(1, Math.round(img.naturalHeight * ratio));
+          const x = c.getContext('2d', { willReadFrequently: true });
+          x.fillStyle = '#ffffff';          // transparent PNG ko white par rakho
+          x.fillRect(0, 0, c.width, c.height);
+          x.imageSmoothingQuality = 'high';
+          x.drawImage(img, 0, 0, c.width, c.height);
+          srcCanvas = c;
+          cropCache = { key: '', canvas: null };
+          URL.revokeObjectURL(url);
+          renderSignature();
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          alert('Image load nahi ho payi. Dusri file try karein.');
+        };
+        img.src = url;
+      }
+
+      $('signFile').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        loadFile(file);
+        e.target.value = ''; // same file dobara select karne par bhi chale
+      });
+
+      const zone = $('uploadZone');
+      ['dragenter', 'dragover'].forEach(ev => zone.addEventListener(ev, (e) => {
+        e.preventDefault(); zone.classList.add('drag');
+      }));
+      ['dragleave', 'drop'].forEach(ev => zone.addEventListener(ev, (e) => {
+        e.preventDefault(); zone.classList.remove('drag');
+      }));
+      zone.addEventListener('drop', (e) => {
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        loadFile(file);
+      });
+
+      /* ---------- Controls ---------- */
+      [sigWidth, sigHeight, sigMaxKb, sigDpi, inkMode, outFormat, cleanPaper, autoCrop, fillKb,
+       zoomRange, contrastRange, rotateRange, threshRange, xRange, yRange].forEach(el => {
+        el.addEventListener('input', scheduleRender);
+      });
+
+      $('resetBtn').addEventListener('click', () => {
+        zoomRange.value = 100;
+        contrastRange.value = 135;
+        rotateRange.value = 0;
+        threshRange.value = 185;
+        xRange.value = 0;
+        yRange.value = 0;
+        inkMode.value = 'black';
+        cleanPaper.checked = true;
+        autoCrop.checked = true;
+        fillKb.checked = true;
+        renderSignature();
+      });
+
+      $('downloadBtn').addEventListener('click', () => {
+        if (!outputBlob) {
+          alert('Pehle signature image upload karein (ya thoda ruk kar dobara click karein).');
+          return;
+        }
+        const ext = outFormat.value === 'png' ? 'png' : 'jpg';
+        const url = URL.createObjectURL(outputBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${baseName}_${sigWidth.value}x${sigHeight.value}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      renderSignature();
+    })();
+  </script>
+</body>
+</html>
