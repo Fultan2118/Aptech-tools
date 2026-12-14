@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Daily Expense Tracker | Aptech Tools</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#68758b;--line:#e4e9f1;--blue:#315efb;--green:#138a5b;--red:#d84b55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:1050px;margin:auto;padding:22px 16px 50px}.top{background:#101827;color:#fff;padding:25px;border-radius:18px;margin-bottom:18px}.top small{color:#aebbd0}.top h1{margin:5px 0;font-size:26px}.top p{margin:0;color:#c4cede}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 5px 18px #17203308}.stat small{color:var(--muted)}.stat strong{display:block;font-size:24px;margin-top:5px}.income{color:var(--green)}.expense{color:var(--red)}.panel{margin-top:15px}.panel h2{font-size:18px;margin:0 0 14px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}input,select{width:100%;padding:11px 12px;border:1px solid #d7deea;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}input:focus,select:focus{outline:2px solid #315efb35;border-color:var(--blue)}.full{grid-column:1/-1}.btn{border:0;border-radius:9px;padding:11px 16px;font:600 14px inherit;cursor:pointer;background:var(--blue);color:#fff}.btn.secondary{background:#eaf0ff;color:#2449d8}.btn.danger{background:#fff0f0;color:#b92f3a}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.toolbar{display:flex;gap:10px;align-items:end;justify-content:space-between;flex-wrap:wrap}.toolbar .field{min-width:160px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:570px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--muted);font-weight:600}.amount{font-weight:700}.empty{text-align:center;color:var(--muted);padding:25px}.barrow{display:grid;grid-template-columns:90px 1fr 100px;gap:10px;align-items:center;margin:11px 0;font-size:13px}.track{height:10px;background:#edf1f7;border-radius:20px;overflow:hidden}.bar{height:100%;background:var(--blue);border-radius:20px}.note{font-size:12px;color:var(--muted);margin-top:12px}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#f0f3f8;font-size:12px}.delete{border:0;background:none;color:var(--red);cursor:pointer;font-weight:600}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.top{padding:20px}.top h1{font-size:23px}.stat strong{font-size:21px}.wrap{padding:14px 12px 35px}.barrow{grid-template-columns:75px 1fr 85px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><small>APTECH TOOLS · PERSONAL FINANCE</small><h1>Daily Expense Tracker</h1><p>रोज़ाना आय और खर्च का हिसाब रखें। आपका डेटा इसी डिवाइस में सेव रहेगा।</p></header>
+<section class="grid">
+<div class="card stat"><small>कुल आय</small><strong class="income" id="incomeTotal">₹0.00</strong></div>
+<div class="card stat"><small>कुल खर्च</small><strong class="expense" id="expenseTotal">₹0.00</strong></div>
+<div class="card stat"><small>बची हुई राशि</small><strong id="balanceTotal">₹0.00</strong></div>
+</section>
+<section class="panel">
+<h2>नई एंट्री जोड़ें</h2>
+<form id="entryForm">
+<div class="formgrid">
+<div class="field"><label for="type">एंट्री का प्रकार</label><select id="type"><option value="expense">खर्च</option><option value="income">आय</option></select></div>
+<div class="field"><label for="amount">राशि (₹)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="जैसे 250" required></div>
+<div class="field"><label for="category">Category</label><select id="category"><option>खाना</option><option>यात्रा</option><option>किराया</option><option>बिल</option><option>खरीदारी</option><option>शिक्षा</option><option>स्वास्थ्य</option><option>मनोरंजन</option><option>वेतन</option><option>व्यापार</option><option>अन्य</option></select></div>
+<div class="field"><label for="date">तारीख</label><input id="date" type="date" required></div>
+<div class="field full"><label for="note">विवरण (वैकल्पिक)</label><input id="note" type="text" maxlength="80" placeholder="किस चीज़ पर खर्च/आय हुई?"></div>
+</div>
+<div class="actions"><button class="btn" type="submit">एंट्री सेव करें</button><button class="btn secondary" type="reset">रीसेट</button></div>
+</form>
+</section>
+<section class="panel">
+<div class="toolbar"><div><h2>हिसाब-किताब</h2><span class="note">महीने के अनुसार रिकॉर्ड देखें</span></div><div class="field"><label for="monthFilter">महीना चुनें</label><input id="monthFilter" type="month"></div></div>
+<div class="actions"><button class="btn secondary" id="exportBtn" type="button">CSV डाउनलोड</button><button class="btn secondary" id="printBtn" type="button">प्रिंट</button><button class="btn danger" id="clearBtn" type="button">सभी रिकॉर्ड हटाएँ</button></div>
+<div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>तारीख</th><th>प्रकार</th><th>Category</th><th>विवरण</th><th>राशि</th><th></th></tr></thead><tbody id="entryRows"></tbody></table><div class="empty" id="emptyState">इस महीने का कोई रिकॉर्ड नहीं है।</div></div>
+</section>
+<section class="panel"><h2>Category के अनुसार खर्च</h2><div id="categoryChart"></div><p class="note">चार्ट चुने गए महीने के खर्च पर आधारित है।</p></section>
+<p class="note">नोट: रिकॉर्ड ब्राउज़र के Local Storage में सेव होते हैं। ब्राउज़र का डेटा हटाने या डिवाइस बदलने पर रिकॉर्ड मिट सकते हैं। समय-समय पर CSV बैकअप डाउनलोड करें।</p>
+</div>
+<script>
+const KEY='aptech_daily_expense_tracker_v1';
+let entries=[];
+try{entries=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(entries))entries=[];}catch(e){entries=[];}
+const $=id=>document.getElementById(id);
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const today=new Date();$('date').value=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+$('monthFilter').value=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0');
+function save(){localStorage.setItem(KEY,JSON.stringify(entries));render();}
+function filtered(){const m=$('monthFilter').value;return entries.filter(e=>!m||e.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);}
+function render(){
+ const list=filtered(),inc=list.filter(e=>e.type==='income').reduce((s,e)=>s+e.amount,0),exp=list.filter(e=>e.type==='expense').reduce((s,e)=>s+e.amount,0);
+ $('incomeTotal').textContent=money(inc);$('expenseTotal').textContent=money(exp);$('balanceTotal').textContent=money(inc-exp);$('balanceTotal').style.color=inc-exp<0?'var(--red)':'var(--green)';
+ $('entryRows').innerHTML=list.map(e=>'<tr><td>'+e.date+'</td><td><span class="pill">'+(e.type==='income'?'आय':'खर्च')+'</span></td><td>'+esc(e.category)+'</td><td>'+esc(e.note||'—')+'</td><td class="amount '+(e.type==='income'?'income':'expense')+'">'+(e.type==='income'?'+':'−')+money(e.amount)+'</td><td><button class="delete" data-del="'+e.id+'" type="button">हटाएँ</button></td></tr>').join('');
+ $('emptyState').style.display=list.length?'none':'block';
+ const cats={};list.filter(e=>e.type==='expense').forEach(e=>cats[e.category]=(cats[e.category]||0)+e.amount);
+ const pairs=Object.entries(cats).sort((a,b)=>b[1]-a[1]),max=Math.max(1,...pairs.map(x=>x[1]));
+ $('categoryChart').innerHTML=pairs.length?pairs.map(([name,val])=>'<div class="barrow"><span>'+esc(name)+'</span><div class="track"><div class="bar" style="width:'+(val/max*100)+'%"></div></div><strong>'+money(val)+'</strong></div>').join():'<div class="empty">अभी खर्च का डेटा उपलब्ध नहीं है।</div>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('entryForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('amount').value);if(!Number.isFinite(amount)||amount<=0){alert('सही राशि दर्ज करें।');return;}entries.push({id:Date.now()+Math.floor(Math.random()*1000),type:$('type').value,amount,category:$('category').value,date:$('date').value,note:$('note').value.trim()});save();$('entryForm').reset();$('date').value=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');});
+$('monthFilter').addEventListener('change',render);
+$('entryRows').addEventListener('click',e=>{const id=Number(e.target.dataset.del);if(id&&confirm('क्या आप यह रिकॉर्ड हटाना चाहते हैं?')){entries=entries.filter(x=>x.id!==id);save();}});
+$('clearBtn').addEventListener('click',()=>{if(entries.length&&confirm('सभी आय और खर्च के रिकॉर्ड स्थायी रूप से हटाएँ?')){entries=[];save();}});
+$('exportBtn').addEventListener('click',()=>{const list=filtered();if(!list.length){alert('डाउनलोड करने के लिए रिकॉर्ड नहीं हैं।');return;}const rows=[['Date','Type','Category','Description','Amount'],...list.map(e=>[e.date,e.type,e.category,e.note,e.amount])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.href=url;a.download='expense-report-'+($('monthFilter').value||'all')+'.csv';a.click();URL.revokeObjectURL(url);});
+$('printBtn').addEventListener('click',()=>window.print());
+render();
+</script>
+</body>
+</html>
