@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Unit Converter - Fultan Tools</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--panel2:#17243a;--text:#eef4ff;--muted:#9aabc4;--line:#293a55;--accent:#55b5ff;--accent2:#8b7cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#182b49 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+header{padding:25px 18px 12px;text-align:center}header a{color:var(--muted);text-decoration:none;font-size:14px}h1{margin:8px 0 4px;font-size:clamp(27px,5vw,38px);letter-spacing:-.8px}.sub{color:var(--muted);margin:0}
+main{width:min(920px,calc(100% - 28px));margin:20px auto 50px}.card{background:linear-gradient(145deg,rgba(23,36,58,.97),rgba(15,25,42,.98));border:1px solid var(--line);border-radius:22px;padding:clamp(17px,4vw,28px);box-shadow:0 18px 50px #0005}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:23px}.cat{border:1px solid var(--line);background:#101b2d;color:var(--muted);padding:9px 13px;border-radius:12px;cursor:pointer;font-weight:600}.cat.active{background:#173b5c;border-color:var(--accent);color:#fff}
+label{display:block;color:var(--muted);font-size:13px;font-weight:650;margin:0 0 7px}.convert-grid{display:grid;grid-template-columns:1fr 48px 1fr;gap:13px;align-items:end}.field{min-width:0}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:12px;background:#0b1526;color:var(--text);padding:14px 12px;font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #55b5ff22}.field input{font-size:21px;font-weight:650}.field select{margin-top:9px}.swap{height:48px;width:48px;border:1px solid var(--line);border-radius:14px;background:#20334d;color:#fff;font-size:22px;cursor:pointer}
+.result{margin-top:22px;padding:19px;border:1px solid #28577d;background:linear-gradient(120deg,#12304a,#192747);border-radius:16px}.result small{color:#b9cce1}.result strong{display:block;font-size:clamp(25px,5vw,36px);overflow-wrap:anywhere;margin:5px 0}.result-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.btn{border:1px solid var(--line);border-radius:11px;padding:10px 14px;background:#1a2a42;color:var(--text);font:inherit;font-weight:650;cursor:pointer}.btn.primary{background:#1674b8;border-color:#258bd0}.btn:hover,.cat:hover,.swap:hover{filter:brightness(1.16)}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:17px}.info div{background:#0d1829;border:1px solid var(--line);border-radius:13px;padding:13px}.info b{display:block;font-size:13px;color:var(--muted);font-weight:600}.info span{display:block;margin-top:4px;font-weight:650}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 15px 28px}
+@media(max-width:560px){.convert-grid{grid-template-columns:1fr 42px 1fr;gap:7px}.swap{width:42px;height:44px}.field input{font-size:17px;padding:12px 9px}.field select{font-size:13px;padding:11px 6px}.info{grid-template-columns:1fr}.categories{gap:7px}.cat{font-size:13px;padding:8px 10px}}
+</style>
+</head>
+<body>
+<header><a href="index.html">← Fultan Tools</a><h1>Unit Converter</h1><p class="sub">Convert everyday measurements instantly</p></header>
+<main><section class="card">
+<div class="categories" id="categories"></div>
+<div class="convert-grid">
+<div class="field"><label for="fromValue">FROM</label><input id="fromValue" type="number" inputmode="decimal" value="1" step="any"><select id="fromUnit"></select></div>
+<button class="swap" id="swap" aria-label="Swap units" title="Swap units">⇄</button>
+<div class="field"><label for="toValue">TO</label><input id="toValue" type="text" readonly value="1000"><select id="toUnit"></select></div>
+</div>
+<div class="result"><small>CONVERSION RESULT</small><strong id="resultText">1 Kilometer = 1000 Meter</strong><small id="formula">Enter a value to convert.</small>
+<div class="result-actions"><button class="btn primary" id="copy">Copy Result</button><button class="btn" id="reset">Reset</button></div></div>
+<div class="info"><div><b>Category</b><span id="categoryInfo">Length</span></div><div><b>From unit</b><span id="fromInfo">Kilometer</span></div><div><b>To unit</b><span id="toInfo">Meter</span></div></div>
+</section></main><footer>Fultan Tools · Free unit conversion utility</footer>
+<script>
+const units={
+Length:{Meter:1,Kilometer:1000,Centimeter:.01,Millimeter:.001,Mile:1609.344,Yard:.9144,Foot:.3048,Inch:.0254},
+Weight:{Kilogram:1,Gram:.001,Milligram:.000001,Tonne:1000,Pound:.45359237,Ounce:.028349523125},
+Temperature:{Celsius:'C',Fahrenheit:'F',Kelvin:'K'},
+Area:{'Square meter':1,'Square kilometer':1e6,'Square centimeter':.0001,Hectare:10000,Acre:4046.8564224,'Square foot':.09290304,'Square yard':.83612736},
+Volume:{Liter:1,Milliliter:.001,'Cubic meter':1000,'Cubic centimeter':.001,Gallon:3.785411784,'US pint':.473176473},
+Speed:{'Meter/second':1,'Kilometer/hour':1/3.6,'Mile/hour':.44704,'Foot/second':.3048,Knot:.514444},
+Data:{Byte:1,Bit:.125,KB:1024,MB:1048576,GB:1073741824,TB:1099511627776},
+Time:{Second:1,Millisecond:.001,Minute:60,Hour:3600,Day:86400,Week:604800},
+Pressure:{Pascal:1,Kilopascal:1000,Bar:100000,Atmosphere:101325,PSI:6894.757293},
+Energy:{Joule:1,Kilojoule:1000,Calorie:4.184,Kilocalorie:4184,'Watt hour':3600,'Kilowatt hour':3600000}
+};
+let category='Length';
+const $=id=>document.getElementById(id);
+const cats=$('categories');
+function format(n){if(!Number.isFinite(n))return '—';if(n===0)return '0';return Number(n.toPrecision(12)).toLocaleString('en-US',{maximumFractionDigits:10});}
+function tempConvert(v,from,to){let c=from==='Celsius'?v:from==='Fahrenheit'?(v-32)*5/9:v-273.15;return to==='Celsius'?c:to==='Fahrenheit'?c*9/5+32:c+273.15;}
+function fillUnits(){let names=Object.keys(units[category]);$('fromUnit').innerHTML=names.map(n=>'<option>'+n+'</option>').join('');$('toUnit').innerHTML=names.map(n=>'<option>'+n+'</option>').join('');$('fromUnit').value=names[0];$('toUnit').value=names[1]||names[0];convert();}
+function setCategory(c){category=c;document.querySelectorAll('.cat').forEach(b=>b.classList.toggle('active',b.dataset.cat===c));fillUnits();}
+Object.keys(units).forEach((c,i)=>{let b=document.createElement('button');b.className='cat'+(i===0?' active':'');b.textContent=c;b.dataset.cat=c;b.onclick=()=>setCategory(c);cats.appendChild(b);});
+function convert(){let raw=$('fromValue').value,v=Number(raw),from=$('fromUnit').value,to=$('toUnit').value;if(raw.trim()===''||!Number.isFinite(v)){$('toValue').value='';$('resultText').textContent='Enter a valid number';$('formula').textContent='';return;}
+let out=category==='Temperature'?tempConvert(v,from,to):v*units[category][from]/units[category][to];$('toValue').value=format(out);$('resultText').textContent=format(v)+' '+from+' = '+format(out)+' '+to;$('formula').textContent=from===to?'Both units are the same.':'Conversion calculated automatically.';$('categoryInfo').textContent=category;$('fromInfo').textContent=from;$('toInfo').textContent=to;}
+$('fromValue').addEventListener('input',convert);$('fromUnit').addEventListener('change',convert);$('toUnit').addEventListener('change',convert);
+$('swap').onclick=()=>{let a=$('fromUnit').value,b=$('toUnit').value;$('fromUnit').value=b;$('toUnit').value=a;convert();};
+$('reset').onclick=()=>{$('fromValue').value=1;let names=Object.keys(units[category]);$('fromUnit').value=names[0];$('toUnit').value=names[1]||names[0];convert();};
+$('copy').onclick=async()=>{let text=$('resultText').textContent;try{await navigator.clipboard.writeText(text);$('copy').textContent='Copied!';setTimeout(()=>$('copy').textContent='Copy Result',1300);}catch(e){$('copy').textContent='Copy unavailable';}};
+fillUnits();
+</script>
+</body></html>
