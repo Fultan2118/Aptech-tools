@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="मुफ्त Water Tank Calculator से गोल और आयताकार पानी की टंकी की क्षमता, भरा पानी और पानी कितने दिन चलेगा जानें।">
+<meta name="theme-color" content="#0f766e">
+<title>Water Tank Calculator | Aptech Tools</title>
+<style>
+:root{--brand:#0f766e;--brand2:#115e59;--bg:#f3f7f8;--card:#fff;--text:#17252a;--muted:#64748b;--line:#dbe5e8;--soft:#e8f5f3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Devanagari",sans-serif;line-height:1.55}.wrap{max-width:900px;margin:auto;padding:18px}.top{background:linear-gradient(135deg,#115e59,#0f766e);color:white;padding:24px;border-radius:18px;margin:8px 0 18px}.top h1{margin:0 0 5px;font-size:25px}.top p{margin:0;color:#d9f5ef}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #163b4410}.card h2{font-size:18px;margin:0 0 14px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab,button{border:0;border-radius:10px;padding:11px 15px;font-size:14px;font-weight:700;cursor:pointer}.tab{background:#edf2f4;color:#334155}.tab.active,button.primary{background:var(--brand);color:white}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}.field input,.field select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white;color:var(--text)}.field small{color:var(--muted)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}button.secondary{background:#e7eef0;color:#24343a}button:focus,input:focus,select:focus{outline:2px solid #5eead4;outline-offset:2px}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:var(--soft);padding:13px;border-radius:12px}.metric span{display:block;color:#42615d;font-size:12px}.metric strong{font-size:21px;color:#0b5c54;overflow-wrap:anywhere}.bar{height:13px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:10px 0}.bar>div{height:100%;background:#0f766e;width:0%;transition:width .2s}.note{font-size:13px;color:var(--muted)}.hidden{display:none}.footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}@media(max-width:560px){.wrap{padding:12px}.grid,.results{grid-template-columns:1fr}.top{padding:19px}.top h1{font-size:22px}.card{padding:15px}}
+@media print{body{background:white}.wrap{max-width:none;padding:0}.top{background:white;color:#111;border:1px solid #aaa}.top p{color:#333}.actions,.tabs,.footer{display:none!important}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><h1>Water Tank Calculator</h1><p>पानी की टंकी की क्षमता और पानी की उपलब्धता की गणना करें</p></header>
+<section class="card">
+<h2>1. टंकी का आकार चुनें</h2>
+<div class="tabs" role="group" aria-label="Tank shape">
+<button class="tab active" id="roundTab" type="button">गोल टंकी</button>
+<button class="tab" id="rectTab" type="button">आयताकार टंकी</button>
+</div>
+<div id="roundFields" class="grid" style="margin-top:15px">
+<div class="field"><label for="diameter">अंदरूनी व्यास (फीट)</label><input id="diameter" type="number" min="0" step="any" value="5"></div>
+<div class="field"><label for="heightRound">अंदरूनी ऊँचाई (फीट)</label><input id="heightRound" type="number" min="0" step="any" value="6"></div>
+</div>
+<div id="rectFields" class="grid hidden" style="margin-top:15px">
+<div class="field"><label for="length">अंदरूनी लंबाई (फीट)</label><input id="length" type="number" min="0" step="any" value="6"></div>
+<div class="field"><label for="width">अंदरूनी चौड़ाई (फीट)</label><input id="width" type="number" min="0" step="any" value="5"></div>
+<div class="field"><label for="heightRect">अंदरूनी ऊँचाई (फीट)</label><input id="heightRect" type="number" min="0" step="any" value="6"></div>
+</div>
+<p class="note">माप टंकी के अंदर से लें। परिणाम अनुमानित होगा।</p>
+</section>
+<section class="card">
+<h2>2. टंकी में कितना पानी भरा है?</h2>
+<div class="grid">
+<div class="field"><label for="fill">भरी हुई मात्रा (%)</label><input id="fill" type="number" min="0" max="100" step="any" value="75"></div>
+<div class="field"><label for="people">परिवार के सदस्य</label><input id="people" type="number" min="1" step="1" value="5"></div>
+<div class="field"><label for="usage">प्रति व्यक्ति दैनिक पानी (लीटर)</label><input id="usage" type="number" min="1" step="any" value="135"></div>
+</div>
+<div class="actions"><button class="primary" id="calculate" type="button">गणना करें</button><button class="secondary" id="reset" type="button">रीसेट</button></div>
+</section>
+<section class="card" aria-live="polite">
+<h2>3. गणना का परिणाम</h2>
+<div class="results">
+<div class="metric"><span>टंकी की कुल क्षमता</span><strong id="capacity">—</strong></div>
+<div class="metric"><span>अभी टंकी में पानी</span><strong id="current">—</strong></div>
+<div class="metric"><span>खाली जगह की क्षमता</span><strong id="empty">—</strong></div>
+<div class="metric"><span>पानी उपलब्ध रहने का अनुमान</span><strong id="days">—</strong></div>
+</div>
+<div class="bar"><div id="fillBar"></div></div>
+<p class="note" id="barText">भरी हुई मात्रा: —</p>
+<p class="note" id="detail">ऊपर माप भरकर गणना करें।</p>
+<div class="actions"><button class="secondary" id="copy" type="button">परिणाम कॉपी करें</button><button class="secondary" id="print" type="button">प्रिंट / PDF सेव करें</button></div>
+</section>
+<div class="footer">Aptech Tools · उपयोग निःशुल्क</div>
+</main>
+<script>
+(function(){
+let shape='round',last='';
+const $=id=>document.getElementById(id);
+function num(id){return Number($(id).value)}
+function fmt(n){return new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(n)}
+function setShape(s){shape=s;$('roundFields').classList.toggle('hidden',s!=='round');$('rectFields').classList.toggle('hidden',s!=='rect');$('roundTab').classList.toggle('active',s==='round');$('rectTab').classList.toggle('active',s==='rect');calculate()}
+function calculate(){
+const fill=num('fill'),people=num('people'),usage=num('usage');
+let cubicFeet=0;
+if(shape==='round'){const d=num('diameter'),h=num('heightRound');if(d<=0||h<=0){invalid();return}cubicFeet=Math.PI*Math.pow(d/2,2)*h}
+else{const l=num('length'),w=num('width'),h=num('heightRect');if(l<=0||w<=0||h<=0){invalid();return}cubicFeet=l*w*h}
+if(!Number.isFinite(fill)||fill<0||fill>100||!Number.isInteger(people)||people<1||usage<=0){invalid();return}
+const capacity=cubicFeet*28.316846592,current=capacity*fill/100,empty=capacity-current,daily=people*usage,days=daily>0?current/daily:0;
+$('capacity').textContent=fmt(capacity)+' लीटर';$('current').textContent=fmt(current)+' लीटर';$('empty').textContent=fmt(empty)+' लीटर';$('days').textContent=fmt(days)+' दिन';
+$('fillBar').style.width=fill+'%';$('barText').textContent='टंकी '+fmt(fill)+'% भरी हुई है।';
+$('detail').textContent='परिवार की अनुमानित दैनिक खपत '+fmt(daily)+' लीटर है। पानी की उपलब्धता उपयोग की मात्रा पर निर्भर करेगी।';
+last='Water Tank Calculator\nकुल क्षमता: '+fmt(capacity)+' लीटर\nअभी पानी: '+fmt(current)+' लीटर\nखाली क्षमता: '+fmt(empty)+' लीटर\nभरी हुई मात्रा: '+fmt(fill)+'%\nपरिवार: '+people+' सदस्य\nदैनिक खपत: '+fmt(daily)+' लीटर\nअनुमानित उपलब्धता: '+fmt(days)+' दिन';
+}
+function invalid(){['capacity','current','empty','days'].forEach(id=>$(id).textContent='—');$('fillBar').style.width='0%';$('barText').textContent='कृपया सही और शून्य से बड़ी माप भरें (भरी मात्रा 0 से 100% तक)।';$('detail').textContent=''}
+$('roundTab').addEventListener('click',()=>setShape('round'));$('rectTab').addEventListener('click',()=>setShape('rect'));$('calculate').addEventListener('click',calculate);
+$('reset').addEventListener('click',()=>{['diameter','heightRound','length','width','heightRect','fill','people','usage'].forEach((id,i)=>$(id).value=['5','6','6','5','6','75','5','135'][i]);setShape('round')});
+$('copy').addEventListener('click',async()=>{if(!last)calculate();if(!last)return;try{await navigator.clipboard.writeText(last);$('copy').textContent='कॉपी हो गया';setTimeout(()=>$('copy').textContent='परिणाम कॉपी करें',1600)}catch(e){$('detail').textContent='कॉपी उपलब्ध नहीं है। कृपया प्रिंट विकल्प इस्तेमाल करें।'}});
+$('print').addEventListener('click',()=>{if(!last)calculate();window.print()});
+['diameter','heightRound','length','width','heightRect','fill','people','usage'].forEach(id=>$(id).addEventListener('input',calculate));
+calculate();
+})();
+</script>
+</body>
+</html>
