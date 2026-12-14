@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<title>Fuel Cost Calculator | Aptech Tools</title>
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--brand:#2563eb;--brand2:#1d4ed8;--soft:#eff6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:#0f172a;color:#fff;padding:17px 20px}header .inner{max-width:960px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}header a{color:#fff;text-decoration:none;font-weight:750;font-size:18px}header span{font-size:13px;color:#cbd5e1}
+main{max-width:760px;margin:28px auto;padding:0 15px 36px}.intro{text-align:center;margin-bottom:22px}.intro h1{font-size:clamp(25px,5vw,34px);margin:0 0 7px}.intro p{color:var(--muted);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 26px #0f172a0a}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field label{display:block;font-weight:650;margin:0 0 7px}.field input,.field select{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--ink);font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--brand);box-shadow:0 0 0 3px #2563eb1a}.hint{font-size:12px;color:var(--muted);margin-top:5px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--brand);color:white}.primary:hover{background:var(--brand2)}.secondary{background:#e2e8f0;color:#1e293b}
+.result{margin-top:20px;background:var(--soft);border:1px solid #bfdbfe;border-radius:14px;padding:18px}.result h2{font-size:15px;margin:0 0 4px;color:#1e40af}.total{font-size:34px;font-weight:800;color:#1d4ed8;letter-spacing:-1px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{background:#fff;border:1px solid #dbeafe;border-radius:10px;padding:11px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;margin-top:3px;font-size:16px;overflow-wrap:anywhere}
+.split{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}.split h3{font-size:16px;margin:0 0 10px}.splitrow{display:flex;justify-content:space-between;gap:12px;padding:6px 0;color:#475569}.splitrow strong{color:var(--ink)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:560px){main{margin:20px auto}.card{padding:16px}.grid{grid-template-columns:1fr;gap:13px}.stats{grid-template-columns:1fr 1fr}.total{font-size:30px}}
+@media print{body{background:#fff}header,.intro p,.actions,footer{display:none!important}main{margin:0;max-width:none}.card{box-shadow:none;border:0}.result{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="inner"><a href="index.html">Aptech Tools</a><span>Free Online Calculator</span></div></header>
+<main>
+<section class="intro"><h1>Fuel Cost Calculator</h1><p>Calculate fuel required and estimated travel cost for your trip.</p></section>
+<section class="card">
+<div class="grid">
+<div class="field"><label for="fuel">Fuel type</label><select id="fuel"><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electricity</option><option>Other</option></select></div>
+<div class="field"><label for="distance">Total distance (km)</label><input id="distance" type="number" min="0" step="any" placeholder="e.g. 250"></div>
+<div class="field"><label for="mileage">Vehicle mileage / efficiency</label><input id="mileage" type="number" min="0.001" step="any" placeholder="e.g. 45"><div class="hint">For fuel: km per litre. For CNG: km per kg. For EV: km per kWh.</div></div>
+<div class="field"><label for="price">Fuel price (₹ per litre / kg / kWh)</label><input id="price" type="number" min="0" step="any" placeholder="e.g. 105"></div>
+<div class="field"><label for="people">People sharing the cost</label><input id="people" type="number" min="1" step="1" value="1"></div>
+<div class="field"><label for="trip">Trip type</label><select id="trip"><option value="one">One way</option><option value="round">Round trip (return included)</option></select></div>
+</div>
+<div class="actions"><button class="btn primary" id="calculate">Calculate cost</button><button class="btn secondary" id="reset" type="button">Reset</button></div>
+<div class="result" id="result" aria-live="polite" hidden>
+<h2>Estimated total travel cost</h2><div class="total" id="total">₹0.00</div>
+<div class="stats">
+<div class="stat"><small>Fuel required</small><strong id="quantity">0</strong></div>
+<div class="stat"><small>Cost per km</small><strong id="perkm">₹0.00</strong></div>
+<div class="stat"><small>Cost per person</small><strong id="perperson">₹0.00</strong></div>
+</div>
+<div class="split"><h3>Cost breakdown</h3>
+<div class="splitrow"><span>Distance calculated</span><strong id="outdistance">0 km</strong></div>
+<div class="splitrow"><span>Fuel quantity</span><strong id="outquantity">0</strong></div>
+<div class="splitrow"><span>Fuel price</span><strong id="outprice">₹0</strong></div>
+<div class="splitrow"><span>Total cost</span><strong id="outtotal">₹0</strong></div>
+</div>
+<div class="actions"><button class="btn secondary" id="copy" type="button">Copy result</button><button class="btn secondary" id="print" type="button">Print</button></div>
+</div>
+</section>
+</main>
+<footer>Aptech Tools · Fuel Cost Calculator</footer>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+let summary='';
+function calculate(){
+ const d=Number($('distance').value),m=Number($('mileage').value),p=Number($('price').value),people=Math.floor(Number($('people').value));
+ if(!Number.isFinite(d)||d<=0||!Number.isFinite(m)||m<=0||!Number.isFinite(p)||p<0||!Number.isFinite(people)||people<1){alert('Please enter a valid distance, mileage, price and number of people.');return;}
+ const distance=d*($('trip').value==='round'?2:1),qty=distance/m,total=qty*p,perkm=total/distance,perperson=total/people;
+ const unit=$('fuel').value==='CNG'?'kg':$('fuel').value==='Electricity'?'kWh':'litre';
+ $('total').textContent=money(total);$('quantity').textContent=qty.toLocaleString('en-IN',{maximumFractionDigits:2})+' '+unit;
+ $('perkm').textContent=money(perkm);$('perperson').textContent=money(perperson);
+ $('outdistance').textContent=distance.toLocaleString('en-IN',{maximumFractionDigits:2})+' km';
+ $('outquantity').textContent=qty.toLocaleString('en-IN',{maximumFractionDigits:2})+' '+unit;
+ $('outprice').textContent=money(p)+' / '+unit;$('outtotal').textContent=money(total);
+ $('result').hidden=false;
+ summary='Fuel Cost Calculator\nFuel: '+$('fuel').value+'\nDistance: '+distance+' km\nFuel required: '+qty.toFixed(2)+' '+unit+'\nTotal cost: '+money(total)+'\nCost per km: '+money(perkm)+'\nPeople: '+people+'\nCost per person: '+money(perperson);
+}
+$('calculate').addEventListener('click',calculate);
+$('reset').addEventListener('click',()=>{['distance','mileage','price'].forEach(id=>$(id).value='');$('people').value=1;$('fuel').selectedIndex=0;$('trip').selectedIndex=0;$('result').hidden=true;summary='';});
+$('copy').addEventListener('click',async()=>{if(!summary)return;try{await navigator.clipboard.writeText(summary);$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy result',1500);}catch(e){alert('Copy is not available in this browser.');}});
+$('print').addEventListener('click',()=>window.print());
+</script>
+</body>
+</html>
