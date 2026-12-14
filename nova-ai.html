@@ -29,18 +29,18 @@ footer{text-align:center;color:#71809d;font-size:11px;padding:4px}
 <section class="avatar-panel">
  <div class="avatar-top"><span class="eyebrow">Virtual companion</span><span class="status"><i class="dot"></i> Interface ready</span></div>
  <canvas id="avatarCanvas" aria-label="Animated 3D avatar"></canvas>
- <div class="avatar-caption"><h2>NOVA</h2><p>Your intelligent virtual assistant</p><div class="voice-state" id="voiceState">Ready to listen</div></div>
+ <div class="avatar-caption"><h2>NOVA</h2><p>Your personal conversation companion</p><div class="voice-state" id="voiceState">Ready to listen</div></div>
  <div class="avatar-controls"><button class="round-btn" id="listenBtn" title="Voice input">🎙</button><button class="round-btn primary" id="speakBtn" title="Voice reply test">♫</button><button class="round-btn" id="stopBtn" title="Stop voice">■</button></div>
  <div class="notice">Voice features depend on your browser and device.</div>
 </section>
 <section class="chat-panel">
  <div class="chat-head"><div><h2>Conversation</h2><span>Hindi · English · Hinglish</span></div><span id="chatCount">0 messages</span></div>
- <div class="messages" id="messages"><div class="welcome"><strong style="color:#e6ecff">Namaste! Main NOVA hoon.</strong><br>Abhi yeh pehla interface preview hai. Aap text ya microphone se baat kar sakte hain. Full AI Brain aur online Memory agle development phase mein connect honge.</div><div class="quick-prompts"><button>Introduce yourself</button><button>Hindi mein baat karo</button><button>What can you do?</button></div></div>
+ <div class="messages" id="messages"><div class="welcome"><strong style="color:#e6ecff">Namaste! Main NOVA hoon.</strong><br>Main aapse text aur voice mein baat karne ke liye banayi ja rahi hoon. Is app ka focus sirf natural conversation, aapki baatein yaad rakhna aur sawalon ke jawab dena hai.</div><div class="quick-prompts"><button>Introduce yourself</button><button>Hindi mein baat karo</button><button>What can you do?</button></div></div>
  <form class="composer" id="chatForm"><button type="button" class="mic" id="micBtn" title="Speak">🎤</button><input id="messageInput" autocomplete="off" placeholder="Message NOVA..." aria-label="Message NOVA"><button class="send" type="submit">Send</button></form>
  <div class="notice">Prototype mode: replies are local demo responses, not connected to a live AI service.</div>
 </section>
 </main>
-<footer>NOVA AI · Free prototype · Chat is stored only in this browser on this device.</footer>
+<footer>NOVA AI · Conversation-only prototype · Chat is stored only in this browser on this device.</footer>
 </div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
@@ -91,7 +91,7 @@ try{
 const $=id=>document.getElementById(id),messages=$('messages'),input=$('messageInput');let count=0,recognition=null,voiceActive=false;
 function setState(s,active=false){$('voiceState').textContent=s;$('voiceState').classList.toggle('active',active)}
 function addMessage(text,who,save=true){const d=document.createElement('div');d.className='message '+who;const label=document.createElement('div');label.className='who';label.textContent=who==='user'?'YOU':'NOVA';const body=document.createElement('div');body.textContent=text;d.append(label,body);messages.appendChild(d);messages.scrollTop=messages.scrollHeight;count++;$('chatCount').textContent=count+' messages';if(save){const old=JSON.parse(localStorage.getItem('nova-demo-chat')||'[]');old.push({text,who});localStorage.setItem('nova-demo-chat',JSON.stringify(old.slice(-80)))}}
-function demoReply(q){const s=q.toLowerCase();if(/hello|hi|namaste|नमस्ते|हेलो/.test(s))return 'Namaste! Main NOVA hoon. Aap mujhse Hindi, English ya Hinglish mein baat kar sakte hain.';if(/who are you|introduce|तुम कौन|कौन हो/.test(s))return 'Main NOVA AI ka initial prototype hoon. Mera 3D avatar aur chat interface taiyar hai. Live AI Brain abhi connect nahi hua hai.';if(/what can you do|क्या कर|features|फीचर/.test(s))return 'Final version mein Study Assistant, MCQ, Mock Test, PDF aur Image Understanding, Translation, Coding, Web Search, Memory, Voice aur Personal Assistant features planned hain.';if(/hindi|हिंदी/.test(s))return 'Bilkul. Aap Hindi mein baat kijiye. Is prototype mein replies demo hain; AI service connect hone ke baad main context samajhkar jawab de paungi.';return 'Aapka message mil gaya. Yeh abhi interface demo hai, isliye mere paas live AI connection nahi hai. Agle phase mein secure AI backend connect kiya jayega.'}
+function demoReply(q){const s=q.toLowerCase();if(/hello|hi|namaste|नमस्ते|हेलो/.test(s))return 'Namaste! Main NOVA hoon. Aap mujhse Hindi, English ya Hinglish mein baat kar sakte hain.';if(/who are you|introduce|तुम कौन|कौन हो/.test(s))return 'Main NOVA AI ka initial prototype hoon. Mera 3D avatar aur chat interface taiyar hai. Live AI Brain abhi connect nahi hua hai.';if(/what can you do|क्या कर|features|फीचर/.test(s))return 'Mera kaam aapse swabhavik baatcheet karna, aapke sawalon ka jawab dena, pichhli baaton ka sandarbh yaad rakhna aur Hindi, English ya Hinglish mein baat karna hai.';if(/hindi|हिंदी/.test(s))return 'Bilkul. Aap Hindi mein baat kijiye. Is prototype mein replies demo hain; AI service connect hone ke baad main context samajhkar jawab de paungi.';return 'Aapka message mil gaya. Yeh abhi interface demo hai, isliye mere paas live AI connection nahi hai. Agle phase mein secure AI backend connect kiya jayega.'}
 function send(text){const q=(text||input.value).trim();if(!q)return;addMessage(q,'user');input.value='';setState('Thinking…');setTimeout(()=>{const r=demoReply(q);addMessage(r,'bot');setState('Ready to listen');},450)}
 $('chatForm').addEventListener('submit',e=>{e.preventDefault();send()});
 document.querySelectorAll('.quick-prompts button').forEach(b=>b.addEventListener('click',()=>send(b.textContent)));
