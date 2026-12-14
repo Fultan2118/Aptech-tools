@@ -429,7 +429,7 @@
         </div>
 
         <label class="toggle-row" for="pFill">
-          <span>Fill file to exact target KB (jitna KB likha utna)</span>
+          <span>Fill file to exact target size (KB)</span>
           <input type="checkbox" id="pFill" checked />
         </label>
 
@@ -493,7 +493,7 @@
         </div>
 
         <label class="toggle-row" for="sFill">
-          <span>Fill file to exact target KB (jitna KB likha utna)</span>
+          <span>Fill file to exact target size (KB)</span>
           <input type="checkbox" id="sFill" checked />
         </label>
 
@@ -556,7 +556,7 @@
       let photoBlob = null;
       let signBlob = null;
 
-      // Har kind ke liye token: purane (stale) encode result ko ignore karne ke liye
+      // Per-kind token to ignore stale encode results
       const tokens = { photo: 0, sign: 0 };
       const timers = { photo: null, sign: null };
 
@@ -595,7 +595,7 @@
             }
           }
 
-          // Agar browser ne JFIF header nahi diya to khud insert karo
+          // If the browser did not write a JFIF header, insert one
           if (!found) {
             const jfif = new Uint8Array([
               0xFF, 0xE0, 0x00, 0x10, 0x4A, 0x46, 0x49, 0x46, 0x00,
@@ -612,8 +612,8 @@
         return { bytes, insertAt };
       }
 
-      // JPEG COM (comment) segments se file ko target size tak bharta hai.
-      // Image ke pixels / quality me koi change nahi hota.
+      // Pads the file to the target size using JPEG COM (comment) segments.
+      // Image pixels and quality are not changed.
       function padJpeg(bytes, insertAt, targetBytes) {
         let gap = targetBytes - bytes.length;
         if (gap < 4) return bytes;
@@ -639,10 +639,10 @@
 
       /* ---------- Target-KB JPEG encoder ---------- */
       async function canvasToTargetJpeg(canvas, maxKb, dpi, minQuality, fill, isStale) {
-        const limit = maxKb * 1024 - 20; // 20 bytes: DPI header insert hone ki jagah
+        const limit = maxKb * 1024 - 20; // 20 bytes of headroom for a DPI header insert
         const toBlob = (q) => new Promise((res) => canvas.toBlob(res, 'image/jpeg', q));
 
-        // undefined = stale, null = koi quality fit nahi hui, Blob = best fit
+        // undefined = stale, null = nothing fit, Blob = best fit
         async function search(lo, hi, steps) {
           let best = null;
           for (let i = 0; i < steps; i++) {
@@ -660,7 +660,7 @@
         if (best === undefined) return null;
 
         if (!best) {
-          // minimum quality par bhi limit se bada: aur neeche jaakar try karo
+          // Still above the limit at minimum quality: try lower qualities
           belowMin = true;
           best = await search(0.05, minQuality, 7);
           if (best === undefined) return null;
@@ -676,7 +676,7 @@
         return { blob: new Blob([out], { type: 'image/jpeg' }), belowMin };
       }
 
-      /* ---------- Pixel processing (Safari me bhi chalega, ctx.filter ki zaroorat nahi) ---------- */
+      /* ---------- Pixel processing (works in Safari too, no ctx.filter needed) ---------- */
       function processPixels(ctx, w, h, o) {
         const img = ctx.getImageData(0, 0, w, h);
         const d = img.data;
@@ -754,10 +754,10 @@
           chip.className = within ? 'meta-chip ok' : 'meta-chip bad';
 
           if (!within) {
-            warn.textContent = '⚠ Limit (' + maxKb + ' KB) se zyada size aa raha hai. Zoom kam karein ya limit badhayein.';
+            warn.textContent = '⚠ File size exceeds the limit (' + maxKb + ' KB). Reduce zoom or increase the limit.';
             warn.hidden = false;
           } else if (result.belowMin) {
-            warn.textContent = '⚠ Size limit ke liye JPEG quality kaafi kam karni padi — image thodi dhundhli ho sakti hai.';
+            warn.textContent = '⚠ JPEG quality was reduced a lot to fit the size limit — the image may look slightly blurry.';
             warn.hidden = false;
           }
         }, 150);
@@ -900,10 +900,10 @@
         };
         img.onerror = () => {
           URL.revokeObjectURL(url);
-          alert('Yeh file image ke roop me nahi khul paayi. Kripya JPG, PNG ya WebP file chunein.');
+          alert('This file could not be opened as an image. Please choose a JPG, PNG or WebP file.');
         };
         img.src = url;
-        fileInput.value = ''; // taaki wahi file dobara chunne par bhi change event chale
+        fileInput.value = ''; // so choosing the same file again still fires change
       }
 
       $('photoFile').addEventListener('change', (e) => {
@@ -917,7 +917,7 @@
       function bindKbInput(input, kind, render) {
         input.addEventListener('input', () => {
           const cap = PRESETS[currentMode][kind].cap;
-          if (Number(input.value) > cap) input.value = cap;   // portal limit se zyada nahi
+          if (Number(input.value) > cap) input.value = cap;   // never above the portal limit
           render();
         });
         input.addEventListener('change', () => {
@@ -966,13 +966,13 @@
 
       $('pDownloadBtn').addEventListener('click', () => {
         if (!photoImg) { alert('Please upload a photo first.'); return; }
-        if (!photoBlob) { alert('Photo process ho rahi hai, ek second ruk kar dobara click karein.'); return; }
+        if (!photoBlob) { alert('Photo is still processing. Please wait a second and click again.'); return; }
         triggerDownload(photoBlob, (currentMode === 'uti' ? 'UTI' : 'NSDL') + '_PAN_Photo.jpg');
       });
 
       $('sDownloadBtn').addEventListener('click', () => {
         if (!signImg) { alert('Please upload a signature first.'); return; }
-        if (!signBlob) { alert('Signature process ho rahi hai, ek second ruk kar dobara click karein.'); return; }
+        if (!signBlob) { alert('Signature is still processing. Please wait a second and click again.'); return; }
         triggerDownload(signBlob, (currentMode === 'uti' ? 'UTI' : 'NSDL') + '_PAN_Signature.jpg');
       });
 
