@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b66">
+<title>Salary Calculator</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#172033;background:#f3f6fa}*{box-sizing:border-box}body{margin:0;padding:20px}.wrap{max-width:850px;margin:24px auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 30px #17203312}h1{margin:0 0 8px;color:#123b66}p.sub{color:#667085;margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field label{display:block;font-weight:600;font-size:14px;margin-bottom:7px}.field input{width:100%;padding:12px;border:1px solid #ccd5e1;border-radius:9px;font-size:16px;outline:none}.field input:focus{border-color:#2463a5;box-shadow:0 0 0 3px #2463a51a}.section{font-size:17px;margin:24px 0 12px;color:#123b66}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.btn{border:0;border-radius:9px;padding:12px 18px;font-weight:700;font-size:15px;cursor:pointer}.primary{background:#123b66;color:white}.secondary{background:#e9eef5;color:#24364b}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.result{padding:16px;border-radius:12px;background:#f0f5fb}.result span{display:block;color:#5b687a;font-size:13px;margin-bottom:6px}.result strong{font-size:22px;color:#123b66;overflow-wrap:anywhere}.result.highlight{background:#e5f2e9}.result.highlight strong{color:#176534}.note{font-size:13px;color:#667085;line-height:1.5;margin-top:16px}.error{color:#b42318;font-size:14px;min-height:18px}@media(max-width:560px){body{padding:10px}.wrap{padding:18px;margin:8px auto}.grid,.results{grid-template-columns:1fr}h1{font-size:25px}}@media print{body{background:white;padding:0}.wrap{box-shadow:none;margin:0;max-width:none}.actions,.sub{display:none}.field input{border:0;padding:3px 0}.result{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Salary Calculator</h1>
+<p class="sub">Calculate monthly and annual gross salary, deductions and in-hand salary.</p>
+<h2 class="section">Earnings (Monthly)</h2>
+<div class="grid">
+<div class="field"><label for="basic">Basic Salary (₹)</label><input id="basic" type="number" min="0" step="0.01" value="20000"></div>
+<div class="field"><label for="hra">HRA (₹)</label><input id="hra" type="number" min="0" step="0.01" value="8000"></div>
+<div class="field"><label for="da">Dearness Allowance / DA (₹)</label><input id="da" type="number" min="0" step="0.01" value="4000"></div>
+<div class="field"><label for="allowance">Other Allowances (₹)</label><input id="allowance" type="number" min="0" step="0.01" value="2000"></div>
+</div>
+<h2 class="section">Deductions (Monthly)</h2>
+<div class="grid">
+<div class="field"><label for="pf">PF / Provident Fund (₹)</label><input id="pf" type="number" min="0" step="0.01" value="1800"></div>
+<div class="field"><label for="tax">Tax / TDS (₹)</label><input id="tax" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="other">Other Deductions (₹)</label><input id="other" type="number" min="0" step="0.01" value="0"></div>
+</div>
+<div class="actions"><button class="btn primary" id="calculate">Calculate Salary</button><button class="btn secondary" id="reset" type="button">Reset</button><button class="btn secondary" id="print" type="button">Print / Save PDF</button></div>
+<div class="error" id="error" role="alert"></div>
+<h2 class="section">Salary Summary</h2>
+<div class="results" aria-live="polite">
+<div class="result"><span>Gross Monthly Salary</span><strong id="gross">₹0.00</strong></div>
+<div class="result"><span>Total Monthly Deductions</span><strong id="deductions">₹0.00</strong></div>
+<div class="result highlight"><span>Net / In-hand Monthly Salary</span><strong id="net">₹0.00</strong></div>
+<div class="result"><span>Annual Gross Salary</span><strong id="annualGross">₹0.00</strong></div>
+<div class="result"><span>Annual Deductions</span><strong id="annualDed">₹0.00</strong></div>
+<div class="result highlight"><span>Annual In-hand Salary</span><strong id="annualNet">₹0.00</strong></div>
+</div>
+<p class="note">Enter monthly amounts in all fields. PF, tax and other deductions are user-entered estimates; this calculator does not determine statutory deductions, income tax liability or employer-specific salary rules. Annual figures are monthly amounts multiplied by 12.</p>
+</main>
+<script>
+const ids=['basic','hra','da','allowance','pf','tax','other'];
+const money=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calculate(){
+ const values={};let invalid=false;
+ ids.forEach(id=>{const el=document.getElementById(id),v=Number(el.value);if(el.value.trim()===''||!Number.isFinite(v)||v<0){invalid=true;}values[id]=v;});
+ const error=document.getElementById('error');
+ if(invalid){error.textContent='Please enter valid non-negative amounts in every field.';return;}
+ const gross=values.basic+values.hra+values.da+values.allowance;
+ const ded=values.pf+values.tax+values.other;
+ if(ded>gross){error.textContent='Deductions exceed gross salary. Please check the entered amounts.';return;}
+ error.textContent='';
+ const net=gross-ded;
+ document.getElementById('gross').textContent=money(gross);
+ document.getElementById('deductions').textContent=money(ded);
+ document.getElementById('net').textContent=money(net);
+ document.getElementById('annualGross').textContent=money(gross*12);
+ document.getElementById('annualDed').textContent=money(ded*12);
+ document.getElementById('annualNet').textContent=money(net*12);
+}
+document.getElementById('calculate').addEventListener('click',calculate);
+document.getElementById('reset').addEventListener('click',()=>{ids.forEach(id=>document.getElementById(id).value=0);calculate();});
+document.getElementById('print').addEventListener('click',()=>{calculate();if(!document.getElementById('error').textContent)window.print();});
+ids.forEach(id=>document.getElementById(id).addEventListener('input',calculate));
+calculate();
+</script>
+</body>
+</html>
