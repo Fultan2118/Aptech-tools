@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Barcode Generator | Aptech Tools</title>
+<meta name="description" content="Create custom barcodes in CODE-128, CODE-39, EAN-13, EAN-8, UPC-A, UPC-E, ITF-14, MSI, Codabar and Pharmacode. Download PNG or SVG.">
+<style>
+:root{--navy:#0a1a45;--blue:#2563eb;--ink:#172033;--muted:#64748b;--line:#dce4f0;--bg:#f3f6fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:15px 18px}header a{color:#fff;text-decoration:none;font-weight:800}.wrap{max-width:1050px;margin:auto;padding:22px 16px 45px}
+h1{font-size:clamp(24px,4vw,34px);margin:0 0 5px;color:var(--navy)}.lead{color:var(--muted);margin:0 0 22px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.85fr);gap:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 7px 22px #15294a0b}
+label{display:block;font-weight:700;font-size:13px;margin:13px 0 6px}
+input,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:13px}.check input{width:auto}
+button,.download{border:0;border-radius:8px;padding:11px 15px;font:700 14px inherit;cursor:pointer;text-decoration:none;display:inline-block}
+.primary{background:var(--blue);color:#fff;width:100%;margin-top:17px}.secondary{background:#eaf0ff;color:#1744a3}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.actions button{flex:1}
+.preview{min-height:240px;border:1px dashed #b8c7df;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:16px;background:#fff;overflow:auto}
+#barcode{max-width:100%;height:auto}#status{font-size:13px;color:var(--muted);margin-top:12px;min-height:20px}.hint{font-size:12px;color:var(--muted);margin-top:7px}.formats{margin-top:20px}.formats h2{font-size:18px;color:var(--navy)}.formats ul{padding-left:20px;color:#475569;font-size:13px;columns:2}.note{background:#fff8e6;border:1px solid #f2d28b;border-radius:10px;padding:12px;font-size:12px;color:#6b4a08;margin-top:17px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.panel{padding:16px}.formats ul{columns:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding-top:0;padding-bottom:0"><a href="./index.html">APTECH TOOLS</a> <span style="float:right;font-size:13px"><a href="./tools.html">All Tools</a></span></div></header>
+<main class="wrap">
+<h1>Online Barcode Generator</h1>
+<p class="lead">अपना नंबर या टेक्स्ट डालें, Barcode बनाएँ और PNG या SVG में डाउनलोड करें।</p>
+<div class="layout">
+<section class="panel">
+<label for="format">Barcode Type</label>
+<select id="format">
+<option value="CODE128">CODE-128</option><option value="CODE39">CODE-39</option>
+<option value="EAN13">EAN-13</option><option value="EAN8">EAN-8</option>
+<option value="UPC">UPC-A</option><option value="UPCE">UPC-E</option>
+<option value="ITF14">ITF-14</option><option value="MSI">MSI</option>
+<option value="codabar">Codabar</option><option value="pharmacode">Pharmacode</option>
+</select>
+<label for="value">अपना नंबर या टेक्स्ट</label>
+<input id="value" type="text" value="APTECH2026" placeholder="उदाहरण: 1234567890" autocomplete="off">
+<div class="hint" id="hint">CODE-128 में अक्षर और नंबर दोनों इस्तेमाल कर सकते हैं।</div>
+<div class="row">
+<div><label for="lineColor">Barcode Color</label><input id="lineColor" type="color" value="#111827"></div>
+<div><label for="bgColor">Background Color</label><input id="bgColor" type="color" value="#ffffff"></div>
+</div>
+<div class="row">
+<div><label for="width">Line Width</label><input id="width" type="number" min="1" max="5" value="2"></div>
+<div><label for="height">Height (px)</label><input id="height" type="number" min="40" max="250" value="100"></div>
+</div>
+<label for="fontSize">Text Size</label><input id="fontSize" type="number" min="8" max="36" value="18">
+<label class="check"><input id="displayValue" type="checkbox" checked> Barcode के नीचे नंबर / टेक्स्ट दिखाएँ</label>
+<button class="primary" id="generate">Generate Barcode</button>
+<div id="status" role="status">अपना नंबर डालकर Generate Barcode दबाएँ।</div>
+</section>
+<section class="panel">
+<h2 style="margin:0 0 12px;color:#0a1a45;font-size:19px">Live Preview</h2>
+<div class="preview"><svg id="barcode" aria-label="Generated barcode"></svg></div>
+<div class="actions">
+<button class="secondary" id="png">Download PNG</button>
+<button class="secondary" id="svg">Download SVG</button>
+<button class="secondary" id="print">Print</button>
+</div>
+<p class="hint">PNG और SVG फाइल डाउनलोड करने या प्रिंट करने से पहले Preview जाँच लें।</p>
+<div class="note"><b>महत्वपूर्ण:</b> CODE-128 और CODE-39 में अपना Custom Code बना सकते हैं। EAN/UPC जैसे retail product barcode के लिए वैध GS1 नंबर आवश्यक होता है। Barcode बनना किसी उत्पाद को आधिकारिक रूप से register नहीं करता।</div>
+</section>
+</div>
+<section class="formats"><h2>उपलब्ध 10 Barcode Formats</h2>
+<ul><li>CODE-128</li><li>CODE-39</li><li>EAN-13</li><li>EAN-8</li><li>UPC-A</li><li>UPC-E</li><li>ITF-14</li><li>MSI</li><li>Codabar</li><li>Pharmacode</li></ul>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const hints={CODE128:"CODE-128 میں حروف اور نمبر دونوں استعمال کر سکتے ہیں۔",CODE39:"CODE-39 میں A-Z، 0-9 اور چند مخصوص علامات استعمال ہوتی ہیں۔",EAN13:"EAN-13 کے لیے 12 یا 13 ہندسے درج کریں۔",EAN8:"EAN-8 کے لیے 7 یا 8 ہندسے درج کریں۔",UPC:"UPC-A کے لیے 11 یا 12 ہندسے درج کریں۔",UPCE:"UPC-E کے لیے 7 یا 8 ہندسے درج کریں۔",ITF14:"ITF-14 کے لیے 13 یا 14 ہندسے درج کریں۔",MSI:"MSI format میں صرف ہندسے استعمال کریں۔",codabar:"Codabar میں 0-9 اور A, B, C, D start/stop characters استعمال ہوتے ہیں۔",pharmacode:"Pharmacode میں 3 سے 131070 تک ایک عدد درج کریں۔"};
+$("format").addEventListener("change",()=>{$("hint").textContent=hints[$("format").value];});
+function validate(format,value){
+ if(!value)return "कृपया नंबर या टेक्स्ट दर्ज करें।";
+ if(["EAN13","EAN8","UPC","UPCE","ITF14","MSI","pharmacode"].includes(format)&&!/^[0-9]+$/.test(value))return "इस Barcode Type में केवल अंक (0-9) स्वीकार हैं।";
+ if(format==="EAN13"&&![12,13].includes(value.length))return "EAN-13 के लिए 12 या 13 अंक जरूरी हैं।";
+ if(format==="EAN8"&&![7,8].includes(value.length))return "EAN-8 के लिए 7 या 8 अंक जरूरी हैं।";
+ if(format==="UPC"&&![11,12].includes(value.length))return "UPC-A के लिए 11 या 12 अंक जरूरी हैं।";
+ if(format==="UPCE"&&![7,8].includes(value.length))return "UPC-E के लिए 7 या 8 अंक जरूरी हैं।";
+ if(format==="ITF14"&&![13,14].includes(value.length))return "ITF-14 के लिए 13 या 14 अंक जरूरी हैं।";
+ if(format==="pharmacode"&&(+value<3||+value>131070))return "Pharmacode की संख्या 3 से 131070 के बीच होनी चाहिए।";
+ if(format==="CODE39"&&!/^[0-9A-Z .\-$/+%]+$/.test(value))return "CODE-39 में केवल बड़े अक्षर, अंक और समर्थित विशेष चिह्न इस्तेमाल करें।";
+ if(format==="codabar"&&!/^[0-9\-$:/.+]+$/i.test(value)&&!/^[ABCD][0-9\-$:/.+]*[ABCD]$/i.test(value))return "Codabar में मान्य अंक/चिह्न या A-D start-stop अक्षर इस्तेमाल करें।";
+ return "";
+}
+function generate(){
+ const format=$("format").value,value=$("value").value.trim();
+ const error=validate(format,value);if(error){$("status").textContent=error;return false;}
+ try{
+  JsBarcode("#barcode",value,{format,lineColor:$("lineColor").value,background:$("bgColor").value,width:Math.max(1,Math.min(5,+$("width").value||2)),height:Math.max(40,Math.min(250,+$("height").value||100)),fontSize:Math.max(8,Math.min(36,+$("fontSize").value||18)),displayValue:$("displayValue").checked,margin:12});
+  $("status").textContent="Barcode सफलतापूर्वक तैयार है।";return true;
+ }catch(e){$("status").textContent="यह नंबर इस Barcode Type के नियमों के अनुसार मान्य नहीं है। कृपया नंबर जाँचें।";return false;}
+}
+$("generate").addEventListener("click",generate);
+["format","value","lineColor","bgColor","width","height","fontSize","displayValue"].forEach(id=>$(id).addEventListener("change",generate));
+function svgBlob(){const node=$("barcode");if(!node.querySelector("rect"))throw new Error("पहले Barcode बनाएँ।");return new Blob([new XMLSerializer().serializeToString(node)],{type:"image/svg+xml;charset=utf-8"});}
+$("svg").addEventListener("click",()=>{try{const u=URL.createObjectURL(svgBlob()),a=document.createElement("a");a.href=u;a.download="aptech-barcode.svg";a.click();URL.revokeObjectURL(u);}catch(e){$("status").textContent=e.message;}});
+$("png").addEventListener("click",()=>{try{const blob=svgBlob(),u=URL.createObjectURL(blob),img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=img.width*2;c.height=img.height*2;const x=c.getContext("2d");x.fillStyle=$("bgColor").value;x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>{const link=document.createElement("a"),p=URL.createObjectURL(b);link.href=p;link.download="aptech-barcode.png";link.click();URL.revokeObjectURL(p);},"image/png");};img.onerror=()=>{$("status").textContent="PNG बनाने में समस्या हुई।";URL.revokeObjectURL(u);};img.src=u;}catch(e){$("status").textContent=e.message;}});
+$("print").addEventListener("click",()=>{try{const w=window.open("","_blank");if(!w){$("status").textContent="Print के लिए popup अनुमति दें।";return;}w.document.write('<html><head><title>Barcode Print</title></head><body style="text-align:center;padding:30px">'+new XMLSerializer().serializeToString($("barcode"))+'</body></html>');w.document.close();w.focus();w.print();}catch(e){$("status").textContent=e.message;}});
+generate();
+</script>
+</body></html>
