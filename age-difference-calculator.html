@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10233f">
+<title>Age Difference Calculator | Aptech Tools</title>
+<style>
+:root{color-scheme:light;--navy:#10233f;--blue:#2563eb;--muted:#64748b;--line:#dbe3ee;--bg:#f3f6fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Devanagari",sans-serif;color:#172033}
+header{background:var(--navy);color:white;padding:24px 16px;text-align:center}header h1{font-size:clamp(22px,5vw,30px);margin:0 0 7px}header p{margin:0;color:#d7e2f2;font-size:14px}
+main{max-width:850px;margin:22px auto;padding:0 14px 35px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 5px 20px #14213a0a}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.person{border:1px solid var(--line);border-radius:12px;padding:15px}.person h2{font-size:17px;margin:0 0 13px;color:var(--navy)}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 6px}input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:#fff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}button{border:0;border-radius:9px;padding:12px 17px;font-size:14px;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:white}.secondary{background:#e8eef7;color:var(--navy)}.result{display:none}.result h2{font-size:20px;margin:0 0 15px}
+.hero{background:#edf4ff;border-radius:12px;padding:17px;text-align:center;margin-bottom:15px}.hero strong{display:block;font-size:clamp(25px,6vw,36px);color:var(--blue);margin-bottom:5px}.hero span{color:#475569;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{border:1px solid var(--line);border-radius:11px;padding:13px}.stat small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.stat b{font-size:19px;color:var(--navy);overflow-wrap:anywhere}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}.error{display:none;color:#b42318;background:#fff0ef;padding:10px;border-radius:8px;margin-top:12px;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px}
+@media(max-width:600px){.inputs{grid-template-columns:1fr}.panel{padding:15px}.grid{gap:8px}.stat{padding:11px}.stat b{font-size:17px}}
+@media print{body{background:white}header{background:white;color:#111;padding:10px}header p{color:#333}main{margin:0;max-width:none}.panel{box-shadow:none;border:1px solid #bbb}.inputs,.actions,footer{display:none!important}.result{display:block!important}}
+</style>
+</head>
+<body>
+<header><h1>Age Difference Calculator</h1><p>दो व्यक्तियों की उम्र का सटीक अंतर जानें</p></header>
+<main>
+<section class="panel">
+<div class="inputs">
+<div class="person"><h2>व्यक्ति 1</h2><label for="date1">जन्मतिथि</label><input id="date1" type="date"></div>
+<div class="person"><h2>व्यक्ति 2</h2><label for="date2">जन्मतिथि</label><input id="date2" type="date"></div>
+</div>
+<div class="actions"><button class="primary" id="calculate">अंतर निकालें</button><button class="secondary" id="reset">Reset</button></div>
+<div class="error" id="error" role="alert"></div>
+</section>
+<section class="panel result" id="result" aria-live="polite">
+<h2>उम्र का अंतर</h2>
+<div class="hero"><strong id="difference">—</strong><span id="older">—</span></div>
+<div class="grid">
+<div class="stat"><small>कुल दिन</small><b id="days">—</b></div>
+<div class="stat"><small>कुल हफ्ते</small><b id="weeks">—</b></div>
+<div class="stat"><small>पूरे महीने</small><b id="months">—</b></div>
+<div class="stat"><small>व्यक्ति 1 की अगली जन्मतिथि तक</small><b id="next1">—</b></div>
+<div class="stat"><small>व्यक्ति 2 की अगली जन्मतिथि तक</small><b id="next2">—</b></div>
+</div>
+<p class="note">उम्र का अंतर कैलेंडर के अनुसार वर्ष, महीने और दिनों में निकाला जाता है। अगले जन्मदिन की गणना आज की तारीख के आधार पर होती है।</p>
+<div class="actions"><button class="secondary" id="copy">परिणाम Copy करें</button><button class="secondary" id="print">Print / Save PDF</button></div>
+</section>
+<footer>Aptech Tools</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const DAY=86400000;
+function parseDate(value){if(!value)return null;const [y,m,d]=value.split('-').map(Number);const date=new Date(y,m-1,d);date.setHours(0,0,0,0);return date}
+function utcDays(d){return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY}
+function calendarDiff(a,b){
+ let years=b.getFullYear()-a.getFullYear(), months=b.getMonth()-a.getMonth(), days=b.getDate()-a.getDate();
+ if(days<0){months--;const prevMonth=new Date(b.getFullYear(),b.getMonth(),0);days+=prevMonth.getDate()}
+ if(months<0){years--;months+=12}
+ return {years,months,days,totalMonths:years*12+months}
+}
+function nextBirthday(birth,today){
+ let year=today.getFullYear(), month=birth.getMonth(), day=birth.getDate();
+ let candidate=new Date(year,month,day);
+ if(candidate<today)candidate=new Date(year+1,month,day);
+ return Math.max(0,Math.round(utcDays(candidate)-utcDays(today)));
+}
+function formatAge(d){return d.years+" साल, "+d.months+" महीने, "+d.days+" दिन"}
+function calculate(){
+ const a=parseDate($('date1').value),b=parseDate($('date2').value),today=new Date();today.setHours(0,0,0,0);
+ $('error').style.display='none';
+ if(!a||!b){showError('कृपया दोनों जन्मतिथियाँ दर्ज करें।');return}
+ if(a>today||b>today){showError('भविष्य की जन्मतिथि दर्ज नहीं की जा सकती।');return}
+ const olderDate=a<=b?a:b,youngerDate=a<=b?b:a;
+ const diff=calendarDiff(olderDate,youngerDate),totalDays=Math.abs(Math.round(utcDays(a)-utcDays(b)));
+ $('difference').textContent=formatAge(diff);
+ $('older').textContent=a.getTime()===b.getTime()?'दोनों की उम्र समान है':(a<b?'व्यक्ति 1':'व्यक्ति 2')+' की उम्र अधिक है';
+ $('days').textContent=totalDays.toLocaleString('en-IN')+' दिन';
+ $('weeks').textContent=(totalDays/7).toFixed(2)+' हफ्ते';
+ $('months').textContent=diff.totalMonths.toLocaleString('en-IN')+' पूरे महीने';
+ $('next1').textContent=nextBirthday(a,today).toLocaleString('en-IN')+' दिन';
+ $('next2').textContent=nextBirthday(b,today).toLocaleString('en-IN')+' दिन';
+ $('result').style.display='block';
+}
+function showError(msg){$('error').textContent=msg;$('error').style.display='block';$('result').style.display='none'}
+$('calculate').addEventListener('click',calculate);
+$('reset').addEventListener('click',()=>{$('date1').value='';$('date2').value='';$('result').style.display='none';$('error').style.display='none'});
+$('copy').addEventListener('click',async()=>{const text='उम्र का अंतर: '+$('difference').textContent+'\n'+$('older').textContent+'\nकुल दिन: '+$('days').textContent+'\nकुल हफ्ते: '+$('weeks').textContent+'\nपूरे महीने: '+$('months').textContent+'\nव्यक्ति 1 के अगले जन्मदिन तक: '+$('next1').textContent+'\nव्यक्ति 2 के अगले जन्मदिन तक: '+$('next2').textContent;try{await navigator.clipboard.writeText(text);$('copy').textContent='Copy हो गया';setTimeout(()=>$('copy').textContent='परिणाम Copy करें',1600)}catch(e){showError('Copy उपलब्ध नहीं है। कृपया परिणाम को मैन्युअल कॉपी करें।')}});
+$('print').addEventListener('click',()=>window.print());
+</script>
+</body>
+</html>
