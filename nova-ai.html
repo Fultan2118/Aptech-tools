@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d19">
+<title>NOVA AI — Personal AI Assistant</title>
+<style>
+:root{color-scheme:dark;--bg:#090d19;--panel:#11182a;--panel2:#17213a;--line:#263451;--text:#eef3ff;--muted:#9ba9c5;--accent:#8b9cff;--accent2:#c18cff;--good:#58d6ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#202c55 0,transparent 55%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:1440px;margin:auto;padding:18px;min-height:100vh;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 4px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#8b9cff,#c18cff);display:grid;place-items:center;color:#10162a;font-weight:900;font-size:20px;box-shadow:0 0 28px #8b9cff55}.brand h1{font-size:19px;letter-spacing:2px;margin:0}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.5px;margin-top:3px}.header-actions{display:flex;gap:8px}.icon-btn,.secondary{border:1px solid var(--line);background:#121a2d;border-radius:12px;padding:10px 13px}.icon-btn:hover,.secondary:hover{background:#202d49}
+main{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(0,1.1fr);gap:14px;flex:1;min-height:650px}.avatar-panel,.chat-panel{background:linear-gradient(160deg,#131d33ed,#0e1526f2);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 18px 60px #0003}
+.avatar-panel{display:flex;flex-direction:column;position:relative;min-height:650px}.avatar-top{padding:20px 20px 0;display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1.6px;text-transform:uppercase}.status{font-size:11px;color:var(--good);display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;background:var(--good);border-radius:50%;box-shadow:0 0 12px var(--good)}
+#avatarCanvas{width:100%;height:440px;display:block;touch-action:pan-y}.avatar-caption{text-align:center;margin-top:-8px}.avatar-caption h2{font-size:24px;margin:0 0 5px;letter-spacing:1px}.avatar-caption p{color:var(--muted);font-size:13px;margin:0}.voice-state{margin:18px auto 0;padding:9px 14px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:12px;background:#0c1426}.voice-state.active{color:#d9dcff;border-color:#788bff;background:#28345c66}
+.avatar-controls{display:flex;justify-content:center;gap:9px;padding:18px;flex-wrap:wrap}.round-btn{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:#1a2540;font-size:17px}.round-btn.primary{background:linear-gradient(135deg,#7187ff,#a77bff);border:0;color:#fff;box-shadow:0 5px 24px #8291ff55}.round-btn:disabled{opacity:.4;cursor:not-allowed}
+.chat-panel{display:flex;flex-direction:column;min-height:650px}.chat-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.chat-head h2{font-size:15px;margin:0}.chat-head span{font-size:11px;color:var(--muted)}.messages{padding:20px;display:flex;flex-direction:column;gap:14px;overflow:auto;flex:1;max-height:560px;scroll-behavior:smooth}.message{max-width:88%;padding:12px 14px;border-radius:15px;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.message.bot{align-self:flex-start;background:#1a2742;border:1px solid #2b3b5c;border-top-left-radius:5px}.message.user{align-self:flex-end;background:linear-gradient(135deg,#586fda,#8065c8);border-top-right-radius:5px}.message .who{font-size:10px;color:#b8c5e4;margin-bottom:5px;letter-spacing:.6px}.welcome{padding:16px;border:1px dashed #3a4a6d;border-radius:16px;color:var(--muted);font-size:13px;line-height:1.6}.quick-prompts{display:flex;gap:7px;flex-wrap:wrap}.quick-prompts button{border:1px solid var(--line);background:#121d32;color:#c7d3ee;padding:8px 10px;border-radius:99px;font-size:11px}
+.composer{padding:14px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}.composer input{min-width:0;flex:1;background:#0b1324;border:1px solid var(--line);outline:none;border-radius:13px;padding:13px;color:var(--text)}.composer input:focus{border-color:#8291ff}.send{border:0;border-radius:13px;background:linear-gradient(135deg,#7187ff,#a77bff);padding:13px 17px;font-weight:700}.mic{border:1px solid var(--line);border-radius:13px;background:#182440;padding:12px 14px}.mic.listening{background:#693e61;border-color:#d18cc7}
+.notice{padding:10px 14px;color:#aab7d0;font-size:11px;text-align:center}.notice strong{color:#d5ddf5}
+footer{text-align:center;color:#71809d;font-size:11px;padding:4px}
+@media(max-width:850px){.app{padding:10px}main{grid-template-columns:1fr;min-height:0}.avatar-panel{min-height:530px}.chat-panel{min-height:600px}#avatarCanvas{height:330px}.messages{max-height:420px}.avatar-caption h2{font-size:21px}}
+@media(max-width:420px){.brand h1{font-size:16px}.header-actions .secondary{padding:8px;font-size:11px}.avatar-panel{min-height:490px}#avatarCanvas{height:300px}.composer{padding:10px;gap:6px}.composer input{padding:12px}.send{padding:12px}.mic{padding:11px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">N</div><div><h1>NOVA AI</h1><small>YOUR PERSONAL AI ASSISTANT</small></div></div><div class="header-actions"><button class="secondary" id="themeBtn" title="Theme">☼ Theme</button><button class="secondary" id="clearBtn">New Chat</button></div></header>
+<main>
+<section class="avatar-panel">
+ <div class="avatar-top"><span class="eyebrow">Virtual companion</span><span class="status"><i class="dot"></i> Interface ready</span></div>
+ <canvas id="avatarCanvas" aria-label="Animated 3D avatar"></canvas>
+ <div class="avatar-caption"><h2>NOVA</h2><p>Your intelligent virtual assistant</p><div class="voice-state" id="voiceState">Ready to listen</div></div>
+ <div class="avatar-controls"><button class="round-btn" id="listenBtn" title="Voice input">🎙</button><button class="round-btn primary" id="speakBtn" title="Voice reply test">♫</button><button class="round-btn" id="stopBtn" title="Stop voice">■</button></div>
+ <div class="notice">Voice features depend on your browser and device.</div>
+</section>
+<section class="chat-panel">
+ <div class="chat-head"><div><h2>Conversation</h2><span>Hindi · English · Hinglish</span></div><span id="chatCount">0 messages</span></div>
+ <div class="messages" id="messages"><div class="welcome"><strong style="color:#e6ecff">Namaste! Main NOVA hoon.</strong><br>Abhi yeh pehla interface preview hai. Aap text ya microphone se baat kar sakte hain. Full AI Brain aur online Memory agle development phase mein connect honge.</div><div class="quick-prompts"><button>Introduce yourself</button><button>Hindi mein baat karo</button><button>What can you do?</button></div></div>
+ <form class="composer" id="chatForm"><button type="button" class="mic" id="micBtn" title="Speak">🎤</button><input id="messageInput" autocomplete="off" placeholder="Message NOVA..." aria-label="Message NOVA"><button class="send" type="submit">Send</button></form>
+ <div class="notice">Prototype mode: replies are local demo responses, not connected to a live AI service.</div>
+</section>
+</main>
+<footer>NOVA AI · Free prototype · Chat is stored only in this browser on this device.</footer>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const canvas=document.getElementById('avatarCanvas');
+let renderer,scene,camera,head,group,mouth,eyeL,eyeR,clock=new THREE.Clock(),speaking=false;
+try{
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
+ scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(32,canvas.clientWidth/canvas.clientHeight,.1,100);camera.position.set(0,0,7.5);
+ scene.add(new THREE.HemisphereLight(0xcbd8ff,0x24213c,2));
+ const key=new THREE.DirectionalLight(0xffffff,3);key.position.set(3,4,5);scene.add(key);
+ const rim=new THREE.PointLight(0x8c9bff,20,10);rim.position.set(-3,1,2);scene.add(rim);
+ group=new THREE.Group();scene.add(group);
+ const skin=new THREE.MeshStandardMaterial({color:0xdba98e,roughness:.72});
+ const hair=new THREE.MeshStandardMaterial({color:0x211a2a,roughness:.65});
+ const cloth=new THREE.MeshStandardMaterial({color:0x6579d9,metalness:.12,roughness:.48});
+ const dark=new THREE.MeshStandardMaterial({color:0x282035,roughness:.3});
+ const sphere=(x,y,z,sx,sy,sz,mat,parent=group)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(1,40,32),mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);parent.add(m);return m};
+ // shoulders and upper torso
+ sphere(0,-2.05,-.12,1.42,.78,.55,cloth);
+ const neck=sphere(0,-.93,0,.32,.52,.32,skin);
+ head=new THREE.Group();head.position.set(0,.05,0);group.add(head);
+ sphere(0,0,0,.82,1.06,.68,skin,head);
+ // hair cap, sides and back
+ sphere(0,.48,-.12,.88,.72,.72,hair,head);
+ sphere(-.73,.02,.04,.22,.73,.43,hair,head);sphere(.73,.02,.04,.22,.73,.43,hair,head);
+ const fringe=sphere(-.25,.72,.38,.52,.24,.24,hair,head);fringe.rotation.z=-.22;
+ sphere(.25,.79,.38,.45,.19,.2,hair,head).rotation.z=.18;
+ // ears
+ sphere(-.83,-.05,0,.16,.25,.16,skin,head);sphere(.83,-.05,0,.16,.25,.16,skin,head);
+ // eyes
+ const white=new THREE.MeshStandardMaterial({color:0xf8f4ef,roughness:.3}),iris=new THREE.MeshStandardMaterial({color:0x49364c,roughness:.25});
+ for(const x of [-.31,.31]){sphere(x,.12,.61,.145,.09,.055,white,head);sphere(x,.12,.665,.055,.06,.025,iris,head)}
+ // brows and nose
+ const browMat=new THREE.MeshStandardMaterial({color:0x49313a});
+ for(const x of [-.31,.31]){const b=sphere(x,.31,.61,.17,.035,.035,browMat,head);b.rotation.z=x<0?-.1:.1}
+ sphere(0,-.08,.68,.075,.19,.08,skin,head);
+ mouth=sphere(0,-.38,.625,.16,.025,.035,new THREE.MeshStandardMaterial({color:0x783f4b}),head);
+ // collar accents
+ const collar=sphere(0,-1.48,.35,.42,.16,.12,new THREE.MeshStandardMaterial({color:0xd8dcff,metalness:.2}),group);
+ const halo=new THREE.Mesh(new THREE.TorusGeometry(1.65,.012,8,100),new THREE.MeshBasicMaterial({color:0x8394ff,transparent:true,opacity:.35}));halo.position.y=-.2;halo.rotation.x=.08;group.add(halo);
+ group.position.y=-.15;
+ const resize=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(canvas);
+ function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();if(head){head.rotation.y=Math.sin(t*.55)*.12;head.rotation.x=Math.sin(t*.8)*.025;head.position.y=.05+Math.sin(t*1.2)*.025;mouth.scale.y=speaking?.08+.05*Math.abs(Math.sin(t*12)):.025;}if(group)group.rotation.y=Math.sin(t*.25)*.025;renderer.render(scene,camera)}animate();
+}catch(e){canvas.insertAdjacentHTML('afterend','<p class="notice">3D view could not load. Check your internet connection or browser WebGL support.</p>');console.error(e)}
+</script>
+<script>
+const $=id=>document.getElementById(id),messages=$('messages'),input=$('messageInput');let count=0,recognition=null,voiceActive=false;
+function setState(s,active=false){$('voiceState').textContent=s;$('voiceState').classList.toggle('active',active)}
+function addMessage(text,who,save=true){const d=document.createElement('div');d.className='message '+who;const label=document.createElement('div');label.className='who';label.textContent=who==='user'?'YOU':'NOVA';const body=document.createElement('div');body.textContent=text;d.append(label,body);messages.appendChild(d);messages.scrollTop=messages.scrollHeight;count++;$('chatCount').textContent=count+' messages';if(save){const old=JSON.parse(localStorage.getItem('nova-demo-chat')||'[]');old.push({text,who});localStorage.setItem('nova-demo-chat',JSON.stringify(old.slice(-80)))}}
+function demoReply(q){const s=q.toLowerCase();if(/hello|hi|namaste|नमस्ते|हेलो/.test(s))return 'Namaste! Main NOVA hoon. Aap mujhse Hindi, English ya Hinglish mein baat kar sakte hain.';if(/who are you|introduce|तुम कौन|कौन हो/.test(s))return 'Main NOVA AI ka initial prototype hoon. Mera 3D avatar aur chat interface taiyar hai. Live AI Brain abhi connect nahi hua hai.';if(/what can you do|क्या कर|features|फीचर/.test(s))return 'Final version mein Study Assistant, MCQ, Mock Test, PDF aur Image Understanding, Translation, Coding, Web Search, Memory, Voice aur Personal Assistant features planned hain.';if(/hindi|हिंदी/.test(s))return 'Bilkul. Aap Hindi mein baat kijiye. Is prototype mein replies demo hain; AI service connect hone ke baad main context samajhkar jawab de paungi.';return 'Aapka message mil gaya. Yeh abhi interface demo hai, isliye mere paas live AI connection nahi hai. Agle phase mein secure AI backend connect kiya jayega.'}
+function send(text){const q=(text||input.value).trim();if(!q)return;addMessage(q,'user');input.value='';setState('Thinking…');setTimeout(()=>{const r=demoReply(q);addMessage(r,'bot');setState('Ready to listen');},450)}
+$('chatForm').addEventListener('submit',e=>{e.preventDefault();send()});
+document.querySelectorAll('.quick-prompts button').forEach(b=>b.addEventListener('click',()=>send(b.textContent)));
+$('clearBtn').addEventListener('click',()=>{messages.innerHTML='';count=0;$('chatCount').textContent='0 messages';localStorage.removeItem('nova-demo-chat');setState('New conversation')});
+try{const old=JSON.parse(localStorage.getItem('nova-demo-chat')||'[]');if(old.length){messages.innerHTML='';old.forEach(m=>addMessage(m.text,m.who,false));}}catch(e){}
+function speak(text){if(!('speechSynthesis'in window)){setState('Speech output not supported');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='hi-IN';u.rate=1;u.pitch=1.05;const voices=speechSynthesis.getVoices();const v=voices.find(x=>/female|zira|heera|google हिन्दी|hindi/i.test(x.name+' '+x.lang));if(v)u.voice=v;u.onstart=()=>{setState('NOVA is speaking…',true);window.novaSpeaking=true};u.onend=()=>{setState('Ready to listen');window.novaSpeaking=false};speechSynthesis.speak(u)}
+$('speakBtn').addEventListener('click',()=>speak('Namaste. Main NOVA hoon. Aap mujhse Hindi, English ya Hinglish mein baat kar sakte hain.'));
+$('stopBtn').addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();if(recognition)recognition.stop();setState('Voice stopped');window.novaSpeaking=false});
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+function startListen(){if(!SpeechRecognition){setState('Voice input not supported in this browser');return}if(recognition){recognition.stop();recognition=null}recognition=new SpeechRecognition();recognition.lang='hi-IN';recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=()=>{voiceActive=true;$('micBtn').classList.add('listening');$('listenBtn').classList.add('primary');setState('Listening…',true)};recognition.onresult=e=>{const t=e.results[0][0].transcript;input.value=t;send(t)};recognition.onerror=e=>setState('Voice input: '+e.error);recognition.onend=()=>{voiceActive=false;$('micBtn').classList.remove('listening');$('listenBtn').classList.remove('primary');if($('voiceState').textContent==='Listening…')setState('Ready to listen')};recognition.start()}
+$('micBtn').addEventListener('click',startListen);$('listenBtn').addEventListener('click',startListen);
+$('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('light');const light=document.body.classList.contains('light');document.body.style.background=light?'#edf1fa':'radial-gradient(ellipse at 50% -20%,#202c55 0,transparent 55%),#090d19';document.body.style.color=light?'#17213a':'#eef3ff';document.querySelectorAll('.avatar-panel,.chat-panel').forEach(x=>{x.style.background=light?'#fff':'linear-gradient(160deg,#131d33ed,#0e1526f2)';x.style.color=light?'#17213a':''});$('themeBtn').textContent=light?'☾ Dark':'☼ Theme'});
+</script>
+</body></html>
