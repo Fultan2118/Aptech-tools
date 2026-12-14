@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aptech Computer Education — NSDL &amp; UTI PAN Photo and Signature Resizer</title>
+  <meta name="description" content="Aptech Computer Education tool to resize Photo and Signature for NSDL and UTIITSL PAN Card with exact pixel dimensions, JFIF DPI header injection, and custom target KB compression." />
+  <style>
+    :root {
+      --navy-dark: #0a1931;
+      --navy-primary: #102a54;
+      --navy-accent: #1e4287;
+      --gold-start: #f5b915;
+      --gold-end: #d99100;
+      --gold-text: #1a1200;
+      --bg-page: #eef2f8;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #dce4f0;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(10, 25, 49, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
+      color: #ffffff;
+      padding: 16px 24px;
+      box-shadow: 0 4px 16px rgba(10, 25, 49, 0.25);
+      border-bottom: 3px solid var(--gold-start);
+    }
+
+    .header-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-box { display: flex; align-items: center; gap: 14px; }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold-start), var(--gold-end));
+      color: var(--navy-dark);
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(245, 185, 21, 0.35);
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #fde68a;
+      margin-bottom: 2px;
+    }
+
+    .brand-info h1 { font-size: 19.5px; font-weight: 800; color: #ffffff; }
+    .brand-info p { font-size: 12px; color: #cbd5e1; }
+
+    .header-badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(245, 185, 21, 0.45);
+      color: #fde68a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1280px;
+      width: 100%;
+      margin: 22px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .portal-bar {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .portal-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .tab-btn {
+      padding: 8px 15px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--navy-primary);
+      color: #ffffff;
+      border-color: var(--navy-primary);
+    }
+
+    .spec-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 920px) {
+      .tools-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .card-head h2 { font-size: 16px; font-weight: 800; color: var(--navy-dark); }
+
+    .spec-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #e0e7ff;
+      color: #1e3a8a;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .upload-zone {
+      border: 2px dashed #94a3b8;
+      background: #f8fafc;
+      border-radius: 11px;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.18s;
+      display: block;
+    }
+
+    .upload-zone:hover { border-color: var(--navy-primary); background: #eff6ff; }
+
+    .upload-zone strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--navy-dark);
+      margin-bottom: 3px;
+    }
+
+    .upload-zone span { font-size: 11.5px; color: var(--text-muted); }
+
+    .preview-wrap {
+      background: #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      min-height: 225px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .preview-wrap canvas {
+      background: #ffffff;
+      border: 2px solid var(--navy-primary);
+      box-shadow: 0 6px 18px rgba(10, 25, 49, 0.16);
+      max-width: 100%;
+      height: auto;
+    }
+
+    .meta-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .meta-chip {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--navy-dark);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .meta-chip.ok { background: #d1e7dd; border-color: #a3cfbb; color: #0f5132; }
+    .meta-chip.bad { background: #f8d7da; border-color: #f1aeb5; color: #842029; }
+
+    .warn {
+      font-size: 12px;
+      font-weight: 600;
+      color: #842029;
+      background: #f8d7da;
+      border: 1px solid #f1aeb5;
+      border-radius: 8px;
+      padding: 6px 10px;
+      text-align: center;
+    }
+
+    .warn[hidden] { display: none; }
+
+    .kb-custom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 8px 12px;
+      flex-wrap: wrap;
+    }
+
+    .kb-custom-row label { font-size: 12px; font-weight: 700; color: var(--navy-dark); }
+
+    .kb-custom-row input {
+      width: 90px;
+      padding: 5px 8px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      text-align: right;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .toggle-row input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--navy-primary);
+      cursor: pointer;
+    }
+
+    .controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .ctrl-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+
+    .ctrl-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 4px;
+    }
+
+    .ctrl-box input[type="range"] { width: 100%; accent-color: var(--navy-primary); }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.18s;
+      flex: 1;
+      text-align: center;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-start), var(--gold-end));
+      color: var(--gold-text);
+      font-weight: 800;
+    }
+
+    .btn-gold:hover { filter: brightness(1.04); }
+
+    .btn-soft {
+      background: #e0e7ff;
+      color: #1e3a8a;
+      border-color: #c7d2fe;
+      flex: 0 0 auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+      margin-top: 28px;
+    }
+
+    footer strong { color: var(--navy-dark); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-wrap">
+      <div class="brand-box">
+        <div class="brand-logo">APTECH</div>
+        <div class="brand-info">
+          <div class="brand-sub">Aptech Computer Education</div>
+          <h1>NSDL &amp; UTI PAN Photo and Signature Resizer</h1>
+          <p>Exact Pixels, Embedded JFIF DPI Header (200 / 300 / 600 DPI) &amp; Target KB Control</p>
+        </div>
+      </div>
+      <div class="header-badge">🔒 100% Browser-Based • No Server Upload</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="portal-bar">
+      <div class="portal-tabs" id="portalTabs">
+        <button type="button" class="tab-btn active" data-mode="nsdl_std">NSDL Standard (≤ 50 KB)</button>
+        <button type="button" class="tab-btn" data-mode="nsdl_strict">NSDL Strict (Photo ≤ 20 KB / Sign ≤ 10 KB)</button>
+        <button type="button" class="tab-btn" data-mode="uti">UTIITSL Portal (300 / 600 DPI)</button>
+      </div>
+      <div class="spec-pill" id="activeModeNote">Active: NSDL Standard — Photo 197×276 px (200 DPI) | Sign 354×157 px (200 DPI)</div>
+    </div>
+
+    <div class="tools-grid">
+      <!-- PHOTO CARD -->
+      <div class="card">
+        <div class="card-head">
+          <h2>1. Applicant Photograph</h2>
+          <span class="spec-tag" id="photoSpecTag">197 × 276 px • 200 DPI • ≤ 48 KB</span>
+        </div>
+
+        <label class="upload-zone" for="photoFile">
+          <strong>📷 Upload Applicant Photo (Image)</strong>
+          <span>JPG, PNG, or WebP • Auto-converts to JPEG with embedded DPI</span>
+          <input type="file" id="photoFile" accept="image/*" hidden />
+        </label>
+
+        <div class="preview-wrap">
+          <canvas id="photoCanvas" width="197" height="276"></canvas>
+          <div class="meta-strip">
+            <span class="meta-chip" id="photoDimChip">197 × 276 px</span>
+            <span class="meta-chip" id="photoDpiChip">200 DPI</span>
+            <span class="meta-chip ok" id="photoKbChip">0 KB</span>
+          </div>
+        </div>
+
+        <div class="warn" id="photoWarn" hidden></div>
+
+        <div class="kb-custom-row">
+          <label for="pTargetKb">Max Photo Size Limit (KB):</label>
+          <input type="number" id="pTargetKb" min="5" max="50" step="0.5" value="48" />
+        </div>
+
+        <label class="toggle-row" for="pFill">
+          <span>Fill file to exact target KB (jitna KB likha utna)</span>
+          <input type="checkbox" id="pFill" checked />
+        </label>
+
+        <label class="toggle-row" for="pCleanBg">
+          <span>Brighten / Clean Light Background</span>
+          <input type="checkbox" id="pCleanBg" />
+        </label>
+
+        <div class="controls-grid">
+          <div class="ctrl-box">
+            <label for="pZoom"><span>Zoom</span><span id="pZoomVal">100%</span></label>
+            <input type="range" id="pZoom" min="50" max="220" value="100" />
+          </div>
+          <div class="ctrl-box">
+            <label for="pBright"><span>Brightness</span><span id="pBrightVal">100%</span></label>
+            <input type="range" id="pBright" min="70" max="140" value="100" />
+          </div>
+          <div class="ctrl-box">
+            <label for="pX"><span>Move Horizontal (X)</span><span id="pXVal">0</span></label>
+            <input type="range" id="pX" min="-150" max="150" value="0" />
+          </div>
+          <div class="ctrl-box">
+            <label for="pY"><span>Move Vertical (Y)</span><span id="pYVal">0</span></label>
+            <input type="range" id="pY" min="-150" max="150" value="0" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-soft" id="pResetBtn">Reset</button>
+          <button type="button" class="btn btn-gold" id="pDownloadBtn">⬇ Download PAN Photo (.JPG)</button>
+        </div>
+      </div>
+
+      <!-- SIGNATURE CARD -->
+      <div class="card">
+        <div class="card-head">
+          <h2>2. Applicant Signature</h2>
+          <span class="spec-tag" id="signSpecTag">354 × 157 px • 200 DPI • ≤ 20 KB</span>
+        </div>
+
+        <label class="upload-zone" for="signFile">
+          <strong>✍️ Upload Signature Image</strong>
+          <span>JPG, PNG, or WebP • Crisp Ink &amp; Clean White Paper</span>
+          <input type="file" id="signFile" accept="image/*" hidden />
+        </label>
+
+        <div class="preview-wrap">
+          <canvas id="signCanvas" width="354" height="157"></canvas>
+          <div class="meta-strip">
+            <span class="meta-chip" id="signDimChip">354 × 157 px</span>
+            <span class="meta-chip" id="signDpiChip">200 DPI</span>
+            <span class="meta-chip ok" id="signKbChip">0 KB</span>
+          </div>
+        </div>
+
+        <div class="warn" id="signWarn" hidden></div>
+
+        <div class="kb-custom-row">
+          <label for="sTargetKb">Max Signature Size Limit (KB):</label>
+          <input type="number" id="sTargetKb" min="5" max="50" step="0.5" value="20" />
+        </div>
+
+        <label class="toggle-row" for="sFill">
+          <span>Fill file to exact target KB (jitna KB likha utna)</span>
+          <input type="checkbox" id="sFill" checked />
+        </label>
+
+        <div class="controls-grid">
+          <div class="ctrl-box">
+            <label for="sZoom"><span>Zoom</span><span id="sZoomVal">100%</span></label>
+            <input type="range" id="sZoom" min="50" max="220" value="100" />
+          </div>
+          <div class="ctrl-box">
+            <label for="sContrast"><span>Contrast / Ink</span><span id="sContrastVal">130%</span></label>
+            <input type="range" id="sContrast" min="90" max="220" value="130" />
+          </div>
+          <div class="ctrl-box">
+            <label for="sX"><span>Move Horizontal (X)</span><span id="sXVal">0</span></label>
+            <input type="range" id="sX" min="-180" max="180" value="0" />
+          </div>
+          <div class="ctrl-box">
+            <label for="sY"><span>Move Vertical (Y)</span><span id="sYVal">0</span></label>
+            <input type="range" id="sY" min="-120" max="120" value="0" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-soft" id="sResetBtn">Reset</button>
+          <button type="button" class="btn btn-gold" id="sDownloadBtn">⬇ Download PAN Signature (.JPG)</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <strong>Aptech Computer Education</strong> • PAN Photo and Signature Resizer • 100% Client-Side Browser Processing
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const PRESETS = {
+        nsdl_std: {
+          note: 'Active: NSDL Standard — Photo 197×276 px (200 DPI) | Sign 354×157 px (200 DPI)',
+          photo: { w: 197, h: 276, dpi: 200, maxKb: 48, cap: 50, minQuality: 0.65 },
+          sign:  { w: 354, h: 157, dpi: 200, maxKb: 20, cap: 50, minQuality: 0.78 }
+        },
+        nsdl_strict: {
+          note: 'Active: NSDL Strict — Photo 197×276 px (≤ 20 KB) | Sign 354×157 px (≤ 10 KB)',
+          photo: { w: 197, h: 276, dpi: 200, maxKb: 19.5, cap: 20, minQuality: 0.55 },
+          sign:  { w: 354, h: 157, dpi: 200, maxKb: 9.8, cap: 10, minQuality: 0.72 }
+        },
+        uti: {
+          note: 'Active: UTIITSL Portal — Photo 213×213 px (300 DPI) | Sign 400×200 px (600 DPI)',
+          photo: { w: 213, h: 213, dpi: 300, maxKb: 28, cap: 30, minQuality: 0.6 },
+          sign:  { w: 400, h: 200, dpi: 600, maxKb: 55, cap: 60, minQuality: 0.8 }
+        }
+      };
+
+      let currentMode = 'nsdl_std';
+      let photoImg = null;
+      let signImg = null;
+      let photoBlob = null;
+      let signBlob = null;
+
+      // Har kind ke liye token: purane (stale) encode result ko ignore karne ke liye
+      const tokens = { photo: 0, sign: 0 };
+      const timers = { photo: null, sign: null };
+
+      const $ = (id) => document.getElementById(id);
+      const photoCanvas = $('photoCanvas');
+      const signCanvas = $('signCanvas');
+      const pTargetKbInput = $('pTargetKb');
+      const sTargetKbInput = $('sTargetKb');
+      const pCleanBgInput = $('pCleanBg');
+
+      const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+
+      /* ---------- JPEG DPI (JFIF) ---------- */
+      function setJpegDpi(arrayBuffer, dpi) {
+        let bytes = new Uint8Array(arrayBuffer);
+        const hi = (dpi >> 8) & 0xFF;
+        const lo = dpi & 0xFF;
+        let found = false;
+        let insertAt = 2;
+
+        if (bytes[0] === 0xFF && bytes[1] === 0xD8) {
+          const limit = Math.min(bytes.length - 16, 64);
+          for (let i = 2; i < limit; i++) {
+            if (
+              bytes[i] === 0xFF && bytes[i + 1] === 0xE0 &&
+              bytes[i + 4] === 0x4A && bytes[i + 5] === 0x46 &&
+              bytes[i + 6] === 0x49 && bytes[i + 7] === 0x46 &&
+              bytes[i + 8] === 0x00
+            ) {
+              bytes[i + 11] = 1;      // units = DPI
+              bytes[i + 12] = hi; bytes[i + 13] = lo;   // X density
+              bytes[i + 14] = hi; bytes[i + 15] = lo;   // Y density
+              insertAt = i + 2 + ((bytes[i + 2] << 8) | bytes[i + 3]);
+              found = true;
+              break;
+            }
+          }
+
+          // Agar browser ne JFIF header nahi diya to khud insert karo
+          if (!found) {
+            const jfif = new Uint8Array([
+              0xFF, 0xE0, 0x00, 0x10, 0x4A, 0x46, 0x49, 0x46, 0x00,
+              0x01, 0x01, 0x01, hi, lo, hi, lo, 0x00, 0x00
+            ]);
+            const out = new Uint8Array(bytes.length + jfif.length);
+            out.set(bytes.subarray(0, 2), 0);
+            out.set(jfif, 2);
+            out.set(bytes.subarray(2), 2 + jfif.length);
+            bytes = out;
+            insertAt = 2 + jfif.length;
+          }
+        }
+        return { bytes, insertAt };
+      }
+
+      // JPEG COM (comment) segments se file ko target size tak bharta hai.
+      // Image ke pixels / quality me koi change nahi hota.
+      function padJpeg(bytes, insertAt, targetBytes) {
+        let gap = targetBytes - bytes.length;
+        if (gap < 4) return bytes;
+        const segs = [];
+        while (gap >= 4) {
+          const dataLen = Math.min(gap - 4, 65533);
+          const seg = new Uint8Array(4 + dataLen);
+          seg[0] = 0xFF; seg[1] = 0xFE;
+          const L = dataLen + 2;
+          seg[2] = (L >> 8) & 0xFF; seg[3] = L & 0xFF;
+          seg.fill(0x20, 4);
+          segs.push(seg);
+          gap -= seg.length;
+        }
+        const extra = segs.reduce((n, x) => n + x.length, 0);
+        const out = new Uint8Array(bytes.length + extra);
+        out.set(bytes.subarray(0, insertAt), 0);
+        let pos = insertAt;
+        segs.forEach((x) => { out.set(x, pos); pos += x.length; });
+        out.set(bytes.subarray(insertAt), pos);
+        return out;
+      }
+
+      /* ---------- Target-KB JPEG encoder ---------- */
+      async function canvasToTargetJpeg(canvas, maxKb, dpi, minQuality, fill, isStale) {
+        const limit = maxKb * 1024 - 20; // 20 bytes: DPI header insert hone ki jagah
+        const toBlob = (q) => new Promise((res) => canvas.toBlob(res, 'image/jpeg', q));
+
+        // undefined = stale, null = koi quality fit nahi hui, Blob = best fit
+        async function search(lo, hi, steps) {
+          let best = null;
+          for (let i = 0; i < steps; i++) {
+            if (isStale()) return undefined;
+            const mid = (lo + hi) / 2;
+            const b = await toBlob(mid);
+            if (!b) continue;
+            if (b.size <= limit) { best = b; lo = mid; } else { hi = mid; }
+          }
+          return best;
+        }
+
+        let belowMin = false;
+        let best = await search(minQuality, 0.95, 8);
+        if (best === undefined) return null;
+
+        if (!best) {
+          // minimum quality par bhi limit se bada: aur neeche jaakar try karo
+          belowMin = true;
+          best = await search(0.05, minQuality, 7);
+          if (best === undefined) return null;
+          if (!best) best = await toBlob(0.05);
+        }
+
+        if (isStale()) return null;
+        const buf = await best.arrayBuffer();
+        if (isStale()) return null;
+        const r = setJpegDpi(buf, dpi);
+        let out = r.bytes;
+        if (fill) out = padJpeg(out, r.insertAt, Math.floor(maxKb * 1024));
+        return { blob: new Blob([out], { type: 'image/jpeg' }), belowMin };
+      }
+
+      /* ---------- Pixel processing (Safari me bhi chalega, ctx.filter ki zaroorat nahi) ---------- */
+      function processPixels(ctx, w, h, o) {
+        const img = ctx.getImageData(0, 0, w, h);
+        const d = img.data;
+        const br = o.brightness || 1;
+        const ct = o.contrast || 1;
+
+        for (let i = 0; i < d.length; i += 4) {
+          let r = d[i], g = d[i + 1], b = d[i + 2];
+
+          if (o.gray) {
+            const y = 0.299 * r + 0.587 * g + 0.114 * b;
+            r = g = b = y;
+          }
+          if (ct !== 1) {
+            r = (r - 128) * ct + 128;
+            g = (g - 128) * ct + 128;
+            b = (b - 128) * ct + 128;
+          }
+          if (br !== 1) { r *= br; g *= br; b *= br; }
+
+          r = clamp(r, 0, 255); g = clamp(g, 0, 255); b = clamp(b, 0, 255);
+
+          if (o.whiten) {
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+            const sat = Math.max(r, g, b) - Math.min(r, g, b);
+            if (sat <= o.whiten.satLimit) {
+              const t = clamp((lum - o.whiten.lo) / (o.whiten.hi - o.whiten.lo), 0, 1);
+              r += (255 - r) * t;
+              g += (255 - g) * t;
+              b += (255 - b) * t;
+            }
+          }
+
+          d[i] = r; d[i + 1] = g; d[i + 2] = b;
+        }
+        ctx.putImageData(img, 0, 0);
+      }
+
+      function drawPlaceholder(canvas, text) {
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.strokeRect(4, 4, canvas.width - 8, canvas.height - 8);
+        ctx.fillStyle = '#64748b';
+        ctx.font = 'bold 13px Segoe UI, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+      }
+
+      /* ---------- Encode (debounced) ---------- */
+      function queueEncode(kind, canvas, maxKb, spec) {
+        const myToken = ++tokens[kind];
+        const isPhoto = kind === 'photo';
+        const chip = $(isPhoto ? 'photoKbChip' : 'signKbChip');
+        const warn = $(isPhoto ? 'photoWarn' : 'signWarn');
+
+        if (isPhoto) photoBlob = null; else signBlob = null;
+        chip.textContent = 'Processing…';
+        chip.className = 'meta-chip';
+        warn.hidden = true;
+
+        clearTimeout(timers[kind]);
+        timers[kind] = setTimeout(async () => {
+          const result = await canvasToTargetJpeg(
+            canvas, maxKb, spec.dpi, spec.minQuality, $(isPhoto ? 'pFill' : 'sFill').checked, () => tokens[kind] !== myToken
+          );
+          if (!result || tokens[kind] !== myToken) return;
+
+          if (isPhoto) photoBlob = result.blob; else signBlob = result.blob;
+          const actualKb = result.blob.size / 1024;
+          const within = actualKb <= maxKb;
+          chip.textContent = actualKb.toFixed(1) + ' KB';
+          chip.className = within ? 'meta-chip ok' : 'meta-chip bad';
+
+          if (!within) {
+            warn.textContent = '⚠ Limit (' + maxKb + ' KB) se zyada size aa raha hai. Zoom kam karein ya limit badhayein.';
+            warn.hidden = false;
+          } else if (result.belowMin) {
+            warn.textContent = '⚠ Size limit ke liye JPEG quality kaafi kam karni padi — image thodi dhundhli ho sakti hai.';
+            warn.hidden = false;
+          }
+        }, 150);
+      }
+
+      /* ---------- Photo ---------- */
+      function renderPhoto() {
+        const spec = PRESETS[currentMode].photo;
+        const maxKb = Math.min(spec.cap, Math.max(4, Number(pTargetKbInput.value) || spec.maxKb));
+
+        photoCanvas.width = spec.w;
+        photoCanvas.height = spec.h;
+
+        $('photoSpecTag').textContent = `${spec.w} × ${spec.h} px • ${spec.dpi} DPI • ≤ ${maxKb} KB`;
+        $('photoDimChip').textContent = `${spec.w} × ${spec.h} px`;
+        $('photoDpiChip').textContent = `${spec.dpi} DPI`;
+
+        const zoom = Number($('pZoom').value) / 100;
+        const bright = Number($('pBright').value);
+        const offX = Number($('pX').value);
+        const offY = Number($('pY').value);
+
+        $('pZoomVal').textContent = Math.round(zoom * 100) + '%';
+        $('pBrightVal').textContent = bright + '%';
+        $('pXVal').textContent = offX;
+        $('pYVal').textContent = offY;
+
+        if (!photoImg) {
+          tokens.photo++;
+          clearTimeout(timers.photo);
+          drawPlaceholder(photoCanvas, 'Upload Photo');
+          $('photoKbChip').textContent = '0 KB';
+          $('photoKbChip').className = 'meta-chip ok';
+          $('photoWarn').hidden = true;
+          photoBlob = null;
+          return;
+        }
+
+        const ctx = photoCanvas.getContext('2d', { willReadFrequently: true });
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, spec.w, spec.h);
+
+        const scale = Math.max(spec.w / photoImg.width, spec.h / photoImg.height) * zoom;
+        const dw = photoImg.width * scale;
+        const dh = photoImg.height * scale;
+        const dx = (spec.w - dw) / 2 + offX;
+        const dy = (spec.h - dh) / 2 + offY;
+        ctx.drawImage(photoImg, dx, dy, dw, dh);
+
+        const needBright = bright !== 100;
+        const needClean = pCleanBgInput.checked;
+        if (needBright || needClean) {
+          processPixels(ctx, spec.w, spec.h, {
+            brightness: bright / 100,
+            whiten: needClean ? { lo: 195, hi: 235, satLimit: 40 } : null
+          });
+        }
+
+        queueEncode('photo', photoCanvas, maxKb, spec);
+      }
+
+      /* ---------- Signature ---------- */
+      function renderSign() {
+        const spec = PRESETS[currentMode].sign;
+        const maxKb = Math.min(spec.cap, Math.max(5, Number(sTargetKbInput.value) || spec.maxKb));
+
+        signCanvas.width = spec.w;
+        signCanvas.height = spec.h;
+
+        $('signSpecTag').textContent = `${spec.w} × ${spec.h} px • ${spec.dpi} DPI • ≤ ${maxKb} KB`;
+        $('signDimChip').textContent = `${spec.w} × ${spec.h} px`;
+        $('signDpiChip').textContent = `${spec.dpi} DPI`;
+
+        const zoom = Number($('sZoom').value) / 100;
+        const contrast = Number($('sContrast').value);
+        const offX = Number($('sX').value);
+        const offY = Number($('sY').value);
+
+        $('sZoomVal').textContent = Math.round(zoom * 100) + '%';
+        $('sContrastVal').textContent = contrast + '%';
+        $('sXVal').textContent = offX;
+        $('sYVal').textContent = offY;
+
+        if (!signImg) {
+          tokens.sign++;
+          clearTimeout(timers.sign);
+          drawPlaceholder(signCanvas, 'Upload Signature');
+          $('signKbChip').textContent = '0 KB';
+          $('signKbChip').className = 'meta-chip ok';
+          $('signWarn').hidden = true;
+          signBlob = null;
+          return;
+        }
+
+        const ctx = signCanvas.getContext('2d', { willReadFrequently: true });
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, spec.w, spec.h);
+
+        const scale = Math.min(spec.w / signImg.width, spec.h / signImg.height) * zoom;
+        const dw = signImg.width * scale;
+        const dh = signImg.height * scale;
+        const dx = (spec.w - dw) / 2 + offX;
+        const dy = (spec.h - dh) / 2 + offY;
+        ctx.drawImage(signImg, dx, dy, dw, dh);
+
+        processPixels(ctx, spec.w, spec.h, {
+          gray: true,
+          contrast: contrast / 100,
+          brightness: 1.12,
+          whiten: { lo: 170, hi: 215, satLimit: 255 }
+        });
+
+        queueEncode('sign', signCanvas, maxKb, spec);
+      }
+
+      /* ---------- Events ---------- */
+      $('portalTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = btn.dataset.mode;
+        pTargetKbInput.value = PRESETS[currentMode].photo.maxKb;
+        sTargetKbInput.value = PRESETS[currentMode].sign.maxKb;
+        pTargetKbInput.max = PRESETS[currentMode].photo.cap;
+        sTargetKbInput.max = PRESETS[currentMode].sign.cap;
+        $('activeModeNote').textContent = PRESETS[currentMode].note;
+        renderPhoto();
+        renderSign();
+      });
+
+      function loadImageFrom(fileInput, onReady) {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          onReady(img);
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          alert('Yeh file image ke roop me nahi khul paayi. Kripya JPG, PNG ya WebP file chunein.');
+        };
+        img.src = url;
+        fileInput.value = ''; // taaki wahi file dobara chunne par bhi change event chale
+      }
+
+      $('photoFile').addEventListener('change', (e) => {
+        loadImageFrom(e.target, (img) => { photoImg = img; renderPhoto(); });
+      });
+
+      $('signFile').addEventListener('change', (e) => {
+        loadImageFrom(e.target, (img) => { signImg = img; renderSign(); });
+      });
+
+      function bindKbInput(input, kind, render) {
+        input.addEventListener('input', () => {
+          const cap = PRESETS[currentMode][kind].cap;
+          if (Number(input.value) > cap) input.value = cap;   // portal limit se zyada nahi
+          render();
+        });
+        input.addEventListener('change', () => {
+          const p = PRESETS[currentMode][kind];
+          let v = Number(input.value) || p.maxKb;
+          input.value = Math.min(p.cap, Math.max(5, v));
+          render();
+        });
+      }
+      bindKbInput(pTargetKbInput, 'photo', renderPhoto);
+      bindKbInput(sTargetKbInput, 'sign', renderSign);
+      $('pFill').addEventListener('change', renderPhoto);
+      $('sFill').addEventListener('change', renderSign);
+      pCleanBgInput.addEventListener('change', renderPhoto);
+
+      ['pZoom', 'pBright', 'pX', 'pY'].forEach((id) => $(id).addEventListener('input', renderPhoto));
+      ['sZoom', 'sContrast', 'sX', 'sY'].forEach((id) => $(id).addEventListener('input', renderSign));
+
+      $('pResetBtn').addEventListener('click', () => {
+        $('pZoom').value = 100;
+        $('pBright').value = 100;
+        $('pX').value = 0;
+        $('pY').value = 0;
+        pCleanBgInput.checked = false;
+        renderPhoto();
+      });
+
+      $('sResetBtn').addEventListener('click', () => {
+        $('sZoom').value = 100;
+        $('sContrast').value = 130;
+        $('sX').value = 0;
+        $('sY').value = 0;
+        renderSign();
+      });
+
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      $('pDownloadBtn').addEventListener('click', () => {
+        if (!photoImg) { alert('Please upload a photo first.'); return; }
+        if (!photoBlob) { alert('Photo process ho rahi hai, ek second ruk kar dobara click karein.'); return; }
+        triggerDownload(photoBlob, (currentMode === 'uti' ? 'UTI' : 'NSDL') + '_PAN_Photo.jpg');
+      });
+
+      $('sDownloadBtn').addEventListener('click', () => {
+        if (!signImg) { alert('Please upload a signature first.'); return; }
+        if (!signBlob) { alert('Signature process ho rahi hai, ek second ruk kar dobara click karein.'); return; }
+        triggerDownload(signBlob, (currentMode === 'uti' ? 'UTI' : 'NSDL') + '_PAN_Signature.jpg');
+      });
+
+      renderPhoto();
+      renderSign();
+    })();
+  </script>
+</body>
+</html>
