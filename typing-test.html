@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aptech Computer Education — Advanced Typing Speed &amp; Accuracy Test</title>
+  <meta name="description" content="Advanced browser-based typing test by Aptech Computer Education: Net WPM, Gross WPM, accuracy, live speed graph, keyboard error heatmap, weak-key analysis, exam targets, English, Hindi, code and number modes, and score history." />
+  <style>
+    :root {
+      --navy-dark: #0a1931;
+      --navy-primary: #102a54;
+      --navy-accent: #1e4287;
+      --gold-start: #f5b915;
+      --gold-end: #d99100;
+      --gold-text: #1a1200;
+      --bg-page: #eef2f8;
+      --card-bg: #ffffff;
+      --card-soft: #f8fafc;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --heading: #0a1931;
+      --border-color: #dce4f0;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+      --hi-bg: #eff6ff;
+      --hi-border: #93c5fd;
+      --pill-bg: #f8fafc;
+      --pill-border: #cbd5e1;
+      --input-bg: #ffffff;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(10, 25, 49, 0.08);
+      --passage-size: 19px;
+    }
+
+    :root[data-theme="dark"] {
+      --bg-page: #07101f;
+      --card-bg: #0f1d36;
+      --card-soft: #13264a;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --heading: #f1f5f9;
+      --border-color: #223559;
+      --ok-bg: #12351f;
+      --ok-text: #86efac;
+      --err-bg: #4a1717;
+      --err-text: #fca5a5;
+      --hi-bg: #14305e;
+      --hi-border: #2f5fae;
+      --pill-bg: #13264a;
+      --pill-border: #2d4675;
+      --input-bg: #0a1629;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-page: #07101f;
+        --card-bg: #0f1d36;
+        --card-soft: #13264a;
+        --text-main: #e2e8f0;
+        --text-muted: #94a3b8;
+        --heading: #f1f5f9;
+        --border-color: #223559;
+        --ok-bg: #12351f;
+        --ok-text: #86efac;
+        --err-bg: #4a1717;
+        --err-text: #fca5a5;
+        --hi-bg: #14305e;
+        --hi-border: #2f5fae;
+        --pill-bg: #13264a;
+        --pill-border: #2d4675;
+        --input-bg: #0a1629;
+        --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
+      color: #fff;
+      padding: 16px 24px;
+      box-shadow: 0 4px 16px rgba(10, 25, 49, 0.25);
+      border-bottom: 3px solid var(--gold-start);
+    }
+    .header-wrap { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .brand-box { display: flex; align-items: center; gap: 14px; }
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold-start), var(--gold-end));
+      color: var(--navy-dark); font-weight: 900; font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 10px rgba(245, 185, 21, 0.35);
+    }
+    .brand-sub { font-size: 11.5px; font-weight: 700; letter-spacing: 0.4px; color: #fde68a; margin-bottom: 2px; }
+    .brand-info h1 { font-size: 19.5px; font-weight: 800; color: #fff; }
+    .brand-info p { font-size: 12px; color: #cbd5e1; }
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .header-badge {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(245,185,21,0.45); color: #fde68a;
+      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .icon-btn {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); color: #fff;
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.22); }
+
+    main { max-width: 1200px; width: 100%; margin: 22px auto; padding: 0 16px; flex: 1; display: flex; flex-direction: column; gap: 18px; }
+
+    .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+
+    .settings-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 24px; }
+    @media (max-width: 860px) { .settings-grid { grid-template-columns: 1fr; } }
+    .group-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .group-label { font-size: 12px; font-weight: 800; color: var(--heading); min-width: 78px; }
+
+    .pill-btn {
+      padding: 7px 13px; border-radius: 8px; border: 1.5px solid var(--pill-border);
+      background: var(--pill-bg); color: var(--text-main); font-size: 12.5px; font-weight: 700; cursor: pointer; transition: 0.15s;
+    }
+    .pill-btn:hover { border-color: var(--navy-accent); }
+    .pill-btn.active { background: var(--navy-primary); color: #fff; border-color: var(--navy-primary); }
+    :root[data-theme="dark"] .pill-btn.active { background: var(--gold-start); color: var(--gold-text); border-color: var(--gold-start); }
+
+    select {
+      padding: 7px 10px; border-radius: 8px; border: 1.5px solid var(--pill-border);
+      background: var(--pill-bg); color: var(--text-main); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+
+    .progress-wrap { width: 100%; height: 7px; background: var(--border-color); border-radius: 999px; overflow: hidden; margin-top: 16px; }
+    .progress-bar { height: 100%; width: 100%; background: linear-gradient(90deg, var(--navy-accent), var(--gold-start)); transition: width 0.25s linear; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    @media (max-width: 980px) { .stats-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 520px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box { background: var(--card-soft); border: 1px solid var(--border-color); border-radius: 11px; padding: 12px 14px; text-align: center; }
+    .stat-box.highlight { background: var(--hi-bg); border-color: var(--hi-border); }
+    .stat-label { font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.3px; }
+    .stat-val { font-size: 24px; font-weight: 900; color: var(--heading); margin-top: 2px; }
+    .stat-val.small { font-size: 18px; padding-top: 4px; }
+
+    .passage-box {
+      position: relative;
+      background: var(--card-soft); border: 1.5px solid var(--pill-border); border-radius: 12px;
+      padding: 18px; font-size: var(--passage-size); line-height: 1.9; color: var(--text-main);
+      height: 210px; overflow-y: auto; user-select: none; -webkit-user-select: none; margin-bottom: 14px;
+      white-space: pre-wrap; word-wrap: break-word; scroll-behavior: smooth;
+    }
+    .passage-box.flash { animation: flash 0.18s; }
+    @keyframes flash { 0% { box-shadow: 0 0 0 3px rgba(220,38,38,.55); } 100% { box-shadow: none; } }
+    @media (prefers-reduced-motion: reduce) { .passage-box { scroll-behavior: auto; } .passage-box.flash { animation: none; } }
+
+    .char { border-radius: 2px; }
+    .char.correct { color: var(--ok-text); background: var(--ok-bg); }
+    .char.wrong { color: var(--err-text); background: var(--err-bg); text-decoration: underline; }
+    .char.current { background: var(--gold-start); color: var(--navy-dark); font-weight: 700; outline: 2px solid var(--navy-primary); }
+
+    .typing-input {
+      width: 100%; min-height: 100px; padding: 14px; border: 2px solid #94a3b8; border-radius: 12px;
+      font-size: 16px; line-height: 1.6; color: var(--heading); background: var(--input-bg); resize: vertical;
+    }
+    .typing-input:focus { outline: none; border-color: var(--navy-accent); box-shadow: 0 0 0 3px rgba(30, 66, 135, 0.22); }
+    .typing-input:disabled { opacity: 0.7; }
+
+    .custom-passage-wrap { display: none; margin-bottom: 14px; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 11px; padding: 12px; }
+    :root[data-theme="dark"] .custom-passage-wrap { background: #2a2208; border-color: #7a5d0b; }
+    .custom-passage-wrap.show { display: block; }
+    .custom-passage-wrap label { display: block; font-size: 12px; font-weight: 800; color: var(--heading); margin-bottom: 6px; }
+    .custom-passage-wrap textarea { width: 100%; min-height: 76px; padding: 10px; border: 1.5px solid var(--pill-border); border-radius: 8px; font-size: 14px; resize: vertical; background: var(--input-bg); color: var(--text-main); }
+
+    .hint { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+    .hint.hindi { display: none; color: #b45309; font-weight: 700; }
+    .hint.hindi.show { display: block; }
+
+    .bottom-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+    .options-inline { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 12.5px; font-weight: 700; color: var(--heading); }
+    .options-inline label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .caps-alert { display: none; background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; padding: 4px 10px; border-radius: 7px; font-size: 12px; font-weight: 800; }
+    .caps-alert.show { display: inline-block; }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { padding: 10px 16px; border-radius: 9px; font-size: 13px; font-weight: 800; cursor: pointer; border: 1px solid transparent; transition: 0.15s; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-start), var(--gold-end)); color: var(--gold-text); }
+    .btn-gold:hover { filter: brightness(1.05); }
+    .btn-soft { background: #e0e7ff; color: #1e3a8a; border-color: #c7d2fe; }
+    :root[data-theme="dark"] .btn-soft { background: #1c3262; color: #dbe7ff; border-color: #2d4675; }
+    .btn:focus-visible, .pill-btn:focus-visible, .icon-btn:focus-visible { outline: 3px solid var(--gold-start); outline-offset: 2px; }
+
+    .result-card { display: none; border: 2px solid var(--navy-primary); }
+    .result-card.show { display: block; }
+    .result-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color); margin-bottom: 14px; }
+    .result-head h2 { font-size: 18px; font-weight: 800; color: var(--heading); }
+    .grade { padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; background: var(--navy-primary); color: #fff; }
+    .verdict { margin-top: 14px; padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 700; }
+    .verdict.pass { background: var(--ok-bg); color: var(--ok-text); }
+    .verdict.fail { background: var(--err-bg); color: var(--err-text); }
+    .verdict.info { background: var(--hi-bg); color: var(--heading); }
+
+    .two-col { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; margin-top: 18px; }
+    @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+    .panel-title { font-size: 13px; font-weight: 800; color: var(--heading); margin-bottom: 8px; }
+    canvas { width: 100%; height: auto; display: block; background: var(--card-soft); border: 1px solid var(--border-color); border-radius: 10px; }
+
+    .kbd { display: flex; flex-direction: column; gap: 5px; align-items: center; }
+    .kbd-row { display: flex; gap: 5px; }
+    .key {
+      width: 34px; height: 34px; border-radius: 7px; border: 1px solid var(--border-color);
+      background: var(--card-soft); color: var(--text-main); font-size: 13px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .key sup { position: absolute; top: 1px; right: 3px; font-size: 9px; font-weight: 800; color: var(--err-text); }
+    @media (max-width: 420px) { .key { width: 27px; height: 30px; font-size: 12px; } }
+    .legend { font-size: 11.5px; color: var(--text-muted); margin-top: 8px; text-align: center; }
+
+    .chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .chip { padding: 4px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; border: 1px solid var(--border-color); background: var(--card-soft); color: var(--text-main); }
+    .chip.bad { background: var(--err-bg); color: var(--err-text); border-color: #fca5a5; }
+    .clean-note { background: var(--ok-bg); color: var(--ok-text); padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; margin-top: 8px; }
+    .block { margin-top: 18px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border-color); }
+    th { font-size: 12px; color: var(--text-muted); font-weight: 800; }
+    td.num { font-weight: 800; color: var(--heading); }
+    .table-wrap { overflow-x: auto; }
+    .history-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .best-badge { background: var(--hi-bg); border: 1px solid var(--hi-border); padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; color: var(--heading); }
+    .empty { color: var(--text-muted); font-size: 13px; padding: 8px 0; }
+
+    footer { text-align: center; padding: 16px; font-size: 13px; color: var(--text-muted); background: var(--card-bg); border-top: 1px solid var(--border-color); margin-top: 12px; }
+    footer strong { color: var(--heading); }
+
+    .kd, .kd * { font-family: 'Kruti Dev 010', 'Kruti Dev 011', 'Kruti Dev', 'KrutiDev010', 'Kruti Dev 010 Wide', monospace !important; }
+    .passage-box.kd { font-size: calc(var(--passage-size) * 1.3); line-height: 1.7; }
+    .typing-input.kd { font-size: 22px; }
+    .chip.kd { font-size: 16px; }
+    .ref-box { display: none; margin: -4px 0 14px; padding: 10px 14px; border: 1px dashed var(--pill-border); border-radius: 10px; font-size: 14px; line-height: 1.7; color: var(--text-muted); max-height: 96px; overflow-y: auto; user-select: none; -webkit-user-select: none; }
+    .ref-box b { color: var(--heading); }
+    .font-warn { display: none; margin-bottom: 12px; padding: 10px 14px; border-radius: 10px; background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; font-size: 13px; font-weight: 700; }
+    .font-warn.show { display: block; }
+
+    @media print {
+      header, .no-print, footer, #settingsCard, #statsRow, #stageCard, #historyCard { display: none !important; }
+      body { background: #fff; }
+      .result-card { display: block !important; border: 1px solid #999; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-wrap">
+      <div class="brand-box">
+        <div class="brand-logo">APTECH</div>
+        <div class="brand-info">
+          <div class="brand-sub">Aptech Computer Education</div>
+          <h1>Advanced Typing Speed &amp; Accuracy Test</h1>
+          <p>Live graph, keyboard heatmap, weak-key analysis, exam targets &amp; score history</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">Dark mode</button>
+        <div class="header-badge">100% client-side. Nothing is uploaded.</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SETTINGS -->
+    <div class="card" id="settingsCard">
+      <div class="settings-grid">
+        <div class="group-row" id="timeGroup">
+          <span class="group-label">Duration</span>
+          <button type="button" class="pill-btn" data-sec="60">1 min</button>
+          <button type="button" class="pill-btn active" data-sec="120">2 min</button>
+          <button type="button" class="pill-btn" data-sec="180">3 min</button>
+          <button type="button" class="pill-btn" data-sec="300">5 min</button>
+          <button type="button" class="pill-btn" data-sec="600">10 min</button>
+        </div>
+
+        <div class="group-row" id="levelGroup">
+          <span class="group-label">Passage</span>
+          <button type="button" class="pill-btn" data-level="easy">Easy</button>
+          <button type="button" class="pill-btn active" data-level="medium">Standard</button>
+          <button type="button" class="pill-btn" data-level="exam">SSC / Exam</button>
+          <button type="button" class="pill-btn" data-level="numbers">Numbers &amp; symbols</button>
+          <button type="button" class="pill-btn" data-level="code">Code</button>
+          <button type="button" class="pill-btn" data-level="hindi">Hindi (Unicode)</button>
+          <button type="button" class="pill-btn" data-level="kruti">Hindi (Kruti Dev)</button>
+          <button type="button" class="pill-btn" data-level="custom">Custom text</button>
+        </div>
+
+        <div class="group-row">
+          <span class="group-label">Target speed</span>
+          <select id="targetWpm" aria-label="Target Net WPM">
+            <option value="0">No target</option>
+            <option value="20">20 WPM</option>
+            <option value="25">25 WPM</option>
+            <option value="30">30 WPM</option>
+            <option value="35" selected>35 WPM</option>
+            <option value="40">40 WPM</option>
+            <option value="50">50 WPM</option>
+            <option value="60">60 WPM</option>
+          </select>
+          <span class="group-label" style="min-width:auto;margin-left:8px;">Min accuracy</span>
+          <select id="targetAcc" aria-label="Minimum accuracy">
+            <option value="0">None</option>
+            <option value="90">90%</option>
+            <option value="95" selected>95%</option>
+            <option value="98">98%</option>
+          </select>
+        </div>
+
+        <div class="group-row">
+          <span class="group-label">Text size</span>
+          <button type="button" class="pill-btn" id="sizeDown" aria-label="Smaller text">A−</button>
+          <button type="button" class="pill-btn" id="sizeUp" aria-label="Larger text">A+</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+
+    <!-- LIVE STATS -->
+    <div class="stats-grid" id="statsRow">
+      <div class="stat-box highlight"><div class="stat-label">Time left</div><div class="stat-val" id="timeLeftVal">02:00</div></div>
+      <div class="stat-box highlight"><div class="stat-label">Net WPM</div><div class="stat-val" id="netWpmVal">0</div></div>
+      <div class="stat-box"><div class="stat-label">Gross WPM</div><div class="stat-val" id="grossWpmVal">0</div></div>
+      <div class="stat-box"><div class="stat-label">Accuracy</div><div class="stat-val" id="accuracyVal">100%</div></div>
+      <div class="stat-box"><div class="stat-label">Wrong characters</div><div class="stat-val" id="errorsVal">0</div></div>
+      <div class="stat-box"><div class="stat-label">Progress</div><div class="stat-val small" id="progressVal">0 words</div></div>
+    </div>
+
+    <!-- TYPING STAGE -->
+    <div class="card" id="stageCard">
+      <div class="custom-passage-wrap" id="customPassageWrap">
+        <label for="customPassageInput">Paste or type your own practice passage (at least 20 characters):</label>
+        <textarea id="customPassageInput" placeholder="Enter your paragraph here, then click Restart test."></textarea>
+      </div>
+
+      <div class="font-warn" id="fontWarn">Kruti Dev 010 font is not installed on this computer, so the passage below looks like English letters. Install the font to see Hindi, or read the Hindi reference line under the passage. Typing still works: type the keys exactly as shown.</div>
+
+      <div class="passage-box" id="passageBox" aria-label="Passage to type"></div>
+      <div class="ref-box" id="refBox" aria-label="Hindi reference text"></div>
+
+      <textarea id="typingInput" class="typing-input" placeholder="Start typing here. The timer begins with your first key." spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></textarea>
+
+      <div class="hint">Esc restarts the test. Pasting is disabled so the score reflects real typing.</div>
+      <div class="hint hindi" id="hindiHint">Hindi passage ke liye apna keyboard Hindi (Inscript ya Phonetic) par switch karein.</div>
+      <div class="hint hindi" id="krutiHint">Kruti Dev ke liye keyboard English (US) par rakhein aur Kruti Dev 010 font install hona chahiye. Jo English keys dikh rahi hain wahi type karein: f = ि, k = ा, Z = र्, A = ।</div>
+
+      <div class="bottom-bar">
+        <div class="options-inline">
+          <label><input type="checkbox" id="allowBackspace" checked /><span>Allow backspace</span></label>
+          <label><input type="checkbox" id="strictMode" /><span>Strict mode (wrong key is blocked)</span></label>
+          <label><input type="checkbox" id="soundOn" /><span>Error beep</span></label>
+          <span class="caps-alert" id="capsAlert">CAPS LOCK IS ON</span>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-soft" id="newPassageBtn">New passage</button>
+          <button type="button" class="btn btn-gold" id="restartBtn">Restart test</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="card result-card" id="resultCard">
+      <div class="result-head">
+        <h2>Typing test summary</h2>
+        <span class="grade" id="gradeBadge">Completed</span>
+      </div>
+
+      <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+        <div class="stat-box highlight"><div class="stat-label">Final Net WPM</div><div class="stat-val" id="resNetWpm">0</div></div>
+        <div class="stat-box"><div class="stat-label">Gross WPM</div><div class="stat-val" id="resGrossWpm">0</div></div>
+        <div class="stat-box"><div class="stat-label">Accuracy</div><div class="stat-val" id="resAccuracy">0%</div></div>
+        <div class="stat-box"><div class="stat-label">Peak WPM</div><div class="stat-val" id="resPeak">0</div></div>
+        <div class="stat-box"><div class="stat-label">Keystroke accuracy</div><div class="stat-val" id="resKeyAcc">0%</div></div>
+        <div class="stat-box"><div class="stat-label">Words (right / wrong)</div><div class="stat-val small" id="resWords">0 / 0</div></div>
+      </div>
+
+      <div id="verdictBox"></div>
+
+      <div class="two-col">
+        <div>
+          <div class="panel-title">Speed over time (Net and Gross WPM)</div>
+          <canvas id="chart" width="900" height="300" aria-label="Speed graph"></canvas>
+        </div>
+        <div>
+          <div class="panel-title">Keyboard mistake heatmap</div>
+          <div class="kbd" id="kbd"></div>
+          <div class="legend">Darker red means more mistakes on that key.</div>
+        </div>
+      </div>
+
+      <div class="block" id="weakBlock"></div>
+      <div class="block" id="slowBlock"></div>
+      <div class="block" id="mistakesContainer"></div>
+
+      <div class="btn-row no-print" style="margin-top:18px;">
+        <button type="button" class="btn btn-gold" id="retryBtn">Try again</button>
+        <button type="button" class="btn btn-soft" id="printBtn">Print result</button>
+      </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="card" id="historyCard">
+      <div class="history-head">
+        <div class="panel-title" style="margin:0;">Your recent attempts</div>
+        <div class="btn-row">
+          <span class="best-badge" id="bestBadge">Best: no attempts yet</span>
+          <button type="button" class="pill-btn" id="clearHistory">Clear history</button>
+        </div>
+      </div>
+      <div class="table-wrap" id="historyWrap"></div>
+    </div>
+  </main>
+
+  <footer>
+    <strong>Aptech Computer Education</strong> &bull; Advanced Typing Speed &amp; Accuracy Test
+  </footer>
+
+  <script>
+    (function () {
+      /* ---------- Kruti Dev converter (Unicode Hindi to Kruti Dev keystrokes) ---------- */
+var KD = (function () {
+  var FULL = {'क':'d','ख':'[k','ग':'x','घ':'?k','ङ':'³k','च':'p','छ':'N','ज':'t','झ':'>','ञ':'¥','ट':'V','ठ':'B','ड':'M','ढ':'<','ण':'.k','त':'r','थ':'Fk','द':'n','ध':'/k','न':'u','प':'i','फ':'Q','ब':'c','भ':'Hk','म':'e','य':';','र':'j','ल':'y','व':'o','श':"'k",'ष':'"k','स':'l','ह':'g'};
+  var HALF = {'क':'D','ख':'[','ग':'X','घ':'?','च':'P','ज':'T','ण':'.','त':'R','थ':'F','ध':'/','न':'U','प':'I','फ':'¶','ब':'C','भ':'H','म':'E','य':'¸','ल':'Y','व':'O','श':"'",'ष':'"','स':'L'};
+  var MATRA = {'ा':'k','ी':'h','ु':'q','ू':'w','ृ':'`','े':'s','ै':'S','ो':'ks','ौ':'kS'};
+  var VOWEL = {'अ':'v','आ':'vk','इ':'b','ई':'bZ','उ':'m','ए':',','ऐ':',s','ओ':'vks','औ':'vkS'};
+  var CONS = /[\u0915-\u0939]/;
+  var VIR = '\u094D', SHORT_I = '\u093F';
+
+  function cluster(cl) {
+    var s = '', i = 0;
+    while (i < cl.length) {
+      var c = cl[i], nx = cl[i + 1], last = (i === cl.length - 1);
+      if (last) { s += FULL[c] || c; break; }
+      var nextIsLast = (i + 1 === cl.length - 1);
+      if (c === '\u0915' && nx === '\u0937') { s += nextIsLast ? '{k' : '{'; i += 2; continue; }
+      if (c === '\u091C' && nx === '\u091E') { s += 'K'; i += 2; continue; }
+      if (c === '\u0924' && nx === '\u0930') { s += '='; i += 2; continue; }
+      if (c === '\u0936' && nx === '\u0930') { s += 'J'; i += 2; continue; }
+      if (c === '\u0926' && nx === '\u092F') { s += '|'; i += 2; continue; }
+      if (c === '\u0926' && nx === '\u0927') { s += ')'; i += 2; continue; }
+      if (nx === '\u0930' && nextIsLast) { s += (FULL[c] || c) + 'z'; i += 2; continue; }
+      s += HALF[c] || ((FULL[c] || c) + '~');
+      i++;
+    }
+    return s;
+  }
+
+  function convert(str) {
+    var out = '', i = 0, n = str.length;
+    while (i < n) {
+      var ch = str[i];
+      if (CONS.test(ch)) {
+        var reph = false;
+        if (ch === '\u0930' && str[i + 1] === VIR && i + 2 < n && CONS.test(str[i + 2])) { reph = true; i += 2; }
+        var cl = [str[i]]; i++;
+        while (str[i] === VIR && i + 1 < n && CONS.test(str[i + 1])) { cl.push(str[i + 1]); i += 2; }
+        var m = '';
+        if (i < n && (str[i] === SHORT_I || MATRA[str[i]])) { m = str[i]; i++; }
+        var anu = '';
+        if (str[i] === '\u0902') { anu = 'a'; i++; } else if (str[i] === '\u0903') { anu = ':'; i++; }
+        var body;
+        if (cl.length === 1 && cl[0] === '\u0930' && (m === '\u0941' || m === '\u0942')) {
+          body = (m === '\u0941') ? '#' : '$';
+        } else {
+          body = cluster(cl);
+          if (m === SHORT_I) body = 'f' + body; else if (m) body += MATRA[m];
+        }
+        if (reph) body += 'Z';
+        out += body + anu;
+        continue;
+      }
+      if (VOWEL[ch]) {
+        out += VOWEL[ch]; i++;
+        if (str[i] === '\u0902') { out += 'a'; i++; }
+        continue;
+      }
+      if (ch === '\u0964') { out += 'A'; i++; continue; }
+      out += ch; i++;
+    }
+    return out;
+  }
+  return { convert: convert };
+})();
+
+      /* ---------- Passage pools ---------- */
+      var POOL = {
+        kruti: ["कंप्यूटर शिक्षा आज हर विद्यार्थी के लिए बहुत आवश्यक है।",
+"नियमित अभ्यास से टाइपिंग की गति और शुद्धता बेहतर होती है।",
+"सही तरीके से अभ्यास करने पर टाइपिंग आसान हो जाती है।",
+"परीक्षा में सफलता पाने के लिए समय का सही उपयोग बहुत महत्वपूर्ण है।",
+"भारत एक विशाल देश है जहां अनेक भाषाएं बोली जाती हैं।",
+"मेहनत और लगन से किया गया काम कभी व्यर्थ नहीं जाता।",
+"सूर्य पूर्व दिशा में उगता है और चंद्रमा रात में दिखाई देता है।",
+"विज्ञान और तकनीक ने हमारा जीवन आसान बना दिया है।",
+"समय की कीमत समझने वाला व्यक्ति हमेशा सफल होता है।",
+"अपने लक्ष्य पर ध्यान दें और हर दिन कुछ नया सीखें।",
+"कंप्यूटर का सही उपयोग हमें समय बचाना सिखाता है।",
+"मजबूत इरादे और लगातार मेहनत से हर मंजिल मिल जाती है।"
+        ],
+        easy: [
+          "Practice daily with a steady rhythm and keep your fingers on the home row.",
+          "Speed grows naturally when your accuracy stays above ninety five percent.",
+          "Sit straight, relax your shoulders, and look at the screen instead of the keys.",
+          "Small steps every day build strong typing speed over time.",
+          "Press each key with the correct finger and release it gently.",
+          "A calm mind and a clean posture help you type for longer without tiring.",
+          "Type slowly at first, then increase your pace once the mistakes disappear.",
+          "Good habits matter more than fast hands in the first few weeks of practice.",
+          "Use both thumbs for the space bar and keep your wrists slightly raised.",
+          "Read one word ahead so your fingers never wait for your eyes.",
+          "Short daily sessions work better than one long session each week.",
+          "Every expert typist once struggled to find the letters on the keyboard."
+        ],
+        medium: [
+          "Digital literacy and accurate typing save valuable time during competitive examinations, office documentation, and online form submissions.",
+          "Consistent practice across letters, numbers, and punctuation marks helps typists maintain speed and reliability under timed conditions.",
+          "Always verify spelling, spacing, and capitalization before submitting official records so that minor errors do not affect the final result.",
+          "Computer education has opened new career paths for students in accounting, design, networking, and software development.",
+          "A well formatted document, a clean spreadsheet, and a clear presentation are the foundation of professional communication.",
+          "Backing up your files regularly protects months of hard work from sudden hardware failure or accidental deletion.",
+          "Learning to use shortcut keys such as copy, paste, undo, and save can double your productivity in daily office work.",
+          "Cloud storage allows students and teachers to share notes, assignments, and study material from any device at any time.",
+          "Strong passwords combine uppercase letters, lowercase letters, digits, and symbols, and they should never be shared with anyone.",
+          "Regular practice with a timer builds the confidence required to perform well when the actual test begins."
+        ],
+        exam: [
+          "Candidates appearing for government recruitment typing tests must maintain accuracy and speed within the allotted duration as per the official instructions.",
+          "A standard word in a computer typing test equals five keystrokes including spaces, and net speed deducts a penalty for every uncorrected mistake.",
+          "During examination practice, focus on smooth key transitions, proper finger placement, and controlled breathing to avoid fatigue in long passages.",
+          "The Commission has notified the schedule of the skill test, and eligible candidates are advised to download their admit cards from the official website.",
+          "Applicants must carry a valid photo identity card, and electronic devices including mobile phones will not be permitted inside the examination hall.",
+          "The Ministry has announced that the new scheme will be implemented in all districts from the next financial year, subject to approval by the competent authority.",
+          "Candidates are required to type the given passage exactly as displayed, including punctuation, capital letters, and spacing between the words.",
+          "Any attempt to use unfair means during the test shall lead to immediate cancellation of the candidature and further action as per the rules.",
+          "The result of the typing test will be declared on the website, and the qualifying marks may vary depending on the category of the candidate."
+        ],
+        numbers: [
+          "Invoice No. 2045/26 dated 14-12-2026 amounts to Rs. 18,750.50 including 18% GST.",
+          "Roll No: 4521073 | Batch: 2026-27 | Marks: 87/100 | Grade: A+ | Rank: #12",
+          "Call 1800-123-4567 or email support@aptech-example.com between 9:30 AM and 6:00 PM.",
+          "Total = (250 x 4) + (75 / 3) - 18 = 1,007; Discount @ 12.5% = Rs. 125.88",
+          "Pin code 852201; Ref: AB/2026/09-1187; Amount paid: $1,299.99 (non-refundable).",
+          "Pay Rs. 4,500 by 15/01/2027 -- late fee of 2% applies after the due date!",
+          "Temperature: 31.5 C, Humidity: 64%, Wind: 12 km/h, Pressure: 1,008 hPa.",
+          "Item #7 (qty: 12) costs Rs. 349.00; item #9 (qty: 3) costs Rs. 1,299.00."
+        ],
+        code: [
+          "function add(a, b) { return a + b; } console.log(add(12, 30));",
+          "for (let i = 0; i < 10; i++) { if (i % 2 === 0) continue; console.log(i); }",
+          "<div class=\"card\"><h1 id=\"title\">Hello, World!</h1></div>",
+          "SELECT name, marks FROM students WHERE marks >= 40 ORDER BY marks DESC;",
+          "const total = items.reduce((sum, x) => sum + x.price * x.qty, 0);",
+          "def greet(name): return f\"Hello, {name}!\" if name else \"Hello!\"",
+          "body { margin: 0; padding: 0; background: #0a1931; color: #fff; }",
+          "if (user.isLoggedIn && !user.isBlocked) { showDashboard(); } else { redirect('/login'); }",
+          "int main() { printf(\"Sum = %d\", a + b); return 0; }",
+          "document.getElementById('btn').addEventListener('click', () => alert('Saved!'));"
+        ],
+        hindi: [
+          "कंप्यूटर शिक्षा आज के समय में हर विद्यार्थी के लिए बहुत आवश्यक हो गई है।",
+          "नियमित अभ्यास से टाइपिंग की गति और शुद्धता दोनों में सुधार आता है।",
+          "सही उंगलियों का प्रयोग करने से टाइपिंग तेज़ और आसान हो जाती है।",
+          "परीक्षा में सफलता पाने के लिए समय का सही उपयोग करना बहुत जरूरी है।",
+          "भारत एक विशाल देश है जहाँ अनेक भाषाएँ और संस्कृतियाँ एक साथ रहती हैं।",
+          "मेहनत और लगन से किया गया कार्य कभी व्यर्थ नहीं जाता है।",
+          "डिजिटल इंडिया अभियान ने गाँव-गाँव तक इंटरनेट और तकनीक को पहुँचाया है।",
+          "अपने लक्ष्य पर ध्यान केंद्रित रखें और हर दिन थोड़ा-थोड़ा सीखते रहें।"
+        ]
+      };
+
+      var GRADES = [
+        { min: 60, label: "Expert" },
+        { min: 40, label: "Advanced" },
+        { min: 30, label: "Good" },
+        { min: 20, label: "Intermediate" },
+        { min: 0,  label: "Beginner" }
+      ];
+
+      var KEY_ROWS = ["1234567890", "qwertyuiop", "asdfghjkl", "zxcvbnm"];
+
+      /* ---------- State ---------- */
+      var totalSeconds = 120;
+      var currentLevel = 'medium';
+      var targetText = '';
+      var charEls = [];
+      var wordRanges = [];
+      var timerId = null;
+      var started = false;
+      var finished = false;
+      var startTime = 0;
+      var elapsedFinal = 0;
+      var prevVal = '';
+      var lastKeyTime = 0;
+      var lastSampleSec = 0;
+      var samples = [];
+      var keysTotal = 0;
+      var keysWrong = 0;
+      var errMap = {};
+      var timeMap = {};
+      var lastPool = [];
+      var fixedText = false;
+      var audioCtx = null;
+      var passageSize = 19;
+      var refText = '';
+
+      /* ---------- DOM ---------- */
+      var $ = function (id) { return document.getElementById(id); };
+      var passageBox = $('passageBox');
+      var typingInput = $('typingInput');
+      var allowBackspace = $('allowBackspace');
+      var strictMode = $('strictMode');
+      var soundOn = $('soundOn');
+      var capsAlert = $('capsAlert');
+      var customWrap = $('customPassageWrap');
+      var customInput = $('customPassageInput');
+      var resultCard = $('resultCard');
+      var refBox = $('refBox');
+
+      /* ---------- Helpers ---------- */
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      function formatClock(sec) {
+        var m = Math.floor(sec / 60), s = sec % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function safeStorageGet(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function safeStorageSet(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) { /* storage unavailable */ }
+      }
+
+      function buildText(minChars) {
+        var pool = POOL[currentLevel] || POOL.medium;
+        var text = '';
+        while (text.length < minChars) {
+          if (!lastPool.length) lastPool = shuffle(pool);
+          var s = lastPool.shift();
+          if (currentLevel === 'kruti') {
+            refText += (refText ? ' ' : '') + s;
+            s = KD.convert(s);
+          }
+          text += (text ? ' ' : '') + s;
+        }
+        return text;
+      }
+
+      function computeWordRanges() {
+        wordRanges = [];
+        var re = /\S+/g, m;
+        while ((m = re.exec(targetText)) !== null) {
+          wordRanges.push({ s: m.index, e: m.index + m[0].length, w: m[0] });
+        }
+      }
+
+      function makeSpan(i) {
+        var sp = document.createElement('span');
+        sp.className = 'char';
+        sp.textContent = targetText[i];
+        return sp;
+      }
+
+      function showRef() {
+        var on = currentLevel === 'kruti';
+        refBox.style.display = on ? 'block' : 'none';
+        refBox.innerHTML = on ? '<b>Hindi reference:</b> ' + esc(refText) : '';
+      }
+
+      function fontInstalled(name) {
+        try {
+          var c = document.createElement('canvas').getContext('2d');
+          var sample = 'abcdefghijklmnopqrstuvwxyz{|}[]';
+          c.font = '40px monospace';
+          var base = c.measureText(sample).width;
+          c.font = '40px "' + name + '", monospace';
+          var w1 = c.measureText(sample).width;
+          c.font = '40px serif';
+          var baseSerif = c.measureText(sample).width;
+          c.font = '40px "' + name + '", serif';
+          var w2 = c.measureText(sample).width;
+          return w1 !== base || w2 !== baseSerif;
+        } catch (e) { return true; }
+      }
+
+      function applyModeStyles() {
+        var kr = currentLevel === 'kruti';
+        passageBox.classList.toggle('kd', kr);
+        typingInput.classList.toggle('kd', kr);
+        $('hindiHint').classList.toggle('show', currentLevel === 'hindi');
+        $('krutiHint').classList.toggle('show', kr);
+        var missing = kr && !(fontInstalled('Kruti Dev 010') || fontInstalled('Kruti Dev 011') || fontInstalled('Kruti Dev'));
+        $('fontWarn').classList.toggle('show', missing);
+      }
+
+      function renderPassageFull() {
+        passageBox.innerHTML = '';
+        charEls = [];
+        var frag = document.createDocumentFragment();
+        for (var i = 0; i < targetText.length; i++) {
+          var sp = makeSpan(i);
+          charEls.push(sp);
+          frag.appendChild(sp);
+        }
+        passageBox.appendChild(frag);
+        passageBox.scrollTop = 0;
+        computeWordRanges();
+        if (charEls[0] && !finished) charEls[0].classList.add('current');
+        applyModeStyles();
+        showRef();
+      }
+
+      function extendText() {
+        var extra = ' ' + buildText(300);
+        var start = targetText.length;
+        targetText += extra;
+        var frag = document.createDocumentFragment();
+        for (var i = start; i < targetText.length; i++) {
+          var sp = makeSpan(i);
+          charEls.push(sp);
+          frag.appendChild(sp);
+        }
+        passageBox.appendChild(frag);
+        computeWordRanges();
+        showRef();
+      }
+
+      function updatePassageClasses(prevLen, typed) {
+        var from = Math.max(0, Math.min(prevLen, typed.length) - 1);
+        var to = Math.max(prevLen, typed.length);
+        for (var i = from; i <= to && i < charEls.length; i++) {
+          var cls = 'char';
+          if (i < typed.length) cls += (typed[i] === targetText[i]) ? ' correct' : ' wrong';
+          else if (i === typed.length && !finished) cls += ' current';
+          charEls[i].className = cls;
+        }
+        var cur = charEls[typed.length];
+        if (cur) {
+          var top = cur.offsetTop;
+          if (top > passageBox.scrollTop + passageBox.clientHeight - 60 || top < passageBox.scrollTop) {
+            passageBox.scrollTop = Math.max(0, top - 70);
+          }
+        }
+      }
+
+      function pickPassage() {
+        fixedText = false;
+        refText = '';
+        if (currentLevel === 'custom') {
+          fixedText = true;
+          var v = customInput.value.trim();
+          return v.length >= 20 ? v : "Type or paste your custom practice passage in the box above, then click Restart test to practise with your own text.";
+        }
+        lastPool = [];
+        var wanted = Math.max(500, Math.round(totalSeconds / 60 * 80 * 5));
+        return buildText(wanted);
+      }
+
+      /* ---------- Statistics ---------- */
+      function wrongWordList(typed, isFinal) {
+        var list = [], right = 0;
+        for (var k = 0; k < wordRanges.length; k++) {
+          var r = wordRanges[k];
+          if (r.s >= typed.length) break;
+          var done = typed.length > r.e || (isFinal && typed.length >= r.e);
+          if (!done && !isFinal) continue;
+          var seg = typed.slice(r.s, Math.min(r.e, typed.length));
+          var partialOk = typed.length < r.e && r.w.indexOf(seg) === 0;
+          if (seg === r.w || partialOk) { right++; }
+          else { list.push({ got: seg, want: r.w }); }
+        }
+        return { wrong: list, right: right };
+      }
+
+      function currentElapsed() {
+        if (!started) return 0;
+        if (finished) return elapsedFinal;
+        return Math.min(totalSeconds, (performance.now() - startTime) / 1000);
+      }
+
+      function computeStats(typed, isFinal) {
+        var correct = 0, wrong = 0, len = typed.length;
+        for (var i = 0; i < len; i++) {
+          if (typed[i] === targetText[i]) correct++; else wrong++;
+        }
+        var elapsed = Math.max(1, currentElapsed());
+        var minutes = elapsed / 60;
+        var gross = (len / 5) / minutes;
+        var ww = wrongWordList(typed, isFinal);
+        var net = Math.max(0, gross - ww.wrong.length / minutes);
+        var acc = len > 0 ? (correct / len) * 100 : 100;
+        return {
+          correct: correct, wrong: wrong,
+          gross: Math.round(gross), net: Math.round(net),
+          accuracy: Math.round(acc),
+          wrongWords: ww.wrong, rightWords: ww.right
+        };
+      }
+
+      function updateLiveStats() {
+        var typed = typingInput.value;
+        var remaining = Math.max(0, Math.ceil(totalSeconds - currentElapsed()));
+        var s = started ? computeStats(typed, false) : { wrong: 0, gross: 0, net: 0, accuracy: 100, rightWords: 0 };
+        $('timeLeftVal').textContent = formatClock(started ? remaining : totalSeconds);
+        $('netWpmVal').textContent = s.net;
+        $('grossWpmVal').textContent = s.gross;
+        $('accuracyVal').textContent = s.accuracy + '%';
+        $('errorsVal').textContent = s.wrong;
+        $('progressVal').textContent = (typed.trim() ? typed.trim().split(/\s+/).length : 0) + ' words';
+        var pct = Math.max(0, ((totalSeconds - currentElapsed()) / totalSeconds) * 100);
+        $('progressBar').style.width = pct + '%';
+      }
+
+      /* ---------- Sound ---------- */
+      function beep() {
+        if (!soundOn.checked) return;
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = 'square'; o.frequency.value = 180;
+          g.gain.value = 0.04;
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(); o.stop(audioCtx.currentTime + 0.07);
+        } catch (e) { /* audio unavailable */ }
+      }
+
+      /* ---------- Timer ---------- */
+      function startTimer() {
+        if (started) return;
+        started = true;
+        startTime = performance.now();
+        lastSampleSec = 0;
+        samples = [];
+        timerId = setInterval(tick, 250);
+      }
+
+      function tick() {
+        var el = currentElapsed();
+        var sec = Math.floor(el);
+        if (sec > lastSampleSec) {
+          lastSampleSec = sec;
+          var s = computeStats(typingInput.value, false);
+          samples.push({ t: sec, net: s.net, gross: s.gross });
+        }
+        updateLiveStats();
+        if (el >= totalSeconds) finishTest();
+      }
+
+      /* ---------- Finish & results ---------- */
+      function finishTest() {
+        if (finished) return;
+        elapsedFinal = Math.min(totalSeconds, (performance.now() - startTime) / 1000);
+        finished = true;
+        clearInterval(timerId);
+        timerId = null;
+        typingInput.disabled = true;
+
+        var typed = typingInput.value;
+        var s = computeStats(typed, true);
+        var sec = Math.max(1, Math.round(elapsedFinal));
+        samples.push({ t: sec, net: s.net, gross: s.gross });
+        updatePassageClasses(typed.length, typed);
+        updateLiveStats();
+
+        var peak = 0;
+        samples.forEach(function (p) { if (p.net > peak) peak = p.net; });
+        var keyAcc = keysTotal ? Math.round(((keysTotal - keysWrong) / keysTotal) * 100) : 100;
+
+        $('resNetWpm').textContent = s.net;
+        $('resGrossWpm').textContent = s.gross;
+        $('resAccuracy').textContent = s.accuracy + '%';
+        $('resPeak').textContent = peak;
+        $('resKeyAcc').textContent = keyAcc + '%';
+        $('resWords').textContent = s.rightWords + ' / ' + s.wrongWords.length;
+
+        var grade = GRADES.filter(function (g) { return s.net >= g.min; })[0].label;
+        $('gradeBadge').textContent = grade;
+
+        renderVerdict(s);
+        drawChart();
+        renderKeyboard();
+        renderWeakKeys();
+        renderSlowKeys();
+        renderMistakes(s.wrongWords);
+        saveAttempt(s);
+        renderHistory();
+
+        resultCard.classList.add('show');
+        resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function renderVerdict(s) {
+        var tw = Number($('targetWpm').value), ta = Number($('targetAcc').value);
+        var box = $('verdictBox');
+        if (!tw && !ta) { box.innerHTML = ''; return; }
+        var okSpeed = !tw || s.net >= tw;
+        var okAcc = !ta || s.accuracy >= ta;
+        var msg, cls;
+        if (okSpeed && okAcc) {
+          cls = 'pass';
+          msg = 'Target achieved. ' + (tw ? 'Net speed ' + s.net + ' WPM (target ' + tw + '). ' : '') + (ta ? 'Accuracy ' + s.accuracy + '% (target ' + ta + '%).' : '');
+        } else {
+          cls = 'fail';
+          var parts = [];
+          if (!okSpeed) parts.push('speed is ' + (tw - s.net) + ' WPM below the ' + tw + ' WPM target');
+          if (!okAcc) parts.push('accuracy is ' + (ta - s.accuracy) + '% below the ' + ta + '% target');
+          msg = 'Target not reached yet: ' + parts.join(' and ') + '.';
+        }
+        box.innerHTML = '<div class="verdict ' + cls + '">' + msg + '</div>';
+      }
+
+      /* ---------- Chart ---------- */
+      function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+      function drawChart() {
+        var c = $('chart'), ctx = c.getContext('2d');
+        var W = c.width, H = c.height, padL = 46, padR = 16, padT = 16, padB = 34;
+        ctx.clearRect(0, 0, W, H);
+        var muted = cssVar('--text-muted'), grid = cssVar('--border-color');
+        var maxV = 10;
+        samples.forEach(function (p) { maxV = Math.max(maxV, p.net, p.gross); });
+        var tw = Number($('targetWpm').value);
+        if (tw) maxV = Math.max(maxV, tw);
+        maxV = Math.ceil((maxV * 1.15) / 10) * 10;
+        var maxT = Math.max(1, samples.length ? samples[samples.length - 1].t : 1);
+
+        function X(t) { return padL + (t / maxT) * (W - padL - padR); }
+        function Y(v) { return H - padB - (v / maxV) * (H - padT - padB); }
+
+        ctx.font = '12px Segoe UI, Arial, sans-serif';
+        ctx.fillStyle = muted; ctx.strokeStyle = grid; ctx.lineWidth = 1;
+        for (var g = 0; g <= 4; g++) {
+          var v = (maxV / 4) * g, y = Y(v);
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+          ctx.textAlign = 'right'; ctx.fillText(Math.round(v), padL - 8, y + 4);
+        }
+        ctx.textAlign = 'center';
+        var steps = Math.min(6, maxT);
+        for (var k = 0; k <= steps; k++) {
+          var tt = Math.round((maxT / steps) * k);
+          ctx.fillText(tt + 's', X(tt), H - 12);
+        }
+
+        if (tw) {
+          ctx.setLineDash([6, 5]); ctx.strokeStyle = '#16a34a'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(padL, Y(tw)); ctx.lineTo(W - padR, Y(tw)); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#16a34a'; ctx.textAlign = 'left';
+          ctx.fillText('Target ' + tw, padL + 6, Y(tw) - 6);
+        }
+
+        function line(key, color) {
+          if (!samples.length) return;
+          ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.lineJoin = 'round';
+          ctx.beginPath();
+          samples.forEach(function (p, i) {
+            if (i === 0) ctx.moveTo(X(p.t), Y(p[key])); else ctx.lineTo(X(p.t), Y(p[key]));
+          });
+          ctx.stroke();
+        }
+        line('gross', '#94a3b8');
+        line('net', '#d99100');
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#d99100'; ctx.fillRect(W - 170, 10, 12, 4); ctx.fillStyle = muted; ctx.fillText('Net', W - 152, 16);
+        ctx.fillStyle = '#94a3b8'; ctx.fillRect(W - 110, 10, 12, 4); ctx.fillStyle = muted; ctx.fillText('Gross', W - 92, 16);
+      }
+
+      /* ---------- Keyboard heatmap ---------- */
+      function renderKeyboard() {
+        var counts = {}, maxC = 0;
+        Object.keys(errMap).forEach(function (k) {
+          var lk = k.toLowerCase();
+          counts[lk] = (counts[lk] || 0) + errMap[k];
+        });
+        Object.keys(counts).forEach(function (k) { if (counts[k] > maxC) maxC = counts[k]; });
+
+        var html = '';
+        KEY_ROWS.forEach(function (row, idx) {
+          html += '<div class="kbd-row" style="margin-left:' + (idx * 10) + 'px">';
+          row.split('').forEach(function (ch) {
+            var n = counts[ch] || 0;
+            var style = '';
+            if (n > 0) {
+              var a = 0.2 + 0.75 * (n / maxC);
+              style = ' style="background:rgba(220,38,38,' + a.toFixed(2) + ');color:#fff;border-color:#dc2626"';
+            }
+            html += '<div class="key"' + style + '>' + ch.toUpperCase() + (n ? '<sup>' + n + '</sup>' : '') + '</div>';
+          });
+          html += '</div>';
+        });
+        $('kbd').innerHTML = html;
+      }
+
+      function renderWeakKeys() {
+        var arr = Object.keys(errMap).map(function (k) { return { k: k, n: errMap[k] }; })
+          .sort(function (a, b) { return b.n - a.n; }).slice(0, 8);
+        var box = $('weakBlock');
+        if (!arr.length) {
+          box.innerHTML = '<div class="panel-title">Weak keys</div><div class="clean-note">No key mistakes in this attempt. Nice work.</div>';
+          return;
+        }
+        box.innerHTML = '<div class="panel-title">Weak keys (most mistakes)</div><div class="chip-list">' +
+          arr.map(function (x) { return '<span class="chip bad">' + labelKey(x.k) + ' &times; ' + x.n + '</span>'; }).join('') + '</div>';
+      }
+
+      function renderSlowKeys() {
+        var arr = [];
+        Object.keys(timeMap).forEach(function (k) {
+          var t = timeMap[k];
+          if (t.length >= 3 && k.trim()) {
+            var avg = t.reduce(function (a, b) { return a + b; }, 0) / t.length;
+            arr.push({ k: k, ms: Math.round(avg) });
+          }
+        });
+        arr.sort(function (a, b) { return b.ms - a.ms; });
+        arr = arr.slice(0, 8);
+        var box = $('slowBlock');
+        if (!arr.length) { box.innerHTML = ''; return; }
+        box.innerHTML = '<div class="panel-title">Slowest keys (average time to reach the key)</div><div class="chip-list">' +
+          arr.map(function (x) { return '<span class="chip">' + labelKey(x.k) + ' &middot; ' + x.ms + ' ms</span>'; }).join('') + '</div>';
+      }
+
+      function labelKey(k) {
+        if (k === ' ') return 'Space';
+        return '&ldquo;' + k.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '&rdquo;';
+      }
+
+      function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+      function renderMistakes(list) {
+        var box = $('mistakesContainer');
+        if (!list.length) {
+          box.innerHTML = '<div class="clean-note">Zero word-level mistakes in the typed portion.</div>';
+          return;
+        }
+        var shown = list.slice(0, 30);
+        box.innerHTML = '<div class="panel-title">Mistake words (typed &rarr; expected)</div><div class="chip-list">' +
+          shown.map(function (m) { return '<span class="chip bad' + (currentLevel === 'kruti' ? ' kd' : '') + '">' + esc(m.got) + ' &rarr; ' + esc(m.want) + '</span>'; }).join('') +
+          '</div>' + (list.length > shown.length ? '<div class="hint">Showing first ' + shown.length + ' of ' + list.length + ' mistakes.</div>' : '');
+      }
+
+      /* ---------- History ---------- */
+      var LEVEL_NAMES = { easy: 'Easy', medium: 'Standard', exam: 'SSC / Exam', numbers: 'Numbers', code: 'Code', hindi: 'Hindi (Unicode)', kruti: 'Hindi (Kruti Dev)', custom: 'Custom' };
+
+      function loadHistory() {
+        try { return JSON.parse(safeStorageGet('aptech_typing_history') || '[]'); } catch (e) { return []; }
+      }
+
+      function saveAttempt(s) {
+        var h = loadHistory();
+        h.unshift({ d: Date.now(), net: s.net, gross: s.gross, acc: s.accuracy, dur: totalSeconds, mode: currentLevel });
+        safeStorageSet('aptech_typing_history', JSON.stringify(h.slice(0, 30)));
+      }
+
+      function renderHistory() {
+        var h = loadHistory();
+        var wrap = $('historyWrap');
+        if (!h.length) {
+          wrap.innerHTML = '<div class="empty">Finish a test and your scores will appear here. They stay in this browser only.</div>';
+          $('bestBadge').textContent = 'Best: no attempts yet';
+          return;
+        }
+        var best = h.reduce(function (a, b) { return b.net > a.net ? b : a; }, h[0]);
+        $('bestBadge').textContent = 'Best: ' + best.net + ' Net WPM at ' + best.acc + '%';
+        var rows = h.slice(0, 8).map(function (r) {
+          var dt = new Date(r.d);
+          var label = dt.toLocaleDateString(undefined, { day: '2-digit', month: 'short' }) + ', ' + dt.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+          return '<tr><td>' + label + '</td><td>' + (LEVEL_NAMES[r.mode] || r.mode) + '</td><td>' + (r.dur / 60) + ' min</td><td class="num">' + r.net + '</td><td>' + r.gross + '</td><td>' + r.acc + '%</td></tr>';
+        }).join('');
+        wrap.innerHTML = '<table><thead><tr><th>When</th><th>Passage</th><th>Duration</th><th>Net WPM</th><th>Gross WPM</th><th>Accuracy</th></tr></thead><tbody>' + rows + '</tbody></table>';
+      }
+
+      /* ---------- Reset ---------- */
+      function resetTest(pickNew) {
+        clearInterval(timerId);
+        timerId = null;
+        started = false;
+        finished = false;
+        elapsedFinal = 0;
+        prevVal = '';
+        lastKeyTime = 0;
+        samples = [];
+        keysTotal = 0;
+        keysWrong = 0;
+        errMap = {};
+        timeMap = {};
+        typingInput.disabled = false;
+        typingInput.value = '';
+        resultCard.classList.remove('show');
+
+        if (pickNew || !targetText || currentLevel === 'custom') {
+          targetText = pickPassage();
+        }
+        renderPassageFull();
+        updateLiveStats();
+        typingInput.focus();
+      }
+
+      /* ---------- Events ---------- */
+      $('timeGroup').addEventListener('click', function (e) {
+        var btn = e.target.closest('.pill-btn');
+        if (!btn) return;
+        document.querySelectorAll('#timeGroup .pill-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        totalSeconds = Number(btn.dataset.sec);
+        resetTest(true);
+      });
+
+      $('levelGroup').addEventListener('click', function (e) {
+        var btn = e.target.closest('.pill-btn');
+        if (!btn) return;
+        document.querySelectorAll('#levelGroup .pill-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        currentLevel = btn.dataset.level;
+        customWrap.classList.toggle('show', currentLevel === 'custom');
+        resetTest(true);
+      });
+
+      typingInput.addEventListener('keydown', function (e) {
+        if (e.getModifierState) {
+          capsAlert.classList.toggle('show', e.getModifierState('CapsLock'));
+        }
+        if (e.key === 'Escape') { e.preventDefault(); resetTest(true); return; }
+        if ((e.key === 'Backspace' || e.key === 'Delete') && !allowBackspace.checked) e.preventDefault();
+        if (['ArrowLeft', 'ArrowUp', 'Home', 'PageUp'].indexOf(e.key) !== -1) e.preventDefault();
+        if ((e.ctrlKey || e.metaKey) && (e.key === 'v' || e.key === 'V' || e.key === 'x' || e.key === 'X')) e.preventDefault();
+      });
+
+      ['paste', 'drop', 'cut', 'contextmenu'].forEach(function (evt) {
+        typingInput.addEventListener(evt, function (e) { e.preventDefault(); });
+      });
+
+      function pinCaret() {
+        var n = typingInput.value.length;
+        try { typingInput.setSelectionRange(n, n); } catch (e) { /* ignore */ }
+      }
+      typingInput.addEventListener('mouseup', pinCaret);
+      typingInput.addEventListener('select', pinCaret);
+
+      typingInput.addEventListener('input', function () {
+        if (finished) return;
+        var val = typingInput.value;
+
+        if (!started && val.length > 0) startTimer();
+
+        var now = performance.now();
+        if (val.length > prevVal.length) {
+          for (var i = prevVal.length; i < val.length; i++) {
+            var expected = targetText[i];
+            keysTotal++;
+            if (lastKeyTime && expected !== undefined) {
+              var dt = now - lastKeyTime;
+              if (dt < 2500) { (timeMap[expected] = timeMap[expected] || []).push(dt); }
+            }
+            if (val[i] !== expected) {
+              keysWrong++;
+              if (expected !== undefined) errMap[expected] = (errMap[expected] || 0) + 1;
+              beep();
+            }
+          }
+          lastKeyTime = now;
+
+          if (strictMode.checked) {
+            var last = val.length - 1;
+            if (val[last] !== targetText[last]) {
+              typingInput.value = prevVal;
+              passageBox.classList.remove('flash');
+              void passageBox.offsetWidth;
+              passageBox.classList.add('flash');
+              updateLiveStats();
+              return;
+            }
+          }
+        }
+
+        var prevLen = prevVal.length;
+        prevVal = val;
+        updatePassageClasses(prevLen, val);
+
+        if (!fixedText && val.length > targetText.length - 150) extendText();
+
+        updateLiveStats();
+
+        if (val.length >= targetText.length) finishTest();
+      });
+
+      $('newPassageBtn').addEventListener('click', function () { resetTest(true); });
+      $('restartBtn').addEventListener('click', function () { resetTest(currentLevel === 'custom'); });
+      $('retryBtn').addEventListener('click', function () {
+        resetTest(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      $('printBtn').addEventListener('click', function () { window.print(); });
+
+      $('clearHistory').addEventListener('click', function () {
+        safeStorageSet('aptech_typing_history', '[]');
+        renderHistory();
+      });
+
+      $('sizeUp').addEventListener('click', function () { setSize(passageSize + 2); });
+      $('sizeDown').addEventListener('click', function () { setSize(passageSize - 2); });
+      function setSize(px) {
+        passageSize = Math.max(14, Math.min(30, px));
+        document.documentElement.style.setProperty('--passage-size', passageSize + 'px');
+      }
+
+      /* ---------- Theme ---------- */
+      function applyTheme(t) {
+        document.documentElement.setAttribute('data-theme', t);
+        $('themeBtn').textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
+        if (finished) drawChart();
+      }
+      var savedTheme = safeStorageGet('aptech_typing_theme');
+      if (!savedTheme) {
+        savedTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      applyTheme(savedTheme);
+      $('themeBtn').addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        safeStorageSet('aptech_typing_theme', next);
+        applyTheme(next);
+      });
+
+      /* ---------- Init ---------- */
+      renderHistory();
+      resetTest(true);
+    })();
+  </script>
+</body>
+</html>
