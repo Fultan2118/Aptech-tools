@@ -34,11 +34,11 @@
 </section>
 <section class="panel">
 <div class="toolbar"><div><h2>हिसाब-किताब</h2><span class="note">महीने के अनुसार रिकॉर्ड देखें</span></div><div class="field"><label for="monthFilter">महीना चुनें</label><input id="monthFilter" type="month"></div></div>
-<div class="actions"><button class="btn secondary" id="exportBtn" type="button">CSV डाउनलोड</button><button class="btn secondary" id="printBtn" type="button">प्रिंट</button><button class="btn danger" id="clearBtn" type="button">सभी रिकॉर्ड हटाएँ</button></div>
+<div class="actions"><button class="btn secondary" id="exportBtn" type="button">CSV डाउनलोड</button><button class="btn secondary" id="backupBtn" type="button">पूरा Backup डाउनलोड</button><button class="btn secondary" id="restoreBtn" type="button">Backup Restore करें</button><input id="backupFile" type="file" accept=".json,application/json" hidden><button class="btn secondary" id="printBtn" type="button">प्रिंट</button><button class="btn danger" id="clearBtn" type="button">सभी रिकॉर्ड हटाएँ</button></div>
 <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>तारीख</th><th>प्रकार</th><th>Category</th><th>विवरण</th><th>राशि</th><th></th></tr></thead><tbody id="entryRows"></tbody></table><div class="empty" id="emptyState">इस महीने का कोई रिकॉर्ड नहीं है।</div></div>
 </section>
 <section class="panel"><h2>Category के अनुसार खर्च</h2><div id="categoryChart"></div><p class="note">चार्ट चुने गए महीने के खर्च पर आधारित है।</p></section>
-<p class="note">नोट: रिकॉर्ड ब्राउज़र के Local Storage में सेव होते हैं। ब्राउज़र का डेटा हटाने या डिवाइस बदलने पर रिकॉर्ड मिट सकते हैं। समय-समय पर CSV बैकअप डाउनलोड करें।</p>
+<p class="note">नोट: रिकॉर्ड ब्राउज़र के Local Storage में सेव होते हैं। सुरक्षित रखने के लिए समय-समय पर पूरा JSON Backup डाउनलोड करें। नए मोबाइल/ब्राउज़र में Backup Restore करके रिकॉर्ड वापस ला सकते हैं। Backup फाइल को सुरक्षित जगह रखें।</p>
 </div>
 <script>
 const KEY='aptech_daily_expense_tracker_v1';
@@ -65,6 +65,9 @@ $('monthFilter').addEventListener('change',render);
 $('entryRows').addEventListener('click',e=>{const id=Number(e.target.dataset.del);if(id&&confirm('क्या आप यह रिकॉर्ड हटाना चाहते हैं?')){entries=entries.filter(x=>x.id!==id);save();}});
 $('clearBtn').addEventListener('click',()=>{if(entries.length&&confirm('सभी आय और खर्च के रिकॉर्ड स्थायी रूप से हटाएँ?')){entries=[];save();}});
 $('exportBtn').addEventListener('click',()=>{const list=filtered();if(!list.length){alert('डाउनलोड करने के लिए रिकॉर्ड नहीं हैं।');return;}const rows=[['Date','Type','Category','Description','Amount'],...list.map(e=>[e.date,e.type,e.category,e.note,e.amount])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.href=url;a.download='expense-report-'+($('monthFilter').value||'all')+'.csv';a.click();URL.revokeObjectURL(url);});
+$('backupBtn').addEventListener('click',()=>{const payload={app:'Aptech Daily Expense Tracker',version:1,exportedAt:new Date().toISOString(),entries};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='aptech-expense-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('restoreBtn').addEventListener('click',()=>$('backupFile').click());
+$('backupFile').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());const incoming=Array.isArray(data)?data:data.entries;if(!Array.isArray(incoming))throw new Error('invalid');const valid=incoming.every(x=>x&&['income','expense'].includes(x.type)&&Number.isFinite(Number(x.amount))&&Number(x.amount)>0&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x.date)&&typeof x.category==='string');if(!valid)throw new Error('invalid');if(!confirm('Backup में '+incoming.length+' रिकॉर्ड हैं। OK करने पर मौजूदा रिकॉर्ड की जगह Backup के रिकॉर्ड आ जाएंगे। आगे बढ़ें?'))return;entries=incoming.map((x,i)=>({id:Number.isFinite(Number(x.id))?Number(x.id):Date.now()+i,type:x.type,amount:Number(x.amount),category:x.category,date:x.date,note:String(x.note||'')}));save();alert('Backup सफलतापूर्वक Restore हो गया।');}catch(err){alert('यह Backup फाइल सही नहीं है या पढ़ी नहीं जा सकी।');}finally{e.target.value='';}});
 $('printBtn').addEventListener('click',()=>window.print());
 render();
 </script>
