@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APTECH Document Photo Studio</title>
+<style>
+:root{--navy:#14243b;--blue:#1769aa;--bg:#f3f6fa;--line:#dce4ed;--muted:#66758a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Devanagari",sans-serif;color:#172438}
+header{background:linear-gradient(120deg,#10243e,#1b5687);color:white;padding:20px max(16px,calc((100% - 1100px)/2))}
+header h1{font-size:22px;margin:0 0 6px}header p{margin:0;color:#d8e7f5;font-size:13px}
+main{max-width:1100px;margin:20px auto;padding:0 14px}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:15px;box-shadow:0 3px 14px #17243808}
+h2{font-size:17px;margin:0 0 12px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.side{border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}.side h3{margin:0 0 10px;font-size:15px}
+input,select,button{font:inherit}input[type=file]{width:100%;font-size:12px;margin:4px 0 10px}input[type=number],select{padding:10px;border:1px solid #cbd5e1;border-radius:8px;width:100%;background:white}
+canvas{display:block;width:100%;max-height:360px;object-fit:contain;background:#eef2f6;border:1px dashed #bdc9d7;border-radius:8px;touch-action:none;cursor:crosshair}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}button{border:0;border-radius:8px;padding:10px 13px;background:var(--blue);color:white;font-weight:600;font-size:13px;cursor:pointer}button.secondary{background:#e8eef5;color:#21354d}button.dark{background:#24364d}button:disabled{opacity:.45;cursor:not-allowed}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.field label{display:block;font-size:12px;font-weight:700;margin:0 0 6px}.field small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.output{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:12px}.preview{max-width:100%;max-height:380px;display:block;margin:10px auto;background:white;border:1px solid var(--line)}
+.status{font-size:12px;color:var(--muted);margin-top:8px;min-height:16px}.primary{background:#13734a}.warning{background:#fff7e8;border:1px solid #f0d7a7;padding:10px;border-radius:8px;font-size:12px;color:#76541a;margin-top:10px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}header h1{font-size:19px}}
+</style>
+</head>
+<body>
+<header><h1>APTECH Document Photo Studio</h1><p>दोनों तरफ की फोटो Crop करें, जोड़ें, Resize करें और डाउनलोड करें।</p></header>
+<main>
+<section class="card"><h2>1. दस्तावेज़ की दोनों फोटो अपलोड करें</h2><p class="hint">Front और Back फोटो अलग-अलग अपलोड करें। Crop करने के लिए फोटो पर उंगली या माउस से आयत बनाएं।</p>
+<div class="grid">
+<div class="side"><h3>Front Side</h3><input id="frontFile" type="file" accept="image/*"><canvas id="frontCanvas" width="600" height="380"></canvas><div class="actions"><button id="frontCrop" disabled>Crop करें</button><button class="secondary" id="frontReset" disabled>Reset</button></div><div class="status" id="frontStatus">अभी फोटो अपलोड नहीं है।</div></div>
+<div class="side"><h3>Back Side</h3><input id="backFile" type="file" accept="image/*"><canvas id="backCanvas" width="600" height="380"></canvas><div class="actions"><button id="backCrop" disabled>Crop करें</button><button class="secondary" id="backReset" disabled>Reset</button></div><div class="status" id="backStatus">अभी फोटो अपलोड नहीं है।</div></div>
+</div></section>
+<section class="card"><h2>2. दोनों फोटो जोड़ें और सेटिंग करें</h2>
+<div class="controls">
+<div class="field"><label>जोड़ने का तरीका</label><select id="joinMode"><option value="vertical">ऊपर-नीचे (Vertical)</option><option value="horizontal">बगल में (Horizontal)</option></select></div>
+<div class="field"><label>आउटपुट चौड़ाई (px)</label><input id="outWidth" type="number" min="100" max="8000" value="1200"><small>अनुपात अपने-आप रहेगा</small></div>
+<div class="field"><label>फॉर्मेट</label><select id="format"><option value="image/jpeg">JPG / JPEG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option><option value="application/pdf">PDF (Print)</option></select></div>
+<div class="field"><label>Quality</label><input id="quality" type="range" min="30" max="100" value="82"><small id="qualityLabel">82%</small></div>
+</div>
+<div class="actions"><button id="makeBtn" class="primary" disabled>दोनों फोटो जोड़ें</button><button id="downloadBtn" disabled>Download करें</button><button id="printBtn" class="secondary" disabled>PDF बनाएं / Print</button></div>
+<div class="status" id="outputStatus">पहले दोनों फोटो अपलोड करें।</div>
+<div class="output"><img id="resultPreview" class="preview" alt="Combined document preview" hidden><div class="hint" id="resultEmpty">जुड़ी हुई फोटो का Preview यहाँ दिखेगा।</div></div>
+</section>
+<section class="card"><h2>3. फाइल का Size कम करें</h2><div class="controls">
+<div class="field"><label>अधिकतम Size (KB)</label><input id="targetKB" type="number" min="10" max="10000" placeholder="जैसे 200"><small>खाली छोड़ने पर Quality से export होगा</small></div>
+<div class="field"><label>फाइल का नाम</label><input id="fileName" type="text" value="document-front-back"></div>
+<div class="field"><label>Crop सहायता</label><div class="hint">हर फोटो को अलग Crop करें।</div></div>
+<div class="field"><label>निजता</label><div class="hint">प्रोसेसिंग इसी Browser में होती है।</div></div>
+</div><p class="hint">ध्यान दें: PDF विकल्प Print dialog खोलता है। वहाँ “Save as PDF” चुनें। बहुत कम KB का लक्ष्य रखने पर तस्वीर की Quality घट सकती है।</p>
+<div class="warning">आधार/PAN जैसे दस्तावेज़ की फोटो साफ और पूरी रखें। वेबसाइट पर अपलोड करने से पहले संबंधित विभाग की निर्धारित साइज, DPI और फॉर्मेट की शर्तें जाँचें।</div>
+</section>
+</main>
+<script>
+const sides={
+ front:{file:document.getElementById('frontFile'),canvas:document.getElementById('frontCanvas'),crop:document.getElementById('frontCrop'),reset:document.getElementById('frontReset'),status:document.getElementById('frontStatus'),img:null,original:null,selection:null,drag:false,start:null},
+ back:{file:document.getElementById('backFile'),canvas:document.getElementById('backCanvas'),crop:document.getElementById('backCrop'),reset:document.getElementById('backReset'),status:document.getElementById('backStatus'),img:null,original:null,selection:null,drag:false,start:null}
+};
+const $=id=>document.getElementById(id);let combined=null;let combinedBlob=null;
+function draw(key){const s=sides[key],c=s.canvas,ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#eef2f6';ctx.fillRect(0,0,c.width,c.height);if(!s.img){ctx.fillStyle='#718096';ctx.font='16px Arial';ctx.textAlign='center';ctx.fillText('यहाँ फोटो दिखाई देगी',c.width/2,c.height/2);return}
+const scale=Math.min(c.width/s.img.width,c.height/s.img.height);const w=s.img.width*scale,h=s.img.height*scale,x=(c.width-w)/2,y=(c.height-h)/2;s.view={x,y,w,h,scale};ctx.drawImage(s.img,x,y,w,h);
+if(s.selection){const r=s.selection;ctx.fillStyle='rgba(20,105,170,.18)';ctx.fillRect(r.x,r.y,r.w,r.h);ctx.strokeStyle='#0875c9';ctx.lineWidth=3;ctx.setLineDash([7,4]);ctx.strokeRect(r.x,r.y,r.w,r.h);ctx.setLineDash([])}
+}
+function loadFile(key,file){if(!file)return;if(!file.type.startsWith('image/')){sides[key].status.textContent='कृपया image file चुनें।';return}const s=sides[key],url=URL.createObjectURL(file),img=new Image();img.onload=()=>{s.img=img;s.original=img;s.selection=null;draw(key);s.crop.disabled=false;s.reset.disabled=false;s.status.textContent=img.width+' × '+img.height+' px';updateReady();URL.revokeObjectURL(url)};img.onerror=()=>s.status.textContent='फोटो पढ़ी नहीं जा सकी।';img.src=url}
+for(const key of Object.keys(sides)){const s=sides[key];s.file.addEventListener('change',e=>loadFile(key,e.target.files[0]));s.canvas.addEventListener('pointerdown',e=>{if(!s.img)return;const r=s.canvas.getBoundingClientRect(),x=(e.clientX-r.left)*s.canvas.width/r.width,y=(e.clientY-r.top)*s.canvas.height/r.height;s.drag=true;s.start={x,y};s.selection={x,y,w:0,h:0};s.canvas.setPointerCapture(e.pointerId);draw(key)});s.canvas.addEventListener('pointermove',e=>{if(!s.drag)return;const r=s.canvas.getBoundingClientRect(),x=(e.clientX-r.left)*s.canvas.width/r.width,y=(e.clientY-r.top)*s.canvas.height/r.height;s.selection={x:Math.min(x,s.start.x),y:Math.min(y,s.start.y),w:Math.abs(x-s.start.x),h:Math.abs(y-s.start.y)};draw(key)});s.canvas.addEventListener('pointerup',()=>{s.drag=false;if(s.selection&&s.selection.w>8&&s.selection.h>8)s.status.textContent='Crop क्षेत्र चुना गया। Crop बटन दबाएँ।'});s.crop.addEventListener('click',()=>cropSide(key));s.reset.addEventListener('click',()=>{if(!s.original)return;s.img=s.original;s.selection=null;draw(key);s.status.textContent='Original फोटो वापस आ गई।';updateReady()})}
+function cropSide(key){const s=sides[key],r=s.selection,v=s.view;if(!s.img||!r||r.w<8||r.h<8){s.status.textContent='पहले फोटो पर Crop क्षेत्र चुनें।';return}const x=Math.max(v.x,r.x),y=Math.max(v.y,r.y),right=Math.min(v.x+v.w,r.x+r.w),bottom=Math.min(v.y+v.h,r.y+r.h);if(right<=x||bottom<=y){s.status.textContent='Crop क्षेत्र फोटो के अंदर चुनें।';return}const sx=(x-v.x)/v.scale,sy=(y-v.y)/v.scale,sw=(right-x)/v.scale,sh=(bottom-y)/v.scale,cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(sw));cv.height=Math.max(1,Math.round(sh));cv.getContext('2d').drawImage(s.img,sx,sy,sw,sh,0,0,cv.width,cv.height);const img=new Image();img.onload=()=>{s.img=img;s.selection=null;draw(key);s.status.textContent='Cropped: '+cv.width+' × '+cv.height+' px';updateReady()};img.src=cv.toDataURL('image/png')}
+function updateReady(){$('makeBtn').disabled=!(sides.front.img&&sides.back.img);if(!sides.front.img||!sides.back.img)$('outputStatus').textContent='दोनों फोटो अपलोड करना जरूरी है।'}
+$('quality').addEventListener('input',()=>$('qualityLabel').textContent=$('quality').value+'%');
+$('makeBtn').addEventListener('click',()=>{const a=sides.front.img,b=sides.back.img,mode=$('joinMode').value,width=Math.max(100,Math.min(8000,Number($('outWidth').value)||1200));let aw,bw,ah,bh;if(mode==='vertical'){const scale=width/Math.max(a.width,b.width);aw=Math.round(a.width*scale);bw=Math.round(b.width*scale);ah=Math.round(a.height*scale);bh=Math.round(b.height*scale)}else{const scale=width/(a.width+b.width);aw=Math.round(a.width*scale);bw=Math.round(b.width*scale);ah=Math.round(a.height*scale);bh=Math.round(b.height*scale)}
+const c=document.createElement('canvas');c.width=mode==='vertical'?Math.max(aw,bw):aw+bw;c.height=mode==='vertical'?ah+bh:Math.max(ah,bh);const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);if(mode==='vertical'){ctx.drawImage(a,0,0,aw,ah);ctx.drawImage(b,0,ah,bw,bh)}else{ctx.drawImage(a,0,0,aw,ah);ctx.drawImage(b,aw,0,bw,bh)}combined=c;$('resultPreview').src=c.toDataURL('image/png');$('resultPreview').hidden=false;$('resultEmpty').hidden=true;$('downloadBtn').disabled=false;$('printBtn').disabled=false;$('outputStatus').textContent='तैयार: '+c.width+' × '+c.height+' px';exportBlob()});
+function canvasBlob(canvas,type,q){return new Promise(resolve=>canvas.toBlob(resolve,type,q))}
+async function exportBlob(){if(!combined)return;const type=$('format').value;if(type==='application/pdf'){combinedBlob=null;return}let q=Number($('quality').value)/100;let blob=await canvasBlob(combined,type,q);const target=Number($('targetKB').value);if(target>0&&type!=='image/png'){for(let i=0;i<9&&blob&&blob.size>target*1024;i++){q=Math.max(.12,q*.82);blob=await canvasBlob(combined,type,q)}}combinedBlob=blob;if(blob)$('outputStatus').textContent='तैयार: '+combined.width+' × '+combined.height+' px · '+(blob.size/1024).toFixed(1)+' KB'+(target>0&&blob.size>target*1024?' (लक्ष्य से बड़ा; कम Quality या कम चौड़ाई चुनें)':'')}
+$('downloadBtn').addEventListener('click',async()=>{if(!combined)return;const type=$('format').value;if(type==='application/pdf'){printPdf();return}await exportBlob();if(!combinedBlob){$('outputStatus').textContent='इस format में export नहीं हो सका।';return}const ext=type==='image/jpeg'?'jpg':type==='image/webp'?'webp':'png',a=document.createElement('a');a.href=URL.createObjectURL(combinedBlob);a.download=(($('fileName').value||'document').trim().replace(/[^a-z0-9-_]/gi,'-'))+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)});
+$('format').addEventListener('change',()=>{if(combined)exportBlob()});$('quality').addEventListener('change',()=>{if(combined)exportBlob()});$('targetKB').addEventListener('change',()=>{if(combined)exportBlob()});
+function printPdf(){if(!combined)return;const data=combined.toDataURL('image/png'),w=window.open('','_blank');if(!w){$('outputStatus').textContent='Popup blocked है। Browser में Pop-ups allow करें।';return}w.document.write('<!doctype html><html><head><title>Document PDF</title><style>@page{margin:8mm}body{margin:0;text-align:center}img{max-width:100%;max-height:98vh;object-fit:contain}</style></head><body><img src="'+data+'" onload="setTimeout(()=>window.print(),300)"></body></html>');w.document.close()}
+$('printBtn').addEventListener('click',printPdf);
+</script>
+</body></html>
