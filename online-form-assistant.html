@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>Online Form Assistant — Fultan Tools</title>
+<title>Online Form Assistant — APTECH Tools</title>
 <style>
 :root{--bg:#f3f6fb;--panel:#fff;--ink:#172033;--muted:#69758a;--line:#e3e9f2;--blue:#2457d6;--nav:#101827;--green:#13845b;--amber:#a66a08}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
@@ -24,7 +24,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 12px}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom{grid-template-columns:1fr}main{margin:17px auto}.hero{padding:21px}}
 </style></head>
 <body>
-<header><div class="brand">FULTAN TOOLS <small>ONLINE FORM ASSISTANT</small></div><div class="status">प्रारंभिक निर्माण · Backend कनेक्शन बाकी</div></header>
+<header><div class="brand">APTECH TOOLS <small>ONLINE FORM ASSISTANT</small></div><div class="status">प्रारंभिक निर्माण · Backend कनेक्शन बाकी</div></header>
 <main>
 <section class="hero"><div><h1>सरकारी फॉर्म और भर्ती की जानकारी</h1><p>केंद्र और राज्य की प्रमुख सरकारी भर्तियाँ, आवेदन की तारीखें, आधिकारिक नोटिफिकेशन और आवेदन ट्रैकिंग — एक ही जगह।</p></div><div class="hero-tag"><b>हर 15 मिनट</b><span>निर्धारित जाँच अंतराल</span></div></section>
 <section class="stats">
@@ -38,7 +38,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 12px}
 <div class="empty"><strong>लाइव भर्ती डेटा अभी कनेक्ट नहीं है</strong>Backend जुड़ने के बाद सत्यापित फॉर्म यहाँ अपने आप दिखाई देंगे।<div style="font-size:12px;margin-top:8px">फिलहाल कोई भर्ती या तारीख अनुमान से नहीं दिखाई जा रही है।</div></div>
 </section></div>
 <div class="bottom"><div class="mini"><h3>आवेदन ट्रैकर</h3><p>अपने आवेदन की स्थिति, रजिस्ट्रेशन नंबर और महत्वपूर्ण तारीखें सुरक्षित रखने की सुविधा अगले चरणों में जोड़ी जाएगी।</p></div><div class="mini"><h3>दस्तावेज़ तैयारी</h3><p>फोटो, हस्ताक्षर, प्रमाण-पत्र और अन्य जरूरी दस्तावेजों की चेकलिस्ट तथा उपयोगी PDF/इमेज टूल जोड़े जाएँगे।</p></div></div>
-</main><footer>Fultan Tools · जानकारी के लिए हमेशा संबंधित विभाग की आधिकारिक अधिसूचना देखें।</footer>
+</main><footer>APTECH Tools · जानकारी के लिए हमेशा संबंधित विभाग की आधिकारिक अधिसूचना देखें।</footer>
 <script>
 const cats=['सभी विभाग','SSC','UPSC','BPSC / BSSC','रेलवे','बैंकिंग','पुलिस / रक्षा','शिक्षक भर्ती','अन्य सरकारी भर्तियाँ'];
 const wrap=document.getElementById('categories');cats.forEach((name,i)=>{const b=document.createElement('button');b.className='cat'+(i===0?' active':'');b.textContent=name;b.type='button';b.addEventListener('click',()=>{document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));b.classList.add('active')});wrap.appendChild(b)});
