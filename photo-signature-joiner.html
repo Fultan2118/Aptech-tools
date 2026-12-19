@@ -35,6 +35,27 @@ canvas{display:block;max-width:100%;height:auto;background:white;box-shadow:0 2p
 <div class="upload"><h3>📷 Photo <span style="color:#159b65;font-size:11px">Required</span></h3><label class="pick" for="photoFile">Upload Photo</label><input id="photoFile" type="file" accept="image/*"><div class="drop" id="photoDrop">Click to upload photo</div><div class="meta" id="photoMeta">JPG, PNG, WEBP</div></div>
 <div class="upload"><h3>✎ Signature <span style="color:#159b65;font-size:11px">Required</span></h3><label class="pick" for="signFile">Upload Signature</label><input id="signFile" type="file" accept="image/*"><div class="drop" id="signDrop">Click to upload signature</div><div class="meta" id="signMeta">JPG, PNG, WEBP</div></div>
 </div></section>
+<section class="card" id="rtpsPanel">
+<h3 style="margin:0 0 8px">Bihar RTPS / Online Form – अलग Photo और Signature</h3>
+<p style="font-size:12px;color:#68737d;line-height:1.5;margin:0 0 14px">Bihar ServicePlus के निर्देश के अनुसार applicant photo passport-size और 300 KB से कम होना चाहिए। Signature की सीमा सेवा/फॉर्म के अनुसार बदल सकती है; नीचे अपनी जरूरत के अनुसार सेट करें।</p>
+<div class="grid">
+<div>
+<b>RTPS Applicant Photo</b>
+<div class="field" style="margin-top:10px"><label>Maximum File Size (KB) <span class="value">299 KB</span></label><input id="rtpsPhotoKB" type="number" min="10" max="299" value="299"></div>
+<div class="field"><label>Width (px) – optional</label><input id="rtpsPhotoW" type="number" min="50" max="3000" placeholder="Portal की dimension भरें"></div>
+<div class="field"><label>Height (px) – optional</label><input id="rtpsPhotoH" type="number" min="50" max="3000" placeholder="Portal की dimension भरें"></div>
+<button class="btn generate" type="button" id="downloadRtpsPhoto" style="margin:8px 0;width:100%">Download RTPS Photo (JPG)</button>
+</div>
+<div>
+<b>Signature – अलग फ़ाइल</b>
+<div class="field" style="margin-top:10px"><label>Maximum File Size (KB) – optional</label><input id="rtpsSignKB" type="number" min="5" max="1000" placeholder="Form में दी गई KB सीमा"></div>
+<div class="field"><label>Width (px) – optional</label><input id="rtpsSignW" type="number" min="50" max="3000" placeholder="Portal की dimension भरें"></div>
+<div class="field"><label>Height (px) – optional</label><input id="rtpsSignH" type="number" min="50" max="3000" placeholder="Portal की dimension भरें"></div>
+<button class="btn download" type="button" id="downloadRtpsSign" style="margin:8px 0;width:100%">Download Signature (JPG)</button>
+</div>
+</div>
+<div class="meta">नोट: RTPS पोर्टल पर जिस आवेदन/सेवा के लिए जो dimension और file limit दिखाई जाए, वही भरें। यह टूल फाइल को निर्धारित KB के भीतर compress करने की कोशिश करेगा।</div>
+</section>
 <section class="card"><div class="grid">
 <div>
 <div class="field"><label>▦ Border Customization</label><div class="field"><label>Border Style</label><div class="choices" id="styles">
@@ -68,6 +89,35 @@ $('photoFile').onchange=e=>load(e.target.files[0],'photo');$('signFile').onchang
 $('styles').querySelectorAll('button').forEach(b=>b.onclick=()=>{style=b.dataset.style;$('styles').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()});
 ['bw','br','sh','bc','size','cw','ch'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='bw')$('bwVal').textContent=$('bw').value+'px';if(id==='br')$('brVal').textContent=$('br').value+'px';if(id==='sh')$('shVal').textContent=$('sh').value+'%';if(id==='bc')$('bcVal').textContent=$('bc').value;if(id==='size')$('customSize').style.display=$('size').value==='custom'?'flex':'none';render()}));
 $('sizeSearch').oninput=()=>{const q=$('sizeSearch').value.toLowerCase();[...$('size').options].forEach(o=>o.hidden=!o.text.toLowerCase().includes(q)&&!o.value.toLowerCase().includes(q))};
+async function makeSeparate(im,wId,hId,kbId,name){
+ if(!im){$('status').textContent='पहले संबंधित image upload करें।';return}
+ const w=Math.max(0,parseInt($(wId).value,10)||0),h=Math.max(0,parseInt($(hId).value,10)||0);
+ if((w&&!h)||(!w&&h)){$('status').textContent='Width और Height दोनों भरें या दोनों खाली छोड़ें।';return}
+ let W=w||im.naturalWidth,H=h||im.naturalHeight;
+ W=Math.min(3000,Math.max(50,W));H=Math.min(3000,Math.max(50,H));
+ const c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=W;c.height=H;
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+ const scale=Math.min(W/im.naturalWidth,H/im.naturalHeight),dw=im.naturalWidth*scale,dh=im.naturalHeight*scale;
+ ctx.drawImage(im,(W-dw)/2,(H-dh)/2,dw,dh);
+ const maxKB=parseFloat($(kbId).value)||0;
+ let blob=null,quality=.92;
+ for(let i=0;i<12;i++){
+   blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',quality));
+   if(!maxKB||blob.size<=maxKB*1024)break;
+   quality=Math.max(.12,quality-.07);
+ }
+ for(let i=0;i<12&&maxKB&&blob.size>maxKB*1024;i++){
+   const nw=Math.max(50,Math.round(c.width*.88)),nh=Math.max(50,Math.round(c.height*.88));
+   const smaller=document.createElement('canvas');smaller.width=nw;smaller.height=nh;
+   smaller.getContext('2d').drawImage(c,0,0,nw,nh);c.width=nw;c.height=nh;c.getContext('2d').drawImage(smaller,0,0);
+   blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',.78));
+ }
+ if(maxKB&&blob.size>maxKB*1024){$('status').textContent='इस KB सीमा तक compress नहीं हो पाया। कम dimensions या अधिक KB सीमा दें।';return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ $('status').textContent=name+' तैयार: '+(blob.size/1024).toFixed(1)+' KB ('+c.width+'×'+c.height+' px)';
+}
+$('downloadRtpsPhoto').onclick=()=>makeSeparate(photo,'rtpsPhotoW','rtpsPhotoH','rtpsPhotoKB','rtps-applicant-photo.jpg');
+$('downloadRtpsSign').onclick=()=>makeSeparate(sign,'rtpsSignW','rtpsSignH','rtpsSignKB','signature.jpg');
 $('generate').onclick=()=>{if(!photo||!sign){$('status').textContent='Please upload both Photo and Signature first.';return}render();$('status').textContent='✔ Combined image generated successfully.'};
 $('download').onclick=()=>{if(!photo||!sign){$('status').textContent='Please upload both images first.';return}render();const a=document.createElement('a');a.download='aptech-photo-signature.png';a.href=$('out').toDataURL('image/png');a.click()};
 render();
