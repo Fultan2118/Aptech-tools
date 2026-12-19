@@ -1,106 +1,76 @@
-<!DOCTYPE html>
-<html lang="hi">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>APTECH Photo Signature Joiner</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo Signature Joiner | APTECH</title>
 <style>
-:root{--gold:#b7791f;--green:#71852c;--ink:#28313a;--muted:#68727c;--line:#e4e7eb;--bg:#f5f6f8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Devanagari",sans-serif;color:var(--ink)}
-header{background:#202a34;color:#fff;padding:15px 20px;text-align:center;font-weight:700;letter-spacing:.2px}
-header small{display:block;font-weight:400;color:#d9e0e6;margin-top:5px}
-main{max-width:1040px;margin:28px auto;padding:0 16px}
-.hero{text-align:center;margin:0 auto 22px}.hero h1{font-size:clamp(24px,3vw,34px);color:#9b641c;margin:0 0 8px}.hero p{color:var(--muted);margin:0}
-.panel{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 20px #1b273512;margin-bottom:18px;overflow:hidden}
-.panel-head{padding:13px 18px;background:linear-gradient(100deg,#b7791f,#77872d);color:white;font-weight:700}
-.panel-body{padding:20px}
-.upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.upload-card{border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
-.upload-card h3{font-size:16px;margin:0 0 13px}.upload-actions{display:flex;gap:9px;flex-wrap:wrap}
-button,.file-label{border:0;border-radius:7px;padding:10px 14px;font-weight:600;cursor:pointer;font-size:14px}
-.primary{background:#a66d20;color:white}.secondary{background:#edf0f2;color:#35404a}.green{background:#71852c;color:#fff}
-input[type=file]{display:none}
-.file-label{display:inline-block;background:#a66d20;color:white}
-.thumb{height:170px;margin-top:13px;border:1px dashed #cbd1d7;border-radius:8px;background:#fafbfc;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#89929a;text-align:center;padding:8px}
-.thumb img{max-width:100%;max-height:100%;object-fit:contain;display:block}
-.hint{font-size:12px;color:#7a838b;margin-top:8px}
-.settings{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.field label{font-size:13px;font-weight:700;display:block;margin-bottom:9px}
-.field input[type=range]{width:100%;accent-color:#a66d20}
-.field input[type=color]{width:48px;height:34px;border:0;background:none;vertical-align:middle}
-.options{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-select,input[type=number],input[type=text]{border:1px solid #d8dde2;border-radius:6px;padding:9px;background:white;color:#26313a}
-.preview-wrap{background:#f3f4f6;border:1px solid #e2e5e8;border-radius:10px;padding:18px;display:flex;justify-content:center;overflow:auto}
-canvas{max-width:100%;height:auto;background:#fff;box-shadow:0 2px 10px #00000018}
-.preview-empty{min-height:130px;display:flex;align-items:center;justify-content:center;color:#89929a;text-align:center}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.status{font-size:13px;color:#5c6872;margin-top:10px;min-height:18px}
-footer{text-align:center;color:#7b858e;font-size:12px;padding:18px}
-@media(max-width:680px){main{margin:16px auto}.upload-grid,.settings{grid-template-columns:1fr}.panel-body{padding:14px}.thumb{height:145px}}
+:root{--teal:#1198ae;--teal2:#08b7ca;--ink:#27313a;--muted:#68737d;--line:#e6eaed;--soft:#f7f9fa}
+*{box-sizing:border-box}body{margin:0;background:#eefafa;color:var(--ink);font:14px Arial,"Noto Sans Devanagari",sans-serif}
+header{background:#fff;border-bottom:1px solid #e3eded;padding:13px max(18px,calc((100% - 1050px)/2));font-weight:700;color:#168ba0}
+main{max-width:1050px;margin:22px auto;padding:0 16px}.crumb{font-size:12px;color:#66757c;margin:0 0 14px}.crumb b{color:#1595a9}
+h1{font-size:27px;margin:0 0 7px;color:#2c353e}.sub{color:#66737c;margin:0 0 20px}
+.card{background:#fff;border:1px solid #e1eded;border-radius:13px;padding:18px;margin-bottom:18px;box-shadow:0 4px 16px #1b5a6510}
+.uploads{display:grid;grid-template-columns:1fr 1fr;gap:16px}.upload{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;min-width:0}
+.upload h3{font-size:14px;margin:0 0 10px}.drop{height:160px;border:1px dashed #ccd7db;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fbfcfd;color:#859099;text-align:center;padding:8px}.drop img{max-width:100%;max-height:100%;object-fit:contain}
+input[type=file]{display:none}.pick{display:inline-block;background:#0f9cb3;color:#fff;padding:9px 13px;border-radius:6px;cursor:pointer;font-weight:700}.meta{font-size:11px;color:#879199;margin-top:7px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{margin-bottom:15px}.field:last-child{margin-bottom:0}.field label{display:block;font-size:12px;margin-bottom:8px;color:#46525b}.value{float:right;color:#128fa5;font-weight:700}
+.choices{display:flex;gap:6px;flex-wrap:wrap}.choice{border:1px solid #e2e6e9;border-radius:8px;padding:8px 9px;min-width:60px;text-align:center;background:#fff;font-size:11px;cursor:pointer}.choice.active{border:2px solid #1198ae;background:#e4f8fb;color:#087d91}.choice .sample{height:12px;margin-bottom:5px;background:#e4e6e8;border-radius:2px}.sample.solid{border-top:5px solid #1598af}.sample.dashed{border-top:5px dashed #1598af}.sample.dotted{border-top:5px dotted #1598af}
+input[type=range]{width:100%;accent-color:#1198ae}input[type=color]{width:30px;height:28px;border:0;background:transparent;vertical-align:middle}select,input[type=number],input[type=search]{width:100%;border:1px solid #dce2e5;border-radius:7px;padding:10px;background:#fff;color:#35414a}
+.size-wrap{margin-top:18px}.size-wrap label{display:block;font-weight:700;font-size:13px;margin-bottom:8px}.size-search{margin-bottom:8px}.size-list{width:100%;height:126px;border:1px solid #dfe5e8;border-radius:7px;background:#fff;padding:4px;font-size:13px}
+.btn{border:0;border-radius:8px;padding:12px 18px;font-weight:700;cursor:pointer}.generate{display:block;margin:22px auto 18px;background:linear-gradient(90deg,#159ab0,#08b9ce);color:#fff;min-width:245px;box-shadow:0 5px 12px #0a8da52c}.download{display:block;margin:16px auto 0;background:#17a34a;color:#fff;min-width:245px}
+.preview-title{font-weight:700;margin:0 0 12px}.preview{min-height:230px;background:repeating-linear-gradient(135deg,#f6f8f9,#f6f8f9 8px,#eef1f3 8px,#eef1f3 16px);border:1px solid #e6eaed;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:15px;overflow:auto}
+canvas{display:block;max-width:100%;height:auto;background:white;box-shadow:0 2px 8px #0002}.status{text-align:center;color:#15965a;font-size:12px;margin-top:10px;min-height:16px}
+.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.guide div{border:1px solid #edf0f2;border-radius:8px;padding:14px;text-align:center;font-size:12px}.outline{width:38px;height:38px;border:3px solid #169ab0;border-radius:5px;margin:0 auto 8px}.outline.dash{border-style:dashed}.outline.dot{border-style:dotted}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center}.stepno{margin:auto auto 8px;border-radius:50%;width:34px;height:34px;background:#d9f7fa;color:#118fa3;display:grid;place-items:center;font-weight:bold}
+.help h2{font-size:18px;margin:0 0 16px}.step p{font-size:12px;color:#75818a;margin:4px 0}
+@media(max-width:700px){main{margin:14px auto}.uploads,.grid{grid-template-columns:1fr}.card{padding:13px}.drop{height:140px}.guide{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}h1{font-size:23px}}
 </style>
 </head>
 <body>
-<header>APTECH COMPUTER EDUCATION <small>Photo Signature Joiner · Student Utility</small></header>
+<header>APTECH COMPUTER EDUCATION · Student Utility</header>
 <main>
-<section class="hero"><h1>Photo Signature Joiner</h1><p>अपनी Photo और Signature को एक ही बॉर्डर वाले इमेज में जोड़ें।</p></section>
-<section class="panel">
-<div class="panel-head">✎ Upload Images – Customize Border & Signature – Generate</div>
-<div class="panel-body">
-<div class="upload-grid">
-<div class="upload-card"><h3>📷 Photo <span style="color:#71852c;font-size:12px">Required</span></h3>
-<div class="upload-actions"><label class="file-label" for="photoFile">Photo चुनें</label><button class="secondary" id="clearPhoto" type="button">Remove</button></div>
-<input id="photoFile" type="file" accept="image/*">
-<div class="thumb" id="photoThumb">Click या tap करके Photo upload करें</div><div class="hint" id="photoInfo">JPG, PNG या WEBP</div></div>
-<div class="upload-card"><h3>✎ Signature <span style="color:#71852c;font-size:12px">Required</span></h3>
-<div class="upload-actions"><label class="file-label" for="signFile">Signature चुनें</label><button class="secondary" id="clearSign" type="button">Remove</button></div>
-<input id="signFile" type="file" accept="image/*">
-<div class="thumb" id="signThumb">Click या tap करके Signature upload करें</div><div class="hint" id="signInfo">साफ और हल्के background वाली signature image चुनें</div></div>
+<div class="crumb">⌂ Home&nbsp; / &nbsp;<b>Photo Signature Joiner</b></div>
+<h1>Photo Signature Joiner with Border</h1><p class="sub">Join photo and signature with customizable border and adjustable signature box.</p>
+<section class="card"><div class="uploads">
+<div class="upload"><h3>📷 Photo <span style="color:#159b65;font-size:11px">Required</span></h3><label class="pick" for="photoFile">Upload Photo</label><input id="photoFile" type="file" accept="image/*"><div class="drop" id="photoDrop">Click to upload photo</div><div class="meta" id="photoMeta">JPG, PNG, WEBP</div></div>
+<div class="upload"><h3>✎ Signature <span style="color:#159b65;font-size:11px">Required</span></h3><label class="pick" for="signFile">Upload Signature</label><input id="signFile" type="file" accept="image/*"><div class="drop" id="signDrop">Click to upload signature</div><div class="meta" id="signMeta">JPG, PNG, WEBP</div></div>
+</div></section>
+<section class="card"><div class="grid">
+<div>
+<div class="field"><label>▦ Border Customization</label><div class="field"><label>Border Style</label><div class="choices" id="styles">
+<button class="choice" data-style="none"><div class="sample"></div>None</button><button class="choice active" data-style="solid"><div class="sample solid"></div>Solid</button><button class="choice" data-style="dashed"><div class="sample dashed"></div>Dashed</button><button class="choice" data-style="dotted"><div class="sample dotted"></div>Dotted</button></div></div>
+<div class="field"><label>Border Width <span class="value" id="bwVal">3px</span></label><input id="bw" type="range" min="0" max="12" value="3"></div>
+<div class="field"><label>Border Color</label><input id="bc" type="color" value="#1598ae"> <span id="bcVal">Click to change color</span></div>
+<div class="field"><label>Border Radius (Rounded Corners) <span class="value" id="brVal">0px</span></label><input id="br" type="range" min="0" max="30" value="0"></div>
 </div>
-</div>
+<div>
+<div class="field"><label>↕ Signature Box Size Adjustment</label><p style="font-size:12px;color:#6d7880;line-height:1.5;margin:0 0 12px">Adjust the size of signature area (0% to 50% of total height)</p><label>Signature Box Height <span class="value" id="shVal">40%</span></label><input id="sh" type="range" min="20" max="50" value="40"><div style="display:flex;justify-content:space-between;font-size:10px;color:#8b949a"><span>Small (20%)</span><span>Medium (35%)</span><span>Large (50%)</span></div>
+<div style="margin-top:18px;border:1px solid #edf0f2;border-radius:8px;padding:10px"><div style="font-size:10px;color:#7a858d;margin-bottom:6px">● Live Preview: Adjust and see changes instantly</div><div style="height:55px;display:flex;flex-direction:column;border-radius:4px;overflow:hidden"><div style="height:60%;background:#b9f4f6;display:grid;place-items:center;font-size:10px;color:#247e8b">Photo Area</div><div style="height:40%;background:#c9defb;display:grid;place-items:center;font-size:10px;color:#426b9a" id="miniSig">Signature</div></div></div>
+</div></div>
+<div class="size-wrap"><label>📐 Select Size <span style="font-size:10px;color:#d45c61">Required</span></label><input class="size-search" id="sizeSearch" type="search" placeholder="⌕ Search size (e.g., 295×360, Bank, UPSC)"><select class="size-list" id="size"><option value="295x360">📸 Standard (295×360) - Most Common</option><option value="413x531">📄 DSSSB Photo (413×531)</option><option value="827x1063">✍ DSSSB Signature (827×1063)</option><option value="315x405">👍 DSSSB Thumb (315×405)</option><option value="200x230">🏦 Bank Photo (200×230)</option><option value="300x400">UPSC Photo (300×400)</option><option value="350x450">SSC Photo (350×450)</option><option value="600x800">Custom Portrait (600×800)</option><option value="custom">Custom Size…</option></select><div id="customSize" style="display:none;gap:8px;margin-top:8px"><input id="cw" type="number" min="50" max="3000" value="295" placeholder="Width px"><input id="ch" type="number" min="50" max="3000" value="360" placeholder="Height px"></div></div>
+<button class="btn generate" id="generate">✎ Generate Combined Image</button>
+<div class="preview-title">🟢 Preview - Combined Image with Border</div><div class="preview"><canvas id="out" width="295" height="360"></canvas></div>
+<button class="btn download" id="download">⇩ Download Combined Image</button><div class="status" id="status" aria-live="polite"></div>
 </section>
-<section class="panel"><div class="panel-head">⚙ Border Customization & Signature Box Size Adjustment</div><div class="panel-body">
-<div class="settings">
-<div class="field"><label>Border Style</label><div class="options"><label><input type="radio" name="borderStyle" value="solid" checked> Solid</label><label><input type="radio" name="borderStyle" value="dashed"> Dashed</label><label><input type="radio" name="borderStyle" value="dotted"> Dotted</label></div></div>
-<div class="field"><label>Signature Box Width: <span id="sigVal">40</span>%</label><input id="sigWidth" type="range" min="20" max="70" value="40"></div>
-<div class="field"><label>Border Width: <span id="borderVal">3</span> px</label><input id="borderWidth" type="range" min="0" max="12" value="3"></div>
-<div class="field"><label>Border Color</label><div class="options"><input id="borderColor" type="color" value="#c58b32"><span id="colorText">#c58b32</span></div></div>
-<div class="field"><label>Image Height (px)</label><input id="outHeight" type="number" min="120" max="1200" value="260"></div>
-<div class="field"><label>Gap Between Photo & Signature (px)</label><input id="gap" type="number" min="0" max="80" value="12"></div>
-</div>
-<div class="hint">Photo बाईं ओर और Signature दाईं ओर रखी जाएगी। दोनों को निर्धारित बॉक्स में proportion के अनुसार fit किया जाएगा।</div>
-</div></section>
-<section class="panel"><div class="panel-head">▣ Live Preview</div><div class="panel-body"><div class="preview-wrap"><div class="preview-empty" id="emptyPreview">Photo और Signature चुनने के बाद Preview यहाँ दिखाई देगा।</div><canvas id="resultCanvas" width="800" height="280" hidden></canvas></div>
-<div class="actions"><button class="primary" id="generate" type="button">Generate Preview</button><button class="green" id="downloadPng" type="button">Download PNG</button><button class="secondary" id="downloadJpg" type="button">Download JPG</button><button class="secondary" id="print" type="button">Print</button><button class="secondary" id="reset" type="button">Reset All</button></div><div class="status" id="status" aria-live="polite"></div>
-</div></section>
+<section class="card"><h3 style="margin:0 0 14px;font-size:15px">◉ Border & Signature Size Preview Guide</h3><div class="guide"><div><div class="outline"></div>Solid Border<small style="display:block;color:#879198;margin-top:4px">Clean and professional</small></div><div><div class="outline dash"></div>Dashed Border<small style="display:block;color:#879198;margin-top:4px">Modern look</small></div><div><div class="outline dot"></div>Dotted Border<small style="display:block;color:#879198;margin-top:4px">Subtle style</small></div></div></section>
+<section class="card help"><h2>❔ How to Add Border and Adjust Signature Size?</h2><div class="steps"><div class="step"><div class="stepno">1</div><b>Upload Images</b><p>Upload photo and signature</p></div><div class="step"><div class="stepno">2</div><b>Choose Border</b><p>Select style, width and color</p></div><div class="step"><div class="stepno">3</div><b>Select Size</b><p>Choose required image dimensions</p></div><div class="step"><div class="stepno">4</div><b>Generate & Download</b><p>Save your combined image</p></div></div></section>
 </main>
-<footer>APTECH Computer Education · आपकी images आपके browser में ही process होती हैं।</footer>
 <script>
-(()=>{
-const $=id=>document.getElementById(id);
-let photo=null,signature=null,photoUrl=null,signUrl=null,generated=false;
-function loadFile(file,kind){if(!file)return;if(!file.type.startsWith('image/')){$('status').textContent='कृपया image file चुनें।';return}
-const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{if(kind==='photo'){photo=img;if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=reader.result;$('photoThumb').innerHTML='';$('photoThumb').appendChild(img.cloneNode());$('photoInfo').textContent=file.name+' · '+Math.round(file.size/1024)+' KB'}else{signature=img;if(signUrl)URL.revokeObjectURL(signUrl);signUrl=reader.result;$('signThumb').innerHTML='';$('signThumb').appendChild(img.cloneNode());$('signInfo').textContent=file.name+' · '+Math.round(file.size/1024)+' KB'}draw()};img.src=reader.result};reader.readAsDataURL(file)}
-function fit(ctx,img,x,y,w,h){const scale=Math.min(w/img.width,h/img.height);const dw=img.width*scale,dh=img.height*scale;ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh)}
-function draw(){if(!photo||!signature){$('emptyPreview').hidden=false;$('resultCanvas').hidden=true;return}
-const c=$('resultCanvas'),ctx=c.getContext('2d'),H=Math.max(120,Math.min(1200,Number($('outHeight').value)||260)),gap=Math.max(0,Math.min(80,Number($('gap').value)||0)),sigPct=Number($('sigWidth').value)/100,border=Number($('borderWidth').value),pad=16,innerH=H-pad*2;
-const photoAspect=photo.width/photo.height,signAspect=signature.width/signature.height;
-const photoW=innerH*photoAspect,signW=innerH*signAspect;
-const contentW=Math.max(220,Math.min(2200,photoW+signW+gap));const totalW=contentW+pad*2;
-c.width=Math.round(totalW);c.height=Math.round(H);ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
-const usable=contentW-gap,photoBoxW=usable*(1-sigPct),signBoxW=usable*sigPct;
-const style=document.querySelector('input[name="borderStyle"]:checked').value;ctx.strokeStyle=$('borderColor').value;ctx.lineWidth=border;ctx.setLineDash(style==='dashed'?[10,6]:style==='dotted'?[2,5]:[]);
-if(border>0){ctx.strokeRect(border/2,border/2,c.width-border,H-border);ctx.strokeRect(pad-border/2,pad-border/2,photoBoxW+border,innerH+border);ctx.strokeRect(pad+photoBoxW+gap-border/2,pad-border/2,signBoxW+border,innerH+border)}
-ctx.setLineDash([]);fit(ctx,photo,pad,pad,photoBoxW,innerH);fit(ctx,signature,pad+photoBoxW+gap,pad,signBoxW,innerH);
-$('emptyPreview').hidden=true;c.hidden=false;generated=true;$('status').textContent='Preview तैयार है · '+c.width+' × '+c.height+' px'}
-function download(type){if(!photo||!signature){$('status').textContent='पहले Photo और Signature दोनों upload करें।';return}draw();const c=$('resultCanvas');const mime=type==='jpg'?'image/jpeg':'image/png';const a=document.createElement('a');a.href=c.toDataURL(mime,type==='jpg'?.92:undefined);a.download='aptech-photo-signature.'+(type==='jpg'?'jpg':'png');a.click()}
-$('photoFile').addEventListener('change',e=>loadFile(e.target.files[0],'photo'));$('signFile').addEventListener('change',e=>loadFile(e.target.files[0],'sign'));
-$('clearPhoto').onclick=()=>{photo=null;$('photoFile').value='';$('photoThumb').textContent='Click या tap करके Photo upload करें';$('photoInfo').textContent='JPG, PNG या WEBP';draw()};
-$('clearSign').onclick=()=>{signature=null;$('signFile').value='';$('signThumb').textContent='Click या tap करके Signature upload करें';$('signInfo').textContent='साफ और हल्के background वाली signature image चुनें';draw()};
-['sigWidth','borderWidth','borderColor','outHeight','gap'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='sigWidth')$('sigVal').textContent=$(id).value;if(id==='borderWidth')$('borderVal').textContent=$(id).value;if(id==='borderColor')$('colorText').textContent=$(id).value;draw()}));
-document.querySelectorAll('input[name="borderStyle"]').forEach(el=>el.addEventListener('change',draw));
-$('generate').onclick=draw;$('downloadPng').onclick=()=>download('png');$('downloadJpg').onclick=()=>download('jpg');
-$('print').onclick=()=>{if(!photo||!signature){$('status').textContent='पहले दोनों images upload करें।';return}draw();const w=window.open('','_blank');if(!w){$('status').textContent='Print के लिए browser popup allow करें।';return}w.document.write('<html><head><title>Photo Signature</title><style>body{margin:20px;text-align:center}img{max-width:100%;height:auto}@page{margin:12mm}</style></head><body><img src="'+$('resultCanvas').toDataURL('image/png')+'"><script>window.onload=()=>window.print()<\\/script></body></html>');w.document.close()};
-$('reset').onclick=()=>{photo=signature=null;$('photoFile').value='';$('signFile').value='';$('photoThumb').textContent='Click या tap करके Photo upload करें';$('signThumb').textContent='Click या tap करके Signature upload करें';$('photoInfo').textContent='JPG, PNG या WEBP';$('signInfo').textContent='साफ और हल्के background वाली signature image चुनें';$('sigWidth').value=40;$('sigVal').textContent=40;$('borderWidth').value=3;$('borderVal').textContent=3;$('borderColor').value='#c58b32';$('colorText').textContent='#c58b32';$('outHeight').value=260;$('gap').value=12;$('resultCanvas').hidden=true;$('emptyPreview').hidden=false;$('status').textContent='सभी सेटिंग Reset हो गईं।'};
+(()=>{const $=id=>document.getElementById(id);let photo=null,sign=null,style='solid',ready=false;
+function load(file,kind){if(!file)return;if(!file.type.startsWith('image/')){alert('Please select an image file.');return}const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{if(kind==='photo'){photo=im;$('photoDrop').replaceChildren(im);$('photoMeta').textContent=file.name+' · '+Math.round(file.size/1024)+' KB'}else{sign=im;$('signDrop').replaceChildren(im);$('signMeta').textContent=file.name+' · '+Math.round(file.size/1024)+' KB'}render()};im.src=fr.result};fr.readAsDataURL(file)}
+function rounded(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.clip()}
+function render(){const c=$('out'),ctx=c.getContext('2d');let W=295,H=360;if($('size').value==='custom'){W=+$('cw').value||295;H=+$('ch').value||360}else{[W,H]=$('size').value.split('x').map(Number)}W=Math.max(50,Math.min(3000,W));H=Math.max(50,Math.min(3000,H));c.width=W;c.height=H;ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+const b=+$('bw').value,rad=+$('br').value,sh=+$('sh').value/100,innerW=W-b*2,innerH=H-b*2,signatureH=innerH*sh,photoH=innerH-signatureH;
+ctx.save();if(rad)rounded(ctx,b,b,innerW,innerH,rad);if(photo){const s=Math.max(innerW/photo.width,photoH/photo.height);const dw=photo.width*s,dh=photo.height*s;ctx.drawImage(photo,(W-dw)/2,b+(photoH-dh)/2,dw,dh)}if(sign){const s=Math.max(innerW/sign.width,signatureH/sign.height);const dw=sign.width*s,dh=sign.height*s;ctx.drawImage(sign,(W-dw)/2,b+photoH+(signatureH-dh)/2,dw,dh)}ctx.restore();
+if(style!=='none'&&b>0){ctx.save();ctx.strokeStyle=$('bc').value;ctx.lineWidth=b;ctx.setLineDash(style==='dashed'?[b*3,b*2]:style==='dotted'?[b,b*1.7]:[]);ctx.beginPath();ctx.roundRect(b/2,b/2,W-b,H-b,rad);ctx.stroke();ctx.restore()}
+ready=!!(photo&&sign);$('miniSig').style.height=$('sh').value+'%';$('miniSig').parentElement.firstElementChild.style.height=(100-+$('sh').value)+'%';$('status').textContent=ready?'✔ Your image with border is ready!':'Upload Photo and Signature to generate the final image.'}
+$('photoFile').onchange=e=>load(e.target.files[0],'photo');$('signFile').onchange=e=>load(e.target.files[0],'sign');
+$('styles').querySelectorAll('button').forEach(b=>b.onclick=()=>{style=b.dataset.style;$('styles').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()});
+['bw','br','sh','bc','size','cw','ch'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='bw')$('bwVal').textContent=$('bw').value+'px';if(id==='br')$('brVal').textContent=$('br').value+'px';if(id==='sh')$('shVal').textContent=$('sh').value+'%';if(id==='bc')$('bcVal').textContent=$('bc').value;if(id==='size')$('customSize').style.display=$('size').value==='custom'?'flex':'none';render()}));
+$('sizeSearch').oninput=()=>{const q=$('sizeSearch').value.toLowerCase();[...$('size').options].forEach(o=>o.hidden=!o.text.toLowerCase().includes(q)&&!o.value.toLowerCase().includes(q))};
+$('generate').onclick=()=>{if(!photo||!sign){$('status').textContent='Please upload both Photo and Signature first.';return}render();$('status').textContent='✔ Combined image generated successfully.'};
+$('download').onclick=()=>{if(!photo||!sign){$('status').textContent='Please upload both images first.';return}render();const a=document.createElement('a');a.download='aptech-photo-signature.png';a.href=$('out').toDataURL('image/png');a.click()};
+render();
 })();
 </script>
 </body></html>
