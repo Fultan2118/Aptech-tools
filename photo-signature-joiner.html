@@ -35,27 +35,6 @@ canvas{display:block;max-width:100%;height:auto;background:white;box-shadow:0 2p
 <div class="upload"><h3>📷 Photo <span style="color:#159b65;font-size:11px">Required</span></h3><label class="pick" for="photoFile">Upload Photo</label><input id="photoFile" type="file" accept="image/*"><div class="drop" id="photoDrop">Click to upload photo</div><div class="meta" id="photoMeta">JPG, PNG, WEBP</div></div>
 <div class="upload"><h3>✎ Signature <span style="color:#159b65;font-size:11px">Required</span></h3><label class="pick" for="signFile">Upload Signature</label><input id="signFile" type="file" accept="image/*"><div class="drop" id="signDrop">Click to upload signature</div><div class="meta" id="signMeta">JPG, PNG, WEBP</div></div>
 </div></section>
-<section class="card" id="rtpsPanel">
-<h3 style="margin:0 0 8px">Bihar RTPS / Online Form – अलग Photo और Signature</h3>
-<p style="font-size:12px;color:#68737d;line-height:1.5;margin:0 0 14px">Bihar ServicePlus के निर्देश के अनुसार applicant photo passport-size और 300 KB से कम होना चाहिए। Signature की सीमा सेवा/फॉर्म के अनुसार बदल सकती है; नीचे अपनी जरूरत के अनुसार सेट करें।</p>
-<div class="grid">
-<div>
-<b>RTPS Applicant Photo</b>
-<div class="field" style="margin-top:10px"><label>Maximum File Size (KB) <span class="value">299 KB</span></label><input id="rtpsPhotoKB" type="number" min="10" max="299" value="299"></div>
-<div class="field"><label>Width (px) – optional</label><input id="rtpsPhotoW" type="number" min="50" max="3000" placeholder="Portal की dimension भरें"></div>
-<div class="field"><label>Height (px) – optional</label><input id="rtpsPhotoH" type="number" min="50" max="3000" placeholder="Portal की dimension भरें"></div>
-<button class="btn generate" type="button" id="downloadRtpsPhoto" style="margin:8px 0;width:100%">Download RTPS Photo (JPG)</button>
-</div>
-<div>
-<b>Signature – अलग फ़ाइल</b>
-<div class="field" style="margin-top:10px"><label>Maximum File Size (KB) – optional</label><input id="rtpsSignKB" type="number" min="5" max="1000" placeholder="Form में दी गई KB सीमा"></div>
-<div class="field"><label>Width (px) – optional</label><input id="rtpsSignW" type="number" min="50" max="3000" placeholder="Portal की dimension भरें"></div>
-<div class="field"><label>Height (px) – optional</label><input id="rtpsSignH" type="number" min="50" max="3000" placeholder="Portal की dimension भरें"></div>
-<button class="btn download" type="button" id="downloadRtpsSign" style="margin:8px 0;width:100%">Download Signature (JPG)</button>
-</div>
-</div>
-<div class="meta">नोट: RTPS पोर्टल पर जिस आवेदन/सेवा के लिए जो dimension और file limit दिखाई जाए, वही भरें। यह टूल फाइल को निर्धारित KB के भीतर compress करने की कोशिश करेगा।</div>
-</section>
 <section class="card"><div class="grid">
 <div>
 <div class="field"><label>▦ Border Customization</label><div class="field"><label>Border Style</label><div class="choices" id="styles">
@@ -68,7 +47,7 @@ canvas{display:block;max-width:100%;height:auto;background:white;box-shadow:0 2p
 <div class="field"><label>↕ Signature Box Size Adjustment</label><p style="font-size:12px;color:#6d7880;line-height:1.5;margin:0 0 12px">Adjust the size of signature area (0% to 50% of total height)</p><label>Signature Box Height <span class="value" id="shVal">40%</span></label><input id="sh" type="range" min="20" max="50" value="40"><div style="display:flex;justify-content:space-between;font-size:10px;color:#8b949a"><span>Small (20%)</span><span>Medium (35%)</span><span>Large (50%)</span></div>
 <div style="margin-top:18px;border:1px solid #edf0f2;border-radius:8px;padding:10px"><div style="font-size:10px;color:#7a858d;margin-bottom:6px">● Live Preview: Adjust and see changes instantly</div><div style="height:55px;display:flex;flex-direction:column;border-radius:4px;overflow:hidden"><div style="height:60%;background:#b9f4f6;display:grid;place-items:center;font-size:10px;color:#247e8b">Photo Area</div><div style="height:40%;background:#c9defb;display:grid;place-items:center;font-size:10px;color:#426b9a" id="miniSig">Signature</div></div></div>
 </div></div>
-<div class="size-wrap"><label>📐 Select Size <span style="font-size:10px;color:#d45c61">Required</span></label><input class="size-search" id="sizeSearch" type="search" placeholder="⌕ Search size (e.g., 295×360, Bank, UPSC)"><select class="size-list" id="size"><option value="295x360">📸 Standard (295×360) - Most Common</option><option value="413x531">📄 DSSSB Photo (413×531)</option><option value="827x1063">✍ DSSSB Signature (827×1063)</option><option value="315x405">👍 DSSSB Thumb (315×405)</option><option value="200x230">🏦 Bank Photo (200×230)</option><option value="300x400">UPSC Photo (300×400)</option><option value="350x450">SSC Photo (350×450)</option><option value="600x800">Custom Portrait (600×800)</option><option value="custom">Custom Size…</option></select><div id="customSize" style="display:none;gap:8px;margin-top:8px"><input id="cw" type="number" min="50" max="3000" value="295" placeholder="Width px"><input id="ch" type="number" min="50" max="3000" value="360" placeholder="Height px"></div></div>
+<div class="size-wrap"><label>📐 Select Size <span style="font-size:10px;color:#d45c61">Required</span></label><input class="size-search" id="sizeSearch" type="search" placeholder="⌕ Search size (e.g., 295×360, Bank, UPSC)"><select class="size-list" id="size"><option value="295x360">📸 Standard (295×360) - Most Common</option><option value="rtps">🇮🇳 Bihar RTPS Photo + Signature (295×360)</option><option value="413x531">📄 DSSSB Photo (413×531)</option><option value="827x1063">✍ DSSSB Signature (827×1063)</option><option value="315x405">👍 DSSSB Thumb (315×405)</option><option value="200x230">🏦 Bank Photo (200×230)</option><option value="300x400">UPSC Photo (300×400)</option><option value="350x450">SSC Photo (350×450)</option><option value="600x800">Custom Portrait (600×800)</option><option value="custom">Custom Size…</option></select><div id="rtpsHint" class="meta" style="display:none;margin-top:8px;line-height:1.5">RTPS preset: 295×360 px, Photo ऊपर और Signature नीचे। JPG फाइल 300 KB से कम रखने की कोशिश होगी। Bihar ServicePlus में applicant photo की सीमा 300 KB से कम बताई गई है; combined image केवल तभी उपयोग करें जब संबंधित फॉर्म दोनों साथ माँगे। <a href="https://serviceonline.bihar.gov.in/" target="_blank" rel="noopener">Official RTPS portal</a></div><div id="customSize" style="display:none;gap:8px;margin-top:8px"><input id="cw" type="number" min="50" max="3000" value="295" placeholder="Width px"><input id="ch" type="number" min="50" max="3000" value="360" placeholder="Height px"></div></div>
 <button class="btn generate" id="generate">✎ Generate Combined Image</button>
 <div class="preview-title">🟢 Preview - Combined Image with Border</div><div class="preview"><canvas id="out" width="295" height="360"></canvas></div>
 <button class="btn download" id="download">⇩ Download Combined Image</button><div class="status" id="status" aria-live="polite"></div>
@@ -80,46 +59,17 @@ canvas{display:block;max-width:100%;height:auto;background:white;box-shadow:0 2p
 (()=>{const $=id=>document.getElementById(id);let photo=null,sign=null,style='solid',ready=false;
 function load(file,kind){if(!file)return;if(!file.type.startsWith('image/')){alert('Please select an image file.');return}const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{if(kind==='photo'){photo=im;$('photoDrop').replaceChildren(im);$('photoMeta').textContent=file.name+' · '+Math.round(file.size/1024)+' KB'}else{sign=im;$('signDrop').replaceChildren(im);$('signMeta').textContent=file.name+' · '+Math.round(file.size/1024)+' KB'}render()};im.src=fr.result};fr.readAsDataURL(file)}
 function rounded(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.clip()}
-function render(){const c=$('out'),ctx=c.getContext('2d');let W=295,H=360;if($('size').value==='custom'){W=+$('cw').value||295;H=+$('ch').value||360}else{[W,H]=$('size').value.split('x').map(Number)}W=Math.max(50,Math.min(3000,W));H=Math.max(50,Math.min(3000,H));c.width=W;c.height=H;ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+function render(){const c=$('out'),ctx=c.getContext('2d');let W=295,H=360;if($('size').value==='custom'){W=+$('cw').value||295;H=+$('ch').value||360}else if($('size').value==='rtps'){W=295;H=360}else{[W,H]=$('size').value.split('x').map(Number)}W=Math.max(50,Math.min(3000,W));H=Math.max(50,Math.min(3000,H));c.width=W;c.height=H;ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
 const b=+$('bw').value,rad=+$('br').value,sh=+$('sh').value/100,innerW=W-b*2,innerH=H-b*2,signatureH=innerH*sh,photoH=innerH-signatureH;
 ctx.save();if(rad)rounded(ctx,b,b,innerW,innerH,rad);if(photo){const s=Math.max(innerW/photo.width,photoH/photo.height);const dw=photo.width*s,dh=photo.height*s;ctx.drawImage(photo,(W-dw)/2,b+(photoH-dh)/2,dw,dh)}if(sign){const s=Math.max(innerW/sign.width,signatureH/sign.height);const dw=sign.width*s,dh=sign.height*s;ctx.drawImage(sign,(W-dw)/2,b+photoH+(signatureH-dh)/2,dw,dh)}ctx.restore();
 if(style!=='none'&&b>0){ctx.save();ctx.strokeStyle=$('bc').value;ctx.lineWidth=b;ctx.setLineDash(style==='dashed'?[b*3,b*2]:style==='dotted'?[b,b*1.7]:[]);ctx.beginPath();ctx.roundRect(b/2,b/2,W-b,H-b,rad);ctx.stroke();ctx.restore()}
 ready=!!(photo&&sign);$('miniSig').style.height=$('sh').value+'%';$('miniSig').parentElement.firstElementChild.style.height=(100-+$('sh').value)+'%';$('status').textContent=ready?'✔ Your image with border is ready!':'Upload Photo and Signature to generate the final image.'}
 $('photoFile').onchange=e=>load(e.target.files[0],'photo');$('signFile').onchange=e=>load(e.target.files[0],'sign');
 $('styles').querySelectorAll('button').forEach(b=>b.onclick=()=>{style=b.dataset.style;$('styles').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()});
-['bw','br','sh','bc','size','cw','ch'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='bw')$('bwVal').textContent=$('bw').value+'px';if(id==='br')$('brVal').textContent=$('br').value+'px';if(id==='sh')$('shVal').textContent=$('sh').value+'%';if(id==='bc')$('bcVal').textContent=$('bc').value;if(id==='size')$('customSize').style.display=$('size').value==='custom'?'flex':'none';render()}));
+['bw','br','sh','bc','size','cw','ch'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='bw')$('bwVal').textContent=$('bw').value+'px';if(id==='br')$('brVal').textContent=$('br').value+'px';if(id==='sh')$('shVal').textContent=$('sh').value+'%';if(id==='bc')$('bcVal').textContent=$('bc').value;if(id==='size'){$('customSize').style.display=$('size').value==='custom'?'flex':'none';$('rtpsHint').style.display=$('size').value==='rtps'?'block':'none'}render()}));
 $('sizeSearch').oninput=()=>{const q=$('sizeSearch').value.toLowerCase();[...$('size').options].forEach(o=>o.hidden=!o.text.toLowerCase().includes(q)&&!o.value.toLowerCase().includes(q))};
-async function makeSeparate(im,wId,hId,kbId,name){
- if(!im){$('status').textContent='पहले संबंधित image upload करें।';return}
- const w=Math.max(0,parseInt($(wId).value,10)||0),h=Math.max(0,parseInt($(hId).value,10)||0);
- if((w&&!h)||(!w&&h)){$('status').textContent='Width और Height दोनों भरें या दोनों खाली छोड़ें।';return}
- let W=w||im.naturalWidth,H=h||im.naturalHeight;
- W=Math.min(3000,Math.max(50,W));H=Math.min(3000,Math.max(50,H));
- const c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=W;c.height=H;
- ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
- const scale=Math.min(W/im.naturalWidth,H/im.naturalHeight),dw=im.naturalWidth*scale,dh=im.naturalHeight*scale;
- ctx.drawImage(im,(W-dw)/2,(H-dh)/2,dw,dh);
- const maxKB=parseFloat($(kbId).value)||0;
- let blob=null,quality=.92;
- for(let i=0;i<12;i++){
-   blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',quality));
-   if(!maxKB||blob.size<=maxKB*1024)break;
-   quality=Math.max(.12,quality-.07);
- }
- for(let i=0;i<12&&maxKB&&blob.size>maxKB*1024;i++){
-   const nw=Math.max(50,Math.round(c.width*.88)),nh=Math.max(50,Math.round(c.height*.88));
-   const smaller=document.createElement('canvas');smaller.width=nw;smaller.height=nh;
-   smaller.getContext('2d').drawImage(c,0,0,nw,nh);c.width=nw;c.height=nh;c.getContext('2d').drawImage(smaller,0,0);
-   blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',.78));
- }
- if(maxKB&&blob.size>maxKB*1024){$('status').textContent='इस KB सीमा तक compress नहीं हो पाया। कम dimensions या अधिक KB सीमा दें।';return}
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
- $('status').textContent=name+' तैयार: '+(blob.size/1024).toFixed(1)+' KB ('+c.width+'×'+c.height+' px)';
-}
-$('downloadRtpsPhoto').onclick=()=>makeSeparate(photo,'rtpsPhotoW','rtpsPhotoH','rtpsPhotoKB','rtps-applicant-photo.jpg');
-$('downloadRtpsSign').onclick=()=>makeSeparate(sign,'rtpsSignW','rtpsSignH','rtpsSignKB','signature.jpg');
 $('generate').onclick=()=>{if(!photo||!sign){$('status').textContent='Please upload both Photo and Signature first.';return}render();$('status').textContent='✔ Combined image generated successfully.'};
-$('download').onclick=()=>{if(!photo||!sign){$('status').textContent='Please upload both images first.';return}render();const a=document.createElement('a');a.download='aptech-photo-signature.png';a.href=$('out').toDataURL('image/png');a.click()};
+$('download').onclick=async()=>{if(!photo||!sign){$('status').textContent='Please upload both images first.';return}render();const c=$('out');if($('size').value==='rtps'){let blob=null,q=.92;for(let i=0;i<14;i++){blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',q));if(blob.size<300*1024)break;q=Math.max(.12,q-.06)}if(blob.size>=300*1024){$('status').textContent='300 KB से कम नहीं हुआ। फोटो/सिग्नेचर का आकार कम करें।';return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='bihar-rtps-photo-signature.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);$('status').textContent='RTPS combined JPG तैयार: '+(blob.size/1024).toFixed(1)+' KB (295×360 px)';}else{const a=document.createElement('a');a.download='aptech-photo-signature.png';a.href=c.toDataURL('image/png');a.click()}};
 render();
 })();
 </script>
