@@ -28,6 +28,15 @@ label{display:block;color:var(--muted);font-size:12px;margin:8px 0 4px}input,sel
 @media(max-width:700px){.app{grid-template-columns:1fr;padding:9px}.right{grid-column:auto;display:block}.workspace{min-height:260px;padding:10px}.toolbar button{font-size:12px;padding:8px}}
 @media print{header,.left,.right,.toolbar,.hint{display:none!important}.app{display:block;padding:0}.stage{display:block}.workspace{padding:0;border:0;background:white;min-height:0}.card{width:3.5in;height:2in;box-shadow:none;margin:0 auto;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E8SXJN7ZG6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E8SXJN7ZG6');
+</script>
+
 </head>
 <body>
 <header><div><h1>Professional Visiting Card Maker</h1><small>APTECH Tools · Front & Back Business Card Studio</small></div><div class="btns" style="margin:0"><button class="dark" onclick="saveProject()">Save Project</button><button class="dark" onclick="document.getElementById('openFile').click()">Open Project</button><input id="openFile" type="file" accept=".json,application/json" hidden></div></header>
