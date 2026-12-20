@@ -44,8 +44,8 @@ canvas{display:block;max-width:100%;height:auto;background:white;box-shadow:0 5p
 <div class="field"><label>Border Radius (Rounded Corners) <span class="value" id="brVal">0px</span></label><input id="br" type="range" min="0" max="30" value="0"></div>
 </div>
 <div>
-<div class="field"><label>Photo Size / Zoom <span class="value" id="pzVal">100%</span></label><input id="pz" type="range" min="50" max="200" value="100"><small style="color:#71818a">Photo को छोटा-बड़ा करें</small></div>
-<div class="field"><label>Signature Size / Zoom <span class="value" id="szVal">100%</span></label><input id="sz" type="range" min="25" max="200" value="100"><small style="color:#71818a">Signature को छोटा-बड़ा करें</small></div>
+<div class="field"><label>Photo Size / Zoom <span class="value" id="pzVal">100%</span></label><input id="pz" type="range" min="1" max="200" value="100"><small style="color:#71818a">Photo को छोटा-बड़ा करें</small></div>
+<div class="field"><label>Signature Size / Zoom <span class="value" id="szVal">100%</span></label><input id="sz" type="range" min="1" max="200" value="100"><small style="color:#71818a">Signature को छोटा-बड़ा करें</small></div>
 <div class="field"><label>↕ Signature Box Size Adjustment</label><p style="font-size:12px;color:#6d7880;line-height:1.5;margin:0 0 12px">Adjust the size of signature area (0% to 50% of total height)</p><label>Signature Box Height <span class="value" id="shVal">40%</span></label><input id="sh" type="range" min="20" max="50" value="40"><div style="display:flex;justify-content:space-between;font-size:10px;color:#8b949a"><span>Small (20%)</span><span>Medium (35%)</span><span>Large (50%)</span></div>
 <div style="margin-top:18px;border:1px solid #edf0f2;border-radius:8px;padding:10px"><div style="font-size:10px;color:#7a858d;margin-bottom:6px">● Live Preview: Actual photo and signature</div><div style="min-height:76px;display:flex;align-items:center;justify-content:center;background:#f7fafb;border-radius:5px;padding:5px;overflow:hidden"><canvas id="miniPreview" width="295" height="360" style="display:block;max-width:100%;max-height:110px;width:auto;height:auto;object-fit:contain;background:#fff;border:1px solid #dce7eb"></canvas></div></div>
 </div></div>
@@ -68,7 +68,7 @@ const mini=$('miniPreview'),scale=Math.min(260/W,110/H,1);mini.width=Math.max(1,
 ready=!!(photo&&sign);$('status').textContent=ready?'✔ Your image with border is ready!':'Upload Photo and Signature to generate the final image.'}
 function drawComposition(canvas,W,H){const ctx=canvas.getContext('2d');const b=+$('bw').value,rad=+$('br').value,innerW=W-b*2,innerH=H-b*2,signatureH=innerH*(+$('sh').value/100),photoH=innerH-signatureH;ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
 ctx.save();if(rad)rounded(ctx,b,b,innerW,innerH,rad);
-if(photo){const fit=Math.max(innerW/photo.width,photoH/photo.height),factor=fit*(+$('pz').value/100),dw=photo.width*factor,dh=photo.height*factor;ctx.save();ctx.beginPath();ctx.rect(b,b,innerW,photoH);ctx.clip();ctx.drawImage(photo,(W-dw)/2,b+(photoH-dh)/2,dw,dh);ctx.restore()}
+if(photo){const fit=Math.min(innerW/photo.width,photoH/photo.height),factor=fit*(+$('pz').value/100),dw=photo.width*factor,dh=photo.height*factor;ctx.save();ctx.beginPath();ctx.rect(b,b,innerW,photoH);ctx.clip();ctx.drawImage(photo,(W-dw)/2,b+(photoH-dh)/2,dw,dh);ctx.restore()}
 if(sign){const fit=Math.min(innerW/sign.width,signatureH/sign.height),factor=fit*(+$('sz').value/100),dw=sign.width*factor,dh=sign.height*factor;ctx.save();ctx.beginPath();ctx.rect(b,b+photoH,innerW,signatureH);ctx.clip();ctx.drawImage(sign,(W-dw)/2,b+photoH+(signatureH-dh)/2,dw,dh);ctx.restore()}
 ctx.restore();
 if(style!=='none'&&b>0){ctx.save();ctx.strokeStyle=$('bc').value;ctx.lineWidth=b;ctx.setLineDash(style==='dashed'?[b*3,b*2]:style==='dotted'?[b,b*1.7]:[]);ctx.beginPath();ctx.roundRect(b/2,b/2,W-b,H-b,rad);ctx.stroke();ctx.restore()}}
