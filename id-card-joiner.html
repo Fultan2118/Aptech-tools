@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aptech Computer Education — ID Card Joiner Pro</title>
+<meta name="description" content="Crop, straighten and join front and back of ID cards at true print size. Export JPG, PNG or PDF in your browser.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--navy:#102a54;--gold:#f5b915;--bg:#eef2f8;--card:#fff;--text:#14233d;--muted:#5b6b85;--line:#d5deec;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1221;--card:#121d33;--text:#e7edf8;--muted:#9fafc9;--line:#263656;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.5 'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--navy);color:#fff;border-bottom:3px solid var(--gold);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{font-size:20px}header p{font-size:12px;color:#cbd5e1}
+header a{color:#fff;border:1px solid #ffffff55;border-radius:99px;padding:5px 14px;text-decoration:none}
+main{max-width:1180px;margin:18px auto;padding:0 14px;display:grid;gap:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+h2{font-size:16px;margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:10px;text-align:center}
+.drop.over{border-color:var(--gold)}
+.crop{width:100%;height:auto;margin-top:8px;touch-action:none;cursor:grab;border-radius:6px}
+.crop[hidden]{display:none}
+label{display:grid;gap:4px;font-weight:600;font-size:13px}
+select,input[type=text],input[type=number],input[type=range]{width:100%;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
+button{border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;background:var(--navy);color:#fff}
+button.gold{background:var(--gold);color:#1a1200}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:center;align-items:center}
+.wrap{background:#c5cedd;border-radius:10px;padding:12px;text-align:center}
+#out{max-width:100%;max-height:75vh;background:#fff}
+#info{color:var(--muted);text-align:center;margin-top:8px}
+footer{text-align:center;color:var(--muted);padding:16px}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>ID Card Joiner Pro</h1><p>Aptech Computer Education. Your photos are never uploaded; everything stays in your browser.</p></div>
+  <a href="index.html">All Tools</a>
+</header>
+<main>
+  <div class="two" id="sides"></div>
+
+  <section>
+    <h2>Layout and image settings</h2>
+    <div class="opts">
+      <label>Layout<select id="layout"><option value="a4">A4 print sheet (actual size)</option><option value="h">Side by side</option><option value="v">Top to bottom</option></select></label>
+      <label>Copies on A4<select id="copies"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <label>Colour<select id="mode"><option value="color">Colour</option><option value="gray">Black &amp; white</option></select></label>
+      <label>Border<select id="border"><option value="dash">Cut guide (dashed)</option><option value="solid">Solid</option><option value="none">No border</option></select></label>
+      <label>Brightness<input type="range" id="bright" min="60" max="150" value="100"></label>
+      <label>Contrast<input type="range" id="contrast" min="60" max="170" value="105"></label>
+      <label>Watermark (optional)<input type="text" id="mark" placeholder="For bank KYC only"></label>
+      <label>JPG max size in KB (optional)<input type="number" id="maxkb" min="20" placeholder="200"></label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Preview and download</h2>
+    <div class="wrap"><canvas id="out"></canvas></div>
+    <div class="row">
+      <button class="gold" id="pdf">Download PDF</button>
+      <button id="jpg">Download JPG</button>
+      <button id="png">Download PNG</button>
+      <button id="print">Print</button>
+      <button id="reset">Reset all</button>
+    </div>
+    <p id="info" aria-live="polite"></p>
+  </section>
+</main>
+<footer>Aptech Computer Education</footer>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const W = 1011, H = 638; // 85.6 x 54 mm at 300 DPI
+const make = (w, h) => Object.assign(document.createElement('canvas'), {width: w, height: h});
+let timer;
+const later = () => { clearTimeout(timer); timer = setTimeout(render, 60); };
+
+const sides = ['Front', 'Back'].map((name, i) => {
+  const el = document.createElement('section');
+  el.innerHTML = `<h2>${name} side</h2><div class="drop"><input type="file" accept="image/*"><p>Drag a photo here</p><canvas class="crop" hidden></canvas></div><p>Drag yellow dots to move corners, white dots to move sides, or drag inside to move the whole box.</p><div class="row"><button type="button">Rotate 90°</button><button type="button">Reset corners</button></div>`;
+  $('sides').append(el);
+  const s = {src: null, pts: [], card: null, view: el.querySelector('canvas'), drag: -1};
+  const drop = el.querySelector('.drop'), file = el.querySelector('input'), [rot, rst] = el.querySelectorAll('button');
+  s.load = f => {
+    if (!f || !f.type.startsWith('image/')) return;
+    const img = new Image(), url = URL.createObjectURL(f);
+    img.onload = () => {
+      const k = Math.min(1, 2400 / Math.max(img.width, img.height));
+      s.src = make(Math.round(img.width * k), Math.round(img.height * k));
+      s.src.getContext('2d').drawImage(img, 0, 0, s.src.width, s.src.height);
+      URL.revokeObjectURL(url);
+      corners(s); update(s);
+    };
+    img.onerror = () => alert('This photo could not be opened. Please use a JPG or PNG.');
+    img.src = url;
+  };
+  s.clear = () => { s.src = s.card = null; file.value = ''; s.view.hidden = true; };
+  file.onchange = () => s.load(file.files[0]);
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+  drop.ondragleave = () => drop.classList.remove('over');
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); s.load(e.dataTransfer.files[0]); };
+  rot.onclick = () => {
+    if (!s.src) return;
+    const c = make(s.src.height, s.src.width), x = c.getContext('2d');
+    x.translate(c.width, 0); x.rotate(Math.PI / 2); x.drawImage(s.src, 0, 0);
+    s.src = c; corners(s); update(s);
+  };
+  rst.onclick = () => { if (s.src) { corners(s); update(s); } };
+
+  const pos = e => {
+    const r = s.view.getBoundingClientRect(), k = s.view.width / r.width;
+    return [(e.clientX - r.left)*k - s.pad, (e.clientY - r.top)*k - s.pad];
+  };
+  let start, orig, move = [];
+  s.view.onpointerdown = e => {
+    const p = pos(e), k = s.view.width / s.view.getBoundingClientRect().width;
+    const near = list => {
+      const d = list.map(q => Math.hypot(q[0]-p[0], q[1]-p[1]));
+      const i = d.indexOf(Math.min(...d));
+      return d[i] < 32*k ? i : -1;
+    };
+    const c = near(s.pts), m = near(mids(s));
+    move = c >= 0 ? [c] : m >= 0 ? [m, (m+1)%4] : [0,1,2,3];
+    s.drag = c >= 0 ? c : m >= 0 ? m+4 : 8;
+    start = p; orig = s.pts.map(q => [...q]);
+    s.view.setPointerCapture(e.pointerId);
+    drawCrop(s);
+  };
+  s.view.onpointermove = e => {
+    if (s.drag < 0) return;
+    const p = pos(e);
+    [0,1].forEach(ax => {
+      const vals = move.map(i => orig[i][ax]), max = ax ? s.src.height : s.src.width;
+      const d = Math.max(-Math.min(...vals), Math.min(max - Math.max(...vals), p[ax]-start[ax]));
+      move.forEach(i => s.pts[i][ax] = orig[i][ax] + d);
+    });
+    drawCrop(s);
+  };
+  s.view.onpointerup = s.view.onpointercancel = () => { if (s.drag >= 0) { s.drag = -1; update(s); } };
+  return s;
+});
+
+function corners(s) {
+  const w = s.src.width, h = s.src.height;
+  s.pts = [[0, 0], [w, 0], [w, h], [0, h]];
+}
+
+const mids = s => s.pts.map((p, i) => [(p[0]+s.pts[(i+1)%4][0])/2, (p[1]+s.pts[(i+1)%4][1])/2]);
+
+function drawCrop(s) {
+  const v = s.view, x = v.getContext('2d'), sw = s.src.width, sh = s.src.height;
+  const P = s.pad = Math.round(Math.max(sw, sh) * .07);
+  v.hidden = false; v.width = sw + P*2; v.height = sh + P*2;
+  const k = v.width / (v.getBoundingClientRect().width || v.width);
+  x.fillStyle = '#26324a'; x.fillRect(0, 0, v.width, v.height);
+  x.translate(P, P);
+  x.drawImage(s.src, 0, 0);
+  const path = () => { s.pts.forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.closePath(); };
+  x.fillStyle = 'rgba(0,0,0,.55)';
+  x.beginPath(); x.rect(0, 0, sw, sh); path(); x.fill('evenodd');
+  x.strokeStyle = '#f5b915'; x.lineWidth = 2*k;
+  x.beginPath(); path(); x.stroke();
+  const dot = (p, r, fill) => { x.beginPath(); x.arc(p[0], p[1], r*k, 0, 7); x.fillStyle = fill; x.fill(); x.stroke(); };
+  mids(s).forEach(p => dot(p, 6, '#fff'));
+  s.pts.forEach(p => dot(p, 11, 'rgba(245,185,21,.45)'));
+  if (s.drag < 0 || s.drag > 7) return;
+  // Magnifier: enlarges the area under your finger
+  const t = s.drag < 4 ? s.pts[s.drag] : mids(s)[s.drag-4];
+  const R = 55*k, cx = t[0] < sw/2 ? sw + P - R : R - P, cy = R - P, z = 2.5;
+  x.save();
+  x.beginPath(); x.arc(cx, cy, R, 0, 7); x.fillStyle = '#000'; x.fill(); x.clip();
+  x.translate(cx, cy); x.scale(z, z); x.translate(-t[0], -t[1]);
+  x.drawImage(s.src, 0, 0);
+  x.lineWidth = 2*k/z; x.beginPath(); path(); x.stroke();
+  x.restore();
+  x.beginPath(); x.arc(cx, cy, R, 0, 7); x.stroke();
+}
+
+// Perspective correction: straightens a tilted card
+function warp(s) {
+  const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]] = s.pts;
+  const dx1 = x1-x2, dx2 = x3-x2, sx = x0-x1+x2-x3, dy1 = y1-y2, dy2 = y3-y2, sy = y0-y1+y2-y3;
+  const den = dx1*dy2 - dx2*dy1 || 1;
+  const g = (sx*dy2 - dx2*sy) / den, h = (dx1*sy - sx*dy1) / den;
+  const a = x1-x0+g*x1, b = x3-x0+h*x3, d = y1-y0+g*y1, e = y3-y0+h*y3;
+  const sw = s.src.width, sh = s.src.height;
+  const from = s.src.getContext('2d').getImageData(0, 0, sw, sh).data;
+  const c = make(W, H), ctx = c.getContext('2d'), out = ctx.createImageData(W, H);
+  for (let j = 0, o = 0; j < H; j++) for (let i = 0; i < W; i++, o += 4) {
+    const u = i/(W-1), v = j/(H-1), z = g*u + h*v + 1;
+    const X = Math.max(0, Math.min(sw-1.001, (a*u + b*v + x0) / z));
+    const Y = Math.max(0, Math.min(sh-1.001, (d*u + e*v + y0) / z));
+    const ix = X|0, iy = Y|0, fx = X-ix, fy = Y-iy, p = (iy*sw + ix)*4, q = p + sw*4;
+    for (let k = 0; k < 3; k++)
+      out.data[o+k] = (from[p+k]*(1-fx) + from[p+4+k]*fx)*(1-fy) + (from[q+k]*(1-fx) + from[q+4+k]*fx)*fy;
+    out.data[o+3] = 255;
+  }
+  ctx.putImageData(out, 0, 0);
+  s.card = c;
+}
+
+function update(s) { drawCrop(s); warp(s); render(); }
+
+function adjusted(card) {
+  const c = make(W, H), x = c.getContext('2d');
+  x.drawImage(card, 0, 0);
+  const im = x.getImageData(0, 0, W, H), p = im.data;
+  const br = $('bright').value / 100, co = $('contrast').value / 100, gray = $('mode').value === 'gray';
+  for (let i = 0; i < p.length; i += 4) {
+    const l = .299*p[i] + .587*p[i+1] + .114*p[i+2];
+    for (let k = 0; k < 3; k++) p[i+k] = ((gray ? l : p[i+k])*br - 128)*co + 128;
+  }
+  x.putImageData(im, 0, 0);
+  return c;
+}
+
+function render() {
+  const mode = $('layout').value, gap = 48, a4 = mode === 'a4';
+  const n = a4 ? +$('copies').value : 1;
+  $('copies').disabled = !a4;
+  const out = $('out'), x = out.getContext('2d');
+  out.width = a4 ? 2480 : mode === 'h' ? W*2 + gap*3 : W + gap*2;
+  out.height = a4 ? 3508 : mode === 'h' ? H + gap*2 : H*2 + gap*3;
+  x.fillStyle = '#fff'; x.fillRect(0, 0, out.width, out.height);
+  const cards = sides.map(s => s.card && adjusted(s.card));
+  for (let row = 0; row < n; row++) cards.forEach((card, i) => {
+    let px = gap, py = gap;
+    if (a4) { px = (2480 - W*2 - gap)/2 + i*(W + gap); py = 150 + row*(H + 90); }
+    else if (mode === 'h') px += i*(W + gap);
+    else py += i*(H + gap);
+    x.save();
+    x.beginPath(); x.rect(px, py, W, H); x.clip();
+    if (card) x.drawImage(card, px, py);
+    else {
+      x.fillStyle = '#64748b'; x.font = 'bold 40px sans-serif'; x.textAlign = 'center';
+      x.fillText(i ? 'Back side' : 'Front side', px + W/2, py + H/2);
+    }
+    const text = $('mark').value.trim();
+    if (text && card) {
+      x.translate(px + W/2, py + H/2); x.rotate(-.45);
+      x.fillStyle = 'rgba(190,20,20,.32)'; x.font = 'bold 64px sans-serif'; x.textAlign = 'center';
+      x.fillText(text, 0, 0, W*.95);
+    }
+    x.restore();
+    const b = $('border').value;
+    if (b !== 'none') {
+      x.strokeStyle = '#475569'; x.lineWidth = 3; x.setLineDash(b === 'dash' ? [18, 12] : []);
+      x.strokeRect(px, py, W, H); x.setLineDash([]);
+    }
+  });
+  $('info').textContent = `${out.width} × ${out.height} px, 300 DPI`;
+}
+
+const ready = () => sides.some(s => s.card) || (alert('Please choose at least one photo first.'), false);
+const save = (href, name) => Object.assign(document.createElement('a'), {href, download: name}).click();
+
+$('jpg').onclick = () => {
+  if (!ready()) return;
+  const max = +$('maxkb').value * 1024;
+  let c = $('out'), q = .92, url = c.toDataURL('image/jpeg', q);
+  const size = () => (url.length - 23) * .75;
+  while (max && size() > max && c.width > 300) {
+    if (q > .5) q -= .07;
+    else {
+      const small = make(Math.round(c.width*.85), Math.round(c.height*.85));
+      small.getContext('2d').drawImage(c, 0, 0, small.width, small.height);
+      c = small;
+    }
+    url = c.toDataURL('image/jpeg', q);
+  }
+  save(url, 'id-card.jpg');
+  $('info').textContent = `JPG downloaded: ${Math.round(size()/1024)} KB, ${c.width} × ${c.height} px`;
+};
+$('png').onclick = () => ready() && save($('out').toDataURL('image/png'), 'id-card.png');
+$('pdf').onclick = () => {
+  if (!ready()) return;
+  if (!window.jspdf) return alert('PDF export needs internet. Please reload the page.');
+  const c = $('out'), mm = 25.4/300;
+  const a4 = $('layout').value === 'a4', w = a4 ? 210 : c.width*mm, h = a4 ? 297 : c.height*mm;
+  const doc = new jspdf.jsPDF({unit: 'mm', format: [w, h], orientation: w > h ? 'l' : 'p'});
+  doc.addImage(c.toDataURL('image/jpeg', .95), 'JPEG', 0, 0, w, h);
+  doc.save('id-card.pdf');
+};
+$('print').onclick = () => {
+  if (!ready()) return;
+  const win = window.open('');
+  if (!win) return alert('Please allow pop-ups to print.');
+  const c = $('out'), width = $('layout').value === 'a4' ? 210 : c.width*25.4/300;
+  win.document.write(`<style>@page{size:A4;margin:0}body{margin:0}img{width:${width}mm;display:block}</style><img src="${c.toDataURL()}" onload="print()">`);
+  win.document.close();
+};
+$('reset').onclick = () => {
+  document.querySelectorAll('main select, main input:not([type=file])').forEach(e => {
+    if (e.tagName === 'SELECT') e.selectedIndex = 0; else e.value = e.defaultValue;
+  });
+  sides.forEach(s => s.clear()); render();
+};
+['layout','copies','mode','border','bright','contrast','mark'].forEach(id => $(id).addEventListener('input', later));
+render();
+})();
+</script>
+</body>
+</html>
