@@ -1,84 +1,174 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Photo Signature Joiner | APTECH</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo Signature Joiner with Border | APTECH</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
 <style>
-:root{--primary:#086b80;--primary2:#0b91a8;--ink:#142d38;--muted:#647782;--line:#dce7eb;--surface:#fff;--bg:#f2f7f9;--soft:#eaf5f7;--green:#168653}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-header{background:#fff;border-bottom:1px solid var(--line);padding:16px max(20px,calc((100% - 1120px)/2));font-weight:800;letter-spacing:.2px;color:var(--primary)}
-main{max-width:1120px;margin:30px auto;padding:0 18px}.crumb{font-size:12px;color:var(--muted);margin-bottom:14px}.crumb b{color:var(--primary)}
-h1{font-size:clamp(25px,4vw,34px);letter-spacing:-.7px;margin:0 0 8px;color:#102d38}.sub{color:var(--muted);margin:0 0 24px;line-height:1.6}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:20px;box-shadow:0 8px 26px #12374409}
-.uploads{display:grid;grid-template-columns:1fr 1fr;gap:18px}.upload{border:1px solid var(--line);border-radius:15px;padding:18px;background:#fbfdfe;min-width:0}
-.upload-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.upload h3{font-size:15px;margin:0;font-weight:750}.required{font-size:11px;color:#a15b18;background:#fff4e5;border-radius:20px;padding:5px 9px}
-.drop{position:relative;min-height:205px;border:2px dashed #b8cbd2;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;overflow:hidden;background:#f6fafb;color:var(--muted);text-align:center;padding:16px;cursor:pointer;transition:.18s ease}
-.drop:hover,.drop:focus-within{border-color:var(--primary2);background:#edf8fa;box-shadow:0 0 0 4px #0b91a814}.drop.dragover{border-color:var(--primary2);background:#e5f6f8;transform:scale(1.005)}
-.drop img{max-width:100%;max-height:170px;object-fit:contain;border-radius:7px}.drop .upload-icon{width:45px;height:45px;border-radius:13px;background:#e2f2f5;color:var(--primary);display:grid;place-items:center;font-size:23px}.drop strong{font-size:14px;color:var(--ink)}.drop small{font-size:12px;color:var(--muted)}.pick{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--primary);color:#fff;padding:10px 16px;border-radius:9px;cursor:pointer;font-weight:700;font-size:13px;box-shadow:0 4px 10px #086b8025}.pick:hover{background:#07576a}.file-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;font-size:12px;color:var(--muted)}.file-meta button{border:0;background:#fff0f0;color:#b43c3c;padding:6px 10px;border-radius:7px;cursor:pointer;font-weight:650}input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.field{margin-bottom:17px}.field:last-child{margin-bottom:0}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:9px;color:#334b56}.value{float:right;color:var(--primary);font-weight:750}
-.choices{display:flex;gap:8px;flex-wrap:wrap}.choice{border:1px solid var(--line);border-radius:9px;padding:9px 11px;min-width:66px;text-align:center;background:#fff;font-size:12px;cursor:pointer;color:#425762}.choice.active{border:2px solid var(--primary2);background:var(--soft);color:var(--primary);padding:8px 10px}.choice .sample{height:12px;margin-bottom:6px;background:#e4e6e8;border-radius:2px}.sample.solid{border-top:4px solid #1598ae}.sample.dashed{border-top:4px dashed #1598ae}.sample.dotted{border-top:4px dotted #1598ae}
-input[type=range]{width:100%;accent-color:var(--primary2)}input[type=color]{width:36px;height:32px;border:1px solid var(--line);border-radius:7px;background:#fff;vertical-align:middle;padding:2px}select,input[type=number],input[type=search]{width:100%;border:1px solid #d4e0e5;border-radius:9px;padding:12px;background:#fff;color:#263e49;font:inherit;outline:none}select:focus,input:focus{border-color:var(--primary2);box-shadow:0 0 0 3px #0b91a814}
-.size-wrap{margin-top:20px}.size-wrap>label{display:block;font-weight:750;font-size:14px;margin-bottom:9px}.size-search{margin-bottom:9px}.size-list{height:142px;padding:7px}.size-list option{padding:7px}
-.btn{border:0;border-radius:10px;padding:13px 20px;font-weight:750;cursor:pointer;font:inherit;transition:.15s ease}.generate{display:block;margin:24px auto 20px;background:linear-gradient(110deg,#086b80,#0b91a8);color:#fff;min-width:min(100%,290px);box-shadow:0 7px 16px #086b8028}.generate:hover{filter:brightness(.95);transform:translateY(-1px)}.download{display:block;margin:17px auto 0;background:#137b4c;color:#fff;min-width:min(100%,290px)}.download:hover{background:#0d683f}
-.preview-title{font-weight:750;margin:0 0 12px}.preview{min-height:260px;background-color:#f7fafb;background-image:linear-gradient(45deg,#e9eff2 25%,transparent 25%),linear-gradient(-45deg,#e9eff2 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e9eff2 75%),linear-gradient(-45deg,transparent 75%,#e9eff2 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;border:1px solid var(--line);border-radius:13px;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
-canvas{display:block;max-width:100%;height:auto;background:white;box-shadow:0 5px 18px #102d3820;border-radius:3px}.status{text-align:center;color:var(--green);font-size:13px;margin-top:12px;min-height:18px;line-height:1.5}
-.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.guide div{border:1px solid var(--line);border-radius:11px;padding:16px;text-align:center;font-size:13px}.outline{width:40px;height:40px;border:3px solid #169ab0;border-radius:5px;margin:0 auto 9px}.outline.dash{border-style:dashed}.outline.dot{border-style:dotted}.help h2{font-size:19px;margin:0 0 18px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center}.stepno{margin:0 auto 9px;border-radius:11px;width:38px;height:38px;background:#e1f2f5;color:var(--primary);display:grid;place-items:center;font-weight:800}.step p{font-size:12px;color:var(--muted);margin:5px 0 0}
-@media(max-width:720px){main{margin:18px auto;padding:0 13px}.uploads,.grid{grid-template-columns:1fr}.card{padding:16px;border-radius:15px}.upload{padding:13px}.drop{min-height:185px}.guide{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}h1{font-size:25px}}
+*{box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
+body{margin:0;background:linear-gradient(135deg,#f8fafc,#ecfeff);color:#1f2937;min-height:100vh}
+nav{background:#fff;box-shadow:0 1px 3px #0001;position:sticky;top:0;z-index:5}
+.wrap{max-width:1100px;margin:auto;padding:12px 16px}.bar{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.bar b{color:#0891b2}.bar button{border:0;background:none;font-size:20px;color:#16a34a;cursor:pointer}
+h1{text-align:center;font-size:clamp(28px,5vw,46px);margin:18px 0 10px;background:linear-gradient(90deg,#0891b2,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:#4b5563;margin:0 0 26px}
+.card{background:#fff;border-radius:16px;box-shadow:0 14px 30px #0f172a14;margin-bottom:28px;overflow:hidden}
+.main{border:2px solid #22d3ee55}.head{background:linear-gradient(90deg,#06b6d4,#3b82f6);color:#fff;padding:16px 24px;margin:0;font-size:19px}
+.body{padding:24px}.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:26px}
+.box{border:1px solid #e5e7eb;border-radius:12px;background:#f9fafb;padding:16px;min-width:0}
+h3{margin:0 0 14px;font-size:17px}h3 i{color:#0891b2;margin-right:6px}
+.drop{display:block;border:2px dashed #cbd5e1;border-radius:8px;padding:24px;text-align:center;cursor:pointer;color:#4b5563}
+.drop:hover,.drop.over,.drop:focus-visible{border-color:#06b6d4;background:#f0f9ff}.drop i{font-size:36px;color:#06b6d4;display:block;margin-bottom:10px}
+.info{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:8px;font-size:13px}
+.info span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.info button{border:0;background:none;cursor:pointer;color:#0891b2;font-weight:600}
+.thumb{width:100%;height:190px;object-fit:contain;background:#fff;border:1px solid #e5e7eb;border-radius:8px;margin-top:12px}
+label.l{display:flex;justify-content:space-between;font-size:14px;font-weight:500;margin:14px 0 6px}label.l b{color:#0891b2}
+input[type=range]{width:100%;accent-color:#0891b2}
+.styles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.styles button{background:#fff;border:2px solid #e5e7eb;border-radius:8px;padding:8px;cursor:pointer;font-size:12px}
+.styles button.on{border-color:#0891b2;background:#e0f2fe}.styles i{display:block;border-top:5px solid #0891b2;margin:6px 0}
+select,input[type=search],input[type=number]{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:8px;margin-top:8px;background:#fff;font-size:14px}
+.btn{display:block;margin:22px auto;border:0;border-radius:12px;padding:16px 44px;font-size:17px;font-weight:600;color:#fff;cursor:pointer;background:linear-gradient(135deg,#0891b2,#06b6d4);box-shadow:0 8px 18px #06b6d44d}
+.green{background:#16a34a}
+.preview{display:flex;justify-content:center;padding:16px;border:1px solid #e5e7eb;border-radius:12px;background:repeating-linear-gradient(45deg,#f9fafb,#f9fafb 10px,#f3f4f6 10px,#f3f4f6 20px)}
+canvas{max-width:100%;height:auto;box-shadow:0 6px 16px #0002}
+.small{font-size:12px;color:#6b7280;margin:0}.scale{display:flex;justify-content:space-between;font-size:11px;color:#6b7280}
+.guide{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:12px;margin-top:18px}
+.bars{display:flex;height:80px;border:1px solid #e5e7eb;border-radius:4px;overflow:hidden;margin-top:8px;font-size:12px;color:#0e7490}
+.bars div{width:50%;display:flex;align-items:center;justify-content:center;background:#cffafe}#sigGuide{align-self:flex-end;background:#dbeafe;color:#1d4ed8}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center;font-size:14px}
+.four span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#cffafe;color:#0891b2;font-weight:700;font-size:19px;margin:0 auto 10px}
+.req{font:400 11px Inter,sans-serif;background:#fee2e2;color:#dc2626;border-radius:4px;padding:3px 7px}.four.g{grid-template-columns:repeat(3,1fr)}.g i{display:block;width:60px;height:60px;margin:0 auto 8px;border:4px solid #0891b2;border-radius:8px}
+.hide{display:none!important}
+#modal{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+#modal>div{background:#fff;border-radius:16px;padding:18px;width:min(700px,100%)}#cropImg{display:block;max-width:100%;max-height:60vh}
+#modal .btn{display:inline-block;margin:14px 8px 0 0;padding:11px 24px;font-size:15px}
+#toast{position:fixed;right:16px;bottom:16px;color:#fff;padding:13px 20px;border-radius:8px;z-index:30}
+footer{background:#fff;border-top:1px solid #e5e7eb;text-align:center;padding:22px;color:#4b5563;font-size:14px}
+@media(max-width:700px){.two{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}.body{padding:14px}}
 </style>
 </head>
 <body>
-<header>APTECH COMPUTER EDUCATION · Student Utility</header>
-<main>
-<div class="crumb">⌂ Home&nbsp; / &nbsp;<b>Photo Signature Joiner</b></div>
-<h1>Photo Signature Joiner with Border</h1><p class="sub">Join photo and signature with customizable border and adjustable signature box.</p>
-<section class="card"><div class="uploads">
-<div class="upload"><div class="upload-head"><h3>01 · Applicant Photo</h3><span class="required">Required</span></div><label class="drop" id="photoDrop" for="photoFile" tabindex="0"><span class="upload-icon">↑</span><strong>Choose your photo</strong><small>Click to browse or drag & drop here</small><small>JPG · PNG · WEBP</small><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp"></label><div class="file-meta"><span id="photoMeta">No photo selected</span><button type="button" id="removePhoto" hidden>Remove</button></div></div>
-<div class="upload"><div class="upload-head"><h3>02 · Signature</h3><span class="required">Required</span></div><label class="drop" id="signDrop" for="signFile" tabindex="0"><span class="upload-icon">✎</span><strong>Choose your signature</strong><small>Click to browse or drag & drop here</small><small>JPG · PNG · WEBP</small><input id="signFile" type="file" accept="image/jpeg,image/png,image/webp"></label><div class="file-meta"><span id="signMeta">No signature selected</span><button type="button" id="removeSign" hidden>Remove</button></div></div>
-</div></section>
-<section class="card"><div class="grid">
-<div>
-<div class="field"><label>▦ Border Customization</label><div class="field"><label>Border Style</label><div class="choices" id="styles">
-<button class="choice" data-style="none"><div class="sample"></div>None</button><button class="choice active" data-style="solid"><div class="sample solid"></div>Solid</button><button class="choice" data-style="dashed"><div class="sample dashed"></div>Dashed</button><button class="choice" data-style="dotted"><div class="sample dotted"></div>Dotted</button></div></div>
-<div class="field"><label>Border Width <span class="value" id="bwVal">3px</span></label><input id="bw" type="range" min="0" max="12" value="3"></div>
-<div class="field"><label>Border Color</label><input id="bc" type="color" value="#1598ae"> <span id="bcVal">Click to change color</span></div>
-<div class="field"><label>Border Radius (Rounded Corners) <span class="value" id="brVal">0px</span></label><input id="br" type="range" min="0" max="30" value="0"></div>
+<nav><div class="wrap bar"><div>APTECH COMPUTER EDUCATION / <b>Photo Signature Joiner</b></div><button id="share" title="Share on WhatsApp"><i class="fab fa-whatsapp"></i></button></div></nav>
+<div class="wrap">
+<h1>Photo Signature Joiner with Border</h1>
+<p class="sub">Join photo and signature with a customizable border and adjustable signature box. Perfect for exam forms and applications.</p>
+
+<div class="card main">
+<h2 class="head"><i class="fas fa-magic"></i> Upload Images - Customize - Generate</h2>
+<div class="body">
+<div class="two" id="uploads"></div>
+
+<div class="two">
+<div class="box"><h3><i class="fas fa-border-all"></i>Border Customization</h3>
+<div class="styles" id="styles">
+<button data-s="none"><i style="border-color:#e5e7eb"></i>None</button><button data-s="solid" class="on"><i></i>Solid</button><button data-s="dashed"><i style="border-top-style:dashed"></i>Dashed</button><button data-s="dotted"><i style="border-top-style:dotted"></i>Dotted</button></div>
+<label class="l">Border Width <b id="bwV"></b></label><input type="range" id="bw" min="0" max="12" value="3">
+<label class="l">Border Color</label><input type="color" id="bc" value="#0891b2">
+<label class="l">Rounded Corners <b id="brV"></b></label><input type="range" id="br" min="0" max="30" value="0">
 </div>
-<div>
-<div class="field"><label>Photo Size / Zoom <span class="value" id="pzVal">100%</span></label><input id="pz" type="range" min="1" max="200" value="100"><small style="color:#71818a">Photo को छोटा-बड़ा करें</small></div>
-<div class="field"><label>Signature Size / Zoom <span class="value" id="szVal">100%</span></label><input id="sz" type="range" min="1" max="200" value="100"><small style="color:#71818a">Signature को छोटा-बड़ा करें</small></div>
-<div class="field"><label>↕ Signature Box Size Adjustment</label><p style="font-size:12px;color:#6d7880;line-height:1.5;margin:0 0 12px">Adjust the size of signature area (0% to 50% of total height)</p><label>Signature Box Height <span class="value" id="shVal">40%</span></label><input id="sh" type="range" min="20" max="50" value="40"><div style="display:flex;justify-content:space-between;font-size:10px;color:#8b949a"><span>Small (20%)</span><span>Medium (35%)</span><span>Large (50%)</span></div>
-<div style="margin-top:18px;border:1px solid #edf0f2;border-radius:8px;padding:10px"><div style="font-size:10px;color:#7a858d;margin-bottom:6px">● Live Preview: Actual photo and signature</div><div style="min-height:76px;display:flex;align-items:center;justify-content:center;background:#f7fafb;border-radius:5px;padding:5px;overflow:hidden"><canvas id="miniPreview" width="295" height="360" style="display:block;max-width:100%;max-height:110px;width:auto;height:auto;object-fit:contain;background:#fff;border:1px solid #dce7eb"></canvas></div></div>
+<div class="box"><h3><i class="fas fa-arrows-alt-v"></i>Signature Box Size Adjustment</h3>
+<p class="small">Adjust the size of signature area (20% to 50% of total height)</p>
+<label class="l">Signature Box Height <b id="shV"></b></label><input type="range" id="sh" min="20" max="50" value="40">
+<div class="scale"><span>Small (20%)</span><span>Medium (35%)</span><span>Large (50%)</span></div>
+<label class="l">Photo Height (कम / ज़्यादा) <b id="pzV"></b></label><input type="range" id="pz" min="50" max="150" value="100">
+<p class="small" id="final"></p>
+<div class="guide"><p class="small"><i class="fas fa-info-circle"></i> Live Preview: Adjust and see changes instantly</p><div class="bars"><div>Photo Area</div><div id="sigGuide">Signature</div></div></div>
+</div>
+</div>
+
+<h3><i class="fas fa-ruler-combined"></i>Select Size <em class="req">Required</em></h3>
+<input type="search" id="find" placeholder="Search size (e.g., 295x360, Bank, UPSC)">
+<select id="size" size="5">
+<option value="295x360" selected>📸 Standard (295x360) - Most Common</option>
+<option value="rtps">🇮🇳 Bihar RTPS Photo + Signature (295x360)</option>
+<option value="413x531">📄 DSSSB Photo (413x531)</option>
+<option value="827x1063">✍️ DSSSB Signature (827x1063)</option>
+<option value="315x405">👍 DSSSB Thumb (315x405)</option>
+<option value="200x230">🏦 Bank Photo (200x230)</option>
+<option value="450x230">🏦 Bank Signature (450x230)</option>
+<option value="450x450">📋 UPSC Photo (450x450)</option>
+<option value="500x350">📋 UPSC Signature (500x350)</option>
+<option value="200x200">📝 UPSSSC OTR Photo (200x200)</option>
+<option value="220x150">📝 UPSSSC OTR Signature (220x150)</option>
+<option value="800x700">📜 MPPEB Marksheet (800x700)</option>
+<option value="590x826">🖼️ 8x12 Photo (590x826)</option>
+<option value="961x1417">🖼️ 13x19 Photo (961x1417)</option>
+<option value="1417x961">🖼️ 19x13 Photo (1417x961)</option>
+<option value="custom">⚙️ Custom Size…</option>
+</select>
+<p id="hint" class="hide" style="font-size:13px">RTPS: JPG 300 KB से कम बनेगी। Combined image तभी उपयोग करें जब फॉर्म दोनों साथ माँगे। <a href="https://serviceonline.bihar.gov.in/" target="_blank" rel="noopener">Official RTPS portal</a></p>
+<div id="custom" class="hide"><input type="number" id="cw" value="295" min="50" max="3000" placeholder="Width px"><input type="number" id="ch" value="360" min="50" max="3000" placeholder="Height px"></div>
+
+<button class="btn" id="gen"><i class="fas fa-magic"></i> Generate Combined Image</button>
+<div id="result" class="hide"><h3><i class="fas fa-eye"></i>Preview - Combined Image with Border</h3><div class="preview"><canvas id="out"></canvas></div>
+<button class="btn green" id="dl"><i class="fas fa-download"></i> Download Combined Image</button></div>
 </div></div>
-<div class="size-wrap"><label>📐 Select Size <span style="font-size:10px;color:#d45c61">Required</span></label><input class="size-search" id="sizeSearch" type="search" placeholder="⌕ Search size (e.g., 295×360, Bank, UPSC)"><select class="size-list" id="size"><option value="295x360">📸 Standard (295×360) - Most Common</option><option value="rtps">🇮🇳 Bihar RTPS Photo + Signature (295×360)</option><option value="413x531">📄 DSSSB Photo (413×531)</option><option value="827x1063">✍ DSSSB Signature (827×1063)</option><option value="315x405">👍 DSSSB Thumb (315×405)</option><option value="200x230">🏦 Bank Photo (200×230)</option><option value="300x400">UPSC Photo (300×400)</option><option value="350x450">SSC Photo (350×450)</option><option value="600x800">Custom Portrait (600×800)</option><option value="custom">Custom Size…</option></select><div id="rtpsHint" class="meta" style="display:none;margin-top:8px;line-height:1.5">RTPS preset: 295×360 px, Photo ऊपर और Signature नीचे। JPG फाइल 300 KB से कम रखने की कोशिश होगी। Bihar ServicePlus में applicant photo की सीमा 300 KB से कम बताई गई है; combined image केवल तभी उपयोग करें जब संबंधित फॉर्म दोनों साथ माँगे। <a href="https://serviceonline.bihar.gov.in/" target="_blank" rel="noopener">Official RTPS portal</a></div><div id="customSize" style="display:none;gap:8px;margin-top:8px"><input id="cw" type="number" min="50" max="3000" value="295" placeholder="Width px"><input id="ch" type="number" min="50" max="3000" value="360" placeholder="Height px"></div></div>
-<button class="btn generate" id="generate">✎ Generate Combined Image</button>
-<div class="preview-title">🟢 Preview - Combined Image with Border</div><div class="preview"><canvas id="out" width="295" height="360"></canvas></div>
-<button class="btn download" id="download">⇩ Download Combined Image</button><div class="status" id="status" aria-live="polite"></div>
-</section>
-<section class="card"><h3 style="margin:0 0 14px;font-size:15px">◉ Border & Signature Size Preview Guide</h3><div class="guide"><div><div class="outline"></div>Solid Border<small style="display:block;color:#879198;margin-top:4px">Clean and professional</small></div><div><div class="outline dash"></div>Dashed Border<small style="display:block;color:#879198;margin-top:4px">Modern look</small></div><div><div class="outline dot"></div>Dotted Border<small style="display:block;color:#879198;margin-top:4px">Subtle style</small></div></div></section>
-<section class="card help"><h2>❔ How to Add Border and Adjust Signature Size?</h2><div class="steps"><div class="step"><div class="stepno">1</div><b>Upload Images</b><p>Upload photo and signature</p></div><div class="step"><div class="stepno">2</div><b>Choose Border</b><p>Select style, width and color</p></div><div class="step"><div class="stepno">3</div><b>Select Size</b><p>Choose required image dimensions</p></div><div class="step"><div class="stepno">4</div><b>Generate & Download</b><p>Save your combined image</p></div></div></section>
-</main>
+
+<div class="card body"><h3><i class="fas fa-eye"></i>Border Preview Guide</h3><div class="four g"><div><i style="border-style:solid"></i><b>Solid Border</b><p>Clean and professional</p></div><div><i style="border-style:dashed"></i><b>Dashed Border</b><p>Modern look</p></div><div><i style="border-style:dotted"></i><b>Dotted Border</b><p>Subtle style</p></div></div></div>
+<div class="card body"><h3><i class="fas fa-question-circle"></i>How to use?</h3><div class="four">
+<div><span>1</span><b>Upload Images</b><p>Photo और signature डालें</p></div><div><span>2</span><b>Choose Border</b><p>Style, width, color चुनें</p></div><div><span>3</span><b>Adjust Size</b><p>Signature box और size सेट करें</p></div><div><span>4</span><b>Download</b><p>Generate करके save करें</p></div></div></div>
+</div>
+<footer>© 2026 APTECH COMPUTER EDUCATION</footer>
+
+<div id="modal" class="hide"><div><h3>Crop Image</h3><div><img id="cropImg" alt="Crop"></div><label class="l">Zoom</label><input type="range" id="zoom" min="0" max="2" step="0.01" value="0"><button class="btn" id="apply">Apply Crop</button><button class="btn" id="cancel" style="background:#9ca3af">Cancel</button></div></div>
+<div id="toast" class="hide"></div>
+
 <script>
-(()=>{const $=id=>document.getElementById(id);let photo=null,sign=null,style='solid',ready=false;
-function load(file,kind){if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)){alert('Please select a JPG, PNG or WEBP image.');return}if(file.size>15*1024*1024){alert('Image size must be under 15 MB.');return}const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const box=$(kind==='photo'?'photoDrop':'signDrop');if(kind==='photo'){photo=im;$('photoMeta').textContent=file.name+' · '+Math.round(file.size/1024)+' KB';$('removePhoto').hidden=false}else{sign=im;$('signMeta').textContent=file.name+' · '+Math.round(file.size/1024)+' KB';$('removeSign').hidden=false}box.classList.add('has-image');const input=$(kind==='photo'?'photoFile':'signFile');box.replaceChildren(im,input);render()};im.onerror=()=>alert('This image could not be opened. Please choose another file.');im.src=fr.result};fr.readAsDataURL(file)}
-function setupDrop(kind){const box=$(kind==='photo'?'photoDrop':'signDrop'),input=$(kind==='photo'?'photoFile':'signFile');box.addEventListener('dragover',e=>{e.preventDefault();box.classList.add('dragover')});box.addEventListener('dragleave',()=>box.classList.remove('dragover'));box.addEventListener('drop',e=>{e.preventDefault();box.classList.remove('dragover');const file=e.dataTransfer.files[0];load(file,kind);if(file)input.value=''});box.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click()}})}
-function resetUpload(kind){if(kind==='photo'){photo=null;$('photoFile').value='';$('photoDrop').classList.remove('has-image');$('photoDrop').innerHTML='<span class="upload-icon">↑</span><strong>Choose your photo</strong><small>Click to browse or drag & drop here</small><small>JPG · PNG · WEBP</small><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp">';$('photoMeta').textContent='No photo selected';$('removePhoto').hidden=true}else{sign=null;$('signFile').value='';$('signDrop').classList.remove('has-image');$('signDrop').innerHTML='<span class="upload-icon">✎</span><strong>Choose your signature</strong><small>Click to browse or drag & drop here</small><small>JPG · PNG · WEBP</small><input id="signFile" type="file" accept="image/jpeg,image/png,image/webp">';$('signMeta').textContent='No signature selected';$('removeSign').hidden=true}render();}
-function rounded(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.clip()}
-function render(){const c=$('out');let W=295,H=360;if($('size').value==='custom'){W=+$('cw').value||295;H=+$('ch').value||360}else if($('size').value==='rtps'){W=295;H=360}else{[W,H]=$('size').value.split('x').map(Number)}W=Math.max(50,Math.min(3000,W));H=Math.max(50,Math.min(3000,H));c.width=W;c.height=H;drawComposition(c,W,H);
-const mini=$('miniPreview'),scale=Math.min(260/W,110/H,1);mini.width=Math.max(1,Math.round(W*scale));mini.height=Math.max(1,Math.round(H*scale));drawComposition(mini,mini.width,mini.height);
-ready=!!(photo&&sign);$('status').textContent=ready?'✔ Your image with border is ready!':'Upload Photo and Signature to generate the final image.'}
-function drawComposition(canvas,W,H){const ctx=canvas.getContext('2d');const b=+$('bw').value,rad=+$('br').value,innerW=W-b*2,innerH=H-b*2,signatureH=innerH*(+$('sh').value/100),photoH=innerH-signatureH;ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
-ctx.save();if(rad)rounded(ctx,b,b,innerW,innerH,rad);
-if(photo){const fit=Math.min(innerW/photo.width,photoH/photo.height),factor=fit*(+$('pz').value/100),dw=photo.width*factor,dh=photo.height*factor;ctx.save();ctx.beginPath();ctx.rect(b,b,innerW,photoH);ctx.clip();ctx.drawImage(photo,(W-dw)/2,b+(photoH-dh)/2,dw,dh);ctx.restore()}
-if(sign){const fit=Math.min(innerW/sign.width,signatureH/sign.height),factor=fit*(+$('sz').value/100),dw=sign.width*factor,dh=sign.height*factor;ctx.save();ctx.beginPath();ctx.rect(b,b+photoH,innerW,signatureH);ctx.clip();ctx.drawImage(sign,(W-dw)/2,b+photoH+(signatureH-dh)/2,dw,dh);ctx.restore()}
-ctx.restore();
-if(style!=='none'&&b>0){ctx.save();ctx.strokeStyle=$('bc').value;ctx.lineWidth=b;ctx.setLineDash(style==='dashed'?[b*3,b*2]:style==='dotted'?[b,b*1.7]:[]);ctx.beginPath();ctx.roundRect(b/2,b/2,W-b,H-b,rad);ctx.stroke();ctx.restore()}}
-$('photoFile').onchange=e=>load(e.target.files[0],'photo');$('signFile').onchange=e=>load(e.target.files[0],'sign');setupDrop('photo');setupDrop('sign');$('removePhoto').onclick=()=>resetUpload('photo');$('removeSign').onclick=()=>resetUpload('sign');
-$('styles').querySelectorAll('button').forEach(b=>b.onclick=()=>{style=b.dataset.style;$('styles').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()});
-['bw','br','sh','bc','size','cw','ch','pz','sz'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='bw')$('bwVal').textContent=$('bw').value+'px';if(id==='br')$('brVal').textContent=$('br').value+'px';if(id==='sh')$('shVal').textContent=$('sh').value+'%';if(id==='pz')$('pzVal').textContent=$('pz').value+'%';if(id==='sz')$('szVal').textContent=$('sz').value+'%';if(id==='bc')$('bcVal').textContent=$('bc').value;if(id==='size'){$('customSize').style.display=$('size').value==='custom'?'flex':'none';$('rtpsHint').style.display=$('size').value==='rtps'?'block':'none'}render()}));
-$('sizeSearch').oninput=()=>{const q=$('sizeSearch').value.toLowerCase();[...$('size').options].forEach(o=>o.hidden=!o.text.toLowerCase().includes(q)&&!o.value.toLowerCase().includes(q))};
-$('generate').onclick=()=>{if(!photo||!sign){$('status').textContent='Please upload both Photo and Signature first.';return}render();$('status').textContent='✔ Combined image generated successfully.'};
-$('download').onclick=async()=>{if(!photo||!sign){$('status').textContent='Please upload both images first.';return}render();const c=$('out');if($('size').value==='rtps'){let blob=null,q=.92;for(let i=0;i<14;i++){blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',q));if(blob.size<300*1024)break;q=Math.max(.12,q-.06)}if(blob.size>=300*1024){$('status').textContent='300 KB से कम नहीं हुआ। फोटो/सिग्नेचर का आकार कम करें।';return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='bihar-rtps-photo-signature.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);$('status').textContent='RTPS combined JPG तैयार: '+(blob.size/1024).toFixed(1)+' KB (295×360 px)';}else{const a=document.createElement('a');a.download='aptech-photo-signature.png';a.href=c.toDataURL('image/png');a.click()}};
+const $=id=>document.getElementById(id),img={photo:null,sign:null};
+let style='solid',cropper=null,cropKind,timer;
+function toast(m,ok=true){const t=$('toast');t.textContent=m;t.style.background=ok?'#16a34a':'#dc2626';t.classList.remove('hide');clearTimeout(timer);timer=setTimeout(()=>t.classList.add('hide'),3000)}
+for(const [k,name] of [['photo','Photo'],['sign','Signature']]){
+ const b=document.createElement('div');b.className='box';
+ b.innerHTML=`<h3><i class="fas fa-${k==='photo'?'camera':'pen'}"></i>${name} <em class="req">Required</em></h3><label class="drop" tabindex="0"><i class="fas fa-cloud-upload-alt"></i>Click or drag to upload ${name.toLowerCase()}<br><small>JPG, PNG, WEBP (Max 15MB)</small><input type="file" accept="image/jpeg,image/png,image/webp" hidden></label><div class="has hide"><div class="info"><span></span><button data-a="crop">Crop</button><button data-a="del" style="color:#dc2626">✕ Remove</button></div><img class="thumb" alt="${name}"></div>`;
+ $('uploads').append(b);
+ const q=s=>b.querySelector(s),d=q('.drop'),inp=q('input');
+ const show=src=>{const im=new Image();im.onload=()=>{if(k==='sign'){const t=trim(im);if(t)return show(t)}img[k]=im;q('.thumb').src=src;d.classList.add('hide');q('.has').classList.remove('hide');render()};im.onerror=()=>toast('Image open नहीं हुई',false);im.src=src};
+ b.show=show;b.id='box-'+k;
+ const load=f=>{if(!f)return;if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>15*1048576)return toast('JPG/PNG/WEBP, 15MB तक ही चुनें',false);q('.info span').textContent=f.name;const r=new FileReader();r.onload=()=>show(r.result);r.readAsDataURL(f)};
+ inp.onchange=()=>{load(inp.files[0]);inp.value=''};
+ d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}};
+ d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');
+ d.ondrop=e=>{e.preventDefault();d.classList.remove('over');load(e.dataTransfer.files[0])};
+ q('[data-a=del]').onclick=()=>{img[k]=null;d.classList.remove('hide');q('.has').classList.add('hide');$('result').classList.add('hide');render()};
+ q('[data-a=crop]').onclick=()=>{if(!window.Cropper)return toast('Crop के लिए internet चाहिए',false);cropKind=k;$('modal').classList.remove('hide');$('cropImg').onload=()=>{cropper&&cropper.destroy();cropper=new Cropper($('cropImg'),{viewMode:1,autoCropArea:1})};$('cropImg').src=img[k].src+''};
+}
+// signature ke bahar ki safed margin hatao
+function trim(im){const W=im.width,H=im.height,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,0,0);
+ const d=x.getImageData(0,0,W,H).data;let l=W,t=H,r=-1,b=-1;
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){const n=(j*W+i)*4;if(Math.min(d[n],d[n+1],d[n+2])<245){l=Math.min(l,i);r=Math.max(r,i);t=Math.min(t,j);b=Math.max(b,j)}}
+ if(r<0)return null;const p=Math.round((r-l)*.01);l=Math.max(0,l-p);t=Math.max(0,t-p);r=Math.min(W-1,r+p);b=Math.min(H-1,b+p);
+ const w=r-l+1,h=b-t+1;if(w>W-3&&h>H-3)return null;
+ const o=document.createElement('canvas');o.width=w;o.height=h;o.getContext('2d').drawImage(c,l,t,w,h,0,0,w,h);return o.toDataURL('image/png')}
+function closeCrop(){cropper&&cropper.destroy();cropper=null;$('cropImg').removeAttribute('src');$('modal').classList.add('hide')}
+$('cancel').onclick=closeCrop;
+$('zoom').oninput=()=>cropper&&cropper.zoomTo(+$('zoom').value);
+$('apply').onclick=()=>{if(!cropper)return;const u=cropper.getCroppedCanvas({maxWidth:2000,maxHeight:2000,fillColor:'#fff'}).toDataURL('image/png');$('box-'+cropKind).show(u);closeCrop()};
+function dims(){const v=$('size').value;let [w,h]=v==='custom'?[+$('cw').value||295,+$('ch').value||360]:v==='rtps'?[295,360]:v.split('x').map(Number);const c=n=>Math.max(50,Math.min(3000,n));return[c(w),c(h)]}
+function draw(cv,W,H0){const b=style==='none'?0:+$('bw').value,r=+$('br').value,w=W-2*b,base=H0-2*b;
+ const sh=Math.round(base*$('sh').value/100),ph=Math.round((base-sh)*$('pz').value/100),h=ph+sh,H=h+2*b;
+ cv.width=W;cv.height=H;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);
+ x.save();x.beginPath();x.roundRect(b,b,w,h,r);x.clip();
+ const put=(im,top,area)=>{if(!im)return;const dw=w,dh=area;x.save();x.beginPath();x.rect(b,top,w,area);x.clip();x.drawImage(im,(W-dw)/2,top+(area-dh)/2,dw,dh);x.restore()};
+ put(img.photo,b,ph);put(img.sign,b+ph,sh);
+ x.fillStyle='#cbd5e1';x.fillRect(b,b+ph,w,1);x.restore();
+ if(b){x.strokeStyle=$('bc').value;x.lineWidth=b;x.setLineDash(style==='dashed'?[b*3,b*2]:style==='dotted'?[b,b*1.7]:[]);x.beginPath();x.roundRect(b/2,b/2,W-b,H-b,r);x.stroke()}}
+function render(){for(const [id,u] of [['bw','px'],['br','px'],['sh','%'],['pz','%']])$(id+'V').textContent=$(id).value+u;
+ $('custom').classList.toggle('hide',$('size').value!=='custom');$('hint').classList.toggle('hide',$('size').value!=='rtps');
+ const [W,H]=dims();$('sigGuide').style.height=$('sh').value+'%';draw($('out'),W,H);$('final').textContent='Final size: '+$('out').width+' x '+$('out').height+' px'}
+['bw','br','sh','pz','bc','size','cw','ch'].forEach(i=>$(i).addEventListener('input',render));
+$('styles').onclick=e=>{const t=e.target.closest('button');if(!t)return;style=t.dataset.s;[...$('styles').children].forEach(c=>c.classList.toggle('on',c===t));render()};
+$('find').oninput=()=>{const s=$('find').value.toLowerCase().replace('×','x');[...$('size').options].forEach(o=>o.hidden=!o.text.toLowerCase().includes(s))};
+const ready=()=>img.photo&&img.sign&&$('size').value?true:(toast('Photo, Signature और size तीनों चुनें',false),false);
+$('gen').onclick=()=>{if(!ready())return;render();$('result').classList.remove('hide');$('result').scrollIntoView({behavior:'smooth'});toast('Image तैयार है!')};
+$('dl').onclick=async()=>{if(!ready())return;render();const rtps=$('size').value==='rtps',type=rtps?'image/jpeg':'image/png';let q=.92,blob;
+ do{blob=await new Promise(r=>$('out').toBlob(r,type,q));q-=.06}while(rtps&&blob.size>=300*1024&&q>.12);
+ if(rtps&&blob.size>=300*1024)return toast('300 KB से कम नहीं हुआ',false);
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=rtps?'bihar-rtps-photo-signature.jpg':'aptech-photo-signature.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast($('out').width+'x'+$('out').height+' px, '+(blob.size/1024).toFixed(1)+' KB')};
+$('share').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('Photo Signature Joiner '+location.href),'_blank');
 render();
-})();
 </script>
-</body></html>
+</body>
+</html>
