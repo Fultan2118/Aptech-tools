@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aptech Computer Education — Application &amp; Letter Maker</title>
+<meta name="description" content="Create printable applications in English or Hindi with live A4 preview.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,Arial,sans-serif}
+body{background:#eef2f8;color:#1e293b;line-height:1.5}
+header{background:#0a1931;color:#fff;border-bottom:4px solid #f5b915;padding:16px}
+.wrap{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{font-size:20px}header p{font-size:12px;color:#fde68a}header a{color:#fff;font-weight:700;font-size:13px}
+main{max-width:1200px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:1fr 1.2fr;gap:18px;align-items:start}
+.card{background:#fff;border:1px solid #dce4f0;border-radius:12px;padding:18px;min-width:0}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+label{display:block;font-size:12.5px;font-weight:700;margin-bottom:10px}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13.5px;font-weight:400;background:#fff;color:#1e293b}
+textarea{resize:vertical}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button{padding:10px 14px;border:0;border-radius:8px;font-weight:700;cursor:pointer;background:#102a54;color:#fff}
+button.gold{background:#f5b915;color:#1a1200}button.soft{background:#e0e7ff;color:#1e3a8a}
+.hint{font-size:12px;color:#64748b;margin-bottom:10px}
+.view{position:sticky;top:12px}
+#sheet{background:#fff;border:1px solid #94a3b8;aspect-ratio:210/297;padding:8%;color:#000;line-height:1.6;overflow-wrap:anywhere;margin-top:10px}
+#sheet div{white-space:pre-line;margin-bottom:1em}
+#pDate{text-align:right}#pSub{font-weight:700;text-decoration:underline}#pBody{text-align:justify}
+#sigImg{display:none;max-height:56px;max-width:170px}
+@media(max-width:900px){main{grid-template-columns:1fr}.view{position:static}#sheet{aspect-ratio:auto}}
+@media(max-width:520px){.g{grid-template-columns:1fr}}
+@page{size:A4;margin:18mm}
+@media print{header,.form,.tools{display:none!important}body{background:#fff}main{display:block;margin:0;padding:0;max-width:none}.view{position:static;border:0;padding:0}#sheet{border:0;padding:0;margin:0;aspect-ratio:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div><h1>Application &amp; Letter Maker</h1><p>Aptech Computer Education. Your data stays in your browser.</p></div>
+  <a href="index.html">← All Tools</a>
+</div></header>
+<main>
+<section class="card form">
+  <div class="g">
+    <label>Language / भाषा<select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option></select></label>
+    <label>Template<select id="tpl"></select></label>
+    <label>Applicant name<input id="name" value="XYZ"></label>
+    <label>Date<input id="date" type="date"></label>
+    <label>Class / course / roll no.<input id="cls" value="ADCA — Roll No. 14"></label>
+    <label>Phone / email<input id="contact" value="+91 98000 00000"></label>
+    <label>From (for leave)<input id="from" type="date"></label>
+    <label>To (for leave)<input id="to" type="date"></label>
+  </div>
+  <label>Reason / कारण<input id="reason" placeholder="e.g. fever, family function"></label>
+  <label>Recipient address<textarea id="rec" rows="3"></textarea></label>
+  <label>Subject<input id="sub"></label>
+  <label>Body<textarea id="body" rows="8"></textarea></label>
+  <p class="hint">{days}, {from}, {to}, {reason}, {class}, {name} are filled in automatically.</p>
+  <label>Enclosures (optional)<input id="att"></label>
+  <label>Signature photo (optional, not saved)<input id="sig" type="file" accept="image/*"></label>
+  <div class="btns">
+    <button class="soft" id="reload">Reload template</button>
+    <button class="soft" id="clear">Clear saved data</button>
+  </div>
+</section>
+<section class="card view">
+  <div class="tools">
+    <div class="btns">
+      <button class="gold" id="print">Print / Save PDF</button>
+      <button id="word">Download Word</button>
+      <button id="copy">Copy text</button>
+      <button id="wa">Share on WhatsApp</button>
+    </div>
+    <div class="g" style="margin-top:10px">
+      <label>Font size<input id="size" type="range" min="11" max="18" value="14"></label>
+      <label>Font<select id="font"><option value="Arial">Arial</option><option value="'Times New Roman'">Times New Roman</option><option value="Georgia">Georgia</option></select></label>
+    </div>
+    <p class="hint" id="status" role="status"></p>
+  </div>
+  <div id="sheet">
+    <div id="pDate"></div><div id="pTo"></div><div id="pSub"></div><div id="pBody"></div><div id="pAtt"></div>
+    <div id="pSign"><span id="pClose"></span><br><img id="sigImg" alt="Signature"><br><span id="pWho"></span></div>
+  </div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const KEY = 'aptechLetter';
+const L = {
+  en: {date:'Date: ', to:'To,', sub:'Subject: ', hi:'Respected Sir/Madam,', close:'Yours faithfully,', enc:'Enclosures: ', reason:'a personal reason',
+       rec:'The Principal / Centre Director,\nAptech Computer Education,\nTriveniganj, Supaul, Bihar'},
+  hi: {date:'दिनांक: ', to:'सेवा में,', sub:'विषय: ', hi:'महोदय/महोदया,', close:'भवदीय,', enc:'संलग्नक: ', reason:'निजी कार्य',
+       rec:'प्रधानाचार्य / केंद्र निदेशक महोदय,\nएप्टेक कंप्यूटर एजुकेशन,\nत्रिवेणीगंज, सुपौल, बिहार'}
+};
+// id: [English name, English subject, English body, Hindi subject, Hindi body]
+const T = {
+  leave:['Leave','Application for {days} day(s) leave','I request leave from {from} to {to} ({days} day(s)) due to {reason}. I will complete all missed work after returning.\n\nKindly grant me leave.','{days} दिन की छुट्टी हेतु आवेदन','सविनय निवेदन है कि {reason} के कारण मुझे {from} से {to} तक ({days} दिन) की छुट्टी चाहिए। लौटकर मैं छूटा हुआ कार्य पूरा कर लूँगा/लूँगी।\n\nअतः छुट्टी प्रदान करने की कृपा करें।'],
+  bonafide:['Bonafide certificate','Request for Bonafide Certificate','I am a student of {class}. I need a Bonafide Certificate for {reason}. Kindly issue it at the earliest.','बोनाफाइड प्रमाण पत्र हेतु आवेदन','मैं {class} का/की विद्यार्थी हूँ। मुझे {reason} हेतु बोनाफाइड प्रमाण पत्र चाहिए। कृपया शीघ्र जारी करें।'],
+  fee:['Fee installment','Request for fee installment','Due to {reason}, I cannot pay the full fee at once. Kindly allow me to pay in installments.','शुल्क किस्त में जमा करने हेतु आवेदन','{reason} के कारण मैं पूरा शुल्क एक साथ जमा नहीं कर सकता/सकती। कृपया किस्तों में जमा करने की अनुमति दें।'],
+  idcard:['Duplicate ID card','Request for duplicate ID card','I have lost my ID card due to {reason}. Kindly issue a duplicate ID card. I am ready to pay the required fee.','डुप्लीकेट पहचान पत्र हेतु आवेदन','{reason} के कारण मेरा पहचान पत्र खो गया है। कृपया डुप्लीकेट पहचान पत्र जारी करें। मैं निर्धारित शुल्क देने को तैयार हूँ।'],
+  batch:['Batch timing change','Request for batch timing change','Due to {reason}, I cannot attend my current batch. Kindly move me to another suitable batch.','बैच समय बदलने हेतु आवेदन','{reason} के कारण मैं वर्तमान बैच में उपस्थित नहीं हो पाता/पाती। कृपया मेरा बैच बदलने की कृपा करें।'],
+  bank:['Bank KYC update','Request for KYC / mobile number update','I hold an account with your branch. Kindly update my KYC and contact details as per the enclosed documents.','KYC / मोबाइल नंबर अपडेट हेतु आवेदन','आपकी शाखा में मेरा खाता है। कृपया संलग्न दस्तावेज़ों के अनुसार मेरा KYC और संपर्क विवरण अपडेट करें।'],
+  job:['Job / internship','Application for Computer Operator position','I wish to apply for the post of Computer Operator / Office Assistant. I have practical knowledge of MS Office and typing.\n\nI would welcome an interview.','कंप्यूटर ऑपरेटर पद हेतु आवेदन','मैं कंप्यूटर ऑपरेटर / ऑफिस असिस्टेंट पद के लिए आवेदन करता/करती हूँ। मुझे MS Office और टाइपिंग का व्यावहारिक ज्ञान है।\n\nकृपया साक्षात्कार का अवसर दें।']
+};
+const ids = ['lang','tpl','name','date','cls','contact','from','to','reason','rec','sub','body','att','size','font'];
+for (const k in T) $('tpl').add(new Option(T[k][0], k));
+const iso = d => new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const nice = v => v ? v.split('-').reverse().join('/') : '____';
+
+function load() {
+  const t = T[$('tpl').value], h = $('lang').value === 'hi';
+  $('sub').value = t[h?3:1];
+  $('body').value = t[h?4:2];
+}
+function fill(s) {
+  const a = $('from').value, b = $('to').value;
+  const n = a && b ? (Date.parse(b) - Date.parse(a))/864e5 + 1 : 0;
+  const v = {days: n > 0 ? n : '__', from: nice(a), to: nice(b), reason: $('reason').value.trim() || L[$('lang').value].reason, class: $('cls').value, name: $('name').value};
+  return s.replace(/\{(\w+)\}/g, (m,k) => k in v ? v[k] : m);
+}
+function render() {
+  const x = L[$('lang').value];
+  $('pDate').textContent = x.date + nice($('date').value);
+  $('pTo').textContent = x.to + '\n' + $('rec').value.trim();
+  $('pSub').textContent = x.sub + fill($('sub').value);
+  $('pBody').textContent = x.hi + '\n\n' + fill($('body').value);
+  $('pAtt').textContent = $('att').value.trim() ? x.enc + $('att').value : '';
+  $('pClose').textContent = x.close;
+  $('pWho').textContent = [$('name').value, $('cls').value, $('contact').value].filter(Boolean).join('\n');
+  $('sheet').style.fontSize = $('size').value + 'px';
+  $('sheet').querySelectorAll('div,span').forEach(e => e.style.fontFamily = $('font').value);
+  $('status').textContent = $('from').value && $('to').value && $('to').value < $('from').value ? 'The "To" date is before the "From" date. Please correct it.' : '';
+  try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(ids.map(i => [i, $(i).value])))); } catch {}
+}
+const text = () => ['pDate','pTo','pSub','pBody','pAtt'].map(i => $(i).textContent).filter(Boolean).concat($('pClose').textContent + '\n\n' + $('pWho').textContent).join('\n\n');
+
+function start() {
+  $('date').value = $('from').value = $('to').value = iso(new Date());
+  $('rec').value = L.en.rec;
+  load();
+}
+start();
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) ids.forEach(i => { if (s[i] != null && !(i === 'name' && s[i] === 'Nitish Baniya')) $(i).value = s[i]; }); } catch {}
+render();
+
+document.querySelector('.form').addEventListener('input', render);
+$('size').oninput = $('font').onchange = render;
+$('tpl').onchange = $('reload').onclick = () => { load(); render(); };
+$('lang').onchange = () => { $('rec').value = L[$('lang').value].rec; load(); render(); };
+$('sig').onchange = e => {
+  const f = e.target.files[0];
+  if (!f) { $('sigImg').style.display = 'none'; return; }
+  const r = new FileReader();
+  r.onload = () => { $('sigImg').src = r.result; $('sigImg').style.display = 'inline'; };
+  r.readAsDataURL(f);
+};
+$('print').onclick = () => window.print();
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(text()); $('status').textContent = 'Copied.'; }
+  catch { $('status').textContent = 'Could not copy. Select the text in the preview and copy it.'; }
+};
+$('wa').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent(text()), '_blank');
+$('word').onclick = () => {
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>');
+  const html = '<meta charset="utf-8"><div style="font-family:' + $('font').value + ';font-size:12pt">' + text().split('\n\n').map(p => '<p>' + esc(p) + '</p>').join('') + '</div>';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff', html], {type:'application/msword'}));
+  a.download = 'application.doc';
+  a.click();
+};
+$('clear').onclick = () => { try { localStorage.removeItem(KEY); } catch {} location.reload(); };
+</script>
+</body>
+</html>
