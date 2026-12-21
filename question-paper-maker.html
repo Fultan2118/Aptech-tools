@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aptech Question Paper Maker</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,"Noto Sans Devanagari",sans-serif;background:#f3eef3;color:#222}
+header{background:#4a2c4d;color:#fff;padding:12px;text-align:center}
+main{display:flex;flex-wrap:wrap;gap:14px;max-width:1100px;margin:14px auto;padding:0 10px;align-items:flex-start}
+.form{flex:1 1 320px;background:#fff;padding:14px;border-radius:8px}
+.view{flex:2 1 440px;min-width:0}
+label{display:block;font-size:12px;font-weight:600;margin-top:6px}
+input,textarea,select{width:100%;padding:6px;border:1px solid #bbb;border-radius:4px;font:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+h3{margin:14px 0 4px;font-size:15px}
+button{border:0;border-radius:4px;padding:8px 12px;background:#7a3b7e;color:#fff;cursor:pointer;font-weight:600}
+.q{border:1px solid #ddd;border-radius:6px;padding:8px;margin:6px 0}
+#paper{background:#fff;color:#000;padding:32px;min-height:900px;overflow-wrap:anywhere}
+#paper h2,#paper .c{text-align:center}
+.bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;border-bottom:1px solid #000;padding:5px 0}
+.box{border:1px solid #999;padding:6px 10px;margin:10px 0}
+.sec{margin:14px 0 6px;border-bottom:1px solid #000}
+.item{margin-bottom:10px;break-inside:avoid}
+.m{float:right;margin-left:8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;padding-left:20px}
+.line{border-bottom:1px dashed #777;height:34px}
+.help{max-width:1100px;margin:14px auto;padding:14px;background:#fff}.help ul{padding-left:20px}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}summary{cursor:pointer;font-weight:600}
+@media print{.help{display:none}@page{size:A4;margin:12mm}body{background:#fff}header,.form{display:none}main{display:block;margin:0;padding:0}#paper{padding:0;min-height:0}}
+</style></head><body>
+<header><h1>Aptech Question Paper Maker</h1><p>Aptech Computer Triveniganj</p></header>
+<main>
+<section class="form">
+<div class="two"><label>भाषा<select id="lang"><option value="hi">हिंदी</option><option value="en">English</option></select></label>
+<label>अंक (Numbers)<select id="num"><option value="en">1,2,3</option><option value="hi">१,२,३</option></select></label></div>
+<label>Institution<input id="inst" value="APTECH COMPUTER TRIVENIGANJ"></label>
+<label>पता<input id="addr" value="बस स्टैण्ड के पीछे, शिव मंदिर के बगल में, त्रिवेणीगंज | मो० 8292012057"></label>
+<label>Exam title<input id="title" value="Monthly Test"></label>
+<div class="two"><label>Course<select id="course"><option>CCA</option><option>DCA</option><option>ADCA</option><option>TALLY</option><option>PGDCA</option><option>DTP</option><option>O Level</option><option>Typing (Hindi &amp; English)</option><option>Spoken English</option><option>Hardware Training</option><option>MS Office</option><option>Web Designing</option><option value="other">अन्य (खुद लिखें)</option></select><input id="other" placeholder="Course का नाम लिखें" hidden></label>
+<label>Subject<input id="sub" value="Computer Fundamentals"></label>
+<label>Time<input id="time" value="1 Hour"></label>
+<label>Font size (px)<input id="fs" type="number" value="15" min="10" max="24"></label></div>
+<label><input id="ins" type="checkbox" checked style="width:auto"> General instructions दिखाएँ</label>
+<h3>MCQ Questions</h3><div id="mcq"></div><button id="am">+ MCQ जोड़ें</button>
+<h3>Descriptive Questions</h3><div id="desc"></div><button id="ad">+ सवाल जोड़ें</button>
+<h3></h3><button id="pr">Print</button> <button id="pdf">PDF Download</button>
+</section>
+<section class="view"><div id="paper"></div></section>
+</main>
+<section class="help"><h3>How to Use</h3><div class="steps"><div class="q"><b>1. Exam details भरें</b><p>Institution, exam title, course, subject और time लिखें।</p></div><div class="q"><b>2. सवाल जोड़ें</b><p>MCQ के options और descriptive सवाल, marks के साथ जोड़ें।</p></div><div class="q"><b>3. Download या Print</b><p>PDF Download या Print बटन दबाएँ।</p></div></div><h3>Pro Tips</h3><ul><li>निर्देश हटाकर paper में जगह बचाएँ।</li><li>एक page में ज़्यादा सवाल के लिए font size घटाएँ।</li><li>Hindi medium के लिए भाषा में हिंदी चुनें।</li><li>देवनागरी अंकों के लिए १,२,३ चुनें।</li></ul><h3>Frequently Asked Questions</h3><details class="q"><summary>क्या यह tool free है?</summary><p>हाँ, इसमें कोई शुल्क या registration नहीं है।</p></details><details class="q"><summary>क्या Hindi में paper बना सकते हैं?</summary><p>हाँ, भाषा में हिंदी चुनें। Headings बदल जाएँगी, सवाल जैसा लिखेंगे वैसा ही रहेगा।</p></details><details class="q"><summary>PDF कैसे download करें?</summary><p>PDF Download बटन दबाएँ। इसके लिए internet चाहिए।</p></details><details class="q"><summary>क्या MCQ और descriptive दोनों जोड़ सकते हैं?</summary><p>हाँ, MCQ खंड अ में और descriptive खंड ब में आते हैं।</p></details><details class="q"><summary>General instructions कैसे हटाएँ?</summary><p>“General instructions दिखाएँ” का tick हटा दें।</p></details><details class="q"><summary>इस tool से क्या फायदा है?</summary><p>समय बचता है, paper साफ़ format में बनता है और marks अपने आप जुड़ते हैं।</p></details></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let M=[{q:"CPU का पूरा नाम क्या है?",m:1,o:["Central Processing Unit","Central Program Unit","Computer Personal Unit","Control Process Unit"]},{q:"इनमें से कौन input device है?",m:1,o:["Monitor","Keyboard","Printer","Speaker"]}];
+let D=[{q:"Computer क्या है? इसके मुख्य भाग समझाइए।",m:5},{q:"RAM और ROM में अंतर लिखिए।",m:5}];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const n=x=>$("num").value=="hi"?String(x).replace(/\d/g,d=>"०१२३४५६७८९"[d]):String(x);
+function editor(){
+ const row=(x,i,t)=>`<div class="q"><textarea data-t="${t}" data-i="${i}" data-k="q" placeholder="सवाल">${esc(x.q)}</textarea>
+ ${x.o?x.o.map((o,j)=>`<input data-t="M" data-i="${i}" data-k="${j}" value="${esc(o)}" placeholder="Option ${j+1}">`).join(""):""}
+ <div class="two"><input type="number" min="0" data-t="${t}" data-i="${i}" data-k="m" value="${x.m}" aria-label="Marks"><button data-del="${t}" data-i="${i}">हटाएँ</button></div></div>`;
+ $("mcq").innerHTML=M.map((x,i)=>row(x,i,"M")).join("");
+ $("desc").innerHTML=D.map((x,i)=>row(x,i,"D")).join("");
+}
+function draw(){
+ $("other").hidden=$("course").value!="other";
+ const h=$("lang").value=="hi",L=(a,b)=>h?a:b,v=id=>esc($(id).value);
+ const total=[...M,...D].reduce((s,x)=>s+(+x.m||0),0);let k=0;
+ const item=x=>`<div class="item"><span class="m">[${n(x.m)}]</span><b>${n(++k)}.</b> ${esc(x.q)}${x.o?`<div class="opts">${x.o.map((o,j)=>`<span>(${(h?"कखगघ":"abcd")[j]}) ${esc(o)}</span>`).join("")}</div>`:'<div class="line"></div><div class="line"></div>'}</div>`;
+ $("paper").style.fontSize=$("fs").value+"px";
+ $("paper").innerHTML=`<h2>${v("inst")}</h2><p class="c">${v("addr")}</p><p class="c"><b>${v("title")}</b></p>
+ <div class="bar"><span>Course: ${$("course").value=="other"?v("other"):v("course")}</span><span>${L("विषय","Subject")}: ${v("sub")}</span><span>${L("समय","Time")}: ${esc(n($("time").value))}</span><span>${L("पूर्णांक","Max Marks")}: ${n(total)}</span></div>
+ <div class="bar"><span>${L("नाम","Name")}: ______________</span><span>${L("रोल नं.","Roll No.")}: ______</span><span>${L("दिनांक","Date")}: ______</span></div>
+ ${$("ins").checked?`<div class="box"><b>${L("सामान्य निर्देश","General Instructions")}</b><br>${L("सभी प्रश्न अनिवार्य हैं।<br>प्रत्येक प्रश्न के अंक उसके सामने लिखे हैं।","All questions are compulsory.<br>Marks are shown against each question.")}</div>`:""}
+ ${M.length?`<h3 class="sec">${L("खंड - अ (बहुविकल्पीय)","Section - A (MCQ)")}</h3>`+M.map(item).join(""):""}
+ ${D.length?`<h3 class="sec">${L("खंड - ब (वर्णनात्मक)","Section - B (Descriptive)")}</h3>`+D.map(item).join(""):""}`;
+}
+document.addEventListener("input",e=>{const d=e.target.dataset;if(d.t){const x=(d.t=="M"?M:D)[d.i];if(d.k=="q"||d.k=="m")x[d.k]=e.target.value;else x.o[d.k]=e.target.value}draw()});
+document.addEventListener("click",e=>{const d=e.target.dataset;if(d.del){(d.del=="M"?M:D).splice(d.i,1);editor();draw()}});
+$("am").onclick=()=>{M.push({q:"",m:1,o:["","","",""]});editor();draw()};
+$("ad").onclick=()=>{D.push({q:"",m:5});editor();draw()};
+$("pr").onclick=()=>print();
+$("pdf").onclick=()=>{
+ if(!window.html2pdf){$("pdf").textContent="Internet on karke page reload karein";return}
+ html2pdf().set({margin:8,filename:"question-paper.pdf",html2canvas:{scale:2},jsPDF:{format:"a4"},pagebreak:{mode:["css","legacy"]}}).from($("paper")).save();
+};
+editor();draw();
+</script></body></html>
