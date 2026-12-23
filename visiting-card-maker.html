@@ -106,8 +106,22 @@ function startDrag(e){let id=e.currentTarget.dataset.id;selectObject(id);let o=c
 function drawToCanvas(which){return new Promise(resolve=>{let d=docs[which],c=document.createElement('canvas');c.width=W*2;c.height=H*2;let ctx=c.getContext('2d');ctx.scale(2,2);ctx.fillStyle=d.bg;ctx.fillRect(0,0,W,H);let objs=d.objects.slice();let idx=0;function next(){if(idx>=objs.length){resolve(c);return}let o=objs[idx++];ctx.save();ctx.globalAlpha=(o.opacity??100)/100;ctx.translate(o.x+o.w/2,o.y+o.h/2);ctx.rotate((o.rotate||0)*Math.PI/180);ctx.translate(-o.w/2,-o.h/2);if(o.type==='text'){ctx.fillStyle=o.color||'#17243b';ctx.font=(o.weight||400)+' '+(o.size||30)+'px '+(o.font||'Arial');ctx.textAlign=o.align||'left';let lines=(o.text||'').split('\n');lines.forEach((line,i)=>ctx.fillText(line,o.align==='center'?o.w/2:o.align==='right'?o.w:0,(o.size||30)*(i+1),o.w))}else if(o.type==='line'){ctx.strokeStyle=o.color||'#17243b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(o.w,0);ctx.stroke()}else if(o.type==='circle'||o.type==='rect'){ctx.fillStyle=o.fill||'transparent';ctx.strokeStyle=o.border||o.color||'#17243b';ctx.lineWidth=2;if(o.type==='circle'){ctx.beginPath();ctx.ellipse(o.w/2,o.h/2,o.w/2,o.h/2,0,0,Math.PI*2);if(o.fill&&o.fill!=='transparent')ctx.fill();ctx.stroke()}else{if(o.fill&&o.fill!=='transparent')ctx.fillRect(0,0,o.w,o.h);if(o.border&&o.border!=='#000000')ctx.strokeRect(0,0,o.w,o.h)}}else if(o.type==='image'||o.type==='qr'){let im=new Image();im.onload=()=>{ctx.drawImage(im,0,0,o.w,o.h);ctx.restore();next()};im.onerror=()=>{ctx.restore();next()};im.src=o.src;return}ctx.restore();next()}next()})}
 async function exportImage(type){let c=await drawToCanvas(side),a=document.createElement('a');a.download='visiting-card-'+side+'.'+(type==='jpeg'?'jpg':'png');a.href=c.toDataURL(type==='jpeg'?'image/jpeg':'image/png',.94);a.click()}
 function saveProject(){let blob=new Blob([JSON.stringify({app:'APTECH Visiting Card Maker',version:1,docs},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='visiting-card-project.json';a.click();URL.revokeObjectURL(a.href)}
-$('openFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.docs)throw 0;docs=x.docs;selected=null;render()}catch{alert('Invalid project file')}};r.readAsText(f)});
-$('imageFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>add({type:'image',name:f.name,src:r.result,x:100,y:100,w:220,h:180,opacity:100});r.readAsDataURL(f)});
+$('openFile').addEventListener('change',e=>{
+ let f=e.target.files[0];if(!f)return;
+ if(f.size===0||f.size>5*1024*1024){alert('Project file must be non-empty and under 5 MB.');e.target.value='';return}
+ let r=new FileReader();
+ r.onload=()=>{try{let x=JSON.parse(r.result);if(!x||x.app!=='APTECH Visiting Card Maker'||!Array.isArray(x.docs)||x.docs.length>200||!x.docs.every(d=>d&&Array.isArray(d.objects)))throw 0;docs=x.docs;selected=null;render()}catch{alert('Invalid project file')}};
+ r.onerror=()=>alert('Project file could not be read.');
+ r.readAsText(f)
+});
+$('imageFile').addEventListener('change',e=>{
+ let f=e.target.files[0];if(!f)return;
+ if(f.size===0||f.size>10*1024*1024||!['image/jpeg','image/png','image/webp'].includes(f.type)){alert('Choose a non-empty JPG, PNG or WebP image up to 10 MB.');e.target.value='';return}
+ let r=new FileReader();
+ r.onload=()=>{let img=new Image();img.onload=()=>{if(!img.width||!img.height||img.width>12000||img.height>12000||img.width*img.height>40000000){alert('Image dimensions are too large. Choose an image under 40 megapixels.');e.target.value='';return}add({type:'image',name:f.name,src:r.result,x:100,y:100,w:220,h:180,opacity:100})};img.onerror=()=>{alert('Image could not be opened.');e.target.value=''};img.src=r.result};
+ r.onerror=()=>{alert('Image file could not be read.');e.target.value=''};
+ r.readAsDataURL(f)
+});
 function undo(){if(!history.length)return;future.push(JSON.stringify(docs));docs=JSON.parse(history.pop());selected=null;render()}function redo(){if(!future.length)return;history.push(JSON.stringify(docs));docs=JSON.parse(future.pop());selected=null;render()}
 document.addEventListener('keydown',e=>{if(e.key==='Delete'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA')deleteObject();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo()}});
 render();
