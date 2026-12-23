@@ -58,7 +58,7 @@ footer{text-align:center;color:#64748b;font-size:.75rem;padding:16px}
 (function(){
 const fileInput=document.getElementById('file'),drop=document.getElementById('drop'),info=document.getElementById('fileinfo'),apply=document.getElementById('applyBtn'),status=document.getElementById('status'),progress=document.getElementById('progress'),bar=document.getElementById('bar');
 let selected=null,busy=false;
-function setFile(f){if(!f)return;if(f.type!=='application/pdf'&&!f.name.toLowerCase().endsWith('.pdf')){alert('Please choose a PDF file.');return}selected=f;info.style.display='block';info.textContent='Selected: '+f.name+' · '+(f.size/1024/1024).toFixed(2)+' MB';apply.disabled=false;status.textContent='PDF ready. Set your watermark options and click Add Watermark.';}
+function setFile(f){if(!f)return;if(f.type!=='application/pdf'||!f.name.toLowerCase().endsWith('.pdf')){alert('Please choose a valid PDF file.');return}if(f.size>50*1024*1024){alert('Please choose a PDF up to 50 MB.');return}selected=f;info.style.display='block';info.textContent='Selected: '+f.name+' · '+(f.size/1024/1024).toFixed(2)+' MB';apply.disabled=false;status.textContent='PDF ready. Set your watermark options and click Add Watermark.';}
 document.getElementById('choose').onclick=()=>fileInput.click();drop.addEventListener('click',e=>{if(e.target.id!=='choose')fileInput.click()});fileInput.onchange=e=>{setFile(e.target.files[0]);fileInput.value='';};
 ['dragenter','dragover'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.add('drag')}));
 ['dragleave','drop'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.remove('drag')}));
@@ -101,7 +101,7 @@ document.getElementById('applyBtn').onclick=async()=>{
  const settings={size,color:document.getElementById('color').value,opacity:Number(document.getElementById('opacity').value)/100,angle:Number(document.getElementById('rotation').value),position:document.getElementById('position').value,font:document.getElementById('fontFamily').value,repeat:document.getElementById('repeat').checked};
  busy=true;apply.disabled=true;document.getElementById('downloadBtn').disabled=true;progress.style.display='block';bar.style.width='5%';
  try{
-  status.textContent='Opening PDF…';const bytes=await selected.arrayBuffer();const pdf=await PDFLib.PDFDocument.load(bytes);const pages=pdf.getPages();
+  status.textContent='Opening PDF…';const bytes=await selected.arrayBuffer();const pdf=await PDFLib.PDFDocument.load(bytes);const pages=pdf.getPages();if(pages.length>100)throw new Error('PDF must contain 100 pages or fewer.');
   for(let i=0;i<pages.length;i++){status.textContent='Adding watermark to page '+(i+1)+' of '+pages.length+'…';const png=await makeWatermark(pages[i],text,settings);const image=await pdf.embedPng(await png.arrayBuffer());pages[i].drawImage(image,{x:0,y:0,width:pages[i].getWidth(),height:pages[i].getHeight()});bar.style.width=Math.round((i+1)/pages.length*85)+'%';}
   status.textContent='Preparing preview…';const out=await pdf.save();previewBlob=new Blob([out],{type:'application/pdf'});
   if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(previewBlob);
