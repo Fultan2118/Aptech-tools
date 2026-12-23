@@ -892,10 +892,20 @@
       function loadImageFrom(fileInput, onReady) {
         const file = fileInput.files && fileInput.files[0];
         if (!file) return;
+        if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 15 * 1024 * 1024) {
+          fileInput.value = '';
+          alert('Please choose a JPG, PNG or WebP image up to 15 MB.');
+          return;
+        }
         const url = URL.createObjectURL(file);
         const img = new Image();
         img.onload = () => {
           URL.revokeObjectURL(url);
+          if (img.naturalWidth > 12000 || img.naturalHeight > 12000 || img.naturalWidth * img.naturalHeight > 40000000) {
+            fileInput.value = '';
+            alert('Image dimensions are too large. Choose an image up to 40 megapixels.');
+            return;
+          }
           onReady(img);
         };
         img.onerror = () => {
