@@ -114,6 +114,7 @@ async function loadFile(file){
  $('fileInfo').textContent='Loading PDF preview…';$('previewCard').hidden=true;$('outputCard').hidden=true;sourceBytes=null;pdfDoc=null;marked.clear();
  try{
   const bytes=new Uint8Array(await file.arrayBuffer());const doc=await pdfjsLib.getDocument({data:bytes.slice()}).promise;
+  if(doc.numPages>100){await doc.destroy();throw new Error('PDF must contain 100 pages or fewer.');}
   sourceBytes=bytes;pdfDoc=doc;totalPages=doc.numPages;baseName=file.name.replace(/\.pdf$/i,'')||'document';
   $('fileInfo').textContent=file.name+' · '+totalPages+' pages · '+fmt(file.size);
   $('previewCard').hidden=false;$('outputCard').hidden=false;
