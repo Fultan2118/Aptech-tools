@@ -827,26 +827,48 @@
     });
 
     function renderGrid() {
-      resultGrid.innerHTML = "";
+      resultGrid.replaceChildren();
       emptyState.style.display = convertedItems.length ? "none" : "block";
 
       convertedItems.forEach((item) => {
         const card = document.createElement("div");
         card.className = "item-box";
-        card.innerHTML = `
-          <div class="item-box-head">
-            <span>${item.sourceType} → JPG</span>
-            <span>Ready</span>
-          </div>
-          <div class="item-stage">
-            <img src="${item.jpgUrl}" alt="${item.baseName}.jpg" />
-          </div>
-          <div class="item-filename" title="${item.baseName}.jpg">${item.baseName}.jpg</div>
-          <div class="item-actions">
-            <button type="button" class="btn btn-primary" onclick="downloadSingleJpg('${item.id}')">⬇ Download JPG</button>
-            <button type="button" class="btn btn-danger-sm" onclick="removeJpgItem('${item.id}')">✕</button>
-          </div>
-        `;
+
+        const head = document.createElement("div");
+        head.className = "item-box-head";
+        const typeLabel = document.createElement("span");
+        typeLabel.textContent = `${item.sourceType} → JPG`;
+        const readyLabel = document.createElement("span");
+        readyLabel.textContent = "Ready";
+        head.append(typeLabel, readyLabel);
+
+        const stage = document.createElement("div");
+        stage.className = "item-stage";
+        const preview = document.createElement("img");
+        preview.src = item.jpgUrl;
+        preview.alt = `${item.baseName}.jpg`;
+        stage.appendChild(preview);
+
+        const filename = document.createElement("div");
+        filename.className = "item-filename";
+        filename.textContent = `${item.baseName}.jpg`;
+        filename.title = `${item.baseName}.jpg`;
+
+        const actions = document.createElement("div");
+        actions.className = "item-actions";
+        const downloadButton = document.createElement("button");
+        downloadButton.type = "button";
+        downloadButton.className = "btn btn-primary";
+        downloadButton.textContent = "⬇ Download JPG";
+        downloadButton.addEventListener("click", () => downloadSingleJpg(item.id));
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "btn btn-danger-sm";
+        removeButton.textContent = "✕";
+        removeButton.addEventListener("click", () => removeJpgItem(item.id));
+        actions.append(downloadButton, removeButton);
+
+        card.append(head, stage, filename, actions);
         resultGrid.appendChild(card);
       });
 
