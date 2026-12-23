@@ -869,6 +869,7 @@
 
     function handleImageUpload(file) {
       if (!file) return;
+      if (file.size === 0) { alert('The selected image is empty. Choose another file.'); return; }
       const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
       if (!validTypes.includes(file.type)) {
         alert('Please upload a valid JPG, PNG, or WEBP image.');
