@@ -848,15 +848,25 @@
     const removePhotoBtn = document.getElementById('removePhotoBtn');
 
     photoInput.addEventListener('change', (e) => {
-      if (e.target.files && e.target.files[0]) {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          pvPhoto.src = ev.target.result;
-          pvPhoto.style.display = 'block';
-          removePhotoBtn.style.display = 'inline-block';
-        };
-        reader.readAsDataURL(e.target.files[0]);
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size === 0 || file.size > 10 * 1024 * 1024) {
+        alert('केवल JPG, PNG या WebP फोटो (अधिकतम 10 MB) अपलोड करें।');
+        photoInput.value = '';
+        return;
       }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        if (typeof ev.target.result !== 'string') return;
+        pvPhoto.src = ev.target.result;
+        pvPhoto.style.display = 'block';
+        removePhotoBtn.style.display = 'inline-block';
+      };
+      reader.onerror = () => {
+        alert('फोटो पढ़ी नहीं जा सकी। दूसरी फाइल चुनें।');
+        photoInput.value = '';
+      };
+      reader.readAsDataURL(file);
     });
 
     removePhotoBtn.addEventListener('click', () => {
