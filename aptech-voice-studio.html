@@ -34,6 +34,20 @@
 <div class="actions"><button id="speakBtn">Speak</button><button class="secondary" id="pauseBtn">Pause</button><button class="secondary" id="resumeBtn">Resume</button><button class="danger" id="stopBtn">Stop</button></div>
 <div id="ttsStatus" class="status" role="status" aria-live="polite">Voice list device/browser par depend karti hai.</div>
 <div class="note">Note: Browser TTS ki generated awaaz ko standard web API se directly WAV file me capture karna supported nahi hai. Is section me aap voice sun sakte hain; downloadable WAV export Voice Changer section me available hai.</div>
+<div class="note" style="margin-top:18px">
+  <strong>Offline-style TTS with WAV download</strong><br>
+  Free eSpeak NG engine. Speech is synthesized on your device; first use downloads the engine data from jsDelivr.
+  <div class="grid" style="margin-top:12px">
+    <div class="field"><label for="localLanguage">Language</label><select id="localLanguage"><option value="hi">Hindi (India)</option><option value="en-us">English (US)</option></select></div>
+    <div class="field"><label for="localStyle">Voice style</label><select id="localStyle"><option value="standard">Standard synthetic voice</option><option value="female">Female-style synthetic (f3)</option></select></div>
+    <div class="field"><label for="localRate">Speaking rate</label><div class="range"><input id="localRate" type="range" min="100" max="260" step="5" value="175"><output id="localRateOut">175 WPM</output></div></div>
+    <div class="field"><label for="localPitch">Pitch</label><div class="range"><input id="localPitch" type="range" min="20" max="80" step="1" value="50"><output id="localPitchOut">50</output></div></div>
+  </div>
+  <div class="actions"><button id="localGenerate">Generate & Preview</button><button class="secondary" id="localDownload" disabled>Download TTS WAV</button></div>
+  <audio id="localPreview" controls class="hidden" style="width:100%;margin-top:14px"></audio>
+  <div id="localStatus" class="status" role="status" aria-live="polite">Text likhkar Generate & Preview dabayein. Pehli baar engine data load hone mein thoda samay lag sakta hai.</div>
+  <p style="font-size:12px;color:var(--muted);margin:10px 0 0">Female-style ek synthetic pitch/voice variant hai, asli human ya guaranteed Indian female voice nahi. Hindi pronunciation aur voice quality device par nahi, engine ke Hindi speech data par depend karti hai.</p>
+</div>
 </section>
 <section id="changer" class="panel hidden">
 <h3>Voice Changer</h3><p class="sub">Audio file upload karein ya microphone se recording banayein, phir effect apply karke WAV download karein.</p>
@@ -86,6 +100,83 @@ const gain=off.createGain();gain.gain.value=.95;node.connect(gain);gain.connect(
 $('downloadBtn').addEventListener('click',()=>{if(!processedBlob)return;const url=URL.createObjectURL(processedBlob),a=document.createElement('a');a.href=url;a.download='aptech-voice-output.wav';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);});
 window.addEventListener('beforeunload',()=>{if(stream)stream.getTracks().forEach(t=>t.stop());if(processedUrl)URL.revokeObjectURL(processedUrl);});
 })();
+</script>
+
+<script type="module">
+const $local = id => document.getElementById(id);
+let localEngine = null;
+let localBlob = null;
+let localUrl = null;
+let localInitPromise = null;
+const localStatus = (message, type = "") => {
+  const el = $local("localStatus");
+  el.textContent = message;
+  el.className = "status" + (type ? " " + type : "");
+};
+async function getLocalEngine() {
+  if (localEngine) return localEngine;
+  if (!localInitPromise) {
+    localInitPromise = (async () => {
+      localStatus("Free TTS engine load ho raha hai...");
+      const mod = await import("https://cdn.jsdelivr.net/npm/@spelling-creator/spellophone@0.2.1/dist/browser.js");
+      const engine = await mod.createEspeak({ cdn: "jsdelivr" });
+      localEngine = { engine, encodeWav: mod.encodeWav };
+      return localEngine;
+    })();
+  }
+  return localInitPromise;
+}
+$local("localRate").addEventListener("input", () => {
+  $local("localRateOut").textContent = $local("localRate").value + " WPM";
+});
+$local("localPitch").addEventListener("input", () => {
+  $local("localPitchOut").textContent = $local("localPitch").value;
+});
+$local("localGenerate").addEventListener("click", async () => {
+  const text = $local("textInput").value.trim();
+  if (!text) { localStatus("Pehle text likhein.", "bad"); return; }
+  if (text.length > 12000) { localStatus("Text 12,000 characters se zyada nahi hona chahiye.", "bad"); return; }
+  const btn = $local("localGenerate");
+  btn.disabled = true;
+  $local("localDownload").disabled = true;
+  try {
+    const { engine, encodeWav } = await getLocalEngine();
+    const language = $local("localLanguage").value;
+    const style = $local("localStyle").value;
+    const voice = language + (style === "female" ? "+f3" : "");
+    localStatus("Hindi/English voice data load ho raha hai...");
+    await engine.loadVoice(voice);
+    localStatus("Speech generate ho rahi hai...");
+    const result = engine.synthesize(text, {
+      rate: Number($local("localRate").value),
+      pitch: Number($local("localPitch").value)
+    });
+    const wav = encodeWav(result.samples, result.sampleRate);
+    localBlob = new Blob([wav], { type: "audio/wav" });
+    if (localUrl) URL.revokeObjectURL(localUrl);
+    localUrl = URL.createObjectURL(localBlob);
+    $local("localPreview").src = localUrl;
+    $local("localPreview").classList.remove("hidden");
+    $local("localDownload").disabled = false;
+    localStatus("TTS ready. Preview karein ya WAV download karein.", "good");
+  } catch (error) {
+    localStatus("TTS error: " + (error && error.message ? error.message : String(error)), "bad");
+  } finally {
+    btn.disabled = false;
+  }
+});
+$local("localDownload").addEventListener("click", () => {
+  if (!localBlob) return;
+  const url = URL.createObjectURL(localBlob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "aptech-text-to-speech.wav";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+});
+window.addEventListener("beforeunload", () => { if (localUrl) URL.revokeObjectURL(localUrl); });
 </script>
 </body>
 </html>
