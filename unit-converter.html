@@ -50,7 +50,7 @@ const $=id=>document.getElementById(id);
 const cats=$('categories');
 function format(n){if(!Number.isFinite(n))return '—';if(n===0)return '0';return Number(n.toPrecision(12)).toLocaleString('en-US',{maximumFractionDigits:10});}
 function tempConvert(v,from,to){let c=from==='Celsius'?v:from==='Fahrenheit'?(v-32)*5/9:v-273.15;return to==='Celsius'?c:to==='Fahrenheit'?c*9/5+32:c+273.15;}
-function fillUnits(){let names=Object.keys(units[category]);$('fromUnit').innerHTML=names.map(n=>'<option>'+n+'</option>').join('');$('toUnit').innerHTML=names.map(n=>'<option>'+n+'</option>').join('');$('fromUnit').value=names[0];$('toUnit').value=names[1]||names[0];convert();}
+function fillUnits(){let names=Object.keys(units[category]);$('fromUnit').replaceChildren(...names.map(n=>new Option(n,n)));$('toUnit').replaceChildren(...names.map(n=>new Option(n,n)));$('fromUnit').value=names[0];$('toUnit').value=names[1]||names[0];convert();}
 function setCategory(c){category=c;document.querySelectorAll('.cat').forEach(b=>b.classList.toggle('active',b.dataset.cat===c));fillUnits();}
 Object.keys(units).forEach((c,i)=>{let b=document.createElement('button');b.className='cat'+(i===0?' active':'');b.textContent=c;b.dataset.cat=c;b.onclick=()=>setCategory(c);cats.appendChild(b);});
 function convert(){let raw=$('fromValue').value,v=Number(raw),from=$('fromUnit').value,to=$('toUnit').value;if(raw.trim()===''||!Number.isFinite(v)){$('toValue').value='';$('resultText').textContent='Enter a valid number';$('formula').textContent='';return;}
