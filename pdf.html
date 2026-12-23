@@ -753,27 +753,59 @@
     });
 
     function renderGrid() {
-      previewGrid.innerHTML = "";
+      previewGrid.replaceChildren();
       emptyState.style.display = items.length ? "none" : "block";
 
       items.forEach((item, idx) => {
         const card = document.createElement("div");
         card.className = "page-card";
-        card.innerHTML = `
-          <div class="page-box-head">
-            <span>Page ${idx + 1}</span>
-            <span>${item.width}×${item.height}</span>
-          </div>
-          <div class="thumb-stage">
-            <img src="${item.dataUrl}" alt="${item.name}" />
-          </div>
-          <div class="file-label" title="${item.name}">${item.name}</div>
-          <div class="page-btns">
-            <button type="button" class="btn btn-soft" ${idx === 0 ? "disabled" : ""} onclick="moveItem(${idx}, -1)">↑</button>
-            <button type="button" class="btn btn-soft" ${idx === items.length - 1 ? "disabled" : ""} onclick="moveItem(${idx}, 1)">↓</button>
-            <button type="button" class="btn btn-danger-sm" onclick="removeItem(${idx})">✕</button>
-          </div>
-        `;
+
+        const head = document.createElement("div");
+        head.className = "page-box-head";
+        const pageNumber = document.createElement("span");
+        pageNumber.textContent = `Page ${idx + 1}`;
+        const dimensions = document.createElement("span");
+        dimensions.textContent = `${item.width}×${item.height}`;
+        head.append(pageNumber, dimensions);
+
+        const stage = document.createElement("div");
+        stage.className = "thumb-stage";
+        const image = document.createElement("img");
+        image.src = item.dataUrl;
+        image.alt = item.name;
+        stage.appendChild(image);
+
+        const fileLabel = document.createElement("div");
+        fileLabel.className = "file-label";
+        fileLabel.textContent = item.name;
+        fileLabel.title = item.name;
+
+        const buttons = document.createElement("div");
+        buttons.className = "page-btns";
+
+        const upButton = document.createElement("button");
+        upButton.type = "button";
+        upButton.className = "btn btn-soft";
+        upButton.textContent = "↑";
+        upButton.disabled = idx === 0;
+        upButton.addEventListener("click", () => moveItem(idx, -1));
+
+        const downButton = document.createElement("button");
+        downButton.type = "button";
+        downButton.className = "btn btn-soft";
+        downButton.textContent = "↓";
+        downButton.disabled = idx === items.length - 1;
+        downButton.addEventListener("click", () => moveItem(idx, 1));
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "btn btn-danger-sm";
+        removeButton.textContent = "✕";
+        removeButton.setAttribute("aria-label", `Remove ${item.name}`);
+        removeButton.addEventListener("click", () => removeItem(idx));
+
+        buttons.append(upButton, downButton, removeButton);
+        card.append(head, stage, fileLabel, buttons);
         previewGrid.appendChild(card);
       });
 
