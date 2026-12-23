@@ -50,7 +50,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:8px}
 <script>
 const $=id=>document.getElementById(id);
 const DAY=86400000;
-function parseDate(value){if(!value)return null;const [y,m,d]=value.split('-').map(Number);const date=new Date(y,m-1,d);date.setHours(0,0,0,0);return date}
+function parseDate(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value||''))return null;const [y,m,d]=value.split('-').map(Number);const date=new Date(y,m-1,d);if(date.getFullYear()!==y||date.getMonth()!==m-1||date.getDate()!==d)return null;date.setHours(0,0,0,0);return date}
 function utcDays(d){return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY}
 function calendarDiff(a,b){
  let years=b.getFullYear()-a.getFullYear(), months=b.getMonth()-a.getMonth(), days=b.getDate()-a.getDate();
