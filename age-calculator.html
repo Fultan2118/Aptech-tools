@@ -18,7 +18,7 @@
 <script>
 const $=id=>document.getElementById(id),dob=$('dob'),target=$('target'),err=$('error'),dayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function dateStr(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
-function parse(s){if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function parse(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return null;const [y,m,d]=s.split('-').map(Number);const date=new Date(y,m-1,d);if(date.getFullYear()!==y||date.getMonth()!==m-1||date.getDate()!==d)return null;return date}
 function fmt(d){return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}
 function calc(){err.style.display='none';const a=parse(dob.value),b=parse(target.value);if(!a||!b){err.textContent='Please select both dates.';err.style.display='block';return}if(a>b){err.textContent='Date of Birth must be earlier than or equal to the target date.';err.style.display='block';return}
 let y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}
