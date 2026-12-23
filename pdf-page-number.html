@@ -70,8 +70,8 @@ let sourceBytes=null, outputBytes=null, sourceName='document.pdf', outputUrl=nul
 const fileInput=$('pdfFile');
 fileInput.addEventListener('change',async()=>{
  const file=fileInput.files&&fileInput.files[0]; if(!file)return;
- if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){setStatus('Please select a valid PDF file.');fileInput.value='';return;}
- if(file.size>100*1024*1024){setStatus('File is larger than 100 MB.');fileInput.value='';return;}
+ if((file.type&&file.type!=='application/pdf')||!file.name.toLowerCase().endsWith('.pdf')){setStatus('Please select a valid PDF file.');fileInput.value='';return;}
+ if(file.size===0||file.size>100*1024*1024){setStatus('File is larger than 100 MB.');fileInput.value='';return;}
  try{sourceBytes=await file.arrayBuffer();sourceName=file.name;$('fileName').textContent=file.name+' • '+(file.size/1024/1024).toFixed(2)+' MB';$('makeBtn').disabled=false;$('previewPanel').classList.add('hidden');outputBytes=null;setStatus('PDF loaded. Set the options and create your preview.');}
  catch(e){setStatus('Could not read this file. Please try another PDF.');}
 });
@@ -85,7 +85,7 @@ $('makeBtn').addEventListener('click',async()=>{
  try{
   const {PDFDocument,StandardFonts,rgb}=PDFLib;
   const pdf=await PDFDocument.load(sourceBytes);
-  const pages=pdf.getPages(),font=await pdf.embedFont(StandardFonts.Helvetica),total=pages.length;
+  const pages=pdf.getPages();if(pages.length>100){sourceBytes=null;fileInput.value='';setStatus('PDF must contain 100 pages or fewer.');return;}const font=await pdf.embedFont(StandardFonts.Helvetica),total=pages.length;
   const color=hexRgb($('color').value),position=$('position').value,align=$('align').value,format=$('format').value;
   pages.forEach((page,index)=>{
    const {width,height}=page.getSize(),label=format==='total'?'Page '+(start+index)+' of '+(start+total-1):String(start+index);
