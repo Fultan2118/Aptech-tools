@@ -76,7 +76,7 @@ footer{text-align:center;color:#64748b;font-size:.75rem;padding:16px}
  ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag');}));
  drop.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));
  function addFiles(incoming){
-  const pdfs=incoming.filter(f=>f.type==='application/pdf'&&f.name.toLowerCase().endsWith('.pdf')&&f.size<=50*1024*1024);
+  const pdfs=incoming.filter(f=>f.type==='application/pdf'&&f.name.toLowerCase().endsWith('.pdf')&&f.size>0&&f.size<=50*1024*1024);
   const rejected=incoming.length-pdfs.length;
   const available=Math.max(0,10-files.length);
   const accepted=pdfs.slice(0,available).filter(f=>files.reduce((sum,item)=>sum+item.file.size,0)+f.size<=100*1024*1024);
