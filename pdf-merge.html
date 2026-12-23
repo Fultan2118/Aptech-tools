@@ -76,12 +76,15 @@ footer{text-align:center;color:#64748b;font-size:.75rem;padding:16px}
  ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag');}));
  drop.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));
  function addFiles(incoming){
-  const pdfs=incoming.filter(f=>f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf'));
+  const pdfs=incoming.filter(f=>f.type==='application/pdf'&&f.name.toLowerCase().endsWith('.pdf')&&f.size<=50*1024*1024);
   const rejected=incoming.length-pdfs.length;
-  pdfs.forEach(f=>files.push({file:f,id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())}));
+  const available=Math.max(0,10-files.length);
+  const accepted=pdfs.slice(0,available).filter(f=>files.reduce((sum,item)=>sum+item.file.size,0)+f.size<=100*1024*1024);
+  accepted.forEach(f=>files.push({file:f,id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())}));
   render();
-  if(rejected) message.textContent=rejected+' non-PDF file(s) skipped. '+pdfs.length+' PDF file(s) added.';
-  else if(pdfs.length) message.textContent=pdfs.length+' PDF file(s) added. Arrange the order, then merge.';
+  const skipped=incoming.length-accepted.length;
+  if(skipped) message.textContent=skipped+' file(s) skipped. Only valid PDFs up to 50 MB each, 10 files and 100 MB total are allowed. '+accepted.length+' PDF file(s) added.';
+  else if(accepted.length) message.textContent=accepted.length+' PDF file(s) added. Arrange the order, then merge.';
  }
  function render(){
   count.textContent=files.length+' file'+(files.length===1?'':'s');
