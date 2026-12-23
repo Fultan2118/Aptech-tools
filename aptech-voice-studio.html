@@ -35,19 +35,24 @@
 <div id="ttsStatus" class="status" role="status" aria-live="polite">Voice list device/browser par depend karti hai.</div>
 <div class="note">Note: Browser TTS ki generated awaaz ko standard web API se directly WAV file me capture karna supported nahi hai. Is section me aap voice sun sakte hain; downloadable WAV export Voice Changer section me available hai.</div>
 <div class="note" style="margin-top:18px">
-  <strong>Offline-style TTS with WAV download</strong><br>
-  Free eSpeak NG engine. Speech is synthesized on your device; first use downloads the engine data from jsDelivr.
-  <div class="grid" style="margin-top:12px">
-    <div class="field"><label for="localLanguage">Language</label><select id="localLanguage"><option value="hi">Hindi (India)</option><option value="en-us">English (US)</option></select></div>
-    <div class="field"><label for="localStyle">Voice style</label><select id="localStyle"><option value="standard">Standard synthetic voice</option><option value="female">Female-style synthetic (f3)</option></select></div>
-    <div class="field"><label for="localRate">Speaking rate</label><div class="range"><input id="localRate" type="range" min="100" max="260" step="5" value="175"><output id="localRateOut">175 WPM</output></div></div>
-    <div class="field"><label for="localPitch">Pitch</label><div class="range"><input id="localPitch" type="range" min="20" max="80" step="1" value="50"><output id="localPitchOut">50</output></div></div>
-  </div>
-  <div class="actions"><button id="localGenerate">Generate & Preview</button><button class="secondary" id="localDownload" disabled>Download TTS WAV</button></div>
-  <audio id="localPreview" controls class="hidden" style="width:100%;margin-top:14px"></audio>
-  <div id="localStatus" class="status" role="status" aria-live="polite">Text likhkar Generate & Preview dabayein. Pehli baar engine data load hone mein thoda samay lag sakta hai.</div>
-  <p style="font-size:12px;color:var(--muted);margin:10px 0 0">Female-style ek synthetic pitch/voice variant hai, asli human ya guaranteed Indian female voice nahi. Hindi pronunciation aur voice quality device par nahi, engine ke Hindi speech data par depend karti hai.</p>
+  <strong>Neural TTS — Mithi Tiny</strong><br>
+  Natural-sounding Hindi/English voice options: Charvi (Female) and Satvik (Male). Choose the language, voice and speed, then generate and download WAV.
 </div>
+<div class="field" style="margin-top:16px">
+  <iframe
+    src="https://oomni-mithi-tiny-demo.static.hf.space/index.html"
+    title="Mithi Tiny Hindi and English Text to Speech"
+    loading="lazy"
+    referrerpolicy="no-referrer"
+    style="display:block;width:100%;height:820px;border:1px solid var(--line);border-radius:14px;background:#fff"
+    allow="autoplay"
+  ></iframe>
+</div>
+<p style="font-size:12px;color:var(--muted);margin:8px 0 0">
+  Mithi Tiny demo embedded from Oomni. Voice generation runs in the embedded demo on your device. If it does not load, open the demo directly:
+  <a href="https://oomni-mithi-tiny-demo.static.hf.space/index.html" target="_blank" rel="noopener noreferrer">Open Mithi Tiny</a>.
+  Model: Apache-2.0.
+</p>
 </section>
 <section id="changer" class="panel hidden">
 <h3>Voice Changer</h3><p class="sub">Audio file upload karein ya microphone se recording banayein, phir effect apply karke WAV download karein.</p>
