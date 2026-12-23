@@ -1009,8 +1009,10 @@
       fileDetailsTxt.textContent = `${pdfDoc.numPages} page${pdfDoc.numPages > 1 ? "s" : ""} • ${formatBytes(file.size)}`;
 
       const page1 = await pdfDoc.getPage(1);
-      const viewport = page1.getViewport({ scale: 0.85 });
-      firstPageCanvas.width = viewport.width;
+      const baseViewport = page1.getViewport({ scale: 1 });
+      const previewScale = Math.min(0.85, 12000 / baseViewport.width, 12000 / baseViewport.height, Math.sqrt(40000000 / (baseViewport.width * baseViewport.height)));
+      const viewport = page1.getViewport({ scale: previewScale });
+      firstPageCanvas.width = Math.ceil(viewport.width);
       firstPageCanvas.height = viewport.height;
       await page1.render({
         canvasContext: firstPageCanvas.getContext("2d"),
@@ -1056,7 +1058,10 @@
         progressNote.textContent = `Rendering page ${i + 1} of ${pagesToRender.length} (scale ${scaleVal.toFixed(1)}x)...`;
 
         const page = await pdfDoc.getPage(pageNum);
-        const viewport = page.getViewport({ scale: scaleVal });
+        const baseViewport = page.getViewport({ scale: 1 });
+        const safeScale = Math.min(scaleVal, 12000 / baseViewport.width, 12000 / baseViewport.height, Math.sqrt(40000000 / (baseViewport.width * baseViewport.height)));
+        if (!Number.isFinite(safeScale) || safeScale <= 0) throw new Error("This PDF page has invalid or unsupported dimensions.");
+        const viewport = page.getViewport({ scale: safeScale });
 
         const c = document.createElement("canvas");
         c.width = Math.max(1, Math.floor(viewport.width));
@@ -1069,8 +1074,8 @@
 
         canvases.push({
           canvas: c,
-          ptW: (viewport.width / scaleVal) * 0.75,
-          ptH: (viewport.height / scaleVal) * 0.75
+          ptW: (viewport.width / safeScale) * 0.75,
+          ptH: (viewport.height / safeScale) * 0.75
         });
 
         if (i % 8 === 7) {
