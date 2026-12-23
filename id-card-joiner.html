@@ -96,7 +96,7 @@ const sides = ['Front', 'Back'].map((name, i) => {
       URL.revokeObjectURL(url);
       corners(s); update(s);
     };
-    img.onerror = () => alert('This photo could not be opened. Please use a JPG or PNG.');
+    img.onerror = () => { URL.revokeObjectURL(url); alert('This photo could not be opened. Please use a valid JPG, PNG or WebP.'); };
     img.src = url;
   };
   s.clear = () => { s.src = s.card = null; file.value = ''; s.view.hidden = true; };
