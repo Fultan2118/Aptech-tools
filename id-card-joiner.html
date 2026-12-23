@@ -268,7 +268,13 @@ function render() {
 }
 
 const ready = () => sides.some(s => s.card) || (alert('Please choose at least one photo first.'), false);
-const save = (href, name) => Object.assign(document.createElement('a'), {href, download: name}).click();
+const save = (href, name) => {
+  const a = document.createElement('a');
+  a.href = href; a.download = name; a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+};
 
 $('jpg').onclick = () => {
   if (!ready()) return;
