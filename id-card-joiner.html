@@ -82,14 +82,25 @@ const later = () => { clearTimeout(timer); timer = setTimeout(render, 60); };
 
 const sides = ['Front', 'Back'].map((name, i) => {
   const el = document.createElement('section');
-  el.innerHTML = `<h2>${name} side</h2><div class="drop"><input type="file" accept="image/*"><p>Drag a photo here</p><canvas class="crop" hidden></canvas></div><p>Drag yellow dots to move corners, white dots to move sides, or drag inside to move the whole box.</p><div class="row"><button type="button">Rotate 90°</button><button type="button">Reset corners</button></div>`;
+  el.innerHTML = `<h2>${name} side</h2><div class="drop"><input type="file" accept="image/jpeg,image/png,image/webp"><p>Drag a photo here</p><canvas class="crop" hidden></canvas></div><p>Drag yellow dots to move corners, white dots to move sides, or drag inside to move the whole box.</p><div class="row"><button type="button">Rotate 90°</button><button type="button">Reset corners</button></div>`;
   $('sides').append(el);
   const s = {src: null, pts: [], card: null, view: el.querySelector('canvas'), drag: -1};
   const drop = el.querySelector('.drop'), file = el.querySelector('input'), [rot, rst] = el.querySelectorAll('button');
   s.load = f => {
-    if (!f || !f.type.startsWith('image/')) return;
+    if (!f) return;
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type) || f.size > 20 * 1024 * 1024) {
+      alert('Please select a JPG, PNG or WebP image up to 20 MB.');
+      file.value = '';
+      return;
+    }
     const img = new Image(), url = URL.createObjectURL(f);
     img.onload = () => {
+      if (img.width > 12000 || img.height > 12000 || img.width * img.height > 40000000) {
+        URL.revokeObjectURL(url);
+        file.value = '';
+        alert('Image dimensions are too large. Choose an image under 40 megapixels.');
+        return;
+      }
       const k = Math.min(1, 2400 / Math.max(img.width, img.height));
       s.src = make(Math.round(img.width * k), Math.round(img.height * k));
       s.src.getContext('2d').drawImage(img, 0, 0, s.src.width, s.src.height);
