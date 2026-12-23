@@ -164,9 +164,13 @@ $('find').oninput=()=>{const s=$('find').value.toLowerCase().replace('×','x');[
 const ready=()=>img.photo&&img.sign&&$('size').value?true:(toast('Photo, Signature और size तीनों चुनें',false),false);
 $('gen').onclick=()=>{if(!ready())return;render();$('result').classList.remove('hide');$('result').scrollIntoView({behavior:'smooth'});toast('Image तैयार है!')};
 $('dl').onclick=async()=>{if(!ready())return;render();const rtps=$('size').value==='rtps',type=rtps?'image/jpeg':'image/png';let q=.92,blob;
- do{blob=await new Promise(r=>$('out').toBlob(r,type,q));q-=.06}while(rtps&&blob.size>=300*1024&&q>.12);
- if(rtps&&blob.size>=300*1024)return toast('300 KB से कम नहीं हुआ',false);
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=rtps?'bihar-rtps-photo-signature.jpg':'aptech-photo-signature.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast($('out').width+'x'+$('out').height+' px, '+(blob.size/1024).toFixed(1)+' KB')};
+ try{
+  do{blob=await new Promise(resolve=>$('out').toBlob(resolve,type,q));if(!blob)throw new Error('Canvas image export failed');q-=.06}while(rtps&&blob.size>=300*1024&&q>.12);
+  if(rtps&&blob.size>=300*1024)return toast('300 KB से कम नहीं हुआ',false);
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=rtps?'bihar-rtps-photo-signature.jpg':'aptech-photo-signature.png';a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  toast('Download start hua: '+$('out').width+'x'+$('out').height+' px, '+(blob.size/1024).toFixed(1)+' KB');
+ }catch(e){console.error('Photo Signature download failed:',e);toast('Download nahi hua. Browser storage/download permission check karein aur dobara try karein.',false)}
+};
 $('share').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('Photo Signature Joiner '+location.href),'_blank');
 render();
 </script>
