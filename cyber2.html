@@ -377,6 +377,37 @@
       .topbar .container { flex-wrap:wrap; justify-content:center; text-align:center; }
     }
 
+    /* Tool-card readability fix for narrow mobile screens */
+    .tool-card h3 {
+      color: #f1f6ff;
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+    .tool-card p {
+      color: #d1deee;
+      font-size: .9rem;
+      line-height: 1.55;
+      font-weight: 400;
+    }
+    @media (max-width:640px) {
+      .tool-card {
+        min-height: 176px;
+        padding: 17px 12px 15px;
+        gap: 8px;
+      }
+      .tool-card h3 {
+        font-size: 15px;
+      }
+      .tool-card p {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .open-btn {
+        font-size: 13px;
+        padding: 8px 16px;
+      }
+    }
+
     /* Contrast and mobile readability fixes - Cyber2 prototype */
     .course-card,
     .admit-left,
