@@ -377,6 +377,56 @@
       .topbar .container { flex-wrap:wrap; justify-content:center; text-align:center; }
     }
 
+    /* Contrast and mobile readability fixes - Cyber2 prototype */
+    .course-card,
+    .admit-left,
+    .more-note {
+      color: #172033;
+    }
+    .course-card .c-name,
+    .admit-left .hi-line,
+    .director .ph,
+    .director .asst .ph2,
+    .more-note strong {
+      color: #172033;
+    }
+    .course-card .c-desc,
+    .admit-left p {
+      color: #475569;
+    }
+    .course-card .tag {
+      color: var(--c, #1d4ed8);
+      background: #eef2f7;
+    }
+    .director .ph a,
+    .director .asst .ph2 a {
+      color: #172033;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .float-actions {
+      right: max(14px, env(safe-area-inset-right));
+      bottom: max(14px, env(safe-area-inset-bottom));
+    }
+    @media (max-width:640px) {
+      .course-grid,
+      .course-grid.three {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .course-card { padding: 14px 12px; }
+      .course-card .c-code { font-size: 1.35rem; }
+      .course-card .c-desc { font-size: .82rem; line-height: 1.5; }
+      .admit-left,
+      .director { padding: 16px; }
+      .director .ph { font-size: 1rem; }
+      .sec-head { padding-left: 4px; padding-right: 4px; }
+    }
+    @media (max-width:380px) {
+      .course-grid,
+      .course-grid.three { grid-template-columns: 1fr; }
+    }
+
   </style>
   <link rel="canonical" href="https://fultan2118.github.io/Aptech-tools/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
