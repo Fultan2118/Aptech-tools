@@ -105,8 +105,11 @@ async function renderOutput(bytes){
  const task=pdfjsLib.getDocument({data:bytes.slice(0)}),doc=await task.promise,grid=$('previewGrid');grid.innerHTML='';
  const max=Math.min(doc.numPages,30);
  for(let n=1;n<=max;n++){
-  const page=await doc.getPage(n),viewport=page.getViewport({scale:0.55}),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
-  canvas.width=viewport.width;canvas.height=viewport.height;await page.render({canvasContext:ctx,viewport}).promise;
+  const page=await doc.getPage(n),base=page.getViewport({scale:1});
+  const scale=Math.min(0.55,12000/base.width,12000/base.height,Math.sqrt(40000000/(base.width*base.height)));
+  const viewport=page.getViewport({scale}),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  if(!ctx||!Number.isFinite(viewport.width)||!Number.isFinite(viewport.height)||viewport.width<1||viewport.height<1)throw new Error('Page preview dimensions are not supported.');
+  canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);await page.render({canvasContext:ctx,viewport}).promise;
   const card=document.createElement('div');card.className='page';const label=document.createElement('span');label.textContent='Page '+n;card.append(canvas,label);grid.append(card);
  }
  if(doc.numPages>max){const more=document.createElement('p');more.className='note';more.textContent='Showing first 30 pages of '+doc.numPages+'. The downloaded PDF contains all pages.';grid.append(more);}
