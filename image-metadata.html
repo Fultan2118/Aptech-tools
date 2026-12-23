@@ -160,7 +160,10 @@ function fill(id,rows,empty){$(id).innerHTML=rows.length?rows.map(r=>`<tr><td>${
 const sizeFmt=b=>b>1048576?(b/1048576).toFixed(2)+' MB':(b/1024).toFixed(1)+' KB';
 
 async function load(f){
- if(!f||!f.type.startsWith('image/'))return alert('Please choose an image file');
+ if(!f)return;
+ const allowed=['image/jpeg','image/png','image/webp'];
+ if(!allowed.includes(f.type))return alert('Only JPG, PNG and WebP images are supported.');
+ if(f.size>20*1024*1024)return alert('Image size must be 20 MB or less.');
  file=f;if(imgURL)URL.revokeObjectURL(imgURL);imgURL=URL.createObjectURL(f);
  $('prev').src=imgURL;$('work').style.display='block';$('dl').style.display='none';$('res').innerHTML='';$('addr').innerHTML='';
  const buf=await f.arrayBuffer();
