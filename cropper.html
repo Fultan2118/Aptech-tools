@@ -881,16 +881,26 @@
     window.addEventListener("touchend", () => { dragOp = null; });
 
     function loadSourceFile(file) {
-      if (!file || !file.type.startsWith("image/")) return;
+      if (!file) return;
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 20 * 1024 * 1024) {
+        alert("Please choose a JPG, PNG or WebP image up to 20 MB.");
+        return;
+      }
       const reader = new FileReader();
       reader.onload = (ev) => {
         baseImg = new Image();
         baseImg.onload = () => {
+          if (baseImg.naturalWidth > 12000 || baseImg.naturalHeight > 12000 || baseImg.naturalWidth * baseImg.naturalHeight > 40000000) {
+            alert("Image dimensions are too large. Choose an image up to 40 megapixels.");
+            return;
+          }
           angle = 0;
           buildCanvas();
         };
+        baseImg.onerror = () => alert("Image could not be opened. Please choose another file.");
         baseImg.src = ev.target.result;
       };
+      reader.onerror = () => alert("Could not read this file. Please try again.");
       reader.readAsDataURL(file);
     }
 
