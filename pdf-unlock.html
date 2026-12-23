@@ -64,6 +64,9 @@ function showStatus(message,type=""){statusBox.textContent=message;statusBox.cla
 function getToolkit(){if(!toolkitPromise)toolkitPromise=createPdfToolkit({wasmUrl});return toolkitPromise}
 fileInput.addEventListener("change",()=>{
  selectedFile=fileInput.files?.[0]||null;
+ if(selectedFile&&(selectedFile.type!=="application/pdf"||!selectedFile.name.toLowerCase().endsWith(".pdf")||selectedFile.size>30*1024*1024)){
+  selectedFile=null;fileInput.value="";showStatus("Choose a valid PDF file up to 30 MB.","error");
+ }
  fileInfo.textContent=selectedFile?"Selected: "+selectedFile.name+" ("+(selectedFile.size/1024/1024).toFixed(2)+" MB)":"";
  fileInfo.classList.toggle("visible",!!selectedFile);
  unlockBtn.disabled=!selectedFile;
