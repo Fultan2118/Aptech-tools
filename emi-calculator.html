@@ -83,7 +83,7 @@ function calculate(){
  const total=totalPrincipal+totalInterest, pPct=total?totalPrincipal/total*100:0, iPct=total?totalInterest/total*100:0;
  $('emi').textContent=money(emi);$('principalTotal').textContent=money(P);$('interestTotal').textContent=money(totalInterest);$('paymentTotal').textContent=money(total);
  $('principalBar').style.width=pPct+'%';$('interestBar').style.width=iPct+'%';$('principalPct').textContent=pPct.toFixed(1)+'%';$('interestPct').textContent=iPct.toFixed(1)+'%';
- $('schedule').innerHTML=rows.map((x,i)=>'<tr><td>'+(i+1)+' · '+x.month+'</td><td>'+money(x.emi)+'</td><td>'+money(x.principal)+'</td><td>'+money(x.interest)+'</td><td>'+money(x.balance)+'</td></tr>').join('');
+ const schedule=$('schedule');schedule.replaceChildren();rows.forEach((x,i)=>{const tr=document.createElement('tr');[String(i+1)+' · '+x.month,money(x.emi),money(x.principal),money(x.interest),money(x.balance)].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.appendChild(td);});schedule.appendChild(tr);});
 }
 $('calculate').addEventListener('click',calculate);
 $('reset').addEventListener('click',()=>{$('amount').value=500000;$('rate').value=9.5;$('tenure').value=5;$('unit').value='years';$('start').value='';calculate()});
