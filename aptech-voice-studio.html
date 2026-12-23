@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Aptech Voice Studio | Free Voice Tools</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#293a54;--text:#edf4ff;--muted:#9fb0c8;--accent:#70a5ff;--accent2:#9b8cff;--good:#5bd6a2;--danger:#ff8181}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#1b3154 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{width:min(980px,100% - 28px);margin:28px auto 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#548cff,#9b79ff);display:grid;place-items:center;font-size:22px;font-weight:800}.brand h1{font-size:21px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.tag{border:1px solid #315a54;color:#8ce4bd;background:#123128;padding:6px 10px;border-radius:99px;font-size:12px}
+.hero{padding:25px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#172944,#172039);margin-bottom:18px}.hero h2{font-size:clamp(23px,4vw,32px);line-height:1.2;margin:0 0 8px}.hero p{margin:0;color:var(--muted);max-width:720px}
+.tabs{display:flex;gap:8px;margin:18px 0}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:11px 16px;border-radius:12px;cursor:pointer;font-weight:650}.tab.active{background:#24416d;border-color:#548cff;color:white}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}.panel h3{margin:0 0 5px;font-size:19px}.sub{color:var(--muted);margin:0 0 18px;font-size:13px}.field{display:grid;gap:7px;margin:14px 0}.field label{font-weight:650;font-size:13px;color:#d8e5f8}textarea,select,input[type=file]{width:100%;background:#0d1728;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit}textarea{min-height:145px;resize:vertical}select{min-height:44px}input[type=file]{padding:10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}button{border:0;border-radius:11px;padding:11px 16px;background:linear-gradient(135deg,#548cff,#786bff);color:#fff;font-weight:700;font-size:14px;cursor:pointer}button.secondary{background:#263750;border:1px solid #3b506f}button.danger{background:#512b37;border:1px solid #814452}button:disabled{opacity:.45;cursor:not-allowed}.status{min-height:22px;color:var(--muted);font-size:13px;margin-top:12px}.status.good{color:var(--good)}.status.bad{color:var(--danger)}.note{border:1px solid #51452c;background:#2b2519;color:#e8d5a7;border-radius:12px;padding:12px 14px;font-size:12px;margin-top:14px}.hidden{display:none!important}.range{display:flex;align-items:center;gap:10px}.range input{width:100%;accent-color:var(--accent)}.range output{min-width:42px;text-align:right;color:#c9d8ef;font-variant-numeric:tabular-nums}.filebox{border:1px dashed #496181;background:#0e192b;border-radius:13px;padding:16px}.footer{text-align:center;color:#7f91aa;font-size:12px;margin-top:24px}
+@media(max-width:650px){.wrap{margin-top:16px}.hero,.panel{padding:17px}.grid{grid-template-columns:1fr}.tag{display:none}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{padding:10px 8px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><div class="brand"><div class="logo">A</div><div><h1>Aptech Voice Studio</h1><p>Text to Speech · Voice Effects · Audio Export</p></div></div><span class="tag">Free · Browser-based</span></header>
+<section class="hero"><h2>Make text speak. Change your audio.</h2><p>Use the voices available on your device, or apply sound effects to an audio recording. Processing stays in your browser; no account or paid API is required.</p></section>
+<nav class="tabs" aria-label="Voice tools"><button class="tab active" data-tab="tts">Text to Voice</button><button class="tab" data-tab="changer">Voice Changer</button></nav>
+<section id="tts" class="panel">
+<h3>Text to Voice</h3><p class="sub">Browser ke built-in text-to-speech engine ka use hota hai.</p>
+<div class="field"><label for="textInput">Apna text likhein</label><textarea id="textInput" maxlength="12000" placeholder="Yahan Hindi ya English text type/paste karein..."></textarea></div>
+<div class="grid">
+<div class="field"><label for="voiceSelect">Available voice</label><select id="voiceSelect"><option value="">Default device voice</option></select></div>
+<div class="field"><label for="langSelect">Voice language filter</label><select id="langSelect"><option value="all">All languages</option><option value="hi">Hindi</option><option value="en">English</option></select></div>
+</div>
+<div class="grid">
+<div class="field"><label for="ttsRate">Speaking speed</label><div class="range"><input id="ttsRate" type="range" min=".6" max="1.5" step=".1" value="1"><output id="ttsRateOut">1.0x</output></div></div>
+<div class="field"><label for="ttsPitch">Voice pitch</label><div class="range"><input id="ttsPitch" type="range" min=".5" max="1.8" step=".1" value="1"><output id="ttsPitchOut">1.0</output></div></div>
+</div>
+<div class="actions"><button id="speakBtn">Speak</button><button class="secondary" id="pauseBtn">Pause</button><button class="secondary" id="resumeBtn">Resume</button><button class="danger" id="stopBtn">Stop</button></div>
+<div id="ttsStatus" class="status" role="status" aria-live="polite">Voice list device/browser par depend karti hai.</div>
+<div class="note">Note: Browser TTS ki generated awaaz ko standard web API se directly WAV file me capture karna supported nahi hai. Is section me aap voice sun sakte hain; downloadable WAV export Voice Changer section me available hai.</div>
+</section>
+<section id="changer" class="panel hidden">
+<h3>Voice Changer</h3><p class="sub">Audio file upload karein ya microphone se recording banayein, phir effect apply karke WAV download karein.</p>
+<div class="field"><label for="audioFile">Audio file (up to 25 MB)</label><div class="filebox"><input id="audioFile" type="file" accept="audio/*"></div></div>
+<div class="actions"><button class="secondary" id="micBtn">Start microphone recording</button><button class="danger" id="stopRecBtn" disabled>Stop recording</button></div>
+<div id="recStatus" class="status" role="status" aria-live="polite">Microphone permission tabhi maangi jayegi jab aap recording start karenge.</div>
+<div class="grid">
+<div class="field"><label for="effectSelect">Voice effect</label><select id="effectSelect"><option value="none">Normal</option><option value="robot">Robot</option><option value="echo">Echo</option><option value="deep">Deep voice</option><option value="chipmunk">High / Chipmunk</option><option value="distort">Distortion</option></select></div>
+<div class="field"><label for="speed">Speed</label><div class="range"><input id="speed" type="range" min=".65" max="1.5" step=".05" value="1"><output id="speedOut">1.00x</output></div></div>
+</div>
+<div class="actions"><button id="processBtn" disabled>Apply effect & preview</button><button class="secondary" id="downloadBtn" disabled>Download WAV</button></div>
+<audio id="audioPreview" controls class="hidden" style="width:100%;margin-top:16px"></audio>
+<div id="changeStatus" class="status" role="status" aria-live="polite">Audio select ya record karne ke baad process karein.</div>
+<div class="note">Effects sound ko modify karte hain; ye AI voice cloning ya natural male-to-female conversion nahi hai. Output quality original recording aur device par depend karegi.</div>
+</section>
+<p class="footer">Aptech Voice Studio · Audio is processed locally in your browser.</p>
+</main>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const tabs=document.querySelectorAll('.tab');
+tabs.forEach(btn=>btn.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===btn));$('tts').classList.toggle('hidden',btn.dataset.tab!=='tts');$('changer').classList.toggle('hidden',btn.dataset.tab!=='changer');}));
+function status(id,msg,type){const el=$(id);el.textContent=msg;el.className='status'+(type?' '+type:'');}
+function updateRange(input,out,suffix,digits){const v=Number(input.value);$(out).textContent=v.toFixed(digits)+suffix;}
+$('ttsRate').addEventListener('input',()=>updateRange($('ttsRate'),'ttsRateOut','x',1));
+$('ttsPitch').addEventListener('input',()=>updateRange($('ttsPitch'),'ttsPitchOut','',1));
+$('speed').addEventListener('input',()=>updateRange($('speed'),'speedOut','x',2));
+let voices=[];
+function loadVoices(){if(!('speechSynthesis'in window)){status('ttsStatus','Is browser me Text-to-Speech supported nahi hai.','bad');return;}voices=speechSynthesis.getVoices();const filter=$('langSelect').value;const select=$('voiceSelect');const previous=select.value;select.innerHTML='';const list=voices.filter(v=>filter==='all'||v.lang.toLowerCase().startsWith(filter));const def=document.createElement('option');def.value='';def.textContent='Default device voice';select.appendChild(def);list.forEach((v)=>{const o=document.createElement('option');o.value=String(voices.indexOf(v));o.textContent=v.name+' ('+v.lang+')';select.appendChild(o);});if(previous&&[...select.options].some(o=>o.value===previous))select.value=previous;status('ttsStatus',list.length?'Available voices: '+list.length:'Is language ke liye koi listed voice nahi mili. Default voice try karein.');}
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+$('langSelect').addEventListener('change',loadVoices);
+$('speakBtn').addEventListener('click',()=>{const text=$('textInput').value.trim();if(!text){status('ttsStatus','Pehle text likhein.','bad');return;}if(!('speechSynthesis'in window)){status('ttsStatus','Browser TTS supported nahi hai.','bad');return;}speechSynthesis.cancel();const utter=new SpeechSynthesisUtterance(text);const idx=$('voiceSelect').value;if(idx!==''&&voices[Number(idx)])utter.voice=voices[Number(idx)];utter.rate=Number($('ttsRate').value);utter.pitch=Number($('ttsPitch').value);utter.onstart=()=>status('ttsStatus','Voice play ho rahi hai...','good');utter.onend=()=>status('ttsStatus','Playback complete.');utter.onerror=e=>status('ttsStatus','Speech error: '+e.error,'bad');speechSynthesis.speak(utter);});
+$('pauseBtn').addEventListener('click',()=>{if('speechSynthesis'in window&&speechSynthesis.speaking)speechSynthesis.pause();});
+$('resumeBtn').addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.resume();});
+$('stopBtn').addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();status('ttsStatus','Playback stopped.');});
+let selectedFile=null,recorder=null,stream=null,chunks=[],processedBlob=null,processedUrl=null;
+function setFile(file){if(!file)return;if(!file.type.startsWith('audio/')){status('changeStatus','Please valid audio file select karein.','bad');return;}if(file.size===0||file.size>25*1024*1024){status('changeStatus','File empty hai ya 25 MB se badi hai.','bad');return;}selectedFile=file;$('processBtn').disabled=false;$('downloadBtn').disabled=true;processedBlob=null;if(processedUrl)URL.revokeObjectURL(processedUrl);$('audioPreview').classList.add('hidden');status('changeStatus','Selected: '+file.name,'good');}
+$('audioFile').addEventListener('change',e=>setFile(e.target.files&&e.target.files[0]));
+$('micBtn').addEventListener('click',async()=>{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){status('recStatus','Is browser me microphone recording supported nahi hai. HTTPS ya localhost use karein.','bad');return;}try{stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});const ext=blob.type.includes('ogg')?'ogg':'webm';setFile(new File([blob],'voice-recording.'+ext,{type:blob.type}));stream.getTracks().forEach(t=>t.stop());stream=null;};recorder.start();$('micBtn').disabled=true;$('stopRecBtn').disabled=false;status('recStatus','Recording in progress...','good');}catch(err){status('recStatus','Microphone access nahi mila: '+err.message,'bad');}});
+$('stopRecBtn').addEventListener('click',()=>{if(recorder&&recorder.state!=='inactive')recorder.stop();$('micBtn').disabled=false;$('stopRecBtn').disabled=true;status('recStatus','Recording saved. Ab effect apply karein.','good');});
+function makeDistortionCurve(amount){const n=44100,curve=new Float32Array(n),k=amount;for(let i=0;i<n;i++){const x=i*2/n-1;curve[i]=(3+k)*x*20*(Math.PI/180)/(Math.PI+k*Math.abs(x));}return curve;}
+function encodeWav(buffer){const channels=buffer.numberOfChannels,sampleRate=buffer.sampleRate,frames=buffer.length,bytes=44+frames*channels*2;const ab=new ArrayBuffer(bytes),view=new DataView(ab);function writeStr(o,s){for(let i=0;i<s.length;i++)view.setUint8(o+i,s.charCodeAt(i));}writeStr(0,'RIFF');view.setUint32(4,bytes-8,true);writeStr(8,'WAVE');writeStr(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,channels,true);view.setUint32(24,sampleRate,true);view.setUint32(28,sampleRate*channels*2,true);view.setUint16(32,channels*2,true);view.setUint16(34,16,true);writeStr(36,'data');view.setUint32(40,bytes-44,true);let offset=44;const data=Array.from({length:channels},(_,c)=>buffer.getChannelData(c));for(let i=0;i<frames;i++)for(let c=0;c<channels;c++){let s=Math.max(-1,Math.min(1,data[c][i]));view.setInt16(offset,s<0?s*32768:s*32767,true);offset+=2;}return new Blob([ab],{type:'audio/wav'});}
+$('processBtn').addEventListener('click',async()=>{if(!selectedFile)return;const btn=$('processBtn');btn.disabled=true;$('downloadBtn').disabled=true;status('changeStatus','Audio process ho raha hai...');try{const bytes=await selectedFile.arrayBuffer();const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('Web Audio API supported nahi hai.');const ctx=new AC();const decoded=await ctx.decodeAudioData(bytes.slice(0));await ctx.close();const speed=Number($('speed').value),effect=$('effectSelect').value;const duration=decoded.duration/speed;if(!Number.isFinite(duration)||duration>600)throw new Error('Processed audio 10 minute se lamba ho raha hai.');const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!Offline)throw new Error('Offline audio processing supported nahi hai.');const outRate=decoded.sampleRate;const off=new Offline(decoded.numberOfChannels,Math.ceil(duration*outRate),outRate);const src=off.createBufferSource();src.buffer=decoded;src.playbackRate.value=speed;let node=src;
+if(effect==='robot'){const osc=off.createOscillator(),gain=off.createGain();osc.frequency.value=42;const mod=off.createGain();mod.gain.value=.45;osc.connect(mod.gain);node.connect(mod);node=mod;osc.start(0);osc.stop(duration);}
+if(effect==='echo'){const delay=off.createDelay(1.5),feedback=off.createGain(),mix=off.createGain();delay.delayTime.value=.28;feedback.gain.value=.28;mix.gain.value=.32;node.connect(mix);node.connect(delay);delay.connect(feedback);feedback.connect(delay);delay.connect(mix);node=mix;}
+if(effect==='distort'){const shaper=off.createWaveShaper();shaper.curve=makeDistortionCurve(35);shaper.oversample='4x';node.connect(shaper);node=shaper;}
+if(effect==='deep'||effect==='chipmunk'){const filter=off.createBiquadFilter();filter.type='lowshelf';filter.frequency.value=effect==='deep'?220:1800;filter.gain.value=effect==='deep'?5:-3;node.connect(filter);node=filter;}
+const gain=off.createGain();gain.gain.value=.95;node.connect(gain);gain.connect(off.destination);src.start(0);const rendered=await off.startRendering();processedBlob=encodeWav(rendered);if(processedUrl)URL.revokeObjectURL(processedUrl);processedUrl=URL.createObjectURL(processedBlob);$('audioPreview').src=processedUrl;$('audioPreview').classList.remove('hidden');$('downloadBtn').disabled=false;status('changeStatus','Effect applied. Preview karein ya WAV download karein.','good');}catch(err){status('changeStatus','Processing failed: '+err.message,'bad');}finally{btn.disabled=false;}});
+$('downloadBtn').addEventListener('click',()=>{if(!processedBlob)return;const url=URL.createObjectURL(processedBlob),a=document.createElement('a');a.href=url;a.download='aptech-voice-output.wav';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);});
+window.addEventListener('beforeunload',()=>{if(stream)stream.getTracks().forEach(t=>t.stop());if(processedUrl)URL.revokeObjectURL(processedUrl);});
+})();
+</script>
+</body>
+</html>
