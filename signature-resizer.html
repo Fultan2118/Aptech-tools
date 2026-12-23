@@ -915,6 +915,11 @@
         const url = URL.createObjectURL(file);
         const img = new Image();
         img.onload = () => {
+          if (img.naturalWidth > 12000 || img.naturalHeight > 12000 || img.naturalWidth * img.naturalHeight > 40000000) {
+            URL.revokeObjectURL(url);
+            alert('Image dimensions are too large. Choose an image up to 40 megapixels.');
+            return;
+          }
           const ratio = Math.min(1, MAX_SRC / Math.max(img.naturalWidth, img.naturalHeight));
           const c = document.createElement('canvas');
           c.width = Math.max(1, Math.round(img.naturalWidth * ratio));
