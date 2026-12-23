@@ -80,7 +80,7 @@ function setStatus(msg){$('statusText').textContent=msg;}
 function updateButtons(){const changed=rotations.some(v=>v!==0);$('downloadBtn').disabled=!sourceBytes||busy||!changed;}
 async function renderPage(n){
  const token=renderToken;const page=await pdfDoc.getPage(n);const angle=rotations[n-1]||0;
- const base=page.getViewport({scale:1,rotation:angle});const scale=Math.min(1.25,205/Math.max(base.width,base.height));const viewport=page.getViewport({scale,rotation:angle});
+ const base=page.getViewport({scale:1,rotation:angle});const scale=Math.min(1.25,205/Math.max(base.width,base.height),12000/base.width,12000/base.height,Math.sqrt(40000000/(base.width*base.height)));const viewport=page.getViewport({scale,rotation:angle});
  const canvas=$('canvas-'+n);if(!canvas||token!==renderToken)return;
  canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
  await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
