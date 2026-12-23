@@ -420,7 +420,7 @@ function update(){
  let subtotal=0;
  const rows=[...$("items").children];
 
- $("pItems").innerHTML="";
+ $("pItems").replaceChildren();
 
  rows.forEach(row=>{
  const name=row.querySelector(".name").value.trim()||"—";
@@ -515,7 +515,7 @@ function resetBill(){
  $("paid").value="0";
  $("payment").value="Cash";
 
- $("items").innerHTML="";
+ $("items").replaceChildren();
  addItem();
  update();
 }
