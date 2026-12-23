@@ -69,7 +69,7 @@ let toolkitPromise=null;
 function showStatus(message,type=""){statusBox.textContent=message;statusBox.className="status"+(type?" "+type:"");statusBox.style.display="block"}
 fileInput.addEventListener("change",()=>{
  selectedFile=fileInput.files?.[0]||null;
- if(selectedFile&&(selectedFile.type!=="application/pdf"||!selectedFile.name.toLowerCase().endsWith(".pdf")||selectedFile.size>30*1024*1024)){
+ if(selectedFile&&(selectedFile.type!=="application/pdf"||!selectedFile.name.toLowerCase().endsWith(".pdf")||(selectedFile.size===0||selectedFile.size>30*1024*1024))){
   selectedFile=null;fileInput.value="";showStatus("Choose a valid PDF file up to 30 MB.","error");
  }
  fileName.textContent=selectedFile?("Selected: "+selectedFile.name):"No file selected";
