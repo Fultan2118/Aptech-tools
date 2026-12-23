@@ -840,13 +840,21 @@
     window.addEventListener('resize', syncBeforeCanvasWidth);
 
     function loadImageFile(file) {
-      if (!file || !file.type.startsWith('image/')) return;
+      if (!file) return;
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 20 * 1024 * 1024) {
+        alert('Please choose a JPG, PNG or WebP image up to 20 MB.');
+        return;
+      }
       baseFileName = file.name.replace(/\.[^/.]+$/, '') || 'photo';
 
       const reader = new FileReader();
       reader.onload = (event) => {
         const img = new Image();
         img.onload = () => {
+          if (img.naturalWidth > 12000 || img.naturalHeight > 12000 || img.naturalWidth * img.naturalHeight > 40000000) {
+            alert("Image dimensions are too large. Choose an image up to 40 megapixels.");
+            return;
+          }
           sourceImage = img;
           const maxDim = 2200;
           let w = img.width;
@@ -872,8 +880,10 @@
           setSplitPercent(50);
           applyPreset('auto', document.querySelector('.preset-btn[data-preset="auto"]'));
         };
+        img.onerror = () => alert("Image could not be opened. Please choose another file.");
         img.src = event.target.result;
       };
+      reader.onerror = () => alert("Could not read this file. Please try again.");
       reader.readAsDataURL(file);
     }
 
