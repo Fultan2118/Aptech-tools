@@ -170,6 +170,10 @@ async function load(f){
  const info=parseJPEG(buf)||parsePNG(buf)||{ex:null,blocks:[]};
  const im=new Image();im.src=imgURL;
   try{await im.decode()}catch(e){URL.revokeObjectURL(imgURL);imgURL=null;file=null;$('work').style.display='none';return alert('This image could not be decoded. Please choose a valid JPG, PNG or WebP file.');}
+ if(!im.naturalWidth||!im.naturalHeight||im.naturalWidth>12000||im.naturalHeight>12000||im.naturalWidth*im.naturalHeight>40000000){
+  URL.revokeObjectURL(imgURL);imgURL=null;file=null;$('work').style.display='none';
+  return alert('Image dimensions are too large. Choose an image under 40 megapixels.');
+ }
  fill('t-basic',[['File Name',f.name],['Type',f.type],['Size',sizeFmt(f.size)],['Dimensions',im.naturalWidth+' × '+im.naturalHeight+' px'],['Last Modified (file)',new Date(f.lastModified).toLocaleString()]]);
  const ex=info.ex,ifd=(ex&&ex.ifd)||{},gps=(ex&&ex.gps)||{};let total=0;
  for(const id in GROUPS){const r=[];GROUPS[id].forEach(k=>{if(ifd[k]!==undefined&&ifd[k]!=='')r.push([NAMES[k],fmtv(k,ifd[k])])});total+=r.length;fill(id,r)}
