@@ -40,6 +40,7 @@ button.gold{background:#f5b915;color:#1a1200}button.soft{background:#e0e7ff;colo
 <main>
 <section class="card form">
   <div class="g">
+    <p class="hint" role="note">Privacy: form details are saved in this browser’s LocalStorage so they remain after reload. They are not sent to a server. Use “Clear saved data” to remove them from this browser. Avoid using this tool on a shared/public device.</p>
     <label>Language / भाषा<select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option></select></label>
     <label>Template<select id="tpl"></select></label>
     <label>Applicant name<input id="name" value="XYZ"></label>
@@ -148,6 +149,7 @@ $('lang').onchange = () => { $('rec').value = L[$('lang').value].rec; load(); re
 $('sig').onchange = e => {
   const f = e.target.files[0];
   if (!f) { $('sigImg').style.display = 'none'; return; }
+  if (!['image/jpeg','image/png','image/webp'].includes(f.type) || f.size > 5*1024*1024) { e.target.value=''; $('sigImg').removeAttribute('src'); $('sigImg').style.display='none'; $('status').textContent='Choose a JPG, PNG or WebP signature image up to 5 MB.'; return; }
   const r = new FileReader();
   r.onload = () => { $('sigImg').src = r.result; $('sigImg').style.display = 'inline'; };
   r.readAsDataURL(f);
