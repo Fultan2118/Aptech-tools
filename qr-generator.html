@@ -2416,7 +2416,7 @@ function setStatus(msg, kind){ statusEl.textContent = msg || ''; statusEl.classN
 function resetPreview(){
   currentCanvas = null;
   $('downloadBtn').disabled = true;
-  output.innerHTML = '<span class="placeholder">Click "Generate QR Code" to see the preview</span>';
+  const placeholder=document.createElement('span');placeholder.className='placeholder';placeholder.textContent='Click "Generate QR Code" to see the preview';output.replaceChildren(placeholder);
   $('previewTitle').textContent = 'Ready to create';
 }
 
@@ -2514,7 +2514,7 @@ function generate(){
     setStatus('This content is too long for a QR code. Please shorten it and try again.');
     return;
   }
-  output.innerHTML = '';
+  output.replaceChildren();
   output.appendChild(currentCanvas);
   $('downloadBtn').disabled = false;
   $('previewTitle').textContent = 'QR code generated';
