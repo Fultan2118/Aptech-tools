@@ -758,18 +758,33 @@
     }
 
     function loadSelectedFile(file) {
-      if (!file || !file.type.startsWith("image/")) return;
+      if (!file) return;
+      const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+      if (!allowedTypes.includes(file.type)) {
+        alert("Please select a JPG, PNG or WebP image.");
+        return;
+      }
+      if (file.size === 0 || file.size > 20 * 1024 * 1024) {
+        alert("Image must be between 1 byte and 20 MB.");
+        return;
+      }
       const reader = new FileReader();
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
+          if (img.naturalWidth * img.naturalHeight > 40000000) {
+            alert("Image dimensions are too large. Please use an image under 40 megapixels.");
+            return;
+          }
           uploadedImg = img;
           uploadBox.style.display = "none";
           changePhotoBtn.style.display = "inline-flex";
           generateA4Sheet();
         };
+        img.onerror = () => alert("Unable to read this image. Please choose another file.");
         img.src = e.target.result;
       };
+      reader.onerror = () => alert("Unable to read this file. Please try another image.");
       reader.readAsDataURL(file);
     }
 
