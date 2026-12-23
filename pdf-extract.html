@@ -40,8 +40,8 @@ h2{font-size:18px;margin:0 0 12px}.field label{display:block;font-size:13px;font
 <section class="panel"><h2>Preview</h2><div class="note">Preview shows the selected pages in the order they will appear in the new PDF.</div><div class="preview-grid" id="previews"></div><div class="actions"><button class="green" id="download" disabled>Extract &amp; Download PDF</button></div></section>
 <p class="hint" style="text-align:center">Your PDF is processed in your browser. It is not uploaded to our server.</p>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" referrerpolicy="no-referrer"></script>
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const fileInput=document.getElementById('file'),ranges=document.getElementById('ranges'),previewBtn=document.getElementById('preview'),allBtn=document.getElementById('all'),downloadBtn=document.getElementById('download'),statusEl=document.getElementById('status'),previews=document.getElementById('previews');
