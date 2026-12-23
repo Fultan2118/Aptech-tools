@@ -80,9 +80,12 @@ compressBtn.addEventListener("click",async()=>{
   const image=new Image(),sourceUrl=URL.createObjectURL(selectedFile);
   await new Promise((resolve,reject)=>{image.onload=()=>{const w=image.naturalWidth,h=image.naturalHeight;if(!w||!h||w>12000||h>12000||w*h>40000000){URL.revokeObjectURL(sourceUrl);reject(new Error("Image dimensions must not exceed 40 megapixels."));return}resolve()};image.onerror=()=>{URL.revokeObjectURL(sourceUrl);reject(new Error("Could not read this image."))};image.src=sourceUrl});
   const canvas=document.createElement("canvas");canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
-  const ctx=canvas.getContext("2d");if(!ctx)throw new Error("Your browser could not start image processing.");
-  const mime=formatSelect.value;if(mime==="image/jpeg"){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height)}
-  ctx.drawImage(image,0,0);URL.revokeObjectURL(sourceUrl);
+  let ctx;
+  try{
+   ctx=canvas.getContext("2d");if(!ctx)throw new Error("Your browser could not start image processing.");
+   const mime=formatSelect.value;if(mime==="image/jpeg"){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height)}
+   ctx.drawImage(image,0,0);
+  }finally{URL.revokeObjectURL(sourceUrl)}
   let blob=null,usedMime=mime;
   const requestedQuality=Number(qualityRange.value)/100;
   const attempts=mime==="image/png"?[undefined]:[requestedQuality,Math.min(requestedQuality,0.6),0.45,0.3,0.2];
