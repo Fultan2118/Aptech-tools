@@ -57,7 +57,7 @@ function status(s){$('status').textContent=s}
 $('pdfFile').addEventListener('change',async e=>{
  const f=e.target.files&&e.target.files[0];if(!f)return;
  if(f.type!=='application/pdf'||!f.name.toLowerCase().endsWith('.pdf')){status('Please choose a valid PDF file.');e.target.value='';return}
- if(f.size>150*1024*1024){status('File is larger than 150 MB.');e.target.value='';return}
+ if(f.size===0||f.size>150*1024*1024){status('Please choose a non-empty PDF smaller than 150 MB.');e.target.value='';return}
  try{status('Loading PDF pages…');originalBytes=await f.arrayBuffer();originalName=f.name;const doc=await pdfjsLib.getDocument({data:originalBytes.slice(0)}).promise;if(doc.numPages>100){await doc.destroy();originalBytes=null;pages=[];e.target.value='';status('PDF must contain 100 pages or fewer.');return}pages=Array.from({length:doc.numPages},(_,i)=>i);$('fileName').textContent=f.name+' • '+(f.size/1048576).toFixed(2)+' MB';$('pageCount').textContent=doc.numPages+' page(s) • Drag cards to reorder';$('editor').classList.remove('hidden');await renderPages(doc);status('PDF loaded. Arrange the pages and download.');$('editor').scrollIntoView({behavior:'smooth',block:'start'})}
  catch(err){console.error(err);originalBytes=null;pages=[];e.target.value='';$('editor').classList.add('hidden');status('Could not open this PDF. It may be damaged or password-protected.')}
 });
