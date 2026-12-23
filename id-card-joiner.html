@@ -88,8 +88,8 @@ const sides = ['Front', 'Back'].map((name, i) => {
   const drop = el.querySelector('.drop'), file = el.querySelector('input'), [rot, rst] = el.querySelectorAll('button');
   s.load = f => {
     if (!f) return;
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type) || f.size > 20 * 1024 * 1024) {
-      alert('Please select a JPG, PNG or WebP image up to 20 MB.');
+    if (f.size === 0 || !['image/jpeg', 'image/png', 'image/webp'].includes(f.type) || f.size > 20 * 1024 * 1024) {
+      alert('Please select a non-empty JPG, PNG or WebP image up to 20 MB.');
       file.value = '';
       return;
     }
