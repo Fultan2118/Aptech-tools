@@ -127,7 +127,7 @@ for(const [k,name] of [['photo','Photo'],['sign','Signature']]){
  const q=s=>b.querySelector(s),d=q('.drop'),inp=q('input');
  const show=src=>{const im=new Image();im.onload=()=>{if(im.naturalWidth>12000||im.naturalHeight>12000||im.naturalWidth*im.naturalHeight>40000000)return toast('Image dimensions 40 megapixels se zyada nahi honi chahiye',false);if(k==='sign'){const t=trim(im);if(t)return show(t)}img[k]=im;q('.thumb').src=src;d.classList.add('hide');q('.has').classList.remove('hide');render()};im.onerror=()=>toast('Image open नहीं हुई',false);im.src=src};
  b.show=show;b.id='box-'+k;
- const load=f=>{if(!f)return;if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>15*1048576)return toast('JPG/PNG/WEBP, 15MB तक ही चुनें',false);q('.info span').textContent=f.name;const r=new FileReader();r.onload=()=>show(r.result);r.readAsDataURL(f)};
+ const load=f=>{if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>15*1048576)return toast('JPG/PNG/WEBP, 15MB तक ही चुनें',false);q('.info span').textContent=f.name;const r=new FileReader();r.onload=()=>show(r.result);r.onerror=()=>toast('File read nahi ho payi. Dobara try karein.',false);r.readAsDataURL(f)};
  inp.onchange=()=>{load(inp.files[0]);inp.value=''};
  d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}};
  d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');
