@@ -328,17 +328,29 @@ table.sum tr.g td{background:var(--navy);color:#fff;font-weight:800;font-size:14
   function logoUI(){$('logoPrev').innerHTML=logo?'<img src="'+logo+'" alt="">':'Logo'}
   $('logoFile').addEventListener('change',function(){
     var f=this.files[0];if(!f)return;
+    if(f.size===0||!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>5*1024*1024){
+      alert('Please select a non-empty JPG, PNG or WebP logo up to 5 MB.');
+      this.value='';return;
+    }
     var r=new FileReader();
     r.onload=function(){
       var img=new Image();
       img.onload=function(){
-        var m=300,s=Math.min(1,m/Math.max(img.width,img.height)),cv=document.createElement('canvas');
-        cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);
-        cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
-        logo=cv.toDataURL('image/png');logoUI();saveBiz();render();
+        if(!img.width||!img.height||img.width>12000||img.height>12000||img.width*img.height>40000000){
+          $('logoFile').value='';alert('Logo dimensions are too large. Choose an image under 40 megapixels.');return;
+        }
+        try{
+          var m=300,s=Math.min(1,m/Math.max(img.width,img.height)),cv=document.createElement('canvas');
+          cv.width=Math.max(1,Math.round(img.width*s));cv.height=Math.max(1,Math.round(img.height*s));
+          var ctx=cv.getContext('2d');if(!ctx)throw new Error('Canvas unavailable');
+          ctx.drawImage(img,0,0,cv.width,cv.height);
+          logo=cv.toDataURL('image/png');logoUI();saveBiz();render();
+        }catch(e){console.error('Logo processing failed:',e);$('logoFile').value='';alert('Logo process nahi ho paya. Dusri image try karein.');}
       };
+      img.onerror=function(){$('logoFile').value='';alert('Image open nahi hui. Valid JPG, PNG ya WebP try karein.');};
       img.src=r.result;
     };
+    r.onerror=function(){$('logoFile').value='';alert('File read nahi ho payi. Dobara try karein.');};
     r.readAsDataURL(f);
   });
   window.clearLogo=function(){logo='';$('logoFile').value='';logoUI();saveBiz();render()};
