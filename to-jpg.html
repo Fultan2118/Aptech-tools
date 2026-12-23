@@ -766,10 +766,25 @@
       for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
         const page = await pdf.getPage(pageNum);
         const viewport = page.getViewport({ scale });
+        const renderWidth = Math.ceil(viewport.width);
+        const renderHeight = Math.ceil(viewport.height);
+        if (!Number.isFinite(renderWidth) || !Number.isFinite(renderHeight) ||
+            renderWidth < 1 || renderHeight < 1 ||
+            renderWidth > 12000 || renderHeight > 12000 ||
+            renderWidth * renderHeight > 40000000) {
+          await pdf.destroy();
+          throw new Error("PDF page dimensions are too large to convert safely. Reduce the PDF quality or use a smaller page.");
+        }
         const canvas = document.createElement("canvas");
-        canvas.width = Math.floor(viewport.width);
-        canvas.height = Math.floor(viewport.height);
+        canvas.width = renderWidth;
+        canvas.height = renderHeight;
         const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          canvas.width = 0;
+          canvas.height = 0;
+          await pdf.destroy();
+          throw new Error("Your browser could not start PDF page rendering.");
+        }
         ctx.fillStyle = bgColorSelect.value || "#ffffff";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
