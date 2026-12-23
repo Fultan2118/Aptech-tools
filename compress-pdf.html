@@ -983,12 +983,27 @@
     });
 
     async function handlePdfFile(file) {
-      if (!file || file.type !== "application/pdf") return;
+      if (!file) return;
+      if (file.type !== "application/pdf" || !file.name.toLowerCase().endsWith(".pdf")) {
+        alert("Please choose a valid PDF file.");
+        return;
+      }
+      if (file.size > 100 * 1024 * 1024) {
+        alert("PDF size must be 100 MB or less.");
+        return;
+      }
       currentFile = file;
       resultBox.style.display = "none";
 
       const arrayBuffer = await file.arrayBuffer();
       pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      if (pdfDoc.numPages > 100) {
+        await pdfDoc.destroy();
+        pdfDoc = null;
+        currentFile = null;
+        alert("PDF must contain 100 pages or fewer.");
+        return;
+      }
 
       fileNameTxt.textContent = file.name;
       fileDetailsTxt.textContent = `${pdfDoc.numPages} page${pdfDoc.numPages > 1 ? "s" : ""} • ${formatBytes(file.size)}`;
