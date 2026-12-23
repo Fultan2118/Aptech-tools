@@ -39,7 +39,7 @@ a{color:var(--pr)}
 <main>
 <div class="card">
 <h1>🛡️ Image Metadata Viewer & Remover</h1>
-<p class="mu">View the hidden data inside your photo — location (GPS), camera, lens, settings and dates — and remove it with one click. <b>Everything runs in your browser; your photo is never uploaded.</b></p>
+<p class="mu">View the hidden data inside your photo — location (GPS), camera, lens, settings and dates — and remove it with one click. <b>Your photo is processed in this browser and is not uploaded.</b> GPS coordinates are shown locally; only when you press “Get Address” are the coordinates sent to OpenStreetMap for reverse lookup.</p>
 <div id="drop"><div style="font-size:2rem">📷</div><b>Drop a photo here or tap to select</b><br><span class="mu">JPG, PNG, WebP</span></div>
 <input type="file" id="file" accept="image/*" hidden>
 </div>
@@ -165,7 +165,8 @@ async function load(f){
  $('prev').src=imgURL;$('work').style.display='block';$('dl').style.display='none';$('res').innerHTML='';$('addr').innerHTML='';
  const buf=await f.arrayBuffer();
  const info=parseJPEG(buf)||parsePNG(buf)||{ex:null,blocks:[]};
- const im=new Image();im.src=imgURL;await im.decode().catch(()=>{});
+ const im=new Image();im.src=imgURL;
+  try{await im.decode()}catch(e){URL.revokeObjectURL(imgURL);imgURL=null;file=null;$('work').style.display='none';return alert('This image could not be decoded. Please choose a valid JPG, PNG or WebP file.');}
  fill('t-basic',[['File Name',f.name],['Type',f.type],['Size',sizeFmt(f.size)],['Dimensions',im.naturalWidth+' × '+im.naturalHeight+' px'],['Last Modified (file)',new Date(f.lastModified).toLocaleString()]]);
  const ex=info.ex,ifd=(ex&&ex.ifd)||{},gps=(ex&&ex.gps)||{};let total=0;
  for(const id in GROUPS){const r=[];GROUPS[id].forEach(k=>{if(ifd[k]!==undefined&&ifd[k]!=='')r.push([NAMES[k],fmtv(k,ifd[k])])});total+=r.length;fill(id,r)}
@@ -208,7 +209,7 @@ $('go').onclick=async()=>{
  },type,$('q').value/100);
 };
 $('q').oninput=e=>$('qv').textContent=e.target.value;
-$('reset').onclick=()=>{$('work').style.display='none';$('file').value='';file=null};
+$('reset').onclick=()=>{$('work').style.display='none';$('file').value='';file=null;gpsPos=null;if(imgURL){URL.revokeObjectURL(imgURL);imgURL=null;}const a=$('dl');if(a._u){URL.revokeObjectURL(a._u);a._u=null;}a.removeAttribute('href');a.style.display='none';};
 const d=$('drop');d.onclick=()=>$('file').click();
 $('file').onchange=e=>load(e.target.files[0]);
 ['dragover','dragenter'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add('on')}));
