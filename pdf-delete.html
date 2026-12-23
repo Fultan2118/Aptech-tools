@@ -96,11 +96,11 @@ function update(){
  renderRemaining();
 }
 function renderRemaining(){
- const holder=$('remainingPages');holder.innerHTML='';
+ const holder=$('remainingPages');holder.replaceChildren();
  if(!pdfDoc)return;
  const keep=[];for(let n=1;n<=totalPages;n++)if(!marked.has(n))keep.push(n);
- if(!keep.length){holder.innerHTML='<div class="empty">Select at least one page to keep in the final PDF.</div>';return;}
- keep.forEach(n=>{const card=document.createElement('div');card.className='page';const p=document.createElement('div');p.className='paper';const c=document.createElement('canvas');c.id='remain-'+n;p.append(c);const l=document.createElement('div');l.className='pglabel';l.innerHTML='<span>Final page '+(keep.indexOf(n)+1)+'</span><span>Original '+n+'</span>';card.append(p,l);holder.append(card);renderThumb(n,c,renderToken).catch(console.error);});
+ if(!keep.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Select at least one page to keep in the final PDF.';holder.appendChild(empty);return;}
+ keep.forEach(n=>{const card=document.createElement('div');card.className='page';const p=document.createElement('div');p.className='paper';const c=document.createElement('canvas');c.id='remain-'+n;p.append(c);const l=document.createElement('div');l.className='pglabel';const finalLabel=document.createElement('span');finalLabel.textContent='Final page '+(keep.indexOf(n)+1);const originalLabel=document.createElement('span');originalLabel.textContent='Original '+n;l.append(finalLabel,originalLabel);card.append(p,l);holder.append(card);renderThumb(n,c,renderToken).catch(console.error);});
 }
 async function renderThumb(n,canvas,token){
  const page=await pdfDoc.getPage(n);const vp0=page.getViewport({scale:1});const scale=Math.min(1.15,185/vp0.width,190/vp0.height);const vp=page.getViewport({scale});
@@ -121,11 +121,11 @@ async function loadFile(file){
  }catch(err){console.error(err);sourceBytes=null;pdfDoc=null;$('fileInfo').textContent='Could not open this PDF. It may be damaged, password-protected, or unsupported.';alert('Could not read this PDF. Try another PDF file.');}
 }
 async function buildPageCards(){
- renderToken++;const holder=$('pages');holder.innerHTML='';
+ renderToken++;const holder=$('pages');holder.replaceChildren();
  for(let n=1;n<=totalPages;n++){
   const el=document.createElement('div');el.className='page';el.dataset.page=n;
   const paper=document.createElement('div');paper.className='paper';const canvas=document.createElement('canvas');paper.append(canvas);
-  const label=document.createElement('div');label.className='pglabel';label.innerHTML='<span>Page '+n+'</span><span class="deletedTag" hidden>DELETE</span>';
+  const label=document.createElement('div');label.className='pglabel';const pageLabel=document.createElement('span');pageLabel.textContent='Page '+n;const deletedTag=document.createElement('span');deletedTag.className='deletedTag';deletedTag.hidden=true;deletedTag.textContent='DELETE';label.append(pageLabel,deletedTag);
   const choice=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.setAttribute('aria-label','Mark page '+n+' for deletion');choice.append(cb,document.createTextNode('Delete this page'));
   el.append(paper,label,choice);el.addEventListener('click',e=>{if(e.target!==cb){if(marked.has(n))marked.delete(n);else marked.add(n);}else{if(cb.checked)marked.add(n);else marked.delete(n);}update();});
   cb.addEventListener('change',()=>{if(cb.checked)marked.add(n);else marked.delete(n);update();});
