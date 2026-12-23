@@ -104,8 +104,22 @@ elegant:{bg:'#20252b',objects:[{type:'rect',x:25,y:25,w:1000,h:550,fill:'transpa
 };let s=sets[type];data().bg=s.bg;data().objects=s.objects.map((o,i)=>({id:uid(),name:o.text?o.text.split('\n')[0]:o.type,...o,w:o.w||600,h:o.h||80,x:o.x??80,y:o.y??80,color:o.color||'#17243b',opacity:100}));selected=null;render()}
 function startDrag(e){let id=e.currentTarget.dataset.id;selectObject(id);let o=current(),sx=e.clientX,sy=e.clientY,ox=o.x,oy=o.y,rect=$('card').getBoundingClientRect();e.currentTarget.setPointerCapture(e.pointerId);function move(ev){o.x=Math.max(0,Math.min(W-o.w,ox+(ev.clientX-sx)/rect.width*W));o.y=Math.max(0,Math.min(H-o.h,oy+(ev.clientY-sy)/rect.height*H));render()}function up(){snapshot();window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up)}window.addEventListener('pointermove',move);window.addEventListener('pointerup',up,{once:true})}
 function drawToCanvas(which){return new Promise(resolve=>{let d=docs[which],c=document.createElement('canvas');c.width=W*2;c.height=H*2;let ctx=c.getContext('2d');ctx.scale(2,2);ctx.fillStyle=d.bg;ctx.fillRect(0,0,W,H);let objs=d.objects.slice();let idx=0;function next(){if(idx>=objs.length){resolve(c);return}let o=objs[idx++];ctx.save();ctx.globalAlpha=(o.opacity??100)/100;ctx.translate(o.x+o.w/2,o.y+o.h/2);ctx.rotate((o.rotate||0)*Math.PI/180);ctx.translate(-o.w/2,-o.h/2);if(o.type==='text'){ctx.fillStyle=o.color||'#17243b';ctx.font=(o.weight||400)+' '+(o.size||30)+'px '+(o.font||'Arial');ctx.textAlign=o.align||'left';let lines=(o.text||'').split('\n');lines.forEach((line,i)=>ctx.fillText(line,o.align==='center'?o.w/2:o.align==='right'?o.w:0,(o.size||30)*(i+1),o.w))}else if(o.type==='line'){ctx.strokeStyle=o.color||'#17243b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(o.w,0);ctx.stroke()}else if(o.type==='circle'||o.type==='rect'){ctx.fillStyle=o.fill||'transparent';ctx.strokeStyle=o.border||o.color||'#17243b';ctx.lineWidth=2;if(o.type==='circle'){ctx.beginPath();ctx.ellipse(o.w/2,o.h/2,o.w/2,o.h/2,0,0,Math.PI*2);if(o.fill&&o.fill!=='transparent')ctx.fill();ctx.stroke()}else{if(o.fill&&o.fill!=='transparent')ctx.fillRect(0,0,o.w,o.h);if(o.border&&o.border!=='#000000')ctx.strokeRect(0,0,o.w,o.h)}}else if(o.type==='image'||o.type==='qr'){let im=new Image();im.onload=()=>{ctx.drawImage(im,0,0,o.w,o.h);ctx.restore();next()};im.onerror=()=>{ctx.restore();next()};im.src=o.src;return}ctx.restore();next()}next()})}
-async function exportImage(type){let c=await drawToCanvas(side),a=document.createElement('a');a.download='visiting-card-'+side+'.'+(type==='jpeg'?'jpg':'png');a.href=c.toDataURL(type==='jpeg'?'image/jpeg':'image/png',.94);a.click()}
-function saveProject(){let blob=new Blob([JSON.stringify({app:'APTECH Visiting Card Maker',version:1,docs},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='visiting-card-project.json';a.click();URL.revokeObjectURL(a.href)}
+async function exportImage(type){
+ try{
+  let c=await drawToCanvas(side),a=document.createElement('a');
+  a.download='visiting-card-'+side+'.'+(type==='jpeg'?'jpg':'png');
+  a.href=c.toDataURL(type==='jpeg'?'image/jpeg':'image/png',.94);
+  a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+ }catch(err){console.error('Card image export failed:',err);alert('Image export nahi ho paya. Dobara try karein.')}
+}
+function saveProject(){
+ try{
+  let blob=new Blob([JSON.stringify({app:'APTECH Visiting Card Maker',version:1,docs},null,2)],{type:'application/json'});
+  let url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='visiting-card-project.json';a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+ }catch(err){console.error('Project export failed:',err);alert('Project save nahi ho paya.')}
+}
 $('openFile').addEventListener('change',e=>{
  let f=e.target.files[0];if(!f)return;
  if(f.size===0||f.size>5*1024*1024){alert('Project file must be non-empty and under 5 MB.');e.target.value='';return}
