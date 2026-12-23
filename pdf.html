@@ -712,7 +712,7 @@
     function addFiles(fileList) {
       const allowed = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/bmp"];
       const selected = Array.from(fileList);
-      const accepted = selected.filter((f) => allowed.includes(f.type) && f.size <= 20 * 1024 * 1024);
+      const accepted = selected.filter((f) => allowed.includes(f.type) && f.size > 0 && f.size <= 20 * 1024 * 1024);
       const rejected = selected.length - accepted.length;
       const slots = Math.max(0, 50 - items.length);
       const imageFiles = accepted.slice(0, slots);
