@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aptech Computer Education: JPEG Converter</title>
+<style>
+:root{color-scheme:light;--bg:#edf1f8;--card:#fff;--ink:#0a1931;--mut:#5b6b85;--line:#d8e0ee;--gold:#f5b915}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#07101f;--card:#0e1b33;--ink:#e8eefb;--mut:#93a4c3;--line:#22345a}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:#0a1931;color:#fff;border-bottom:3px solid var(--gold);padding:16px}
+header div{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{font-size:20px}header p{font-size:13px;color:#b9c6e0}
+header a{color:#fff;font-size:13px;white-space:nowrap}
+main{max-width:760px;margin:auto;padding:16px}
+#drop{display:block;text-align:center;background:var(--card);border:2px dashed var(--gold);border-radius:16px;padding:34px 16px;cursor:pointer}
+#drop.over{background:#f5b91526}
+#drop strong{display:block;font-size:18px}
+small{color:var(--mut)}
+#file{position:absolute;opacity:0;width:1px}
+#drop:focus-within{outline:3px solid var(--gold)}
+.opts{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:16px 0;font-size:14px;font-weight:600}
+.opts label{display:flex;align-items:center;gap:8px}
+select,.txt{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+button,.dl{background:var(--gold);color:#1a1200;border:0;border-radius:9px;padding:9px 16px;font:700 14px 'Segoe UI',sans-serif;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.45;cursor:default}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:9px}
+.item img{width:54px;height:54px;object-fit:cover;border-radius:8px}
+.item div{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}
+.err{color:#dc2626}
+</style>
+</head>
+<body>
+<header><div><span><h1>JPEG Converter</h1><p>Aptech Computer Education</p></span><a href="index.html">All tools</a></div></header>
+<main>
+<label id="drop">
+  <strong>Choose images or PDFs, or drop them here</strong>
+  <small>JPG, PNG, WebP, GIF, BMP, SVG, AVIF, ICO, HEIC, TIFF, PDF</small>
+  <input type="file" id="file" multiple accept="image/*,.heic,.heif,.tif,.tiff,.pdf">
+</label>
+<div class="opts">
+  <label>Quality <input type="range" id="q" min="10" max="100" value="90"><span id="qv">90%</span></label>
+  <label>Background <input type="color" id="bg" value="#ffffff"></label>
+  <label>PDF quality <select id="dpi"><option value="96">Screen (96 DPI)</option><option value="150" selected>Good (150 DPI)</option><option value="300">Print (300 DPI)</option></select></label>
+  <label>PDF pages <input class="txt" id="pages" placeholder="All, or 1-3,5" size="12"></label>
+  <label>Max width <select id="max"><option value="0">Original</option><option>1920</option><option>1280</option><option>800</option></select></label>
+  <button id="zip" disabled>Download ZIP</button>
+  <button id="all" disabled>Download all</button>
+  <button id="clear">Clear</button>
+</div>
+<div id="list" aria-live="polite"></div>
+<p><small>Your images stay on this device. Animated files save only the first frame.</small></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let files=[],run=0;
+const size=b=>b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(2)+' MB';
+const libs={};
+const lib=src=>libs[src]??=new Promise((ok,no)=>{
+  const s=document.createElement('script');
+  s.src=src;s.onload=ok;s.onerror=()=>{delete libs[src];s.remove();no()};
+  document.head.append(s);
+});
+
+async function decode(f){
+  if(/\.(heic|heif)$/i.test(f.name)){
+    await lib('https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js');
+    f=[await heic2any({blob:f,toType:'image/png'})].flat()[0];
+  }else if(/\.tiff?$/i.test(f.name)){
+    await lib('https://cdn.jsdelivr.net/npm/pako@1.0.11/dist/pako.min.js');
+    await lib('https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js');
+    const buf=await f.arrayBuffer(),page=UTIF.decode(buf)[0];
+    UTIF.decodeImage(buf,page);
+    const c=document.createElement('canvas');
+    c.width=page.width;c.height=page.height;
+    c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(UTIF.toRGBA8(page)),c.width,c.height),0,0);
+    return c;
+  }
+  const url=URL.createObjectURL(f),img=new Image();
+  img.src=url;
+  try{await img.decode()}finally{URL.revokeObjectURL(url)}
+  return img;
+}
+
+function wanted(n){
+  const t=$('pages').value.trim();
+  if(!t)return Array.from({length:n},(_,i)=>i+1);
+  const set=new Set();
+  for(const part of t.split(',')){
+    const m=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+    if(!m)throw Error('Write pages like 1-3,5.');
+    for(let i=Math.max(1,+m[1]);i<=Math.min(n,+(m[2]||m[1]));i++)set.add(i);
+  }
+  if(!set.size)throw Error('No such page. This PDF has '+n+' pages.');
+  return [...set];
+}
+async function* sources(f){
+  const base=f.name.replace(/\.[^.]+$/,'');
+  if(!/\.pdf$/i.test(f.name)){yield{name:base+'.jpeg',src:await decode(f)};return}
+  const cdn='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/';
+  await lib(cdn+'build/pdf.min.js');
+  pdfjsLib.GlobalWorkerOptions.workerSrc=cdn+'build/pdf.worker.min.js';
+  const task=pdfjsLib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false,cMapUrl:cdn+'cmaps/',cMapPacked:true});
+  task.onPassword=(give,reason)=>{
+    const pass=prompt((reason===2?'Wrong password. ':'')+'Password for '+f.name);
+    pass===null?task.destroy():give(pass);
+  };
+  try{
+    const pdf=await task.promise;
+    for(const n of wanted(pdf.numPages)){
+      const page=await pdf.getPage(n),one=page.getViewport({scale:1});
+      const scale=Math.min($('dpi').value/72,Math.sqrt(16e6/(one.width*one.height)));
+      const view=page.getViewport({scale}),c=document.createElement('canvas');
+      c.width=view.width;c.height=view.height;
+      await page.render({canvasContext:c.getContext('2d'),viewport:view}).promise;
+      yield{name:base+'-page-'+n+'.jpeg',src:c};
+    }
+  }finally{task.destroy()}
+}
+async function toJpeg(src){
+  const w=src.width||1024,h=src.height||1024,max=+$('max').value;
+  const k=max&&w>max?max/w:1,c=document.createElement('canvas'),x=c.getContext('2d');
+  c.width=Math.round(w*k);c.height=Math.round(h*k);
+  x.fillStyle=$('bg').value;x.fillRect(0,0,c.width,c.height);
+  x.drawImage(src,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',$('q').value/100));
+  if(!blob)throw Error('Image is too large to convert.');
+  return blob;
+}
+const row=(text,cls='')=>{
+  const r=document.createElement('div'),info=document.createElement('div');
+  r.className='item';info.className=cls;info.textContent=text;
+  r.append(info);$('list').append(r);
+  return{r,info};
+};
+let out=[];
+async function render(){
+  const id=++run;
+  $('all').disabled=$('zip').disabled=true;
+  out.forEach(o=>URL.revokeObjectURL(o.url));out=[];
+  $('list').innerHTML='';
+  for(const f of files){
+    const status=row('Converting '+f.name+'...');
+    try{
+      for await(const {name,src} of sources(f)){
+        const blob=await toJpeg(src);
+        if(id!==run)return;
+        const url=URL.createObjectURL(blob),img=new Image(),a=document.createElement('a');
+        out.push({name,blob,url});
+        const {r,info}=row(name+' ('+size(blob.size)+')');
+        img.src=url;img.alt='';
+        a.href=url;a.className='dl';a.textContent='Download';a.download=name;
+        r.prepend(img);r.append(a);
+      }
+      if(id!==run)return;
+      status.r.remove();
+    }catch(e){
+      if(id!==run)return;
+      status.info.className='err';
+      status.info.textContent=f.name+': '+(e&&e.name==='Error'&&e.message?e.message:'could not convert. Check the file, password or internet connection.');
+    }
+  }
+  $('all').disabled=$('zip').disabled=!out.length;
+}
+
+const add=list=>{files.push(...list);render()};
+$('file').onchange=e=>{add(e.target.files);e.target.value=''};
+const drop=$('drop');
+window.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+window.ondragleave=e=>{if(!e.relatedTarget)drop.classList.remove('over')};
+window.ondrop=e=>{e.preventDefault();drop.classList.remove('over');add(e.dataTransfer.files)};
+$('q').oninput=()=>$('qv').textContent=$('q').value+'%';
+for(const i of ['q','bg','dpi','pages','max'])$(i).onchange=render;
+$('clear').onclick=()=>{files=[];render()};
+$('zip').onclick=async()=>{
+  try{await lib('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js')}
+  catch{alert('ZIP needs an internet connection.');return}
+  const zip=new JSZip(),used=new Set();
+  for(const {name,blob} of out){
+    let n=name,i=1;
+    while(used.has(n))n=name.replace('.jpeg','-'+(++i)+'.jpeg');
+    used.add(n);zip.file(n,blob);
+  }
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(await zip.generateAsync({type:'blob'}));
+  a.download='aptech-jpeg-images.zip';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('all').onclick=async()=>{
+  for(const a of document.querySelectorAll('.dl')){a.click();await new Promise(r=>setTimeout(r,300))}
+};
+</script>
+</body>
+</html>
