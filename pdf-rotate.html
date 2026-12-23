@@ -100,12 +100,13 @@ async function buildCards(){
 }
 async function loadFile(file){
  if(!file)return;
- if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){alert('Please choose a PDF file.');return;}
- if(file.size>100*1024*1024){alert('Please choose a PDF smaller than 100 MB.');return;}
+ if((file.type&&file.type!=='application/pdf')||!file.name.toLowerCase().endsWith('.pdf')){alert('Please choose a PDF file.');return;}
+ if(file.size===0||file.size>100*1024*1024){alert('Please choose a PDF smaller than 100 MB.');return;}
  $('fileInfo').textContent='Loading PDF preview…';$('previewCard').hidden=true;$('outputCard').hidden=true;sourceBytes=null;pdfDoc=null;rotations=[];setStatus('');
  try{
   const buf=await file.arrayBuffer();const bytes=new Uint8Array(buf);
   const doc=await pdfjsLib.getDocument({data:bytes.slice()}).promise;
+  if(doc.numPages>100){await doc.destroy();$('file').value='';$('fileInfo').textContent='';setStatus('PDF must contain 100 pages or fewer.');return;}
   sourceBytes=bytes;pdfDoc=doc;fileName=file.name.replace(/\.pdf$/i,'')||'document';rotations=Array(doc.numPages).fill(0);
   $('fileInfo').textContent=file.name+' · '+doc.numPages+' pages · '+(file.size/1048576).toFixed(2)+' MB';
   $('pageCount').textContent=doc.numPages+' pages';$('previewCard').hidden=false;$('outputCard').hidden=false;
