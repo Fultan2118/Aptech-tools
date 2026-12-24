@@ -1846,7 +1846,8 @@
         let shown = 0;
         cards.forEach((card, index) => {
           const match = !words.length || words.every(word => searchIndex[index].includes(word));
-          card.style.setProperty("display", match ? "" : "none", "important");
+          card.dataset.searchMatch=String(match);
+          card.style.setProperty("display", (match && card.dataset.workspaceVisible !== "false") ? "" : "none", "important");
           if (match) shown++;
         });
         if (noResult) noResult.style.display = shown === 0 ? "block" : "none";
@@ -1887,7 +1888,7 @@
           btn.textContent=fav?"★":"☆"; btn.setAttribute("aria-pressed",String(fav));
           btn.setAttribute("aria-label",fav?"Remove from favorites":"Add to favorites");
           const visible=view==="all" || (view==="favorites" && fav) || (view==="recent" && recent.includes(id));
-          card.style.setProperty("display",visible?"":"none","important");
+          card.dataset.workspaceVisible=String(visible); card.style.setProperty("display",(visible && card.dataset.searchMatch!=="false")?"":"none","important");
         });
         $("favCount").textContent=favorites.length;
         $("recentCount").textContent=recent.length;
