@@ -513,6 +513,60 @@
       .course-grid.three { grid-template-columns: 1fr; }
     }
 
+  
+    /* Cyber2 3D visual treatment: layered, depth-rich tool previews */
+    .tools-grid { perspective: 1400px; }
+    .tool-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+      box-shadow: 0 10px 22px rgba(5,15,43,.10), 0 2px 5px rgba(5,15,43,.06);
+    }
+    .tool-card:hover {
+      transform: translateY(-6px) rotateX(1.2deg);
+      box-shadow: 0 20px 34px rgba(5,15,43,.17), 0 7px 12px rgba(5,15,43,.08);
+      border-color: rgba(96,165,250,.65);
+    }
+    .tool-preview {
+      isolation: isolate;
+      transform: translateZ(12px);
+      box-shadow: 0 12px 22px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.22);
+      background:
+        radial-gradient(ellipse at 18% 12%, rgba(125,190,255,.32), transparent 34%),
+        radial-gradient(ellipse at 85% 88%, rgba(48,220,196,.18), transparent 36%),
+        linear-gradient(145deg,#0a1b3d 0%,#173d72 52%,#07152f 100%);
+    }
+    .tool-preview::before {
+      content:"";
+      position:absolute; inset:7px;
+      border:1px solid rgba(210,230,255,.16);
+      border-radius:7px;
+      box-shadow: inset 0 0 24px rgba(96,165,250,.10);
+      pointer-events:none; z-index:-1;
+    }
+    .preview-stage { perspective:700px; transform-style:preserve-3d; }
+    .preview-tile {
+      transform: rotateY(-11deg) rotateX(5deg) translateZ(14px);
+      box-shadow: 0 13px 16px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.30);
+      background: linear-gradient(145deg,rgba(255,255,255,.23),rgba(255,255,255,.07));
+      backdrop-filter: blur(5px);
+    }
+    .preview-tile.preview-result {
+      transform: rotateY(11deg) rotateX(5deg) translateZ(22px);
+      box-shadow: 0 16px 20px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.34);
+      background: linear-gradient(145deg,rgba(65,145,255,.36),rgba(28,65,130,.16));
+    }
+    .preview-symbol { text-shadow: 0 4px 8px rgba(0,0,0,.38); }
+    .preview-arrow { transform: translateZ(28px); text-shadow: 0 3px 8px rgba(0,0,0,.35); }
+    .preview-head, .preview-foot { text-shadow: 0 2px 5px rgba(0,0,0,.35); }
+    @media (hover:none) {
+      .tool-card:hover { transform:none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tool-card { transition:none; }
+      .tool-card:hover { transform:none; }
+    }
+
   </style>
   <link rel="canonical" href="https://fultan2118.github.io/Aptech-tools/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
