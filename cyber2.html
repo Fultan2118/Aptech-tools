@@ -1707,28 +1707,42 @@
       if (!dd.contains(e.target)) { dd.classList.remove("open"); ddBtn.setAttribute("aria-expanded", "false"); }
     });
 
-    // Search
-    const input = document.getElementById("searchInput");
-    const cards = document.querySelectorAll("#toolsGrid .tool-card");
-    const noResult = document.getElementById("noResult");
-    function filterTools() {
-      const q = input.value.trim().toLowerCase();
-      const words = q.split(/\s+/).filter(Boolean);
-      let shown = 0;
-      cards.forEach(card => {
-        const hay = (card.dataset.keys + " " + card.querySelector("h3").textContent).toLowerCase();
-        const match = words.every(w => hay.includes(w));
-        card.style.display = match ? "flex" : "none";
-        if (match) shown++;
+    // Search: robust live filtering across tool name, description and keywords
+    (() => {
+      const input = document.getElementById("searchInput");
+      const form = document.getElementById("searchForm");
+      const grid = document.getElementById("toolsGrid");
+      const noResult = document.getElementById("noResult");
+      if (!input || !grid || !form) return;
+      const cards = Array.from(grid.querySelectorAll(".tool-card"));
+      const normalize = value => (value || "")
+        .toLocaleLowerCase()
+        .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+        .replace(/[^a-z0-9\\s.-]/g, " ")
+        .replace(/\\s+/g, " ").trim();
+      const searchIndex = cards.map(card => normalize(
+        (card.getAttribute("data-keys") || "") + " " + (card.textContent || "")
+      ));
+      function filterTools() {
+        const query = normalize(input.value);
+        const words = query.split(" ").filter(Boolean);
+        let shown = 0;
+        cards.forEach((card, index) => {
+          const match = !words.length || words.every(word => searchIndex[index].includes(word));
+          card.style.setProperty("display", match ? "" : "none", "important");
+          if (match) shown++;
+        });
+        if (noResult) noResult.style.display = shown === 0 ? "block" : "none";
+        grid.setAttribute("aria-live", "polite");
+      }
+      input.addEventListener("input", filterTools);
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        filterTools();
+        document.getElementById("tools")?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
-      noResult.style.display = shown === 0 ? "block" : "none";
-    }
-    input.addEventListener("input", filterTools);
-    document.getElementById("searchForm").addEventListener("submit", (e) => {
-      e.preventDefault();
       filterTools();
-      document.getElementById("tools").scrollIntoView({ behavior: "smooth" });
-    });
+    })();
 
     // FAQ accordion
     document.querySelectorAll(".faq-q").forEach(btn => {
