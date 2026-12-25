@@ -300,6 +300,32 @@
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tool-card { transition: none; } }
     :focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+    /* Personal workspace: favorites, recent tools, downloads and theme */
+    .user-tools-panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin:0 0 16px;box-shadow:0 8px 22px rgba(15,23,42,.07)}
+    .user-tools-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .ut-eyebrow{font-size:.65rem;font-weight:900;letter-spacing:.14em;color:var(--blue)}
+    .user-tools-heading h2{font-size:1.15rem;color:var(--ink);font-weight:900}
+    .user-tools-heading p,.ut-status{font-size:.78rem;color:var(--muted)}
+    .theme-toggle,.ut-filter{border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:9px;padding:8px 11px;font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
+    .user-tools-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+    .ut-filter.active{background:var(--blue);border-color:var(--blue);color:#fff}
+    .ut-filter span{opacity:.8;margin-left:3px}
+    .ut-status{margin-top:10px}
+    .favorite-toggle{position:absolute;z-index:3;top:14px;right:14px;width:34px;height:34px;border:1px solid rgba(255,255,255,.24);border-radius:50%;background:#10284d;color:#ffe082;font-size:1.25rem;cursor:pointer}
+    .tool-card{position:relative}
+    .favorite-toggle[aria-pressed="true"]{background:#fff2c7;color:#9a6500;border-color:#e9bd52}
+    .ut-history{margin-top:12px;padding:12px;border:1px solid var(--border);border-radius:10px;color:var(--ink);font-size:.8rem}
+    .ut-history ul{padding-left:20px;margin:8px 0}
+    .ut-history p{color:var(--muted);font-size:.72rem}
+    body.dark-mode{--bg:#071426;--surface:#10213a;--ink:#edf4ff;--muted:#a9bad1;--border:#29415f;color:var(--ink)}
+    body.dark-mode .navbar,body.dark-mode .dd-menu,body.dark-mode .tool-card,body.dark-mode .strip,body.dark-mode .no-result,body.dark-mode .course-card,body.dark-mode .faq-item,body.dark-mode .info{background:var(--surface);color:var(--ink);border-color:var(--border)}
+    body.dark-mode .brand-text strong,body.dark-mode .nav>a,body.dark-mode .nav .dd>button,body.dark-mode .tool-card h3,body.dark-mode .course-card .c-name,body.dark-mode .faq-q,body.dark-mode .info h3{color:var(--ink)}
+    body.dark-mode .tool-card p,body.dark-mode .course-card .c-desc,body.dark-mode .faq-a,body.dark-mode .info,body.dark-mode .strip span{color:var(--muted)}
+    body.dark-mode .search input{background:#10213a;color:#fff}
+    body.dark-mode .theme-toggle,body.dark-mode .ut-filter{background:#10213a;color:#edf4ff;border-color:#29415f}
+    body.dark-mode .ut-filter.active{background:var(--blue);border-color:var(--blue)}
+    @media(max-width:520px){.user-tools-panel{padding:12px}.user-tools-heading{align-items:flex-start}.user-tools-heading h2{font-size:1rem}.theme-toggle{font-size:.7rem;padding:7px 8px}.user-tools-actions{gap:6px}.ut-filter{font-size:.7rem;padding:7px 8px}}
+
   </style>
   <link rel="canonical" href="https://fultan2118.github.io/Aptech-tools/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -396,87 +422,112 @@
 
     <!-- Tools -->
     <div class="tools-wrap" id="tools">
+      <section class="user-tools-panel" aria-label="Personal tools dashboard">
+        <div class="user-tools-heading"><div><span class="ut-eyebrow">YOUR WORKSPACE</span><h2>My Tools</h2><p>View your favorite and recently used tools here.</p></div><button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">🌙 Dark Mode</button></div>
+        <div class="user-tools-actions" role="group" aria-label="Tool filters">
+          <button type="button" class="ut-filter active" data-view="all">All Tools <span id="allCount">50</span></button>
+          <button type="button" class="ut-filter" data-view="favorites">★ Favorites <span id="favCount">0</span></button>
+          <button type="button" class="ut-filter" data-view="recent">Recently Used <span id="recentCount">0</span></button>
+          <button type="button" class="ut-filter" data-view="downloads">Download History <span id="downloadCount">0</span></button>
+        </div>
+        <div class="ut-status" id="workspaceStatus" aria-live="polite">Your preferences are saved on this device.</div>
+        <div class="ut-history" id="downloadHistory" hidden><strong>Recent downloads</strong><ul id="downloadList"></ul><p>Only downloads reported by Aptech Tools pages can appear here. Browser-level downloads from unrelated websites are not accessible.</p></div>
+      </section>
       <div class="tools-grid" id="toolsGrid">
 
         <article class="tool-card" data-keys="background remover bg remove cutout transparent id photo ai">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#d9f3e6;">🖼️</div>
           <h3>Background Remover</h3>
           <p>Remove background from your photos cleanly in seconds.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/bg-remover.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="pan card nsdl utiitsl photo signature resizer resize kb dpi">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#dbeafe;">🪪</div>
           <h3>PAN Photo &amp; Signature Resizer</h3>
           <p>Resize PAN card photo and signature for NSDL and UTIITSL applications.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/pan-resizer.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="signature resizer resize kb compressor compress photo image sign">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#fef3c7;">✍️</div>
           <h3>Signature Resizer</h3>
           <p>Resize and compress signature images to meet required dimensions and KB limits.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/signature-resizer.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="id card identity student employee institution photo print">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#dbeafe;">🪪</div>
           <h3>ID Card Maker</h3>
           <p>Create an ID card with photo and details, then print or save as PDF.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/id-card-maker.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="invoice bill maker shop customer products items gst tax discount payment receipt">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#dbeafe;">🧾</div>
           <h3>Invoice &amp; Bill Maker</h3>
           <p>Create shop invoices, calculate GST and discounts, and print or save bills as PDF.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/invoice-bill-maker.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="gst tax splitter calculator cgst sgst igst intra state inter state inclusive exclusive taxable value">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#dcfce7;">％</div>
           <h3>GST Tax Splitter</h3>
           <p>Calculate GST, taxable value, CGST, SGST and IGST with inclusive or exclusive pricing.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/gst-tax-splitter.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="salary calculator salary gross net in hand monthly annual basic pay hra da allowances pf tax deductions">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#dcfce7;">₹</div>
           <h3>Salary Calculator</h3>
           <p>Calculate gross salary, deductions and monthly and annual in-hand salary.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/salary-calculator.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="emi calculator loan calculator monthly instalment interest rate principal repayment schedule reducing balance home car personal loan">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#dbeafe;">₹</div>
           <h3>EMI Calculator</h3>
           <p>Calculate monthly loan EMI, total interest, total payment and view the repayment schedule.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/emi-calculator.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="unit converter convert length distance weight mass temperature area volume speed data storage time pressure energy meter kilometer kilogram gram celsius fahrenheit">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#e0e7ff;">⇄</div>
           <h3>Unit Converter</h3>
           <p>Convert length, weight, temperature, area, volume, speed, data, time, pressure and energy units instantly.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/unit-converter.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="fuel cost calculator petrol diesel cng electricity vehicle mileage distance trip travel expense per km sharing">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#fef3c7;">⛽</div>
           <h3>Fuel Cost Calculator</h3>
           <p>Calculate trip fuel requirements, total travel cost, cost per kilometre and per-person sharing.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/fuel-cost-calculator.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="daily expense tracker income expense budget personal finance monthly spending savings money record backup restore csv">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#dbeafe;">₹</div>
           <h3>Daily Expense Tracker</h3>
           <p>Track daily income and expenses, view monthly totals, download backup and restore records.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/daily-expense-tracker.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="quotation quote maker estimate price proposal customer business shop gst discount pdf">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#dcfce7;">📄</div>
           <h3>Quotation Maker</h3>
           <p>Create professional price quotations with customer details, items, GST and PDF download.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/quotation-maker.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="text word counter character count case converter uppercase lowercase title sentence writing">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#ede9fe;">📝</div>
           <h3>Text / Word Counter &amp; Case Converter</h3>
           <p>Count words and characters, convert text case and copy or download text.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/text-word-counter.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="biodata personal marriage academic profile pdf">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#fef3c7;">📋</div>
           <h3>Biodata Maker</h3>
           <p>Create a personal or academic biodata and download it as PDF.</p>
@@ -484,6 +535,7 @@
         </article>
 
                 <article class="tool-card" data-keys="photo signature joiner combine merge photo signature vertical side by side photo upload applicant form bihar rtps">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#dff5f2;">🖼️</div>
           <h3>Photo Signature Joiner</h3>
           <p>Combine your photo and signature with adjustable size, layout and border.</p>
@@ -491,6 +543,7 @@
         </article>
 
         <article class="tool-card" data-keys="question paper maker exam test question mcq descriptive school college computer">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#ede9fe;">📝</div>
           <h3>Question Paper Maker</h3>
           <p>Create Hindi or English question papers with MCQ, descriptive questions and PDF download.</p>
@@ -498,6 +551,7 @@
         </article>
 
         <article class="tool-card" data-keys="id card joiner id card front back photo combine merge print jpg png pdf">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#dbeafe;">🪪</div>
           <h3>Aptech ID Card Joiner</h3>
           <p>Join the front and back of an ID card, adjust the layout and download JPG, PNG or PDF.</p>
@@ -505,6 +559,7 @@
         </article>
 
         <article class="tool-card" data-keys="application maker letter maker application letter hindi english school college office request leave complaint">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#fef3c7;">✉️</div>
           <h3>Aptech Application Maker</h3>
           <p>Create applications and letters in Hindi or English with a printable A4 preview.</p>
@@ -512,6 +567,7 @@
         </article>
 
 <article class="tool-card" data-keys="image cropper crop cut trim photo kyc signature">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#fde2e8;">✂️</div>
           <h3>Image Cropper</h3>
           <p>Crop and trim your photos with ratio presets.</p>
@@ -519,6 +575,7 @@
         </article>
 
         <article class="tool-card" data-keys="passport photo maker 2x2 3.5x4.5 a4 sheet print kyc visa id">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#dbe7ff;">🪪</div>
           <h3>Passport Photo Maker</h3>
           <p>Create ready-to-print passport-size photo sheets.</p>
@@ -526,6 +583,7 @@
         </article>
 
         <article class="tool-card" data-keys="ultra passport photo maker single photo a4 a3 4x6 5x7 print sheet">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#fef3c7;">📸</div>
           <h3>Ultra Passport Photo Maker</h3>
           <p>Create single passport photos and multiple print sheets.</p>
@@ -534,12 +592,14 @@
 
 
         <article class="tool-card" data-keys="resume biodata maker cv job application education experience skills photo pdf">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#e0e7ff;">📄</div>
           <h3>Resume Maker</h3>
           <p>Create a professional resume and download it as PDF.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/resume-maker.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="age calculator date of birth exam form ssc bpsc bssc railway cut off">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#e0edff;">🎂</div>
           <h3>Age Calculator</h3>
           <p>Calculate exact age in years, months and days for exam cut-off dates.</p>
@@ -547,6 +607,7 @@
         </article>
 
         <article class="tool-card" data-keys="age difference calculator compare two ages birthday date years months days">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#fce7f3;">🗓️</div>
           <h3>Age Difference Calculator</h3>
           <p>Compare two birth dates and calculate the exact age difference.</p>
@@ -554,6 +615,7 @@
         </article>
 
         <article class="tool-card" data-keys="image resizer resize kb size dimensions form upload signature photo">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#e3ebff;">📏</div>
           <h3>Image Resizer</h3>
           <p>Resize your images to target KB or custom dimensions.</p>
@@ -561,6 +623,7 @@
         </article>
 
         <article class="tool-card" data-keys="image compressor compress jpg jpeg png webp reduce file size kb mb optimize">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#d9f7e9;">🗜️</div>
           <h3>Image Compressor</h3>
           <p>Reduce image file size while keeping original dimensions.</p>
@@ -570,6 +633,7 @@
 
 
         <article class="tool-card" data-keys="qr code generator website url text wifi scan create share link">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#e6eaff;color:#4338ca;">▦</div>
           <h3>QR Code Generator</h3>
           <p>Create QR codes for website links, text, and Wi-Fi networks.</p>
@@ -577,12 +641,14 @@
         </article>
 
         <article class="tool-card" data-keys="barcode generator code128 code39 ean13 ean8 upca upce itf14 msi codabar pharmacode">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#e8f0ff;color:#1d4ed8;">▥</div>
           <h3>Barcode Generator</h3>
           <p>Create custom barcodes in 10 formats and download PNG or SVG.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/barcode-generator.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="image metadata exif viewer remover camera date gps privacy remove photo information">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#e8f4ff;color:#1761a0;">ⓘ</div>
           <h3>Image Metadata Viewer & Remover</h3>
           <p>View photo details and remove private metadata.</p>
@@ -590,6 +656,7 @@
         </article>
 
         <article class="tool-card" data-keys="typing test english hindi typing speed accuracy wpm keyboard practice">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#e8f0ff;color:#1d4ed8;">⌨️</div>
           <h3>Typing Test</h3>
           <p>Practice English and Hindi typing with speed, accuracy and performance analysis.</p>
@@ -597,6 +664,7 @@
         </article>
 
         <article class="tool-card" data-keys="photo enhancer enhance clarity brightness contrast improve quality ai">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#fff1c2;">✨</div>
           <h3>Photo Enhancer</h3>
           <p>Enhance brightness, sharpness, and overall photo quality.</p>
@@ -604,6 +672,7 @@
         </article>
 
         <article class="tool-card" data-keys="image to pdf scan combine merge certificates documents">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#ffe0ea;">📄</div>
           <h3>Image to PDF</h3>
           <p>Combine multiple images or scans into a single PDF file.</p>
@@ -611,6 +680,7 @@
         </article>
 
         <article class="tool-card" data-keys="jpg converter convert png webp gif bmp svg pdf to jpg jpeg">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#dbe7ff;color:#1d4ed8;font-size:0.85rem;">JPG</div>
           <h3>JPG Converter</h3>
           <p>Convert PNG, WEBP, GIF, BMP, SVG, or PDF pages into JPG.</p>
@@ -618,6 +688,7 @@
         </article>
 
         <article class="tool-card" data-keys="jpeg converter jpg convert image to jpeg">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#fef3c7;color:#92400e;font-size:0.85rem;">JPEG</div>
           <h3>JPEG Converter</h3>
           <p>Convert images to JPEG format using the dedicated JPEG converter.</p>
@@ -625,6 +696,7 @@
         </article>
 
         <article class="tool-card" data-keys="pdf compressor compress reduce size kb mb shrink">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#ffe6cf;color:#d9480f;font-size:0.85rem;">PDF</div>
           <h3>PDF Compressor</h3>
           <p>Reduce PDF file size for online forms and portals.</p>
@@ -632,6 +704,7 @@
         </article>
 
         <article class="tool-card" data-keys="image merger merge combine join front back aadhaar card two images side by side vertical">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#d9f3e6;color:#166534;font-size:0.85rem;">IMG+</div>
           <h3>Image Merger</h3>
           <p>Combine two images vertically or side by side, useful for Aadhaar front and back.</p>
@@ -639,18 +712,21 @@
         </article>
 
         <article class="tool-card" data-keys="pdf merger merge combine join multiple pdf documents files">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#e0e7ff;color:#3730a3;font-size:0.85rem;">PDF+</div>
           <h3>PDF Merger</h3>
           <p>Combine multiple PDF files into one document in the correct order.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/pdf-merge.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="pdf watermark stamp text add watermark rotate preview download document">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#dbeafe;color:#1d4ed8;font-size:0.85rem;">PDF</div>
           <h3>PDF Watermark</h3>
           <p>Add text watermark to PDF pages, preview the result, then download.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/pdf-watermark.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="pdf sign signature esign e-sign handwritten digital signature document">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:linear-gradient(135deg,#ede9fe,#dbeafe);color:#5b21b6;font-size:1.35rem;">✍</div>
           <h3>PDF Sign</h3>
           <p>Add a handwritten or uploaded signature, adjust its size and angle, and download the signed PDF.</p>
@@ -658,54 +734,63 @@
         </article>
         
         <article class="tool-card" data-keys="pdf split splitter separate pages extract page files zip preview">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#e0e7ff;color:#4338ca;font-size:0.85rem;">PDF</div>
           <h3>PDF Splitter</h3>
           <p>Split a PDF into separate page files, preview pages and download them together in a ZIP.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/pdf-split.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="pdf rotate rotator page rotation turn sideways upside down preview download">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#dbeafe;color:#1d4ed8;font-size:0.85rem;">PDF ↻</div>
           <h3>PDF Page Rotator</h3>
           <p>Rotate individual PDF pages or all pages, check the preview, and download the corrected PDF.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/pdf-rotate.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="pdf page number numbering add numbers footer header sequence preview download">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#fff1f2;color:#be123c;font-size:0.85rem;">PDF №</div>
           <h3>PDF Page Number</h3>
           <p>Add page numbers with custom format, position, alignment and preview before downloading.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/pdf-page-number.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="pdf page extract extractor selected pages separate save preview download">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#ecfdf5;color:#047857;font-size:0.85rem;">PDF ↗</div>
           <h3>PDF Page Extractor</h3>
           <p>Extract selected pages or page ranges into a new PDF, preview them, and download.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/pdf-extract.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="pdf protect password encrypt secure lock aes 256 128 permissions printing editing copying">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#eef2ff;color:#4338ca;font-size:0.85rem;">PDF 🔒</div>
           <h3>PDF Protect</h3>
           <p>Protect PDF files with a password and control printing, editing, and copying permissions.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/pdf-protect.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="pdf unlock unlocker remove password decrypt protected open">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:linear-gradient(135deg,#dbeafe,#ede9fe);color:#4338ca;font-size:0.85rem;">PDF 🔓</div>
           <h3>PDF Unlocker</h3>
           <p>Unlock a password-protected PDF using its correct password, preview, and download.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/pdf-unlock.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="pdf page reorder rearrange move sort drag drop pages preview download">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:linear-gradient(135deg,#cffafe,#ddd6fe);color:#4338ca;font-size:0.85rem;">PDF ⇅</div>
           <h3>PDF Page Reorder</h3>
           <p>Rearrange PDF pages with drag and drop or move buttons, preview, and download.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/pdf-reorder.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="pdf delete remove pages blank unwanted page preview">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#fff0f1;color:#c83242;font-size:0.85rem;">PDF ×</div>
           <h3>PDF Page Delete</h3>
           <p>Remove unwanted PDF pages, preview the remaining pages, and download the updated PDF.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/pdf-delete.html">Open Tool →</a>
         </article>
         <article class="tool-card" data-keys="voice studio text to speech tts voice changer audio effects hindi english female male wav coming soon">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#ede9fe;color:#6d28d9;">VOICE</div>
           <h3>Aptech Voice Studio</h3>
           <p>Text-to-speech, Hindi and English voices, voice effects and audio download.</p>
@@ -713,6 +798,7 @@
           <span style="display:inline-block;margin-top:5px;color:#64748b;font-size:.72rem;font-weight:700;">Advance Version Coming Soon</span>
         </article>
         <article class="tool-card" data-keys="countdown exam timer mock test stopwatch exam day bell alarm checklist fullscreen time">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#fef3c7;color:#92400e;">TIMER</div>
           <h3>Countdown &amp; Exam Timer</h3>
           <p>Mock exam timer, exam-day countdown, bell alerts, fullscreen mode and exam checklist.</p>
@@ -720,6 +806,7 @@
         </article>
 
         <article class="tool-card" data-keys="water tank calculator water storage capacity cylindrical round rectangular litre liters family daily usage">
+          <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#ccfbf1;color:#0f766e;">💧</div>
           <h3>Water Tank Calculator</h3>
           <p>Calculate tank capacity, filled and empty water, and estimated days of water supply.</p>
@@ -993,6 +1080,13 @@
             </ul>
           </div>
         </div>
+        <div class="feedback-footer">
+          <h4>Feedback &amp; Technical Support</h4>
+          <p style="font-size:0.78rem;color:#cbd5e1;margin-bottom:10px;">Your experience matters to us. Help us improve Aptech Tools by sharing your ideas, reporting an issue, or asking for technical assistance. If a tool is not working as expected, please mention the tool name, describe the issue, and include your device or browser details. We will review your message and use your feedback to make the platform more useful and reliable.</p>
+          <p style="font-size:0.76rem;color:#cbd5e1;margin-bottom:10px;">Email us at: <a href="mailto:fultan.aptech.support@gmail.com">fultan.aptech.support@gmail.com</a></p>
+          <a class="get-btn" href="mailto:fultan.aptech.support@gmail.com?subject=Feedback%20and%20Technical%20Support%20-%20Aptech%20Tools&amp;body=Hello%20Aptech%20Tools%20Team%2C%0A%0AMessage%20type%20(Suggestion%2FProblem%2FTechnical%20Support)%3A%0A%0ATool%20name%3A%0A%0ADescription%3A%0A%0ADevice%20or%20browser%3A%0A" aria-label="Send feedback using your email app">Feedback &amp; Technical Support →</a>
+        </div>
+
         <div>
           <h4>Contact Us</h4>
           <ul>
@@ -1051,7 +1145,8 @@
       cards.forEach(card => {
         const hay = (card.dataset.keys + " " + card.querySelector("h3").textContent).toLowerCase();
         const match = words.every(w => hay.includes(w));
-        card.style.display = match ? "flex" : "none";
+        card.dataset.searchMatch=String(match);
+        card.style.display = (match && card.dataset.workspaceVisible !== "false") ? "flex" : "none";
         if (match) shown++;
       });
       noResult.style.display = shown === 0 ? "block" : "none";
@@ -1072,6 +1167,61 @@
         btn.querySelector(".sign").textContent = closed ? "+" : "−";
       });
     });
+
+    // Aptech Tools personal workspace (device-local storage)
+    (() => {
+      const $ = id => document.getElementById(id);
+      const cards = Array.from(document.querySelectorAll("#toolsGrid .tool-card"));
+      const key = {fav:"aptech_favorites_v1",recent:"aptech_recent_v1",downloads:"aptech_downloads_v1",theme:"aptech_theme_v1"};
+      const read = name => { try { return JSON.parse(localStorage.getItem(name)||"[]"); } catch (_) { return []; } };
+      const write = (name,value) => { try { localStorage.setItem(name,JSON.stringify(value)); } catch (_) {} };
+      let favorites=read(key.fav),recent=read(key.recent),downloads=read(key.downloads),view="all";
+      const cardId=card=>card.querySelector(".open-btn")?.href||"";
+      const refresh=()=>{
+        cards.forEach(card=>{
+          const id=cardId(card),fav=favorites.includes(id),btn=card.querySelector(".favorite-toggle");
+          btn.textContent=fav?"★":"☆";btn.setAttribute("aria-pressed",String(fav));
+          btn.setAttribute("aria-label",fav?"Remove from favorites":"Add to favorites");
+          const visible=view==="all"||(view==="favorites"&&fav)||(view==="recent"&&recent.includes(id));
+          card.dataset.workspaceVisible=String(visible);
+          card.style.display=(visible&&card.dataset.searchMatch!=="false")?"flex":"none";
+        });
+        $("favCount").textContent=favorites.length;$("recentCount").textContent=recent.length;
+        $("downloadCount").textContent=downloads.length;$("allCount").textContent=cards.length;
+        $("downloadHistory").hidden=view!=="downloads";$("downloadList").replaceChildren();
+        downloads.slice(0,20).forEach(item=>{const li=document.createElement("li");li.textContent=item.name+" — "+new Date(item.time).toLocaleString();$("downloadList").appendChild(li);});
+        $("workspaceStatus").textContent=view==="downloads"?"Showing downloads reported by Aptech Tools.":view==="favorites"?"Showing your saved favourite tools.":view==="recent"?"Showing your recently opened tools.":"Your preferences are saved on this device.";
+        document.querySelectorAll(".ut-filter").forEach(btn=>btn.classList.toggle("active",btn.dataset.view===view));
+      };
+      document.querySelectorAll(".favorite-toggle").forEach(btn=>btn.addEventListener("click",e=>{
+        e.preventDefault();e.stopPropagation();const id=cardId(btn.closest(".tool-card"));
+        favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];write(key.fav,favorites);refresh();
+      }));
+      cards.forEach(card=>card.querySelector(".open-btn")?.addEventListener("click",()=>{
+        const id=cardId(card);recent=[id,...recent.filter(x=>x!==id)].slice(0,20);write(key.recent,recent);
+      }));
+      document.querySelectorAll(".ut-filter").forEach(btn=>btn.addEventListener("click",()=>{
+        view=btn.dataset.view;refresh();
+        if(view==="all"){const input=$("searchInput");if(input&&input.value.trim()){input.value="";input.dispatchEvent(new Event("input"));}}
+      }));
+      let dark=false;try{dark=localStorage.getItem(key.theme)==="dark";}catch(_){}
+      document.body.classList.toggle("dark-mode",dark);
+      $("themeToggle").textContent=dark?"☀️ Light Mode":"🌙 Dark Mode";
+      $("themeToggle").setAttribute("aria-pressed",String(dark));
+      $("themeToggle").addEventListener("click",()=>{
+        const enabled=document.body.classList.toggle("dark-mode");
+        try{localStorage.setItem(key.theme,enabled?"dark":"light");}catch(_){}
+        $("themeToggle").textContent=enabled?"☀️ Light Mode":"🌙 Dark Mode";
+        $("themeToggle").setAttribute("aria-pressed",String(enabled));
+      });
+      window.aptechTrackDownload=name=>{
+        downloads=[{name:String(name||"Downloaded file"),time:Date.now()},...read(key.downloads)].slice(0,50);
+        write(key.downloads,downloads);
+      };
+      window.addEventListener("storage",e=>{if(e.key===key.downloads){downloads=read(key.downloads);refresh();}});
+      refresh();
+    })();
+
   </script>
 </body>
 </html>
