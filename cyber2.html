@@ -136,6 +136,40 @@
     .w5 { background: #ffeaea; border-color: #f7c9c9; } .w5 .wi { background: #dc2626; }
     .w6 { background: #eef0ff; border-color: #d3d8fb; } .w6 .wi { background: #c81e3a; }
 
+/* How to use Aptech Tools */
+.howto-grid{display:grid;grid-template-columns:1fr;gap:22px;max-width:940px;margin:0 auto}
+.howto-step{display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:start}
+.howto-number{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#c81e3a,#941536);color:#fff;font-size:1.25rem;font-weight:900;box-shadow:0 8px 18px rgba(148,21,54,.2);margin:12px auto 0}
+.howto-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px 24px;box-shadow:0 10px 24px rgba(15,23,42,.07)}
+.howto-title{display:flex;align-items:center;gap:13px;margin-bottom:10px}
+.howto-icon{width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#eaf1ff;color:#2563eb;font-size:1.25rem;font-weight:900;flex-shrink:0}
+.howto-step:nth-child(2) .howto-icon{background:#e8f8ee;color:#16a34a}
+.howto-step:nth-child(3) .howto-icon{background:#f4ecff;color:#9333ea}
+.howto-step:nth-child(4) .howto-icon{background:#fff4df;color:#b77908}
+.howto-title h3{font-size:1.12rem;font-weight:850;color:var(--ink)}
+.howto-card>p{font-size:.88rem;color:#64748b;margin-bottom:14px}
+.howto-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px}
+.howto-points span{font-size:.84rem;color:#334155;display:flex;align-items:center;gap:8px}
+.howto-points span:before{content:"✓";color:#16a36a;font-weight:900}
+.howto-highlight{background:#eff6ff;border:1px solid #dbeafe;border-radius:11px;padding:13px 15px}
+.howto-highlight strong{display:block;font-size:.82rem;color:#1e293b;margin-bottom:8px}
+.howto-chips{display:flex;flex-wrap:wrap;gap:8px 18px}
+.howto-chips span{font-size:.82rem;color:#334155}
+.howto-chips span:before{content:"•";color:#3b82f6;font-size:1.2rem;font-weight:900;margin-right:7px}
+.howto-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.howto-benefit{border-radius:11px;padding:13px;text-align:center;background:#f5f3ff}
+.howto-benefit:nth-child(2){background:#effaf3}
+.howto-benefit:nth-child(3){background:#eff6ff}
+.howto-benefit strong{display:block;font-size:1.08rem;color:#7c3aed}
+.howto-benefit:nth-child(2) strong{color:#16834a}
+.howto-benefit:nth-child(3) strong{color:#2563eb}
+.howto-benefit small{display:block;color:#64748b;font-size:.76rem;margin-top:2px}
+.howto-ready{background:linear-gradient(110deg,#eff6ff,#faf5ff);border-radius:11px;padding:14px 16px}
+.howto-ready strong{display:block;font-size:.82rem;margin-bottom:9px}
+.howto-ready-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px 18px}
+.howto-ready-grid span{font-size:.84rem;color:#475569}
+@media(max-width:620px){.howto-step{grid-template-columns:42px 1fr;gap:9px}.howto-number{width:38px;height:38px;font-size:1rem;margin-top:16px}.howto-card{padding:16px 14px}.howto-title h3{font-size:1rem}.howto-points{grid-template-columns:1fr}.howto-benefits{gap:7px}.howto-benefit{padding:10px 6px}.howto-benefit strong{font-size:.95rem}.howto-benefit small{font-size:.68rem}.howto-ready-grid{grid-template-columns:1fr}}
+
     /* FAQ */
     .faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
     .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 10px; }
@@ -388,6 +422,7 @@
             <a href="https://fultan2118.github.io/Aptech-tools/compress-pdf.html">PDF Compressor</a>
           </div>
         </div>
+        <a href="#how-to-use">How to Use</a>
         <a href="#faq">FAQ</a>
         <a href="#privacy">Privacy Policy</a>
         <a href="#contact">Contact</a>
@@ -989,6 +1024,38 @@
         <div class="why w6"><div class="wi">🎓</div><h3>Triveniganj Student Support</h3><p>Maintained by Aptech Computer Education Triveniganj to help students get document preparation tools for every exam.</p></div>
       </div>
     </section>
+
+<!-- How to Use -->
+<section class="block" id="how-to-use">
+  <div class="container">
+    <div class="sec-head">
+      <h2>How to Use Aptech Tools</h2>
+      <p>Follow these simple steps to complete your work with our free online tools.</p>
+    </div>
+    <div class="howto-grid">
+      <article class="howto-step"><div class="howto-number">1</div><div class="howto-card">
+        <div class="howto-title"><span class="howto-icon">⌕</span><h3>Choose Your Tool</h3></div>
+        <p>Browse the tool collection or use categories and search to find the right utility for your task.</p>
+        <div class="howto-points"><span>Image Tools</span><span>PDF Tools</span><span>Document Tools</span><span>Calculators &amp; Utilities</span></div>
+      </div></article>
+      <article class="howto-step"><div class="howto-number">2</div><div class="howto-card">
+        <div class="howto-title"><span class="howto-icon">＋</span><h3>Upload or Enter Your Details</h3></div>
+        <p>Open the selected tool, upload the required file or enter the information requested on its page.</p>
+        <div class="howto-highlight"><strong>Depending on the tool, you may need:</strong><div class="howto-chips"><span>Images (JPG, PNG)</span><span>PDF files</span><span>Text or document details</span><span>Measurements or values</span></div></div>
+      </div></article>
+      <article class="howto-step"><div class="howto-number">3</div><div class="howto-card">
+        <div class="howto-title"><span class="howto-icon">⚡</span><h3>Process and Generate</h3></div>
+        <p>Choose the required settings and start processing. Check the preview or result before continuing.</p>
+        <div class="howto-benefits"><div class="howto-benefit"><strong>Simple</strong><small>Clear instructions</small></div><div class="howto-benefit"><strong>Convenient</strong><small>Easy workflow</small></div><div class="howto-benefit"><strong>Review</strong><small>Check your result</small></div></div>
+      </div></article>
+      <article class="howto-step"><div class="howto-number">4</div><div class="howto-card">
+        <div class="howto-title"><span class="howto-icon">↓</span><h3>Download and Use</h3></div>
+        <p>Download the generated file or copy the result. Open it once to confirm everything is correct before submitting or sharing.</p>
+        <div class="howto-ready"><strong>Your result can be ready for:</strong><div class="howto-ready-grid"><span>Online applications</span><span>Document submission</span><span>Exam preparation</span><span>Personal records</span></div></div>
+      </div></article>
+    </div>
+  </div>
+</section>
 
     <!-- FAQ -->
     <section class="block" id="faq">
