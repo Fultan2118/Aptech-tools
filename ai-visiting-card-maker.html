@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Create detailed AI visiting card design prompts for Indian shops, services and businesses. Prepare front and back visiting card prompts for ChatGPT or Gemini.">
+<meta name="theme-color" content="#102b50">
+<title>Aptech AI Visiting Card Prompt Maker</title>
+<style>
+:root{--navy:#102b50;--navy2:#173e70;--gold:#f2ad32;--bg:#f5f7fb;--ink:#1d2939;--muted:#667085;--line:#e1e7ef;--green:#147a68;--white:#fff;--shadow:0 12px 34px rgba(16,43,80,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.55}button,input,select,textarea{font:inherit}
+.topbar{background:linear-gradient(120deg,#0a1c34,var(--navy2));color:#fff;padding:14px 22px;border-bottom:3px solid var(--gold)}.topbar-inner{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px}.logo{height:42px;width:42px;border-radius:11px;background:linear-gradient(135deg,#ffd36f,var(--gold));display:grid;place-items:center;color:#172b45;font-weight:900;font-size:18px}.brand strong{display:block;font-size:17px}.brand small{display:block;color:#d6e0ee;font-size:11px}.toplink{color:#fff;text-decoration:none;border:1px solid #ffffff55;padding:8px 13px;border-radius:9px;font-size:13px}
+main{max-width:1180px;margin:28px auto;padding:0 18px}.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center;margin:12px 0 26px}.eyebrow{display:inline-block;background:#e8f2f1;color:var(--green);font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;letter-spacing:.04em}.hero h1{font-size:clamp(27px,4vw,40px);line-height:1.12;margin:12px 0;color:var(--navy)}.hero p{color:var(--muted);max-width:680px;margin:0}.hero-art{min-height:160px;display:flex;align-items:center;justify-content:center;position:relative}.mini-card{width:190px;height:112px;border-radius:12px;padding:15px;color:#fff;box-shadow:0 16px 30px #142c4933;position:absolute;font-size:11px}.mini-card b{display:block;font-size:14px;margin:12px 0 5px}.mini-card.one{background:linear-gradient(135deg,#087b6b,#064c49);transform:rotate(-9deg) translate(-24px,-4px)}.mini-card.two{background:linear-gradient(135deg,#d99328,#b75c20);transform:rotate(7deg) translate(30px,14px)}
+.notice{background:#fff7e7;border:1px solid #f4dfb6;color:#79551a;padding:11px 14px;border-radius:10px;font-size:12px;margin-bottom:16px}
+.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);gap:20px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:21px}.panel h2{font-size:19px;margin:0 0 5px;color:var(--navy)}.sub{font-size:12px;color:var(--muted);margin:0 0 18px}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:18px 0 20px}.step{text-align:center;font-size:10px;color:var(--muted)}.step i{display:grid;place-items:center;width:25px;height:25px;margin:0 auto 5px;border-radius:50%;background:var(--green);color:white;font-style:normal;font-weight:800;font-size:11px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.field{margin-bottom:13px}.field label{display:block;font-size:12px;font-weight:750;color:#26364b;margin-bottom:5px}.required{color:#c0394b}.field input,.field select,.field textarea{width:100%;border:1px solid #d8e0e9;border-radius:8px;background:#fff;padding:10px 11px;color:var(--ink);font-size:13px;outline:none}.field textarea{min-height:76px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#3b78bd;box-shadow:0 0 0 3px #3b78bd1c}.hint{font-size:10px;color:var(--muted);margin-top:4px}.checkline{display:flex;gap:7px;align-items:center;font-size:11px;color:#475467;margin-top:-5px;margin-bottom:12px}.checkline input{width:auto}
+.choice-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{border:1px solid #d8e0e9;border-radius:10px;padding:12px;cursor:pointer;display:block}.choice:has(input:checked){border:1.5px solid var(--green);background:#eef8f5}.choice input{accent-color:var(--green)}.choice b{display:block;font-size:12px}.choice small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.filebox{border:1px dashed #b9c8d8;background:#f8fafc;border-radius:10px;padding:12px}.filebox input{font-size:11px;padding:0;border:0;background:transparent}.filebox small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:9px;padding:11px 16px;font-size:12px;font-weight:800;cursor:pointer}.primary{background:linear-gradient(120deg,#e9a12b,#d77b1d);color:#fff;box-shadow:0 6px 14px #d77b1d30}.secondary{background:#edf2f7;color:#344054}.outline{background:#fff;border:1px solid #cbd5e1;color:#344054}.btn:disabled{opacity:.5;cursor:not-allowed}
+.output{position:sticky;top:14px}.output-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.status{font-size:10px;color:var(--green);font-weight:800}.output textarea{width:100%;min-height:410px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:13px;background:#fbfcfe;color:#344054;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}.output-note{font-size:10px;color:var(--muted);margin:9px 0 0}.how{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px}.how h2{font-size:17px;color:var(--navy);margin:0 0 12px}.howgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.howitem{background:#f7f9fc;padding:12px;border-radius:10px;font-size:11px}.howitem b{display:block;color:var(--navy);margin-bottom:4px}.footer{text-align:center;color:var(--muted);font-size:11px;padding:24px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.output{position:static}.hero{grid-template-columns:1fr .55fr}.output textarea{min-height:300px}}
+@media(max-width:600px){main{padding:0 12px;margin:18px auto}.topbar{padding:12px}.topbar-inner{align-items:flex-start}.brand strong{font-size:14px}.toplink{font-size:11px;padding:7px}.hero{grid-template-columns:1fr;margin-top:6px}.hero-art{min-height:125px;max-width:310px;width:100%;margin:0 auto}.panel{padding:15px}.grid2{grid-template-columns:1fr}.steps{gap:2px}.step{font-size:9px}.step i{width:23px;height:23px}.howgrid{grid-template-columns:1fr 1fr}.actions .btn{flex:1}.output textarea{min-height:330px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><div class="brand"><div class="logo">AT</div><div><strong>Aptech Tools</strong><small>Smart AI &amp; Digital Utility Portal</small></div></div><a class="toplink" href="index.html">← Back to Website</a></div></header>
+<main>
+<section class="hero"><div><span class="eyebrow">FREE PROMPT GENERATOR</span><h1>AI Visiting Card Prompt Maker</h1><p>Apne shop ya business ki details bhariye aur ChatGPT ya Gemini ke liye ek detailed, ready-to-copy visiting card design prompt banaiye.</p></div><div class="hero-art" aria-label="Visiting card design preview"><div class="mini-card one">APTECH BUSINESS<b>Your Brand Name</b>Smart • Trusted • Professional</div><div class="mini-card two">YOUR BUSINESS<b>Owner Name</b>Call • WhatsApp • Address</div></div></section>
+<div class="notice"><b>Privacy:</b> Aapki details isi browser mein prompt banane ke liye use hoti hain. Form data kisi server par upload nahi hota. Generated prompt ko aap apne AI design tool mein paste kar sakte hain.</div>
+<div class="layout">
+<section class="panel">
+<h2>Create Your Visiting Card</h2><p class="sub">Business details enter karein. Star (*) wale fields zaroor bharein.</p>
+<div class="steps"><div class="step"><i>1</i>Business details</div><div class="step"><i>2</i>Contact info</div><div class="step"><i>3</i>Card side</div><div class="step"><i>4</i>Design style</div><div class="step"><i>5</i>Logo upload</div><div class="step"><i>6</i>Generate</div><div class="step"><i>7</i>Copy prompt</div></div>
+<form id="cardForm">
+<div class="grid2">
+<div class="field"><label for="business">Shop / Business Name <span class="required">*</span></label><input id="business" required maxlength="70" placeholder="e.g. Smart Mobile Shop"></div>
+<div class="field"><label for="owner">Owner / Proprietor Name</label><input id="owner" maxlength="60" placeholder="e.g. Aditya Kumar"></div>
+<div class="field"><label for="category">Business Category <span class="required">*</span></label><select id="category" required><option value="">-- Category choose karein --</option><option>CSC / Digital Seva Kendra</option><option>Cyber Cafe</option><option>Mobile Shop</option><option>Medical Store</option><option>Stationery Shop</option><option>Photo Studio</option><option>Computer Institute</option><option>Coaching Centre</option><option>Printing &amp; Xerox</option><option>Electronics Shop</option><option>Electrical Shop</option><option>Jewellery Shop</option><option>Restaurant / Food Business</option><option>Clothing Store</option><option>General Store</option><option>Other Local Business</option></select></div>
+<div class="field"><label for="tagline">Tagline</label><input id="tagline" maxlength="100" placeholder="e.g. Your Trusted Digital Solution"><div class="hint"><button type="button" class="btn outline" id="taglineBtn" style="padding:5px 8px;margin-top:6px">Suggest a tagline</button></div></div>
+</div>
+<div class="field"><label for="services">Services / Products</label><textarea id="services" maxlength="600" placeholder="Mobile repairing, screen replacement, accessories, recharge..."></textarea><div class="hint">Services ko comma se separate karein.</div></div>
+<div class="grid2">
+<div class="field"><label for="mobile">Mobile Number</label><input id="mobile" type="tel" maxlength="20" placeholder="e.g. 9876543210"></div>
+<div class="field"><label for="whatsapp">WhatsApp Number</label><input id="whatsapp" type="tel" maxlength="20" placeholder="e.g. 9876543210"></div>
+</div>
+<label class="checkline"><input type="checkbox" id="sameWhatsapp"> WhatsApp number same as Mobile Number</label>
+<div class="grid2">
+<div class="field"><label for="email">Email</label><input id="email" type="email" maxlength="100" placeholder="e.g. shop@email.com"></div>
+<div class="field"><label for="website">Website / Social Link</label><input id="website" maxlength="120" placeholder="e.g. www.myshop.com"></div>
+</div>
+<div class="field"><label for="address">Address</label><textarea id="address" maxlength="220" placeholder="Shop no., area, city, district, state"></textarea></div>
+<div class="field"><label for="extra">Other Important Details</label><textarea id="extra" maxlength="400" placeholder="Opening hours, GSTIN, special offers, languages, etc."></textarea></div>
+<div class="field"><label>Card Side <span class="required">*</span></label><div class="choice-row"><label class="choice"><input type="radio" name="side" value="Front and Back" checked> <b>Front + Back</b><small>Complete two-sided business card design.</small></label><label class="choice"><input type="radio" name="side" value="Front only"> <b>Front Only</b><small>Single-sided visiting card design.</small></label></div></div>
+<div class="field"><label for="style">Design Style</label><select id="style"><option>Simple Indian Local Business Card</option><option>Modern Minimal Professional</option><option>Premium Luxury Business Card</option><option>Corporate Clean Design</option><option>Creative Colorful Local Business</option><option>Traditional Indian Business Style</option></select><div class="hint">Selected style ke hisaab se prompt tayyar hoga. Design readable aur print-friendly rakha jayega.</div></div>
+<div class="grid2">
+<div class="field"><label for="logoFile">Business Logo (optional)</label><div class="filebox"><input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp"><small>PNG, JPG ya WebP. AI tool mein reference ke roop mein attach karein.</small></div></div>
+<div class="field"><label for="refFile">Reference Card Image (optional)</label><div class="filebox"><input type="file" id="refFile" accept="image/png,image/jpeg,image/webp"><small>Apni pasand ka sample card attach kar sakte hain.</small></div></div>
+</div>
+<div class="actions"><button class="btn primary" type="submit">✦ Generate AI Prompt</button><button class="btn outline" type="reset">Reset Form</button></div>
+</form>
+</section>
+<aside class="panel output"><div class="output-head"><div><h2>Generated AI Prompt</h2><p class="sub">Prompt yahan dikhega. Generate karne ke baad copy karein.</p></div><span class="status" id="status">NOT GENERATED</span></div>
+<textarea id="promptOutput" readonly placeholder="Fill business details and click “Generate AI Prompt”. Your ready-to-copy prompt will appear here."></textarea>
+<div class="actions"><button class="btn primary" id="copyBtn" type="button" disabled>Copy Prompt</button><button class="btn secondary" id="downloadBtn" type="button" disabled>Download .txt</button></div>
+<p class="output-note">Note: Ye tool AI prompt banata hai, final visiting card image nahi. Prompt ko ChatGPT, Gemini ya kisi compatible AI image generator mein paste karein. Logo/reference image ko bhi wahan attach karein.</p>
+</aside>
+</div>
+<section class="how"><h2>How to Create Your Visiting Card</h2><div class="howgrid"><div class="howitem"><b>1. Enter Details</b>Business name, category aur contact details bharein.</div><div class="howitem"><b>2. Select Design</b>Card side aur design style choose karein.</div><div class="howitem"><b>3. Generate Prompt</b>AI prompt generate karke copy karein.</div><div class="howitem"><b>4. Create with AI</b>ChatGPT ya Gemini mein prompt aur reference image use karein.</div></div></section>
+</main>
+<footer class="footer">Aptech Tools · Smart AI &amp; Digital Utility Portal</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const form=$("cardForm"),out=$("promptOutput"),status=$("status");
+function value(id){return $(id).value.trim()}
+function suggestTagline(){
+ const cat=value("category"),name=value("business");
+ const map={"CSC / Digital Seva Kendra":"Your Trusted Digital Seva Partner","Cyber Cafe":"Your One-Stop Digital Service Centre","Mobile Shop":"Smart Choices. Better Connections.","Medical Store":"Care You Can Trust","Stationery Shop":"Everything You Need, All in One Place","Photo Studio":"Capturing Moments, Creating Memories","Computer Institute":"Learn Today. Lead Tomorrow.","Coaching Centre":"Building Knowledge. Shaping Futures.","Printing & Xerox":"Quality Printing, Reliable Service","Electronics Shop":"Technology Made Simple","Electrical Shop":"Powering Your Everyday Needs","Jewellery Shop":"Elegance That Lasts Forever","Restaurant / Food Business":"Fresh Taste. Happy Moments.","Clothing Store":"Style That Speaks For You","General Store":"Your Neighbourhood Convenience Store","Other Local Business":"Quality Service. Customer First."};
+ $("tagline").value=map[cat]|| (name?name+" — Quality Service You Can Trust":"Quality Service. Customer First.");
+}
+$("taglineBtn").addEventListener("click",suggestTagline);
+$("sameWhatsapp").addEventListener("change",function(){if(this.checked){$("whatsapp").value=value("mobile");$("whatsapp").readOnly=true}else{$("whatsapp").readOnly=false}});
+$("mobile").addEventListener("input",function(){if($("sameWhatsapp").checked)$("whatsapp").value=this.value});
+function clean(v){return v||"Not provided"}
+function buildPrompt(){
+ const side=document.querySelector('input[name="side"]:checked').value;
+ const business=value("business"),category=value("category"),owner=value("owner"),tagline=value("tagline"),services=value("services"),mobile=value("mobile"),whatsapp=value("whatsapp"),email=value("email"),website=value("website"),address=value("address"),extra=value("extra"),style=value("style");
+ const logo=$("logoFile").files[0],ref=$("refFile").files[0];
+ const details=[
+ ["Business name",business],["Business category",category],["Owner name",clean(owner)],["Tagline",clean(tagline)],["Services / products",clean(services)],["Mobile",clean(mobile)],["WhatsApp",clean(whatsapp)],["Email",clean(email)],["Website / social link",clean(website)],["Address",clean(address)],["Additional details",clean(extra)]
+ ];
+ let p="Create a professional, print-ready Indian business visiting card design.\n\nBUSINESS DETAILS\n"+details.map(([k,v])=>k+": "+v).join("\n");
+ p+="\n\nDESIGN REQUIREMENTS\nCard format: "+side+".\nDesign direction: "+style+".\nUse a standard horizontal business-card layout with balanced spacing, strong visual hierarchy, clean typography and excellent readability. Choose a tasteful colour palette suitable for the business category. Keep all text correctly spelled and reproduce the supplied business details exactly. Do not invent phone numbers, addresses, services, certifications or social links.";
+ if(side==="Front and Back")p+="\n\nFRONT SIDE: Prioritise business name, logo, category, tagline and primary contact identity.\nBACK SIDE: Organise services/products, complete contact information and address in a neat, readable layout. Keep front and back visually consistent.";
+ else p+="\n\nSINGLE FRONT SIDE: Arrange the business identity, logo, tagline, key services and contact details in one uncluttered, well-balanced layout. Do not create a back side.";
+ p+="\n\nPRINT AND QUALITY: Use high-resolution print-ready artwork, crisp edges, safe margins and adequate bleed. Keep essential text away from trim edges. Use legible font sizes, strong contrast and a professional commercial-print finish. Avoid mockup perspective for the final flat artwork. Show the card straight-on, with no hands, desk props, watermark or extra decorative text.";
+ p+="\n\nREFERENCE FILES\nBusiness logo selected: "+(logo?logo.name:"No logo attached")+". "+(logo?"Use the attached logo faithfully; do not redraw or alter its identity. ":"If no logo is attached, create a simple category-appropriate typographic identity without inventing an existing brand logo. " )+"\nReference card selected: "+(ref?ref.name:"No reference image attached")+". "+(ref?"Use the attached reference only for visual direction; do not copy another brand's logo or confidential details. ":"");
+ p+="\n\nBefore finalising, verify every supplied detail, spelling, number and alignment. If any text cannot be rendered accurately, provide an editable layout or clearly flag the text for manual correction rather than generating gibberish.";
+ return p;
+}
+form.addEventListener("submit",function(e){e.preventDefault();if(!form.reportValidity())return;out.value=buildPrompt();status.textContent="PROMPT READY";$("copyBtn").disabled=false;$("downloadBtn").disabled=false;});
+$("copyBtn").addEventListener("click",async function(){try{await navigator.clipboard.writeText(out.value);status.textContent="COPIED";}catch(e){out.focus();out.select();try{document.execCommand("copy");status.textContent="COPIED";}catch(_){status.textContent="SELECT AND COPY";}}});
+$("downloadBtn").addEventListener("click",function(){const blob=new Blob([out.value],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="Aptech-Visiting-Card-AI-Prompt.txt";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);status.textContent="DOWNLOADED";});
+form.addEventListener("reset",function(){setTimeout(function(){out.value="";status.textContent="NOT GENERATED";$("copyBtn").disabled=true;$("downloadBtn").disabled=true;$("whatsapp").readOnly=false;},0);});
+})();
+</script>
+</body>
+</html>
