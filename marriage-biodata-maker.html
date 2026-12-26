@@ -30,6 +30,12 @@ footer{text-align:center;color:#778294;font-size:11px;padding:22px}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.preview-wrap{min-height:auto}.paper{min-height:650px}.templates{grid-template-columns:repeat(5,1fr)}}
 @media(max-width:520px){main{padding:0 10px}.panel-body{padding:13px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.templates{grid-template-columns:repeat(2,1fr)}.paper{padding:23px 18px;min-height:600px}.paper h2{font-size:22px}.paper .photo{width:86px;height:105px}.hero-note{width:100%}}
 @media print{body{background:#fff}.no-print,header,footer,.toolbar,.panel:first-child,.preview-tools{display:none!important}main{margin:0;padding:0;max-width:none}.layout{display:block}.panel{border:0;box-shadow:none}.panel-body,.preview-wrap{padding:0;background:#fff}.paper{max-width:none;width:100%;min-height:0;box-shadow:none;margin:0;padding:25mm 20mm;page-break-inside:avoid}.paper.tpl-classic{outline-offset:-12px}@page{size:A4;margin:0}}
+
+.editor-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:#f7faf9;border:1px solid #e1ebe7;padding:12px;border-radius:12px;margin:0 0 14px}.editor-tools label{font-size:11px;color:#526174;font-weight:700;display:block;margin-bottom:4px}.editor-tools input,.editor-tools select{width:100%;border:1px solid #dce2e9;border-radius:8px;padding:8px;background:#fff}.editor-tools .wide{grid-column:1/-1}.editor-tools .toggle{display:flex;gap:7px;align-items:center;font-size:12px;font-weight:600}.editor-tools .toggle input{width:auto}
+.custom-box{margin-top:14px;padding:12px;border:1px dashed #b9c9c2;border-radius:10px}.custom-box h4{margin:0 0 8px;font-size:13px}.custom-row{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin-top:7px}.custom-row input{min-width:0;border:1px solid #dce2e9;border-radius:8px;padding:8px}.custom-row button{border:0;background:#fbe9e9;color:#9c3030;border-radius:8px;padding:7px 10px;cursor:pointer}
+.paper.photo-round .photo{border-radius:50%;width:116px;height:116px}.paper.photo-soft .photo{border-radius:14px}.paper.compact{padding-top:25px;padding-bottom:25px}.paper.compact .bio-section{margin-top:10px}.paper.compact .bio-table td{padding:3px 5px}
+@media(max-width:520px){.editor-tools{grid-template-columns:1fr}.custom-row{grid-template-columns:1fr 1fr}.custom-row button{grid-column:1/-1}}
+
 </style>
 </head>
 <body>
@@ -41,7 +47,7 @@ footer{text-align:center;color:#778294;font-size:11px;padding:22px}
  <div class="toolbar no-print">
   <button type="button" onclick="window.print()">Download / Save as PDF</button>
   <button type="button" class="secondary" onclick="downloadText()">Download Details (.txt)</button>
-  <button type="button" class="dark" onclick="resetForm()">Reset Form</button>
+  <button type="button" class="secondary" onclick="saveDraft()">Save Draft</button><button type="button" class="secondary" onclick="loadDraft()">Load Draft</button><button type="button" class="dark" onclick="resetForm()">Reset Form</button>
   <span class="hint">Your details stay in this browser. They are not uploaded by this tool.</span>
  </div>
  <div class="layout">
@@ -100,7 +106,8 @@ footer{text-align:center;color:#778294;font-size:11px;padding:22px}
      <div class="field"><label>Preferred Location</label><input data-key="preflocation" placeholder="Optional"></div><div class="field"><label>Community Preference</label><input data-key="prefcommunity" placeholder="Optional"></div>
      <div class="field full"><label>What We Are Looking For</label><textarea data-key="expectations" placeholder="Describe the qualities and values that matter to you in a life partner. Keep expectations respectful and realistic."></textarea></div>
     </div></div>
-    <div class="section" id="contact"><h3>CONTACT & ADDRESS</h3><div class="fields">
+    <div class="custom-box no-print"><h4>Custom Biodata Fields</h4><div class="hint">Add any extra detail not listed above. It will appear in your preview.</div><div id="customFields"></div><button type="button" class="action secondary" onclick="addCustomField()" style="margin-top:9px;padding:8px 11px;font-size:12px">+ Add Custom Field</button></div>
+<div class="section" id="contact"><h3>CONTACT & ADDRESS</h3><div class="fields">
      <div class="field"><label>Contact Person</label><input data-key="contactperson" placeholder="e.g. Father / Self"></div><div class="field"><label>Mobile Number</label><input data-key="mobile" type="tel" placeholder="Optional"></div>
      <div class="field"><label>Alternate Number</label><input data-key="alternate" type="tel" placeholder="Optional"></div><div class="field"><label>Email Address</label><input data-key="email" type="email" placeholder="Optional"></div>
      <div class="field full"><label>Full Address</label><textarea data-key="address" placeholder="House / Street, City, District, State, PIN"></textarea></div>
@@ -111,7 +118,16 @@ footer{text-align:center;color:#778294;font-size:11px;padding:22px}
   <section class="panel">
    <div class="panel-head"><h2>Design & Live Preview</h2><small>Choose one of 10 styles</small></div>
    <div class="panel-body">
-    <div class="templates no-print" id="templates">
+    <div class="editor-tools no-print">
+<div><label for="accentColor">Accent colour</label><input id="accentColor" type="color" value="#176b58"></div>
+<div><label for="fontStyle">Typography</label><select id="fontStyle"><option value="Georgia,serif">Classic Serif</option><option value="Arial,sans-serif">Modern Sans</option><option value="system-ui,sans-serif">Clean System</option></select></div>
+<div><label for="photoStyle">Photo shape</label><select id="photoStyle"><option value="">Rectangle</option><option value="photo-soft">Soft corners</option><option value="photo-round">Circle</option></select></div>
+<div><label for="density">Page spacing</label><select id="density"><option value="">Comfortable</option><option value="compact">Compact</option></select></div>
+<div class="wide"><label class="toggle"><input id="showPhoto" type="checkbox" checked> Show profile photo</label></div>
+<div class="wide"><label class="toggle"><input id="showPreferences" type="checkbox" checked> Include partner preferences</label></div>
+<div class="wide"><label class="toggle"><input id="showLifestyle" type="checkbox" checked> Include lifestyle section</label></div>
+</div>
+<div class="templates no-print" id="templates">
      <button class="template active" data-template="modern"><b>01</b>Modern</button><button class="template" data-template="royal"><b>02</b>Royal Gold</button><button class="template" data-template="classic"><b>03</b>Classic</button><button class="template" data-template="minimal"><b>04</b>Minimal</button><button class="template" data-template="floral"><b>05</b>Floral</button><button class="template" data-template="traditional"><b>06</b>Traditional</button><button class="template" data-template="elegant"><b>07</b>Elegant</button><button class="template" data-template="green"><b>08</b>Nature</button><button class="template" data-template="blue"><b>09</b>Corporate</button><button class="template" data-template="premium"><b>10</b>Premium</button>
     </div>
     <div class="preview-wrap"><div class="preview-tools no-print"><span>Live preview · A4 document layout</span><button class="action" type="button" onclick="window.print()">Save as PDF</button></div>
@@ -149,6 +165,90 @@ function jump(id,btn){document.getElementById(id).scrollIntoView({behavior:'smoo
 function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
 function downloadText(){let out='APTECH TOOLS - MARRIAGE BIODATA\n\n';out+='Name: '+(val('name')||'')+'\n\n';groups.forEach(([title,keys])=>{const lines=keys.filter(k=>val(k)).map(k=>(labels[k]||k)+': '+val(k));if(lines.length)out+=title.toUpperCase()+'\n'+lines.join('\n')+'\n\n'});const blob=new Blob([out],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aptech-marriage-biodata-details.txt';a.click();URL.revokeObjectURL(a.href)}
 function resetForm(){if(!confirm('Clear all entered biodata details?'))return;fields.forEach(el=>el.value='');removePhoto();update();notify('Form cleared.')}
+
+/* Aptech Studio enhancements */
+let aptechCustomFields=[];
+const originalUpdate=update;
+update=function(){
+  originalUpdate();
+  const prefs=document.getElementById('showPreferences');
+  const lifestyle=document.getElementById('showLifestyle');
+  const photoToggle=document.getElementById('showPhoto');
+  const sections=[...document.querySelectorAll('#previewSections .bio-section')];
+  sections.forEach(s=>{
+    const h=s.querySelector('h3')?.textContent||'';
+    if(h==='Partner Preferences'&&prefs&&!prefs.checked)s.remove();
+    if(h==='Lifestyle & Interests'&&lifestyle&&!lifestyle.checked)s.remove();
+  });
+  const custom=aptechCustomFields.filter(x=>x.label.trim()&&x.value.trim());
+  if(custom.length){
+    const section=document.createElement('section');section.className='bio-section';
+    const h=document.createElement('h3');h.textContent='Additional Information';section.appendChild(h);
+    const table=document.createElement('table');table.className='bio-table';
+    custom.forEach(x=>{const tr=document.createElement('tr');const a=document.createElement('td');const b=document.createElement('td');a.textContent=x.label;b.textContent=x.value;tr.append(a,b);table.appendChild(tr)});
+    section.appendChild(table);document.getElementById('previewSections').appendChild(section);
+  }
+  const p=document.getElementById('paper');
+  const photo=p.querySelector('.photo');if(photoToggle&&!photoToggle.checked&&photo)photo.remove();
+  if(photoToggle&&photoToggle.checked&&photoData&&!p.querySelector('.photo'))document.getElementById('previewPhoto').innerHTML='<img class="photo" src="'+photoData+'" alt="Profile photo">';
+};
+function applyStudioSettings(){
+ const p=document.getElementById('paper');
+ p.style.setProperty('--studio-accent',document.getElementById('accentColor').value);
+ p.style.fontFamily=document.getElementById('fontStyle').value;
+ p.classList.remove('photo-soft','photo-round','compact');
+ const shape=document.getElementById('photoStyle').value;if(shape)p.classList.add(shape);
+ if(document.getElementById('density').value)p.classList.add('compact');
+ p.style.borderTopColor=document.getElementById('accentColor').value;
+ update();
+}
+['accentColor','fontStyle','photoStyle','density','showPhoto','showPreferences','showLifestyle'].forEach(id=>document.getElementById(id).addEventListener('input',applyStudioSettings));
+function renderCustomFields(){
+ const host=document.getElementById('customFields');
+ host.innerHTML='';
+ aptechCustomFields.forEach((x,i)=>{
+  const row=document.createElement('div');row.className='custom-row';
+  const label=document.createElement('input');label.placeholder='Field name';label.value=x.label;label.addEventListener('input',()=>{x.label=label.value;update()});
+  const value=document.createElement('input');value.placeholder='Field value';value.value=x.value;value.addEventListener('input',()=>{x.value=value.value;update()});
+  const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.addEventListener('click',()=>{aptechCustomFields.splice(i,1);renderCustomFields();update()});
+  row.append(label,value,remove);host.appendChild(row);
+ });
+}
+function addCustomField(){aptechCustomFields.push({label:'',value:''});renderCustomFields()}
+function saveDraft(){
+ try{
+  const values={};document.querySelectorAll('[data-key]').forEach(el=>values[el.dataset.key]=el.value);
+  const settings={};['accentColor','fontStyle','photoStyle','density','showPhoto','showPreferences','showLifestyle'].forEach(id=>{const el=document.getElementById(id);settings[id]=el.type==='checkbox'?el.checked:el.value});
+  localStorage.setItem('aptechMarriageBiodataDraft',JSON.stringify({values,photoData,aptechCustomFields,settings,chosen}));
+  notify('Draft saved on this device.');
+ }catch(e){notify('Could not save draft. Try using a smaller photo.')}
+}
+function loadDraft(){
+ try{
+  const d=JSON.parse(localStorage.getItem('aptechMarriageBiodataDraft')||'null');if(!d){notify('No saved draft found on this device.');return}
+  document.querySelectorAll('[data-key]').forEach(el=>{if(d.values&&Object.prototype.hasOwnProperty.call(d.values,el.dataset.key))el.value=d.values[el.dataset.key]});
+  photoData=d.photoData||'';document.getElementById('photoThumb').src=photoData;
+  aptechCustomFields=Array.isArray(d.aptechCustomFields)?d.aptechCustomFields:[];
+  renderCustomFields();
+  if(d.settings)Object.entries(d.settings).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.type==='checkbox'?el.checked=!!v:el.value=v});
+  if(d.chosen){chosen=d.chosen;document.querySelectorAll('.template').forEach(b=>b.classList.toggle('active',b.dataset.template===chosen));document.getElementById('paper').className='paper tpl-'+chosen}
+  applyStudioSettings();notify('Draft loaded.');
+ }catch(e){notify('Could not load the saved draft.')}
+}
+const dobInput=document.querySelector('[data-key="dob"]');
+const ageInput=document.querySelector('[data-key="age"]');
+function updateAgeFromDob(){
+ if(!dobInput.value)return;
+ const birth=new Date(dobInput.value+'T00:00:00');if(Number.isNaN(birth.getTime()))return;
+ const now=new Date();let age=now.getFullYear()-birth.getFullYear();
+ if(now.getMonth()<birth.getMonth()||(now.getMonth()===birth.getMonth()&&now.getDate()<birth.getDate()))age--;
+ ageInput.value=age>=0?age+' years':'';
+ ageInput.dataset.auto='true';update();
+}
+dobInput.addEventListener('change',updateAgeFromDob);
+ageInput.addEventListener('input',()=>delete ageInput.dataset.auto);
+renderCustomFields();
+
 update();
 </script>
 </body>
