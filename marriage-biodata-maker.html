@@ -119,6 +119,7 @@ footer{text-align:center;color:#778294;font-size:11px;padding:22px}
    <div class="panel-head"><h2>Design & Live Preview</h2><small>Choose one of 10 styles</small></div>
    <div class="panel-body">
     <div class="editor-tools no-print">
+<div class="wide"><label>Biodata language</label><div style="display:flex;gap:8px"><button type="button" class="action secondary" onclick="setStudioLanguage('en')" style="padding:7px 12px">English</button><button type="button" class="action secondary" onclick="setStudioLanguage('hi')" style="padding:7px 12px">Hindi</button></div></div>
 <div><label for="accentColor">Accent colour</label><input id="accentColor" type="color" value="#176b58"></div>
 <div><label for="fontStyle">Typography</label><select id="fontStyle"><option value="Georgia,serif">Classic Serif</option><option value="Arial,sans-serif">Modern Sans</option><option value="system-ui,sans-serif">Clean System</option></select></div>
 <div><label for="photoStyle">Photo shape</label><select id="photoStyle"><option value="">Rectangle</option><option value="photo-soft">Soft corners</option><option value="photo-round">Circle</option></select></div>
@@ -157,7 +158,7 @@ function val(k){const el=document.querySelector('[data-key="'+k+'"]');return el?
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function row(k){const v=val(k);return v?'<tr><td>'+esc(labels[k]||k)+'</td><td>'+esc(v).replace(/\n/g,'<br>')+'</td></tr>':''}
 function update(){document.getElementById('pName').textContent=val('name')||'Your Full Name';document.getElementById('pHeading').textContent=(val('heading')||'Marriage Biodata').toUpperCase();document.getElementById('pAbout').textContent=val('about')||'Your short introduction will appear here. Add your details in the form to create your biodata.';document.getElementById('pClosing').textContent=val('contactperson')?'Contact: '+val('contactperson'):'With regards';document.getElementById('previewPhoto').innerHTML=photoData?'<img class="photo" src="'+photoData+'" alt="Profile photo">':'';let html='';groups.forEach(([title,keys])=>{let rows=keys.map(row).join('');if(rows)html+='<section class="bio-section"><h3>'+title+'</h3><table class="bio-table">'+rows+'</table></section>'});document.getElementById('previewSections').innerHTML=html||'<p class="empty">Your biodata details will appear here as you fill in the form.</p>'}
-fields.forEach(el=>el.addEventListener('input',update));
+fields.forEach(el=>el.addEventListener('input',()=>update()));
 document.getElementById('photoInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){notify('Please select an image file.');return}if(f.size>5*1024*1024){notify('Please choose an image under 5 MB.');e.target.value='';return}const r=new FileReader();r.onload=()=>{photoData=r.result;document.getElementById('photoThumb').src=photoData;update()};r.readAsDataURL(f)});
 function removePhoto(){photoData='';document.getElementById('photoInput').value='';document.getElementById('photoThumb').removeAttribute('src');update()}
 document.querySelectorAll('.template').forEach(b=>b.addEventListener('click',()=>{chosen=b.dataset.template;document.querySelectorAll('.template').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('paper').className='paper tpl-'+chosen}));
@@ -167,10 +168,19 @@ function downloadText(){let out='APTECH TOOLS - MARRIAGE BIODATA\n\n';out+='Name
 function resetForm(){if(!confirm('Clear all entered biodata details?'))return;fields.forEach(el=>el.value='');removePhoto();update();notify('Form cleared.')}
 
 /* Aptech Studio enhancements */
-let aptechCustomFields=[];
+let aptechCustomFields=[];let studioLanguage='en';
 const originalUpdate=update;
+const hindiLabels={dob:'जन्म तिथि',age:'आयु',birthtime:'जन्म का समय',birthplace:'जन्म स्थान',height:'लंबाई',weight:'वजन',gender:'लिंग',marital:'वैवाहिक स्थिति',religion:'धर्म',community:'समुदाय / जाति',language:'मातृभाषा',nationality:'राष्ट्रीयता',gotra:'गोत्र',manglik:'मांगलिक / ज्योतिष',blood:'रक्त समूह',complexion:'रंग',father:'पिता का नाम',fatherwork:'पिता का व्यवसाय',mother:'माता का नाम',motherwork:'माता का व्यवसाय',brothers:'भाई',sisters:'बहनें',familytype:'परिवार का प्रकार',familyvalues:'पारिवारिक मूल्य',familyincome:'पारिवारिक आय',native:'मूल निवास',familyabout:'परिवार का परिचय',qualification:'उच्चतम शैक्षणिक योग्यता',college:'कॉलेज / विश्वविद्यालय',additional:'अतिरिक्त योग्यता',occupation:'पेशा / व्यवसाय',company:'संस्था / व्यवसाय का नाम',worklocation:'कार्यस्थल',income:'वार्षिक आय',employment:'रोजगार का प्रकार',careerabout:'करियर / उपलब्धियां',hobbies:'रुचियां',languages:'ज्ञात भाषाएं',diet:'खान-पान',smoking:'धूम्रपान',drinking:'मद्यपान',fitness:'खेल / फिटनेस',values:'अन्य रुचियां / व्यक्तिगत मूल्य',prefage:'अपेक्षित आयु सीमा',prefheight:'अपेक्षित लंबाई',prefeducation:'अपेक्षित शिक्षा',prefprofession:'अपेक्षित पेशा',preflocation:'अपेक्षित स्थान',prefcommunity:'समुदाय संबंधी पसंद',expectations:'जीवनसाथी से अपेक्षाएं',contactperson:'संपर्क व्यक्ति',mobile:'मोबाइल नंबर',alternate:'वैकल्पिक नंबर',email:'ईमेल',address:'पूरा पता',note:'अतिरिक्त जानकारी'};
+const englishLabels={...labels};
+function setStudioLanguage(mode){studioLanguage=mode;Object.keys(labels).forEach(k=>labels[k]=mode==='hi'?(hindiLabels[k]||englishLabels[k]):englishLabels[k]);update()}
 update=function(){
   originalUpdate();
+  if(studioLanguage==='hi'){
+    const names=['व्यक्तिगत जानकारी','पारिवारिक पृष्ठभूमि','शिक्षा और करियर','जीवनशैली और रुचियां','जीवनसाथी की पसंद','संपर्क विवरण'];
+    document.querySelectorAll('#previewSections .bio-section h3').forEach((h,i)=>{if(names[i])h.textContent=names[i]});
+    if(!val('heading'))document.getElementById('pHeading').textContent='विवाह परिचय';
+    if(!val('about'))document.getElementById('pAbout').textContent='अपनी जानकारी भरें। आपका संक्षिप्त परिचय यहां दिखाई देगा।';
+  }
   const prefs=document.getElementById('showPreferences');
   const lifestyle=document.getElementById('showLifestyle');
   const photoToggle=document.getElementById('showPhoto');
@@ -218,7 +228,7 @@ function addCustomField(){aptechCustomFields.push({label:'',value:''});renderCus
 function saveDraft(){
  try{
   const values={};document.querySelectorAll('[data-key]').forEach(el=>values[el.dataset.key]=el.value);
-  const settings={};['accentColor','fontStyle','photoStyle','density','showPhoto','showPreferences','showLifestyle'].forEach(id=>{const el=document.getElementById(id);settings[id]=el.type==='checkbox'?el.checked:el.value});
+  const settings={studioLanguage};['accentColor','fontStyle','photoStyle','density','showPhoto','showPreferences','showLifestyle'].forEach(id=>{const el=document.getElementById(id);settings[id]=el.type==='checkbox'?el.checked:el.value});
   localStorage.setItem('aptechMarriageBiodataDraft',JSON.stringify({values,photoData,aptechCustomFields,settings,chosen}));
   notify('Draft saved on this device.');
  }catch(e){notify('Could not save draft. Try using a smaller photo.')}
@@ -230,7 +240,7 @@ function loadDraft(){
   photoData=d.photoData||'';document.getElementById('photoThumb').src=photoData;
   aptechCustomFields=Array.isArray(d.aptechCustomFields)?d.aptechCustomFields:[];
   renderCustomFields();
-  if(d.settings)Object.entries(d.settings).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.type==='checkbox'?el.checked=!!v:el.value=v});
+  if(d.settings){if(d.settings.studioLanguage)setStudioLanguage(d.settings.studioLanguage);Object.entries(d.settings).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.type==='checkbox'?el.checked=!!v:el.value=v})}
   if(d.chosen){chosen=d.chosen;document.querySelectorAll('.template').forEach(b=>b.classList.toggle('active',b.dataset.template===chosen));document.getElementById('paper').className='paper tpl-'+chosen}
   applyStudioSettings();notify('Draft loaded.');
  }catch(e){notify('Could not load the saved draft.')}
