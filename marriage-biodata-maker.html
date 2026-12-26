@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Create a detailed, elegant marriage biodata in minutes. Choose from 10 original templates, add family, education, career and partner preference details, preview and print as PDF.">
+<title>Aptech Marriage Biodata Maker | Aptech Tools</title>
+<style>
+:root{--ink:#172033;--muted:#657187;--line:#e5e9f0;--brand:#176b58;--bg:#f3f6f8;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#101827,#183e3b);color:#fff;padding:25px max(18px,calc((100% - 1220px)/2));}
+.brand{font-size:13px;letter-spacing:2px;font-weight:800;color:#9de3c9}.hero{display:flex;gap:20px;align-items:end;justify-content:space-between;flex-wrap:wrap}.hero h1{margin:8px 0 5px;font-size:clamp(25px,4vw,38px);line-height:1.15}.hero p{margin:0;color:#d0dedb;max-width:680px}.hero-note{font-size:12px;color:#b9d4cc;border:1px solid #52746e;padding:9px 12px;border-radius:10px}
+main{max-width:1220px;margin:22px auto;padding:0 16px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.toolbar button,.action{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;background:#176b58;color:#fff}.toolbar button.secondary,.action.secondary{background:#e7eeeb;color:#1c5145}.toolbar button.dark{background:#202d40}.toolbar button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #b8e4d5;outline-offset:1px}
+.layout{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:18px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 7px 24px #1b29340a;overflow:hidden}.panel-head{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.panel-head h2{font-size:18px;margin:0}.panel-head small{color:var(--muted)}.panel-body{padding:18px}
+.stepbar{display:flex;gap:7px;overflow:auto;padding:0 0 14px}.stepbar button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#46546a;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}.stepbar button.active{background:#e5f3ee;color:#155c4b;border-color:#a7d5c6}
+.section{border-top:1px solid #edf0f4;padding:16px 0}.section:first-of-type{border-top:0;padding-top:0}.section h3{margin:0 0 12px;font-size:14px;color:#176b58;letter-spacing:.2px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field.full{grid-column:1/-1}.field label{display:block;font-size:12px;font-weight:700;color:#4c586b;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid #dce2e9;border-radius:9px;padding:10px 11px;font:inherit;font-size:13px;background:#fff;color:#1d2939}.field textarea{min-height:75px;resize:vertical}.hint{font-size:11px;color:#788497;margin-top:4px}.photo-row{display:flex;gap:13px;align-items:center}.photo-preview{width:84px;height:100px;border:1px dashed #b7c2cf;border-radius:9px;object-fit:cover;background:#f6f8fa}.templates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.template{border:1px solid #dfe5eb;background:#fff;border-radius:10px;padding:9px 5px;text-align:center;cursor:pointer;font-size:11px;color:#425066}.template b{display:block;font-size:12px;margin-bottom:4px}.template.active{border:2px solid #176b58;background:#edf7f3;color:#155c4b;padding:8px 4px}.preview-wrap{background:#e9edf1;padding:15px;min-height:600px}.preview-tools{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.preview-tools span{font-size:12px;color:#647184}.paper{width:100%;max-width:680px;min-height:800px;margin:auto;background:white;box-shadow:0 8px 28px #1720331c;padding:34px 38px;color:#263044;overflow-wrap:anywhere}.paper h2{font-family:Georgia,serif;text-align:center;margin:4px 0 2px;font-size:27px}.paper .sub{text-align:center;color:#7b8491;font-size:11px;letter-spacing:2px;text-transform:uppercase}.paper .photo{width:112px;height:132px;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 10px #0002;float:right;margin:0 0 12px 18px}.paper .intro{text-align:center;margin:22px auto 18px;max-width:90%;font-size:13px;line-height:1.7}.paper .bio-section{clear:both;margin-top:17px}.paper .bio-section h3{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;border-bottom:1px solid #d9dee5;padding-bottom:6px;margin:0 0 8px}.bio-table{width:100%;border-collapse:collapse;font-size:12px}.bio-table td{padding:5px 6px;vertical-align:top;border-bottom:1px solid #f0f1f3}.bio-table td:first-child{width:36%;color:#6b7482;font-weight:600}.bio-table td:last-child{color:#263044}.paper .closing{text-align:center;margin-top:23px;font-size:12px;color:#657187}.empty{color:#a0a8b4;font-style:italic}
+.paper.tpl-royal{border-top:9px solid #9a7438;background:#fffdf8}.tpl-royal h2{color:#76501d}.tpl-royal .bio-section h3{color:#8b642b;border-color:#c9ae7c}
+.paper.tpl-modern{border-top:7px solid #176b58}.tpl-modern h2{font-family:Arial,sans-serif;font-weight:800;color:#174e43}.tpl-modern .bio-section h3{color:#176b58}
+.paper.tpl-classic{border:1px solid #c8c0b3;outline:5px double #d8d0c3;outline-offset:-12px;padding:42px}.tpl-classic h2{font-family:Georgia,serif;color:#514638}.tpl-classic .bio-section h3{border-bottom:1px solid #b7a990;color:#655844}
+.paper.tpl-minimal{box-shadow:none;border:1px solid #e4e7eb}.tpl-minimal h2{font-family:Arial,sans-serif;font-size:24px}.tpl-minimal .bio-section h3{border:0;color:#6a7482;letter-spacing:2px}
+.paper.tpl-floral{background:#fffafd;border:1px solid #e9d5e1}.tpl-floral h2{color:#8d476b}.tpl-floral .bio-section h3{color:#a14f79;border-color:#e8c9da}
+.paper.tpl-traditional{background:#fffaf1;border:2px solid #b88a42}.tpl-traditional h2{color:#7d431f}.tpl-traditional .bio-section h3{color:#9b6425;border-color:#d8b879}
+.paper.tpl-elegant{background:#fcfcff;border-top:8px solid #30364f}.tpl-elegant h2{color:#30364f}.tpl-elegant .bio-section h3{color:#4d5575}
+.paper.tpl-green{background:#fbfffc;border-left:8px solid #3d8060}.tpl-green h2{color:#286344}.tpl-green .bio-section h3{color:#347652}
+.paper.tpl-blue{background:#fbfdff;border-top:8px solid #326a9b}.tpl-blue h2{color:#24577f}.tpl-blue .bio-section h3{color:#326a9b}
+.paper.tpl-premium{background:#fffefa;border:1px solid #c9b477;box-shadow:inset 0 0 0 5px #fffefa,inset 0 0 0 6px #d7c48d}.tpl-premium h2{color:#725c2e}.tpl-premium .bio-section h3{color:#8c713b;border-color:#cdbb8c}
+footer{text-align:center;color:#778294;font-size:11px;padding:22px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#172033;color:white;padding:10px 15px;border-radius:9px;font-size:13px;display:none;z-index:10}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.preview-wrap{min-height:auto}.paper{min-height:650px}.templates{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:520px){main{padding:0 10px}.panel-body{padding:13px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.templates{grid-template-columns:repeat(2,1fr)}.paper{padding:23px 18px;min-height:600px}.paper h2{font-size:22px}.paper .photo{width:86px;height:105px}.hero-note{width:100%}}
+@media print{body{background:#fff}.no-print,header,footer,.toolbar,.panel:first-child,.preview-tools{display:none!important}main{margin:0;padding:0;max-width:none}.layout{display:block}.panel{border:0;box-shadow:none}.panel-body,.preview-wrap{padding:0;background:#fff}.paper{max-width:none;width:100%;min-height:0;box-shadow:none;margin:0;padding:25mm 20mm;page-break-inside:avoid}.paper.tpl-classic{outline-offset:-12px}@page{size:A4;margin:0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">APTECH TOOLS</div>
+ <div class="hero"><div><h1>Marriage Biodata Maker</h1><p>Create a thoughtful, detailed and professionally designed marriage biodata. Add your information, choose a style, preview it live and save it as PDF.</p></div><div class="hero-note">10 original designs · Live preview · Print-ready A4</div></div>
+</header>
+<main>
+ <div class="toolbar no-print">
+  <button type="button" onclick="window.print()">Download / Save as PDF</button>
+  <button type="button" class="secondary" onclick="downloadText()">Download Details (.txt)</button>
+  <button type="button" class="dark" onclick="resetForm()">Reset Form</button>
+  <span class="hint">Your details stay in this browser. They are not uploaded by this tool.</span>
+ </div>
+ <div class="layout">
+  <section class="panel no-print">
+   <div class="panel-head"><h2>Biodata Information</h2><small>Fill relevant details only</small></div>
+   <div class="panel-body">
+    <div class="stepbar">
+     <button class="active" type="button" onclick="jump('personal',this)">1. Personal</button><button type="button" onclick="jump('family',this)">2. Family</button><button type="button" onclick="jump('education',this)">3. Education & Career</button><button type="button" onclick="jump('lifestyle',this)">4. Lifestyle</button><button type="button" onclick="jump('preferences',this)">5. Partner Preferences</button><button type="button" onclick="jump('contact',this)">6. Contact</button>
+    </div>
+    <div class="section" id="personal"><h3>PERSONAL DETAILS</h3><div class="fields">
+     <div class="field"><label>Full Name / पूरा नाम</label><input data-key="name" placeholder="e.g. Aarav Kumar"></div>
+     <div class="field"><label>Profile Heading / परिचय शीर्षक</label><input data-key="heading" placeholder="Marriage Biodata"></div>
+     <div class="field"><label>Date of Birth</label><input data-key="dob" type="date"></div>
+     <div class="field"><label>Age</label><input data-key="age" placeholder="e.g. 27 years"></div>
+     <div class="field"><label>Time of Birth</label><input data-key="birthtime" placeholder="e.g. 06:30 AM"></div>
+     <div class="field"><label>Place of Birth</label><input data-key="birthplace" placeholder="City, State"></div>
+     <div class="field"><label>Height</label><input data-key="height" placeholder="e.g. 5 ft 8 in"></div>
+     <div class="field"><label>Weight</label><input data-key="weight" placeholder="e.g. 68 kg"></div>
+     <div class="field"><label>Gender</label><select data-key="gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select></div>
+     <div class="field"><label>Marital Status</label><select data-key="marital"><option value="">Select</option><option>Never Married</option><option>Divorced</option><option>Widowed</option><option>Awaiting Divorce</option></select></div>
+     <div class="field"><label>Religion</label><input data-key="religion" placeholder="Optional"></div>
+     <div class="field"><label>Community / Caste</label><input data-key="community" placeholder="Optional"></div>
+     <div class="field"><label>Mother Tongue</label><input data-key="language" placeholder="e.g. Hindi"></div>
+     <div class="field"><label>Nationality</label><input data-key="nationality" placeholder="Indian"></div>
+     <div class="field"><label>Gotra (Optional)</label><input data-key="gotra" placeholder="Enter gotra"></div>
+     <div class="field"><label>Manglik / Astrology (Optional)</label><input data-key="manglik" placeholder="e.g. Non-Manglik"></div>
+     <div class="field"><label>Blood Group (Optional)</label><input data-key="blood" placeholder="e.g. B+"></div>
+     <div class="field"><label>Complexion (Optional)</label><input data-key="complexion" placeholder="Optional"></div>
+     <div class="field full"><label>About Me / Short Introduction</label><textarea data-key="about" placeholder="Write a brief, genuine introduction about your personality, values and interests."></textarea></div>
+     <div class="field full"><label>Profile Photo</label><div class="photo-row"><img id="photoThumb" class="photo-preview" alt="Photo preview"><div><input id="photoInput" type="file" accept="image/*"><div class="hint">Use a clear, appropriate photo. Image is processed locally in your browser.</div><button class="action secondary" type="button" onclick="removePhoto()" style="margin-top:7px;padding:7px 10px;font-size:11px">Remove Photo</button></div></div></div>
+    </div></div>
+    <div class="section" id="family"><h3>FAMILY BACKGROUND</h3><div class="fields">
+     <div class="field"><label>Father's Name</label><input data-key="father"></div><div class="field"><label>Father's Occupation</label><input data-key="fatherwork"></div>
+     <div class="field"><label>Mother's Name</label><input data-key="mother"></div><div class="field"><label>Mother's Occupation</label><input data-key="motherwork"></div>
+     <div class="field"><label>Brothers</label><input data-key="brothers" placeholder="e.g. 1 (1 married)"></div><div class="field"><label>Sisters</label><input data-key="sisters" placeholder="e.g. 2 (1 married)"></div>
+     <div class="field"><label>Family Type</label><select data-key="familytype"><option value="">Select</option><option>Nuclear</option><option>Joint</option><option>Extended</option></select></div><div class="field"><label>Family Values</label><select data-key="familyvalues"><option value="">Select</option><option>Traditional</option><option>Moderate</option><option>Modern</option></select></div>
+     <div class="field"><label>Family Income (Optional)</label><input data-key="familyincome" placeholder="e.g. ₹8–10 lakh per annum"></div><div class="field"><label>Native Place</label><input data-key="native" placeholder="Village / Town, District"></div>
+     <div class="field full"><label>Family Description</label><textarea data-key="familyabout" placeholder="A short description of your family background and values."></textarea></div>
+    </div></div>
+    <div class="section" id="education"><h3>EDUCATION & PROFESSIONAL DETAILS</h3><div class="fields">
+     <div class="field"><label>Highest Qualification</label><input data-key="qualification" placeholder="e.g. MBA, B.Tech, M.A."></div><div class="field"><label>College / University</label><input data-key="college"></div>
+     <div class="field"><label>Additional Qualification</label><input data-key="additional"></div><div class="field"><label>Profession / Occupation</label><input data-key="occupation" placeholder="e.g. Software Engineer"></div>
+     <div class="field"><label>Organisation / Business Name</label><input data-key="company"></div><div class="field"><label>Work Location</label><input data-key="worklocation"></div>
+     <div class="field"><label>Annual Income (Optional)</label><input data-key="income" placeholder="e.g. ₹12 lakh per annum"></div><div class="field"><label>Employment Type</label><select data-key="employment"><option value="">Select</option><option>Government</option><option>Private Sector</option><option>Business / Self-employed</option><option>Professional</option><option>Student</option><option>Other</option></select></div>
+     <div class="field full"><label>Career Summary / Achievements</label><textarea data-key="careerabout" placeholder="Mention career highlights, business details, awards or professional goals."></textarea></div>
+    </div></div>
+    <div class="section" id="lifestyle"><h3>HOBBIES, INTERESTS & LIFESTYLE</h3><div class="fields">
+     <div class="field"><label>Hobbies & Interests</label><input data-key="hobbies" placeholder="e.g. Reading, music, travelling"></div><div class="field"><label>Languages Known</label><input data-key="languages" placeholder="e.g. Hindi, English"></div>
+     <div class="field"><label>Dietary Preference</label><select data-key="diet"><option value="">Select</option><option>Vegetarian</option><option>Eggetarian</option><option>Non-Vegetarian</option><option>Vegan</option><option>Prefer not to say</option></select></div><div class="field"><label>Smoking</label><select data-key="smoking"><option value="">Select</option><option>No</option><option>Occasionally</option><option>Yes</option><option>Prefer not to say</option></select></div>
+     <div class="field"><label>Drinking</label><select data-key="drinking"><option value="">Select</option><option>No</option><option>Occasionally</option><option>Yes</option><option>Prefer not to say</option></select></div><div class="field"><label>Fitness / Sports (Optional)</label><input data-key="fitness" placeholder="e.g. Yoga, cricket, gym"></div>
+     <div class="field full"><label>Other Interests / Personal Values</label><textarea data-key="values" placeholder="Mention values, community involvement, travel interests or other details."></textarea></div>
+    </div></div>
+    <div class="section" id="preferences"><h3>PARTNER PREFERENCES (OPTIONAL)</h3><div class="fields">
+     <div class="field"><label>Preferred Age Range</label><input data-key="prefage" placeholder="e.g. 25–30 years"></div><div class="field"><label>Preferred Height</label><input data-key="prefheight" placeholder="Optional"></div>
+     <div class="field"><label>Preferred Education</label><input data-key="prefeducation" placeholder="Optional"></div><div class="field"><label>Preferred Profession</label><input data-key="prefprofession" placeholder="Optional"></div>
+     <div class="field"><label>Preferred Location</label><input data-key="preflocation" placeholder="Optional"></div><div class="field"><label>Community Preference</label><input data-key="prefcommunity" placeholder="Optional"></div>
+     <div class="field full"><label>What We Are Looking For</label><textarea data-key="expectations" placeholder="Describe the qualities and values that matter to you in a life partner. Keep expectations respectful and realistic."></textarea></div>
+    </div></div>
+    <div class="section" id="contact"><h3>CONTACT & ADDRESS</h3><div class="fields">
+     <div class="field"><label>Contact Person</label><input data-key="contactperson" placeholder="e.g. Father / Self"></div><div class="field"><label>Mobile Number</label><input data-key="mobile" type="tel" placeholder="Optional"></div>
+     <div class="field"><label>Alternate Number</label><input data-key="alternate" type="tel" placeholder="Optional"></div><div class="field"><label>Email Address</label><input data-key="email" type="email" placeholder="Optional"></div>
+     <div class="field full"><label>Full Address</label><textarea data-key="address" placeholder="House / Street, City, District, State, PIN"></textarea></div>
+     <div class="field full"><label>Additional Note (Optional)</label><textarea data-key="note" placeholder="Any other relevant information you wish to share."></textarea></div>
+    </div></div>
+   </div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><h2>Design & Live Preview</h2><small>Choose one of 10 styles</small></div>
+   <div class="panel-body">
+    <div class="templates no-print" id="templates">
+     <button class="template active" data-template="modern"><b>01</b>Modern</button><button class="template" data-template="royal"><b>02</b>Royal Gold</button><button class="template" data-template="classic"><b>03</b>Classic</button><button class="template" data-template="minimal"><b>04</b>Minimal</button><button class="template" data-template="floral"><b>05</b>Floral</button><button class="template" data-template="traditional"><b>06</b>Traditional</button><button class="template" data-template="elegant"><b>07</b>Elegant</button><button class="template" data-template="green"><b>08</b>Nature</button><button class="template" data-template="blue"><b>09</b>Corporate</button><button class="template" data-template="premium"><b>10</b>Premium</button>
+    </div>
+    <div class="preview-wrap"><div class="preview-tools no-print"><span>Live preview · A4 document layout</span><button class="action" type="button" onclick="window.print()">Save as PDF</button></div>
+     <article id="paper" class="paper tpl-modern">
+      <div id="previewPhoto"></div><div class="sub" id="pHeading">MARRIAGE BIODATA</div><h2 id="pName">Your Full Name</h2><div class="intro" id="pAbout">Your short introduction will appear here. Add your details in the form to create your biodata.</div>
+      <div id="previewSections"></div><div class="closing" id="pClosing">With regards</div>
+     </article>
+    </div>
+   </div>
+  </section>
+ </div>
+</main>
+<footer>Aptech Tools · Marriage Biodata Maker · Your information is processed locally in your browser.</footer>
+<div class="toast" id="toast"></div>
+<script>
+const fields=[...document.querySelectorAll('[data-key]')];let photoData='';let chosen='modern';
+const labels={name:'Full Name',heading:'Profile Heading',dob:'Date of Birth',age:'Age',birthtime:'Time of Birth',birthplace:'Place of Birth',height:'Height',weight:'Weight',gender:'Gender',marital:'Marital Status',religion:'Religion',community:'Community / Caste',language:'Mother Tongue',nationality:'Nationality',gotra:'Gotra',manglik:'Manglik / Astrology',blood:'Blood Group',complexion:'Complexion',about:'About Me',father:"Father's Name",fatherwork:"Father's Occupation",mother:"Mother's Name",motherwork:"Mother's Occupation",brothers:'Brothers',sisters:'Sisters',familytype:'Family Type',familyvalues:'Family Values',familyincome:'Family Income',native:'Native Place',familyabout:'Family Description',qualification:'Highest Qualification',college:'College / University',additional:'Additional Qualification',occupation:'Profession / Occupation',company:'Organisation / Business',worklocation:'Work Location',income:'Annual Income',employment:'Employment Type',careerabout:'Career Summary / Achievements',hobbies:'Hobbies & Interests',languages:'Languages Known',diet:'Dietary Preference',smoking:'Smoking',drinking:'Drinking',fitness:'Fitness / Sports',values:'Other Interests / Personal Values',prefage:'Preferred Age Range',prefheight:'Preferred Height',prefeducation:'Preferred Education',prefprofession:'Preferred Profession',preflocation:'Preferred Location',prefcommunity:'Community Preference',expectations:'Partner Expectations',contactperson:'Contact Person',mobile:'Mobile Number',alternate:'Alternate Number',email:'Email Address',address:'Full Address',note:'Additional Note'};
+const groups=[
+ ['Personal Information',['dob','age','birthtime','birthplace','height','weight','gender','marital','religion','community','language','nationality','gotra','manglik','blood','complexion']],
+ ['Family Background',['father','fatherwork','mother','motherwork','brothers','sisters','familytype','familyvalues','familyincome','native','familyabout']],
+ ['Education & Career',['qualification','college','additional','occupation','company','worklocation','income','employment','careerabout']],
+ ['Lifestyle & Interests',['hobbies','languages','diet','smoking','drinking','fitness','values']],
+ ['Partner Preferences',['prefage','prefheight','prefeducation','prefprofession','preflocation','prefcommunity','expectations']],
+ ['Contact Details',['contactperson','mobile','alternate','email','address','note']]
+];
+function val(k){const el=document.querySelector('[data-key="'+k+'"]');return el?el.value.trim():''}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function row(k){const v=val(k);return v?'<tr><td>'+esc(labels[k]||k)+'</td><td>'+esc(v).replace(/\n/g,'<br>')+'</td></tr>':''}
+function update(){document.getElementById('pName').textContent=val('name')||'Your Full Name';document.getElementById('pHeading').textContent=(val('heading')||'Marriage Biodata').toUpperCase();document.getElementById('pAbout').textContent=val('about')||'Your short introduction will appear here. Add your details in the form to create your biodata.';document.getElementById('pClosing').textContent=val('contactperson')?'Contact: '+val('contactperson'):'With regards';document.getElementById('previewPhoto').innerHTML=photoData?'<img class="photo" src="'+photoData+'" alt="Profile photo">':'';let html='';groups.forEach(([title,keys])=>{let rows=keys.map(row).join('');if(rows)html+='<section class="bio-section"><h3>'+title+'</h3><table class="bio-table">'+rows+'</table></section>'});document.getElementById('previewSections').innerHTML=html||'<p class="empty">Your biodata details will appear here as you fill in the form.</p>'}
+fields.forEach(el=>el.addEventListener('input',update));
+document.getElementById('photoInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){notify('Please select an image file.');return}if(f.size>5*1024*1024){notify('Please choose an image under 5 MB.');e.target.value='';return}const r=new FileReader();r.onload=()=>{photoData=r.result;document.getElementById('photoThumb').src=photoData;update()};r.readAsDataURL(f)});
+function removePhoto(){photoData='';document.getElementById('photoInput').value='';document.getElementById('photoThumb').removeAttribute('src');update()}
+document.querySelectorAll('.template').forEach(b=>b.addEventListener('click',()=>{chosen=b.dataset.template;document.querySelectorAll('.template').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('paper').className='paper tpl-'+chosen}));
+function jump(id,btn){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.stepbar button').forEach(x=>x.classList.toggle('active',x===btn))}
+function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
+function downloadText(){let out='APTECH TOOLS - MARRIAGE BIODATA\n\n';out+='Name: '+(val('name')||'')+'\n\n';groups.forEach(([title,keys])=>{const lines=keys.filter(k=>val(k)).map(k=>(labels[k]||k)+': '+val(k));if(lines.length)out+=title.toUpperCase()+'\n'+lines.join('\n')+'\n\n'});const blob=new Blob([out],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aptech-marriage-biodata-details.txt';a.click();URL.revokeObjectURL(a.href)}
+function resetForm(){if(!confirm('Clear all entered biodata details?'))return;fields.forEach(el=>el.value='');removePhoto();update();notify('Form cleared.')}
+update();
+</script>
+</body>
+</html>
