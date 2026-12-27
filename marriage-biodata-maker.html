@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101827">
-<meta name="description" content="Create a detailed, elegant marriage biodata in minutes. Choose from 10 original templates, add family, education, career and partner preference details, preview and print as PDF.">
+<meta name="description" content="Create a detailed, elegant marriage biodata in minutes. Choose from 20 original templates, add family, education, career and partner preference details, preview and print as PDF.">
 <title>Aptech Marriage Biodata Maker | Aptech Tools</title>
 <style>
 :root{--ink:#172033;--muted:#657187;--line:#e5e9f0;--brand:#176b58;--bg:#f3f6f8;--paper:#fff}
@@ -36,17 +36,32 @@ footer{text-align:center;color:#778294;font-size:11px;padding:22px}
 .paper.photo-round .photo{border-radius:50%;width:116px;height:116px}.paper.photo-soft .photo{border-radius:14px}.paper.compact{padding-top:25px;padding-bottom:25px}.paper.compact .bio-section{margin-top:10px}.paper.compact .bio-table td{padding:3px 5px}
 @media(max-width:520px){.editor-tools{grid-template-columns:1fr}.custom-row{grid-template-columns:1fr 1fr}.custom-row button{grid-column:1/-1}}
 
+
+/* Additional original Aptech template families */
+.paper.tpl-lotus{background:#fffafc;border:1px solid #d9a9bc}.tpl-lotus h2{color:#8c3157}.tpl-lotus .bio-section h3{color:#9d4268;border-color:#e4bfd0}
+.paper.tpl-heritage{background:#fff9e9;border:7px double #a87932}.tpl-heritage h2{color:#79511e;font-family:Georgia,serif}.tpl-heritage .bio-section h3{color:#966b2e;border-color:#d8bd88}
+.paper.tpl-midnight{background:#f8fafc;border-top:12px solid #202b48}.tpl-midnight h2{color:#202b48;font-family:Arial,sans-serif}.tpl-midnight .bio-section h3{color:#34466d;border-color:#aab6ce}
+.paper.tpl-saffron{background:#fffaf3;border-left:10px solid #d47732}.tpl-saffron h2{color:#a54c20}.tpl-saffron .bio-section h3{color:#c0642c;border-color:#edc7a7}
+.paper.tpl-peacock{background:#f7fcfc;border-top:9px solid #087e83}.tpl-peacock h2{color:#075d64}.tpl-peacock .bio-section h3{color:#087e83;border-color:#b5d9d8}
+.paper.tpl-lavender{background:#fcfaff;border:1px solid #cfc1e8}.tpl-lavender h2{color:#67508d}.tpl-lavender .bio-section h3{color:#76609b;border-color:#d8cbea}
+.paper.tpl-earth{background:#fcfaf6;border-left:9px solid #80654d}.tpl-earth h2{color:#624a37}.tpl-earth .bio-section h3{color:#80654d;border-color:#d8cabb}
+.paper.tpl-skyline{background:#f8fbff;border-top:9px solid #4684bd}.tpl-skyline h2{color:#245d91;font-family:Arial,sans-serif}.tpl-skyline .bio-section h3{color:#3979ad;border-color:#c1d8eb}
+.paper.tpl-ruby{background:#fffafa;border:2px solid #a63b50}.tpl-ruby h2{color:#8c263d}.tpl-ruby .bio-section h3{color:#a63b50;border-color:#e4bdc5}
+.paper.tpl-sandstone{background:#fffdf8;border:1px solid #c9b89a;box-shadow:inset 0 0 0 10px #f7f0e4}.tpl-sandstone h2{color:#69563b}.tpl-sandstone .bio-section h3{color:#8b7657;border-color:#d8cbb5}
+.paper .bio-section{break-inside:avoid}.paper .bio-table tr{break-inside:avoid}
+@media print{.paper .empty,.paper #pAbout:empty{display:none!important}.paper{print-color-adjust:exact;-webkit-print-color-adjust:exact}.paper .bio-section{break-inside:avoid}.paper .photo{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
 </style>
 </head>
 <body>
 <header>
  <div class="brand">APTECH TOOLS</div>
- <div class="hero"><div><h1>Marriage Biodata Maker</h1><p>Create a thoughtful, detailed and professionally designed marriage biodata. Add your information, choose a style, preview it live and save it as PDF.</p></div><div class="hero-note">10 original designs · Live preview · Print-ready A4</div></div>
+ <div class="hero"><div><h1>Marriage Biodata Maker</h1><p>Create a thoughtful, detailed and professionally designed marriage biodata. Add your information, choose a style, preview it live and save it as PDF.</p></div><div class="hero-note">20 original styles · Live preview · A4 PDF</div></div>
 </header>
 <main>
  <div class="toolbar no-print">
   <button type="button" onclick="window.print()">Download / Save as PDF</button>
-  <button type="button" class="secondary" onclick="downloadText()">Download Details (.txt)</button>
+  <button type="button" class="secondary" onclick="downloadText()">Download Details (.txt)</button><button type="button" class="secondary" onclick="toggleWatermark()">Toggle Aptech footer</button>
   <button type="button" class="secondary" onclick="saveDraft()">Save Draft</button><button type="button" class="secondary" onclick="loadDraft()">Load Draft</button><button type="button" class="dark" onclick="resetForm()">Reset Form</button>
   <span class="hint">Your details stay in this browser. They are not uploaded by this tool.</span>
  </div>
@@ -124,7 +139,7 @@ footer{text-align:center;color:#778294;font-size:11px;padding:22px}
    </div>
   </section>
   <section class="panel">
-   <div class="panel-head"><h2>Design & Live Preview</h2><small>Choose one of 10 styles</small></div>
+   <div class="panel-head"><h2>Design & Live Preview</h2><small>Choose one of 20 styles</small></div>
    <div class="panel-body">
     <div class="editor-tools no-print">
 <div class="wide"><label>Biodata language</label><div style="display:flex;gap:8px"><button type="button" class="action secondary" onclick="setStudioLanguage('en')" style="padding:7px 12px">English</button><button type="button" class="action secondary" onclick="setStudioLanguage('hi')" style="padding:7px 12px">Hindi</button></div></div>
@@ -137,7 +152,7 @@ footer{text-align:center;color:#778294;font-size:11px;padding:22px}
 <div class="wide"><label class="toggle"><input id="showLifestyle" type="checkbox" checked> Include lifestyle section</label></div>
 </div>
 <div class="templates no-print" id="templates">
-     <button class="template active" data-template="modern"><b>01</b>Modern</button><button class="template" data-template="royal"><b>02</b>Royal Gold</button><button class="template" data-template="classic"><b>03</b>Classic</button><button class="template" data-template="minimal"><b>04</b>Minimal</button><button class="template" data-template="floral"><b>05</b>Floral</button><button class="template" data-template="traditional"><b>06</b>Traditional</button><button class="template" data-template="elegant"><b>07</b>Elegant</button><button class="template" data-template="green"><b>08</b>Nature</button><button class="template" data-template="blue"><b>09</b>Corporate</button><button class="template" data-template="premium"><b>10</b>Premium</button>
+     <button class="template active" data-template="modern"><b>01</b>Modern</button><button class="template" data-template="royal"><b>02</b>Royal Gold</button><button class="template" data-template="classic"><b>03</b>Classic</button><button class="template" data-template="minimal"><b>04</b>Minimal</button><button class="template" data-template="floral"><b>05</b>Floral</button><button class="template" data-template="traditional"><b>06</b>Traditional</button><button class="template" data-template="elegant"><b>07</b>Elegant</button><button class="template" data-template="green"><b>08</b>Nature</button><button class="template" data-template="blue"><b>09</b>Corporate</button><button class="template" data-template="premium"><b>10</b>Premium</button><button class="template" data-template="lotus"><b>11</b>Lotus</button><button class="template" data-template="heritage"><b>12</b>Heritage</button><button class="template" data-template="midnight"><b>13</b>Midnight</button><button class="template" data-template="saffron"><b>14</b>Saffron</button><button class="template" data-template="peacock"><b>15</b>Peacock</button><button class="template" data-template="lavender"><b>16</b>Lavender</button><button class="template" data-template="earth"><b>17</b>Earth</button><button class="template" data-template="skyline"><b>18</b>Skyline</button><button class="template" data-template="ruby"><b>19</b>Ruby</button><button class="template" data-template="sandstone"><b>20</b>Sandstone</button>
     </div>
     <div class="preview-wrap"><div class="preview-tools no-print"><span>Live preview · A4 document layout</span><button class="action" type="button" onclick="window.print()">Save as PDF</button></div>
      <article id="paper" class="paper tpl-modern">
@@ -182,7 +197,7 @@ function downloadText(){let out='APTECH TOOLS - MARRIAGE BIODATA\n\n';out+='Name
 function resetForm(){if(!confirm('Clear all entered biodata details?'))return;fields.forEach(el=>el.value='');removePhoto();update();notify('Form cleared.')}
 
 /* Aptech Studio enhancements */
-let aptechCustomFields=[];let studioLanguage='en';
+let aptechCustomFields=[];let studioLanguage='en';let showAptechFooter=true;
 const originalUpdate=update;
 const hindiLabels={name:'पूरा नाम',heading:'परिचय शीर्षक',about:'मेरा परिचय',dob:'जन्म तिथि',age:'आयु',birthtime:'जन्म का समय',birthplace:'जन्म स्थान',height:'लंबाई',weight:'वजन',gender:'लिंग',marital:'वैवाहिक स्थिति',religion:'धर्म',community:'समुदाय / जाति',language:'मातृभाषा',nationality:'राष्ट्रीयता',gotra:'गोत्र',rashi:'राशि',nakshatra:'नक्षत्र',charan:'चरण / पाद',gan:'गण',nadi:'नाड़ी',yoni:'योनि',grandfather:'दादा / बाबा',maternalgrandfather:'नाना',familyorigin:'पैतृक गांव / मूल स्थान',manglik:'मांगलिक / ज्योतिष',blood:'रक्त समूह',complexion:'रंग',father:'पिता का नाम',fatherwork:'पिता का व्यवसाय',mother:'माता का नाम',motherwork:'माता का व्यवसाय',brothers:'भाई',sisters:'बहनें',familytype:'परिवार का प्रकार',familyvalues:'पारिवारिक मूल्य',familyincome:'पारिवारिक आय',native:'मूल निवास',familyabout:'परिवार का परिचय',qualification:'उच्चतम शैक्षणिक योग्यता',college:'कॉलेज / विश्वविद्यालय',additional:'अतिरिक्त योग्यता',occupation:'पेशा / व्यवसाय',company:'संस्था / व्यवसाय का नाम',worklocation:'कार्यस्थल',income:'वार्षिक आय',employment:'रोजगार का प्रकार',careerabout:'करियर / उपलब्धियां',hobbies:'रुचियां',languages:'ज्ञात भाषाएं',diet:'खान-पान',smoking:'धूम्रपान',drinking:'मद्यपान',fitness:'खेल / फिटनेस',values:'अन्य रुचियां / व्यक्तिगत मूल्य',prefage:'अपेक्षित आयु सीमा',prefheight:'अपेक्षित लंबाई',prefeducation:'अपेक्षित शिक्षा',prefprofession:'अपेक्षित पेशा',preflocation:'अपेक्षित स्थान',prefcommunity:'समुदाय संबंधी पसंद',expectations:'जीवनसाथी से अपेक्षाएं',contactperson:'संपर्क व्यक्ति',mobile:'मोबाइल नंबर',alternate:'वैकल्पिक नंबर',email:'ईमेल',address:'पूरा पता',note:'अतिरिक्त जानकारी'};
 const englishLabels={...labels};
@@ -216,7 +231,7 @@ update=function(){
   const photo=p.querySelector('.photo');if(photoToggle&&!photoToggle.checked&&photo)photo.remove();
   if(photoToggle&&photoToggle.checked&&photoData&&!p.querySelector('.photo'))document.getElementById('previewPhoto').innerHTML='<img class="photo" src="'+photoData+'" alt="Profile photo">';
 };
-function applyStudioSettings(){
+function toggleWatermark(){showAptechFooter=!showAptechFooter;document.getElementById('pClosing').style.display=showAptechFooter?'block':'none';notify(showAptechFooter?'Aptech footer enabled.':'Aptech footer hidden.')}\nfunction applyStudioSettings(){
  const p=document.getElementById('paper');
  p.style.setProperty('--studio-accent',document.getElementById('accentColor').value);
  p.style.fontFamily=document.getElementById('fontStyle').value;
@@ -273,7 +288,7 @@ dobInput.addEventListener('change',updateAgeFromDob);
 ageInput.addEventListener('input',()=>delete ageInput.dataset.auto);
 renderCustomFields();
 
-update();updateCompletion();
+update();updateCompletion();document.querySelectorAll('.template').forEach(b=>b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}}));
 </script>
 </body>
 </html>
