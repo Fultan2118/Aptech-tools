@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a35">
+<meta name="description" content="Aptech Student Consistency Tracker helps students plan study sessions, build habits, track daily progress and review performance.">
+<title>Aptech Student Consistency Tracker</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#17223b;--muted:#6b7690;--line:#e6eaf2;--brand:#435cf5;--brand2:#7184ff;--green:#159b70;--red:#d95757;--shadow:0 12px 35px rgba(24,39,75,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1240px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#435cf5,#8b68ef);display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;box-shadow:0 8px 20px #435cf533}.brand strong{display:block;font-size:17px;letter-spacing:-.3px}.brand small{color:var(--muted)}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 13px;border-radius:11px;font-weight:650}.btn.primary{background:var(--brand);border-color:var(--brand);color:white}.btn.danger{color:var(--red)}.hero{background:linear-gradient(115deg,#111d3d,#283e80 65%,#5a64c9);color:white;padding:25px;border-radius:22px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:var(--shadow);margin-bottom:18px}.hero h1{font-size:clamp(23px,4vw,32px);line-height:1.15;margin:5px 0 8px;letter-spacing:-.8px}.hero p{margin:0;color:#dbe2ff}.eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:800;color:#c4ceff}.datebox{text-align:right;min-width:150px}.datebox strong{font-size:18px;display:block}.datebox span{font-size:12px;color:#dbe2ff}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px}.stat label{display:block;color:var(--muted);font-size:12px;font-weight:650}.stat strong{display:block;font-size:27px;letter-spacing:-1px;margin:5px 0}.stat small{color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr);gap:16px;align-items:start}.col{display:grid;gap:16px}.card{padding:19px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.card h2{font-size:17px;margin:0;letter-spacing:-.3px}.sub{color:var(--muted);font-size:12px;margin:3px 0 0}.progress{height:9px;border-radius:20px;background:#edf0f7;overflow:hidden;margin:12px 0 6px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),#8a74f5);border-radius:20px;transition:width .25s}.tasklist{display:grid;gap:9px}.task{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid var(--line);border-radius:12px}.task input{width:18px;height:18px;accent-color:var(--green);flex:none}.task .taskname{flex:1;min-width:0}.task.done .taskname{text-decoration:line-through;color:#8992a6}.task small{display:block;color:var(--muted);font-size:11px}.task .remove{border:0;background:transparent;color:#9aa3b5;font-size:18px;padding:2px 5px}.addrow{display:flex;gap:8px;margin-top:11px}.addrow input,.field input,.field select{width:100%;min-width:0;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);outline:none}.addrow input:focus,.field input:focus,.field select:focus{border-color:var(--brand);box-shadow:0 0 0 3px #435cf51a}.never{border:1px solid #d9e9e4;background:#f4fbf8;border-radius:14px;padding:14px}.neverhead{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:9px}.neverhead strong{color:#137b5b}.mini-checks{display:grid;gap:8px}.mini-checks label{display:flex;align-items:center;gap:9px;font-size:13px}.mini-checks input{accent-color:var(--green);width:17px;height:17px}.pill{font-size:11px;border-radius:30px;padding:4px 8px;background:#eef1ff;color:#435cf5;font-weight:750}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:12px}.day{background:#f5f6fa;border-radius:10px;padding:8px 3px;text-align:center}.day small{display:block;color:var(--muted);font-size:10px}.day b{display:block;font-size:13px;margin:3px 0}.day i{display:block;width:7px;height:7px;border-radius:50%;background:#d5dae5;margin:4px auto 0}.day.active i{background:var(--green)}.day.today{outline:2px solid #cbd2ff}.calendar{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}.cal{aspect-ratio:1;border-radius:7px;background:#eef0f5;display:grid;place-items:center;font-size:10px;color:#8b94a7}.cal.done{background:#d9f2e8;color:#137b5b}.cal.today{outline:2px solid var(--brand)}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.settingsgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.note{width:100%;min-height:78px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}.empty{color:var(--muted);font-size:13px;padding:14px;text-align:center}.footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 0 8px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17223b;color:white;padding:10px 15px;border-radius:10px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}.hidden{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.shell{padding:13px}.top{align-items:flex-start}.top-actions .btn{padding:8px 9px;font-size:12px}.hero{padding:19px;align-items:flex-start}.datebox{min-width:100px}.datebox strong{font-size:14px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}.card{padding:15px}.settingsgrid{grid-template-columns:1fr}.calendar{grid-template-columns:repeat(7,1fr)}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">A</div><div><strong>Aptech Student Tracker</strong><small>Plan • Study • Improve</small></div></div>
+ <div class="top-actions"><button class="btn" id="exportBtn">Export backup</button><button class="btn" id="importBtn">Import</button><input id="importFile" type="file" accept="application/json" class="hidden"><button class="btn primary" id="settingsBtn">Settings</button></div>
+</header>
+<section class="hero">
+ <div><div class="eyebrow">Your learning journey</div><h1>Consistency beats intensity.</h1><p>Chhote daily steps se apne study goals ki taraf badhein.</p></div>
+ <div class="datebox"><strong id="todayLabel">Today</strong><span id="dayLabel">Daily study plan</span></div>
+</section>
+<section class="stats">
+ <div class="stat"><label>Today's progress</label><strong id="progressStat">0%</strong><small id="taskStat">0 of 0 tasks complete</small></div>
+ <div class="stat"><label>Current streak</label><strong id="streakStat">0 days</strong><small>Consistency days</small></div>
+ <div class="stat"><label>Study time today</label><strong id="hoursStat">0h 0m</strong><small>Time you logged</small></div>
+ <div class="stat"><label>30-day challenge</label><strong id="challengeStat">0/30</strong><small>Days with a completed study target</small></div>
+</section>
+<div class="layout">
+ <main class="col">
+  <section class="card">
+   <div class="cardhead"><div><h2>Today's study plan</h2><p class="sub">Apne tasks complete hote hi tick karein.</p></div><span class="pill" id="taskPill">0 / 0</span></div>
+   <div class="progress"><span id="progressBar"></span></div><div class="sub" id="progressText">Your day starts with one task.</div>
+   <div class="tasklist" id="taskList"></div>
+   <div class="addrow"><input id="newTask" maxlength="90" placeholder="Add a subject or study task"><button class="btn primary" id="addTask">Add</button></div>
+  </section>
+  <section class="card">
+   <div class="cardhead"><div><h2>Never Zero Day</h2><p class="sub">Busy day ho tab bhi minimum target poora karein.</p></div><span class="pill">Daily minimum</span></div>
+   <div class="never"><div class="neverhead"><strong>Minimum study routine</strong><span id="neverCount" class="sub">0 / 3 complete</span></div>
+    <div class="mini-checks">
+     <label><input type="checkbox" data-min="mcq"> 10 MCQ practice (customizable)</label>
+     <label><input type="checkbox" data-min="revision"> 20 minutes revision (customizable)</label>
+     <label><input type="checkbox" data-min="recall"> Recall one previously studied topic</label>
+    </div>
+   </div>
+   <div class="field"><label for="studyMinutes">Study time today (minutes)</label><input type="number" min="0" max="1440" id="studyMinutes" placeholder="e.g. 180"></div>
+   <div class="field"><label for="dailyNote">Daily reflection / Notes</label><textarea id="dailyNote" class="note" maxlength="1000" placeholder="Aaj kya padha? Kahan difficulty hui? Kal kya improve karna hai?"></textarea></div>
+  </section>
+  <section class="card">
+   <div class="cardhead"><div><h2>Last 7 days</h2><p class="sub">Your study consistency at a glance.</p></div></div>
+   <div class="week" id="weekView"></div>
+  </section>
+ </main>
+ <aside class="col">
+  <section class="card">
+   <div class="cardhead"><div><h2>30-day challenge</h2><p class="sub">Daily target complete karke challenge aage badhayein.</p></div></div>
+   <div class="progress"><span id="challengeBar"></span></div><div class="sub" id="challengeText">Your 30-day journey begins today.</div>
+   <div class="field"><label for="challengeGoal">Challenge goal</label><input id="challengeGoal" maxlength="100" placeholder="e.g. Prepare for final exams"></div>
+   <div class="field"><label for="challengeStart">Challenge start date</label><input id="challengeStart" type="date"></div>
+  </section>
+  <section class="card">
+   <div class="cardhead"><div><h2>30-day activity</h2><p class="sub">Green means your daily target was completed.</p></div></div>
+   <div class="calendar" id="calendar"></div>
+  </section>
+  <section class="card">
+   <div class="cardhead"><div><h2>Weekly summary</h2><p class="sub">Completed tasks in the last 7 days.</p></div></div>
+   <div id="weeklySummary" class="sub">Complete a task to start building your report.</div>
+   <div class="field"><label for="weeklyGoal">Weekly study goal (hours)</label><input id="weeklyGoal" type="number" min="1" max="168" value="25"></div>
+  </section>
+ </aside>
+</div>
+<section class="card hidden" id="settingsPanel" style="margin-top:16px">
+ <div class="cardhead"><div><h2>Personalize your tracker</h2><p class="sub">Har student apne subjects aur routine ke hisaab se set kar sakta hai.</p></div><button class="btn" id="closeSettings">Close</button></div>
+ <div class="settingsgrid">
+  <div class="field"><label for="studentName">Your name (optional)</label><input id="studentName" maxlength="60" placeholder="Enter your name"></div>
+  <div class="field"><label for="studyType">Study category</label><select id="studyType"><option>School</option><option>College</option><option>Competitive exam</option><option>Skill learning</option><option>Self-study</option><option>Other</option></select></div>
+  <div class="field"><label for="morningTime">Study slot 1 (optional)</label><input id="morningTime" placeholder="e.g. 6:00 AM – 8:00 AM"></div>
+  <div class="field"><label for="eveningTime">Study slot 2 (optional)</label><input id="eveningTime" placeholder="e.g. 5:00 PM – 7:00 PM"></div>
+ </div>
+ <div class="field"><label for="subjects">Your subjects (comma separated)</label><input id="subjects" placeholder="e.g. Maths, Science, English, History"></div>
+ <button class="btn primary" id="saveSettings">Save preferences</button>
+</section>
+<footer class="footer">Aptech Tools · Student productivity workspace · Your study data stays in this browser.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=> {
+ const KEY='aptech_student_consistency_v1';
+ const $=id=>document.getElementById(id);
+ const iso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+ const today=()=>iso(new Date());
+ const shift=(date,n)=>{const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)};
+ const defaults=[{id:'t1',name:'Study session 1',detail:'Subject / chapter'},{id:'t2',name:'Study session 2',detail:'Subject / chapter'},{id:'t3',name:'Practice questions',detail:'MCQ / written practice'},{id:'t4',name:'Revision',detail:'Revise today’s learning'},{id:'t5',name:'Quick self-test',detail:'Recall without looking'}];
+ let data=load();
+ function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.days&&v.settings)return v}catch(e){}return {days:{},settings:{tasks:defaults,studentName:'',studyType:'School',morningTime:'',eveningTime:'',subjects:'',challengeGoal:'',challengeStart:today(),weeklyGoal:25}}}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){toast('Browser storage is full. Export a backup.')} }
+ function entry(date=today()){if(!data.days[date])data.days[date]={done:[],minimum:{mcq:false,revision:false,recall:false},minutes:0,note:''};return data.days[date]}
+ function taskDone(date,id){return (data.days[date]?.done||[]).includes(id)}
+ function completed(date){const e=data.days[date];if(!e)return false;const tasks=data.settings.tasks||[];return tasks.length>0&&tasks.every(t=>(e.done||[]).includes(t.id))}
+ function neverDone(date){const m=data.days[date]?.minimum||{};return !!(m.mcq&&m.revision&&m.recall)}
+ function daySuccess(date){return completed(date)||neverDone(date)}
+ function streak(){let n=0,d=today();if(!daySuccess(d))d=shift(d,-1);while(daySuccess(d)&&n<500){n++;d=shift(d,-1)}return n}
+ function challengeCount(){const start=data.settings.challengeStart||today();let count=0;for(let i=0;i<30;i++){const d=shift(start,i);if(d<=today()&&daySuccess(d))count++}return count}
+ function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
+ function renderTasks(){const el=$('taskList');el.innerHTML='';const tasks=data.settings.tasks||[];if(!tasks.length){el.innerHTML='<div class="empty">No tasks yet. Add your first study task above.</div>';return}tasks.forEach(t=>{const row=document.createElement('div');row.className='task'+(taskDone(today(),t.id)?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=taskDone(today(),t.id);cb.setAttribute('aria-label','Complete '+t.name);cb.addEventListener('change',()=>{const e=entry();e.done=e.done||[];e.done=cb.checked?[...e.done,t.id]:e.done.filter(x=>x!==t.id);save();render()});const name=document.createElement('div');name.className='taskname';const strong=document.createElement('strong');strong.textContent=t.name;const small=document.createElement('small');small.textContent=t.detail||'Study task';name.append(strong,small);const del=document.createElement('button');del.className='remove';del.type='button';del.title='Remove task';del.setAttribute('aria-label','Remove '+t.name);del.textContent='×';del.addEventListener('click',()=>{data.settings.tasks=data.settings.tasks.filter(x=>x.id!==t.id);Object.values(data.days).forEach(d=>d.done=(d.done||[]).filter(x=>x!==t.id));save();render()});row.append(cb,name,del);el.append(row)})}
+ function render(){const date=today(),e=entry(date),tasks=data.settings.tasks||[],done=tasks.filter(t=>taskDone(date,t.id)).length,pct=tasks.length?Math.round(done/tasks.length*100):0;
+ $('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});$('dayLabel').textContent=data.settings.studentName?('Welcome, '+data.settings.studentName):'Your daily study plan';
+ $('progressStat').textContent=pct+'%';$('taskStat').textContent=done+' of '+tasks.length+' tasks complete';$('taskPill').textContent=done+' / '+tasks.length;$('progressBar').style.width=pct+'%';$('progressText').textContent=tasks.length?(pct===100?'All planned tasks completed. Good work.':'Keep going — '+(tasks.length-done)+' tasks remaining.'):'Add tasks to create your study plan.';
+ $('streakStat').textContent=streak()+' days';const mins=Number(e.minutes)||0;$('hoursStat').textContent=Math.floor(mins/60)+'h '+(mins%60)+'m';$('challengeStat').textContent=challengeCount()+'/30';$('challengeBar').style.width=Math.round(challengeCount()/30*100)+'%';$('challengeText').textContent=challengeCount()>=30?'30-day challenge completed!':challengeCount()+' successful days recorded in your challenge.';
+ renderTasks();document.querySelectorAll('[data-min]').forEach(c=>c.checked=!!e.minimum[c.dataset.min]);$('neverCount').textContent=Object.values(e.minimum).filter(Boolean).length+' / 3 complete';$('studyMinutes').value=e.minutes||'';$('dailyNote').value=e.note||'';
+ const week=$('weekView');week.innerHTML='';let total=0,successful=0;for(let i=6;i>=0;i--){const d=shift(date,-i),ok=daySuccess(d);if(ok)successful++;total+=(Number(data.days[d]?.minutes)||0);const box=document.createElement('div');box.className='day'+(ok?' active':'')+(d===date?' today':'');box.innerHTML='<small>'+new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'short'})+'</small><b>'+new Date(d+'T12:00:00').getDate()+'</b><i></i>';week.append(box)}
+ $('weeklySummary').textContent=successful+' of 7 days met a study target · '+Math.floor(total/60)+'h '+(total%60)+'m logged this week.';
+ const cal=$('calendar');cal.innerHTML='';for(let i=29;i>=0;i--){const d=shift(date,-i),cell=document.createElement('div');cell.className='cal'+(daySuccess(d)?' done':'')+(d===date?' today':'');cell.textContent=new Date(d+'T12:00:00').getDate();cell.title=d+(daySuccess(d)?' · Target completed':' · No target recorded');cal.append(cell)}
+ $('challengeGoal').value=data.settings.challengeGoal||'';$('challengeStart').value=data.settings.challengeStart||today();$('weeklyGoal').value=data.settings.weeklyGoal||25;
+ }
+ $('addTask').addEventListener('click',()=>{const val=$('newTask').value.trim();if(!val)return;data.settings.tasks.push({id:'t'+Date.now(),name:val,detail:'Personal study task'});$('newTask').value='';save();render();toast('Study task added')});
+ $('newTask').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click()});
+ document.querySelectorAll('[data-min]').forEach(c=>c.addEventListener('change',()=>{const e=entry();e.minimum[c.dataset.min]=c.checked;save();render()}));
+ $('studyMinutes').addEventListener('change',()=>{entry().minutes=Math.max(0,Math.min(1440,Number($('studyMinutes').value)||0));save();render()});
+ $('dailyNote').addEventListener('change',()=>{entry().note=$('dailyNote').value;save()});
+ $('challengeGoal').addEventListener('change',()=>{data.settings.challengeGoal=$('challengeGoal').value.trim();save()});
+ $('challengeStart').addEventListener('change',()=>{data.settings.challengeStart=$('challengeStart').value||today();save();render()});
+ $('weeklyGoal').addEventListener('change',()=>{data.settings.weeklyGoal=Math.max(1,Number($('weeklyGoal').value)||25);save()});
+ $('settingsBtn').addEventListener('click',()=>{$('settingsPanel').classList.toggle('hidden');const s=data.settings;$('studentName').value=s.studentName||'';$('studyType').value=s.studyType||'School';$('morningTime').value=s.morningTime||'';$('eveningTime').value=s.eveningTime||'';$('subjects').value=s.subjects||'';$('settingsPanel').scrollIntoView({behavior:'smooth',block:'start'})});
+ $('closeSettings').addEventListener('click',()=>$('settingsPanel').classList.add('hidden'));
+ $('saveSettings').addEventListener('click',()=>{Object.assign(data.settings,{studentName:$('studentName').value.trim(),studyType:$('studyType').value,morningTime:$('morningTime').value.trim(),eveningTime:$('eveningTime').value.trim(),subjects:$('subjects').value.trim()});save();render();$('settingsPanel').classList.add('hidden');toast('Preferences saved')});
+ $('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='aptech-study-tracker-backup.json';a.click();URL.revokeObjectURL(url);toast('Backup exported')});
+ $('importBtn').addEventListener('click',()=>$('importFile').click());
+ $('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!parsed.days||!parsed.settings||!Array.isArray(parsed.settings.tasks))throw Error('Invalid backup');data=parsed;save();render();toast('Backup restored')}catch(err){toast('Could not read this backup file')}e.target.value=''});
+ render();
+})();
+</script>
+</body>
+</html>
