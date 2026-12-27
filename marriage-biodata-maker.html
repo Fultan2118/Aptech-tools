@@ -1,341 +1,190 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<meta name="description" content="Create a detailed, elegant marriage biodata in minutes. Choose from 20 original templates, add family, education, career and partner preference details, preview and print as PDF.">
-<title>Aptech Marriage Biodata Maker | Aptech Tools</title>
-<style>
-:root{--ink:#172033;--muted:#657187;--line:#e5e9f0;--brand:#176b58;--bg:#f3f6f8;--paper:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-header{background:linear-gradient(120deg,#101827,#183e3b);color:#fff;padding:25px max(18px,calc((100% - 1220px)/2));}
-.brand{font-size:13px;letter-spacing:2px;font-weight:800;color:#9de3c9}.hero{display:flex;gap:20px;align-items:end;justify-content:space-between;flex-wrap:wrap}.hero h1{margin:8px 0 5px;font-size:clamp(25px,4vw,38px);line-height:1.15}.hero p{margin:0;color:#d0dedb;max-width:680px}.hero-note{font-size:12px;color:#b9d4cc;border:1px solid #52746e;padding:9px 12px;border-radius:10px}
-main{max-width:1220px;margin:22px auto;padding:0 16px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.toolbar button,.action{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;background:#176b58;color:#fff}.toolbar button.secondary,.action.secondary{background:#e7eeeb;color:#1c5145}.toolbar button.dark{background:#202d40}.toolbar button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #b8e4d5;outline-offset:1px}
-.layout{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:18px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 7px 24px #1b29340a;overflow:hidden}.panel-head{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.panel-head h2{font-size:18px;margin:0}.panel-head small{color:var(--muted)}.panel-body{padding:18px}
-.stepbar{display:flex;gap:7px;overflow:auto;padding:0 0 14px}.stepbar button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#46546a;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}.stepbar button.active{background:#e5f3ee;color:#155c4b;border-color:#a7d5c6}
-.section{border-top:1px solid #edf0f4;padding:16px 0}.section:first-of-type{border-top:0;padding-top:0}.section h3{margin:0 0 12px;font-size:14px;color:#176b58;letter-spacing:.2px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field.full{grid-column:1/-1}.field label{display:block;font-size:12px;font-weight:700;color:#4c586b;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid #dce2e9;border-radius:9px;padding:10px 11px;font:inherit;font-size:13px;background:#fff;color:#1d2939}.field textarea{min-height:75px;resize:vertical}.hint{font-size:11px;color:#788497;margin-top:4px}.photo-row{display:flex;gap:13px;align-items:center}.photo-preview{width:84px;height:100px;border:1px dashed #b7c2cf;border-radius:9px;object-fit:cover;background:#f6f8fa}.templates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.template{border:1px solid #dfe5eb;background:#fff;border-radius:10px;padding:9px 5px;text-align:center;cursor:pointer;font-size:11px;color:#425066}.template b{display:block;font-size:12px;margin-bottom:4px}.template.active{border:2px solid #176b58;background:#edf7f3;color:#155c4b;padding:8px 4px}.preview-wrap{background:#e9edf1;padding:15px;min-height:600px}.preview-tools{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.preview-tools span{font-size:12px;color:#647184}.paper{width:100%;max-width:680px;min-height:800px;margin:auto;background:white;box-shadow:0 8px 28px #1720331c;padding:34px 38px;color:#263044;overflow-wrap:anywhere}.paper h2{font-family:Georgia,serif;text-align:center;margin:4px 0 2px;font-size:27px}.paper .sub{text-align:center;color:#7b8491;font-size:11px;letter-spacing:2px;text-transform:uppercase}.paper .photo{width:112px;height:132px;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 10px #0002;float:right;margin:0 0 12px 18px}.paper .intro{text-align:center;margin:22px auto 18px;max-width:90%;font-size:13px;line-height:1.7}.paper .bio-section{clear:both;margin-top:17px}.paper .bio-section h3{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;border-bottom:1px solid #d9dee5;padding-bottom:6px;margin:0 0 8px}.bio-table{width:100%;border-collapse:collapse;font-size:12px}.bio-table td{padding:5px 6px;vertical-align:top;border-bottom:1px solid #f0f1f3}.bio-table td:first-child{width:36%;color:#6b7482;font-weight:600}.bio-table td:last-child{color:#263044}.paper .closing{text-align:center;margin-top:23px;font-size:12px;color:#657187}.empty{color:#a0a8b4;font-style:italic}
-.paper.tpl-royal{border-top:9px solid #9a7438;background:#fffdf8}.tpl-royal h2{color:#76501d}.tpl-royal .bio-section h3{color:#8b642b;border-color:#c9ae7c}
-.paper.tpl-modern{border-top:7px solid #176b58}.tpl-modern h2{font-family:Arial,sans-serif;font-weight:800;color:#174e43}.tpl-modern .bio-section h3{color:#176b58}
-.paper.tpl-classic{border:1px solid #c8c0b3;outline:5px double #d8d0c3;outline-offset:-12px;padding:42px}.tpl-classic h2{font-family:Georgia,serif;color:#514638}.tpl-classic .bio-section h3{border-bottom:1px solid #b7a990;color:#655844}
-.paper.tpl-minimal{box-shadow:none;border:1px solid #e4e7eb}.tpl-minimal h2{font-family:Arial,sans-serif;font-size:24px}.tpl-minimal .bio-section h3{border:0;color:#6a7482;letter-spacing:2px}
-.paper.tpl-floral{background:#fffafd;border:1px solid #e9d5e1}.tpl-floral h2{color:#8d476b}.tpl-floral .bio-section h3{color:#a14f79;border-color:#e8c9da}
-.paper.tpl-traditional{background:#fffaf1;border:2px solid #b88a42}.tpl-traditional h2{color:#7d431f}.tpl-traditional .bio-section h3{color:#9b6425;border-color:#d8b879}
-.paper.tpl-elegant{background:#fcfcff;border-top:8px solid #30364f}.tpl-elegant h2{color:#30364f}.tpl-elegant .bio-section h3{color:#4d5575}
-.paper.tpl-green{background:#fbfffc;border-left:8px solid #3d8060}.tpl-green h2{color:#286344}.tpl-green .bio-section h3{color:#347652}
-.paper.tpl-blue{background:#fbfdff;border-top:8px solid #326a9b}.tpl-blue h2{color:#24577f}.tpl-blue .bio-section h3{color:#326a9b}
-.paper.tpl-premium{background:#fffefa;border:1px solid #c9b477;box-shadow:inset 0 0 0 5px #fffefa,inset 0 0 0 6px #d7c48d}.tpl-premium h2{color:#725c2e}.tpl-premium .bio-section h3{color:#8c713b;border-color:#cdbb8c}
-footer{text-align:center;color:#778294;font-size:11px;padding:22px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#172033;color:white;padding:10px 15px;border-radius:9px;font-size:13px;display:none;z-index:10}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.preview-wrap{min-height:auto}.paper{min-height:650px}.templates{grid-template-columns:repeat(5,1fr)}}
-@media(max-width:520px){main{padding:0 10px}.panel-body{padding:13px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.templates{grid-template-columns:repeat(2,1fr)}.paper{padding:23px 18px;min-height:600px}.paper h2{font-size:22px}.paper .photo{width:86px;height:105px}.hero-note{width:100%}}
-@media print{body{background:#fff}.panel-head{display:none!important}.no-print,header,footer,.toolbar,.panel:first-child,.preview-tools{display:none!important}main{margin:0;padding:0;max-width:none}.layout{display:block}.panel{border:0;box-shadow:none}.panel-body,.preview-wrap{padding:0;background:#fff}.paper{max-width:none;width:100%;min-height:0;box-shadow:none;margin:0;padding:25mm 20mm;page-break-inside:avoid}.paper.tpl-classic{outline-offset:-12px}@page{size:A4;margin:0}}
-
-.editor-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:#f7faf9;border:1px solid #e1ebe7;padding:12px;border-radius:12px;margin:0 0 14px}.editor-tools label{font-size:11px;color:#526174;font-weight:700;display:block;margin-bottom:4px}.editor-tools input,.editor-tools select{width:100%;border:1px solid #dce2e9;border-radius:8px;padding:8px;background:#fff}.editor-tools .wide{grid-column:1/-1}.editor-tools .toggle{display:flex;gap:7px;align-items:center;font-size:12px;font-weight:600}.editor-tools .toggle input{width:auto}
-.custom-box{margin-top:14px;padding:12px;border:1px dashed #b9c9c2;border-radius:10px}.custom-box h4{margin:0 0 8px;font-size:13px}.custom-row{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin-top:7px}.custom-row input{min-width:0;border:1px solid #dce2e9;border-radius:8px;padding:8px}.custom-row button{border:0;background:#fbe9e9;color:#9c3030;border-radius:8px;padding:7px 10px;cursor:pointer}
-.paper.photo-round .photo{border-radius:50%;width:116px;height:116px}.paper.photo-soft .photo{border-radius:14px}.paper.compact{padding-top:25px;padding-bottom:25px}.paper.compact .bio-section{margin-top:10px}.paper.compact .bio-table td{padding:3px 5px}
-@media(max-width:520px){.editor-tools{grid-template-columns:1fr}.custom-row{grid-template-columns:1fr 1fr}.custom-row button{grid-column:1/-1}}
-
-
-/* Additional original Aptech template families */
-.paper.tpl-lotus{background:#fffafc;border:1px solid #d9a9bc}.tpl-lotus h2{color:#8c3157}.tpl-lotus .bio-section h3{color:#9d4268;border-color:#e4bfd0}
-.paper.tpl-heritage{background:#fff9e9;border:7px double #a87932}.tpl-heritage h2{color:#79511e;font-family:Georgia,serif}.tpl-heritage .bio-section h3{color:#966b2e;border-color:#d8bd88}
-.paper.tpl-midnight{background:#f8fafc;border-top:12px solid #202b48}.tpl-midnight h2{color:#202b48;font-family:Arial,sans-serif}.tpl-midnight .bio-section h3{color:#34466d;border-color:#aab6ce}
-.paper.tpl-saffron{background:#fffaf3;border-left:10px solid #d47732}.tpl-saffron h2{color:#a54c20}.tpl-saffron .bio-section h3{color:#c0642c;border-color:#edc7a7}
-.paper.tpl-peacock{background:#f7fcfc;border-top:9px solid #087e83}.tpl-peacock h2{color:#075d64}.tpl-peacock .bio-section h3{color:#087e83;border-color:#b5d9d8}
-.paper.tpl-lavender{background:#fcfaff;border:1px solid #cfc1e8}.tpl-lavender h2{color:#67508d}.tpl-lavender .bio-section h3{color:#76609b;border-color:#d8cbea}
-.paper.tpl-earth{background:#fcfaf6;border-left:9px solid #80654d}.tpl-earth h2{color:#624a37}.tpl-earth .bio-section h3{color:#80654d;border-color:#d8cabb}
-.paper.tpl-skyline{background:#f8fbff;border-top:9px solid #4684bd}.tpl-skyline h2{color:#245d91;font-family:Arial,sans-serif}.tpl-skyline .bio-section h3{color:#3979ad;border-color:#c1d8eb}
-.paper.tpl-ruby{background:#fffafa;border:2px solid #a63b50}.tpl-ruby h2{color:#8c263d}.tpl-ruby .bio-section h3{color:#a63b50;border-color:#e4bdc5}
-.paper.tpl-sandstone{background:#fffdf8;border:1px solid #c9b89a;box-shadow:inset 0 0 0 10px #f7f0e4}.tpl-sandstone h2{color:#69563b}.tpl-sandstone .bio-section h3{color:#8b7657;border-color:#d8cbb5}
-.paper .bio-section{break-inside:avoid}.paper .bio-table tr{break-inside:avoid}
-@media print{.paper .empty,.paper #pAbout:empty{display:none!important}.paper{print-color-adjust:exact;-webkit-print-color-adjust:exact}.paper .bio-section{break-inside:avoid}.paper .photo{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
-
-
-/* Visual template gallery */
-.template-gallery-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin:4px 0 13px}
-.template-gallery-head h3{margin:0;color:#172033;font-size:18px}.template-gallery-head p{margin:3px 0 0;color:#718096;font-size:12px}
-.template-search{display:grid;gap:4px;font-size:11px;font-weight:700;color:#526174;min-width:190px}.template-search input{border:1px solid #dce3e9;border-radius:9px;padding:9px 11px;font:inherit;font-size:12px}
-.template-filters{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:0 0 13px}
-.filter-chip{border:1px solid #dce4e8;background:#fff;color:#526174;border-radius:22px;padding:7px 12px;font-size:11px;font-weight:700;cursor:pointer}
-.filter-chip.active{background:#173e39;color:#fff;border-color:#173e39}.filter-chip b{margin-left:4px}
-#templateCount{margin-left:auto;color:#748195;font-size:11px}
-.templates{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.template{position:relative;padding:7px;border:1px solid #e0e6eb;border-radius:12px;text-align:left;min-width:0;transition:transform .16s,border-color .16s,box-shadow .16s}
-.template:hover{transform:translateY(-2px);box-shadow:0 7px 18px #17203312;border-color:#9bbeb1}
-.template.active{padding:6px;border:2px solid #176b58;background:#f0f8f5;box-shadow:0 0 0 2px #176b5810}
-.template-thumb{height:112px;display:block;position:relative;overflow:hidden;border-radius:7px;background:#fff;border:1px solid #e8e8e8;padding:13px 12px 8px}
-.template-thumb:before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--thumb,#176b58)}
-.template-thumb i{display:block;width:31%;height:7px;border-radius:4px;background:var(--thumb);opacity:.85;margin:5px auto 6px}
-.template-thumb b{display:block;width:55%;height:5px;border-radius:4px;background:#697386;margin:0 auto 8px;opacity:.65}
-.template-thumb em{display:block;width:100%;height:1px;background:var(--thumb);opacity:.4;margin-bottom:7px}
-.template-thumb small{display:block;width:100%;height:39px;background:repeating-linear-gradient(to bottom,#d9dee5 0 2px,transparent 2px 8px);opacity:.85}
-.thumb-royal,.thumb-heritage,.thumb-traditional,.thumb-saffron{background:#fff9eb;border:3px double #c49a55}.thumb-royal:before,.thumb-heritage:before,.thumb-traditional:before,.thumb-saffron:before{height:5px}
-.thumb-floral,.thumb-lotus,.thumb-lavender{background:#fff8fc}.thumb-floral:after,.thumb-lotus:after,.thumb-lavender:after{content:"✿";position:absolute;right:8px;top:7px;color:var(--thumb);font-size:17px;opacity:.65}
-.thumb-classic,.thumb-sandstone{outline:2px double #c5b99f;outline-offset:-5px}
-.thumb-minimal{background:#fff;border-color:#edf0f2}.thumb-midnight{background:#f5f7fc}.thumb-peacock{background:#f3fbfb}
-.thumb-green,.thumb-earth{background:#f8fbf6}.thumb-ruby{background:#fff8f8}
-.thumb-modern{--thumb:#176b58}.thumb-royal{--thumb:#a77a32}.thumb-classic{--thumb:#75634b}.thumb-minimal{--thumb:#7b8794}.thumb-floral{--thumb:#a14f79}.thumb-traditional{--thumb:#9b6425}.thumb-elegant{--thumb:#30364f}.thumb-green{--thumb:#3d8060}.thumb-blue{--thumb:#326a9b}.thumb-premium{--thumb:#9a8248}.thumb-lotus{--thumb:#a34d70}.thumb-heritage{--thumb:#a87932}.thumb-midnight{--thumb:#34466d}.thumb-saffron{--thumb:#d47732}.thumb-peacock{--thumb:#087e83}.thumb-lavender{--thumb:#76609b}.thumb-earth{--thumb:#80654d}.thumb-skyline{--thumb:#4684bd}.thumb-ruby{--thumb:#a63b50}.thumb-sandstone{--thumb:#8b7657}
-.template-meta{display:block;padding:8px 2px 3px}.template-meta>b{display:block;font-size:11px;color:#263448}.template-meta small{display:block;font-size:10px;color:#8993a1;margin-top:2px;text-transform:capitalize}
-.template-selected{display:none;position:absolute;right:9px;top:9px;background:#176b58;color:white;border-radius:20px;padding:4px 7px;font-size:9px;font-weight:800}
-.template.active .template-selected{display:block}
-.template[hidden]{display:none!important}.gallery-empty{padding:22px;text-align:center;color:#778294;font-size:13px;border:1px dashed #ccd5dc;border-radius:12px}
-@media(max-width:900px){.templates{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:520px){.templates{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.template-thumb{height:100px}.template-gallery-head{align-items:stretch}.template-search{width:100%}#templateCount{width:100%;margin:2px 0 0}}
-
-</style>
-</head>
-<body>
-<header>
- <div class="brand">APTECH TOOLS</div>
- <div class="hero"><div><h1>Marriage Biodata Maker</h1><p>Create a thoughtful, detailed and professionally designed marriage biodata. Add your information, choose a style, preview it live and save it as PDF.</p></div><div class="hero-note">20 original styles · Live preview · A4 PDF</div></div>
-</header>
-<main>
- <div class="toolbar no-print">
-  <button type="button" onclick="window.print()">Download / Save as PDF</button>
-  <button type="button" class="secondary" onclick="downloadText()">Download Details (.txt)</button><button type="button" class="secondary" onclick="toggleWatermark()">Toggle Aptech footer</button>
-  <button type="button" class="secondary" onclick="saveDraft()">Save Draft</button><button type="button" class="secondary" onclick="loadDraft()">Load Draft</button><button type="button" class="dark" onclick="resetForm()">Reset Form</button>
-  <span class="hint">Your details stay in this browser. They are not uploaded by this tool.</span>
- </div>
- <div class="layout">
-  <section class="panel no-print">
-   <div class="panel-head"><h2>Biodata Information</h2><small>Fill relevant details only</small></div><div class="panel-body" style="padding-bottom:0"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700"><span>Profile completion</span><span id="completionText">0%</span></div><div style="height:7px;background:#e8eeeb;border-radius:10px;margin-top:7px;overflow:hidden"><div id="completionBar" style="height:100%;width:0;background:#176b58;border-radius:10px;transition:width .2s"></div></div><div class="hint">A guide only. Optional personal information can be left blank.</div></div>
-   <div class="panel-body">
-    <div class="stepbar">
-     <button class="active" type="button" onclick="jump('personal',this)">1. Personal</button><button type="button" onclick="jump('family',this)">2. Family</button><button type="button" onclick="jump('education',this)">3. Education & Career</button><button type="button" onclick="jump('lifestyle',this)">4. Lifestyle</button><button type="button" onclick="jump('preferences',this)">5. Partner Preferences</button><button type="button" onclick="jump('contact',this)">6. Contact</button>
-    </div>
-    <div class="section" id="personal"><h3>PERSONAL DETAILS</h3><div class="fields">
-     <div class="field"><label>Full Name / पूरा नाम</label><input data-key="name" placeholder="e.g. Aarav Kumar"></div>
-     <div class="field"><label>Profile Heading / परिचय शीर्षक</label><input data-key="heading" placeholder="Marriage Biodata"></div>
-     <div class="field"><label>Date of Birth</label><input data-key="dob" type="date"></div>
-     <div class="field"><label>Age</label><input data-key="age" placeholder="e.g. 27 years"></div>
-     <div class="field"><label>Time of Birth</label><input data-key="birthtime" placeholder="e.g. 06:30 AM"></div>
-     <div class="field"><label>Place of Birth</label><input data-key="birthplace" placeholder="City, State"></div>
-     <div class="field"><label>Height</label><input data-key="height" placeholder="e.g. 5 ft 8 in"></div>
-     <div class="field"><label>Weight</label><input data-key="weight" placeholder="e.g. 68 kg"></div>
-     <div class="field"><label>Gender</label><select data-key="gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select></div>
-     <div class="field"><label>Marital Status</label><select data-key="marital"><option value="">Select</option><option>Never Married</option><option>Divorced</option><option>Widowed</option><option>Awaiting Divorce</option></select></div>
-     <div class="field"><label>Religion</label><input data-key="religion" placeholder="Optional"></div>
-     <div class="field"><label>Community / Caste</label><input data-key="community" placeholder="Optional"></div>
-     <div class="field"><label>Mother Tongue</label><input data-key="language" placeholder="e.g. Hindi"></div>
-     <div class="field"><label>Nationality</label><input data-key="nationality" placeholder="Indian"></div>
-     <div class="field"><label>Gotra (Optional)</label><input data-key="gotra" placeholder="Enter gotra"></div>
-     <div class="field"><label>Rashi (Optional)</label><input data-key="rashi" placeholder="e.g. Vrishabh"></div>
-     <div class="field"><label>Nakshatra (Optional)</label><input data-key="nakshatra" placeholder="e.g. Rohini"></div>
-     <div class="field"><label>Charan / Pada (Optional)</label><input data-key="charan" placeholder="Optional"></div>
-     <div class="field"><label>Gan (Optional)</label><input data-key="gan" placeholder="Optional"></div>
-     <div class="field"><label>Nadi (Optional)</label><input data-key="nadi" placeholder="Optional"></div>
-     <div class="field"><label>Yoni (Optional)</label><input data-key="yoni" placeholder="Optional"></div>
-     <div class="field"><label>Manglik / Astrology (Optional)</label><input data-key="manglik" placeholder="e.g. Non-Manglik"></div>
-     <div class="field"><label>Blood Group (Optional)</label><input data-key="blood" placeholder="e.g. B+"></div>
-     <div class="field"><label>Complexion (Optional)</label><input data-key="complexion" placeholder="Optional"></div>
-     <div class="field full"><label>About Me / Short Introduction</label><textarea data-key="about" placeholder="Write a brief, genuine introduction about your personality, values and interests."></textarea></div>
-     <div class="field full"><label>Profile Photo</label><div class="photo-row"><img id="photoThumb" class="photo-preview" alt="Photo preview"><div><input id="photoInput" type="file" accept="image/*"><div class="hint">Use a clear, appropriate photo. Image is processed locally in your browser.</div><button class="action secondary" type="button" onclick="removePhoto()" style="margin-top:7px;padding:7px 10px;font-size:11px">Remove Photo</button></div></div></div>
-    </div></div>
-    <div class="section" id="family"><h3>FAMILY BACKGROUND</h3><div class="fields">
-     <div class="field"><label>Father's Name</label><input data-key="father"></div><div class="field"><label>Father's Occupation</label><input data-key="fatherwork"></div>
-     <div class="field"><label>Mother's Name</label><input data-key="mother"></div><div class="field"><label>Mother's Occupation</label><input data-key="motherwork"></div>
-     <div class="field"><label>Brothers</label><input data-key="brothers" placeholder="e.g. 1 (1 married)"></div><div class="field"><label>Sisters</label><input data-key="sisters" placeholder="e.g. 2 (1 married)"></div>
-     <div class="field"><label>Family Type</label><select data-key="familytype"><option value="">Select</option><option>Nuclear</option><option>Joint</option><option>Extended</option></select></div><div class="field"><label>Family Values</label><select data-key="familyvalues"><option value="">Select</option><option>Traditional</option><option>Moderate</option><option>Modern</option></select></div>
-     <div class="field"><label>Paternal Grandfather (Optional)</label><input data-key="grandfather"></div><div class="field"><label>Maternal Grandfather (Optional)</label><input data-key="maternalgrandfather"></div>
-     <div class="field"><label>Family Origin / Ancestral Village</label><input data-key="familyorigin"></div>
-     <div class="field"><label>Family Income (Optional)</label><input data-key="familyincome" placeholder="e.g. ₹8–10 lakh per annum"></div><div class="field"><label>Native Place</label><input data-key="native" placeholder="Village / Town, District"></div>
-     <div class="field full"><label>Family Description</label><textarea data-key="familyabout" placeholder="A short description of your family background and values."></textarea></div>
-    </div></div>
-    <div class="section" id="education"><h3>EDUCATION & PROFESSIONAL DETAILS</h3><div class="fields">
-     <div class="field"><label>Highest Qualification</label><input data-key="qualification" placeholder="e.g. MBA, B.Tech, M.A."></div><div class="field"><label>College / University</label><input data-key="college"></div>
-     <div class="field"><label>Additional Qualification</label><input data-key="additional"></div><div class="field"><label>Profession / Occupation</label><input data-key="occupation" placeholder="e.g. Software Engineer"></div>
-     <div class="field"><label>Organisation / Business Name</label><input data-key="company"></div><div class="field"><label>Work Location</label><input data-key="worklocation"></div>
-     <div class="field"><label>Annual Income (Optional)</label><input data-key="income" placeholder="e.g. ₹12 lakh per annum"></div><div class="field"><label>Employment Type</label><select data-key="employment"><option value="">Select</option><option>Government</option><option>Private Sector</option><option>Business / Self-employed</option><option>Professional</option><option>Student</option><option>Other</option></select></div>
-     <div class="field full"><label>Career Summary / Achievements</label><textarea data-key="careerabout" placeholder="Mention career highlights, business details, awards or professional goals."></textarea></div>
-    </div></div>
-    <div class="section" id="lifestyle"><h3>HOBBIES, INTERESTS & LIFESTYLE</h3><div class="fields">
-     <div class="field"><label>Hobbies & Interests</label><input data-key="hobbies" placeholder="e.g. Reading, music, travelling"></div><div class="field"><label>Languages Known</label><input data-key="languages" placeholder="e.g. Hindi, English"></div>
-     <div class="field"><label>Dietary Preference</label><select data-key="diet"><option value="">Select</option><option>Vegetarian</option><option>Eggetarian</option><option>Non-Vegetarian</option><option>Vegan</option><option>Prefer not to say</option></select></div><div class="field"><label>Smoking</label><select data-key="smoking"><option value="">Select</option><option>No</option><option>Occasionally</option><option>Yes</option><option>Prefer not to say</option></select></div>
-     <div class="field"><label>Drinking</label><select data-key="drinking"><option value="">Select</option><option>No</option><option>Occasionally</option><option>Yes</option><option>Prefer not to say</option></select></div><div class="field"><label>Fitness / Sports (Optional)</label><input data-key="fitness" placeholder="e.g. Yoga, cricket, gym"></div>
-     <div class="field full"><label>Other Interests / Personal Values</label><textarea data-key="values" placeholder="Mention values, community involvement, travel interests or other details."></textarea></div>
-    </div></div>
-    <div class="section" id="preferences"><h3>PARTNER PREFERENCES (OPTIONAL)</h3><div class="fields">
-     <div class="field"><label>Preferred Age Range</label><input data-key="prefage" placeholder="e.g. 25–30 years"></div><div class="field"><label>Preferred Height</label><input data-key="prefheight" placeholder="Optional"></div>
-     <div class="field"><label>Preferred Education</label><input data-key="prefeducation" placeholder="Optional"></div><div class="field"><label>Preferred Profession</label><input data-key="prefprofession" placeholder="Optional"></div>
-     <div class="field"><label>Preferred Location</label><input data-key="preflocation" placeholder="Optional"></div><div class="field"><label>Community Preference</label><input data-key="prefcommunity" placeholder="Optional"></div>
-     <div class="field full"><label>What We Are Looking For</label><textarea data-key="expectations" placeholder="Describe the qualities and values that matter to you in a life partner. Keep expectations respectful and realistic."></textarea></div>
-    </div></div>
-    <div class="custom-box no-print"><h4>Custom Biodata Fields</h4><div class="hint">Add any extra detail not listed above. It will appear in your preview.</div><div id="customFields"></div><button type="button" class="action secondary" onclick="addCustomField()" style="margin-top:9px;padding:8px 11px;font-size:12px">+ Add Custom Field</button></div>
-<div class="section" id="contact"><h3>CONTACT & ADDRESS</h3><div class="fields">
-     <div class="field"><label>Contact Person</label><input data-key="contactperson" placeholder="e.g. Father / Self"></div><div class="field"><label>Mobile Number</label><input data-key="mobile" type="tel" placeholder="Optional"></div>
-     <div class="field"><label>Alternate Number</label><input data-key="alternate" type="tel" placeholder="Optional"></div><div class="field"><label>Email Address</label><input data-key="email" type="email" placeholder="Optional"></div>
-     <div class="field full"><label>Full Address</label><textarea data-key="address" placeholder="House / Street, City, District, State, PIN"></textarea></div>
-     <div class="field full"><label>Additional Note (Optional)</label><textarea data-key="note" placeholder="Any other relevant information you wish to share."></textarea></div>
-    </div></div>
-   </div>
-  </section>
-  <section class="panel">
-   <div class="panel-head"><h2>Design & Live Preview</h2><small>Choose one of 20 styles</small></div>
-   <div class="panel-body">
-    <div class="editor-tools no-print">
-<div class="wide"><label>Biodata language</label><div style="display:flex;gap:8px"><button type="button" class="action secondary" onclick="setStudioLanguage('en')" style="padding:7px 12px">English</button><button type="button" class="action secondary" onclick="setStudioLanguage('hi')" style="padding:7px 12px">Hindi</button></div></div>
-<div><label for="accentColor">Accent colour</label><input id="accentColor" type="color" value="#176b58"></div>
-<div><label for="fontStyle">Typography</label><select id="fontStyle"><option value="Georgia,serif">Classic Serif</option><option value="Arial,sans-serif">Modern Sans</option><option value="system-ui,sans-serif">Clean System</option></select></div>
-<div><label for="photoStyle">Photo shape</label><select id="photoStyle"><option value="">Rectangle</option><option value="photo-soft">Soft corners</option><option value="photo-round">Circle</option></select></div>
-<div><label for="density">Page spacing</label><select id="density"><option value="">Comfortable</option><option value="compact">Compact</option></select></div>
-<div class="wide"><label class="toggle"><input id="showPhoto" type="checkbox" checked> Show profile photo</label></div>
-<div class="wide"><label class="toggle"><input id="showPreferences" type="checkbox" checked> Include partner preferences</label></div>
-<div class="wide"><label class="toggle"><input id="showLifestyle" type="checkbox" checked> Include lifestyle section</label></div>
-</div>
-<div class="template-gallery-head no-print"><div><h3>Choose Your Biodata Design</h3><p>Explore all 20 designs. Select any card to preview your biodata instantly.</p></div><label class="template-search"><span>Search designs</span><input id="templateSearch" type="search" placeholder="Search templates..." aria-label="Search templates"></label></div><div class="template-filters no-print" id="templateFilters"><button type="button" class="filter-chip active" data-filter="all">All designs <b>20</b></button><button type="button" class="filter-chip" data-filter="floral">Floral</button><button type="button" class="filter-chip" data-filter="traditional">Traditional</button><button type="button" class="filter-chip" data-filter="classic">Classic</button><button type="button" class="filter-chip" data-filter="modern">Modern</button><button type="button" class="filter-chip" data-filter="premium">Premium</button><button type="button" class="filter-chip" data-filter="nature">Nature</button><span id="templateCount">20 designs</span></div><div class="templates no-print" id="templates"><button class="template active" type="button" data-template="modern" data-category="modern" data-name="modern" aria-label="Choose Modern template"><span class="template-thumb thumb-modern"><i></i><b></b><em></em><small></small></span><span class="template-meta"><b>01 · Modern</b><small>Modern style</small></span><span class="template-selected">Selected</span></button><button class="template" type="button" data-template="royal" data-category="traditional" data-name="royal gold" aria-label="Choose Royal Gold template"><span class="template-thumb thumb-royal"><i></i><b></b><em></em><small></small></span><span class="template-meta"><b>02 · Royal Gold</b><small>Traditional style</small></span><span class="template-selected">Selected</span></button><button class="template" type="button" data-template="classic" data-category="classic" data-name="classic" aria-label="Choose Classic template"><span class="template-thumb thumb-classic"><i></i><b></b><em></em><small></small></span><span class="template-meta"><b>03 · Classic</b><small>Classic style</small></span><span class="template-selected">Selected</span></button><button class="template" type="button" data-template="minimal" data-category="minimal" data-name="minimal" aria-label="Choose Minimal template"><span class="template-thumb thumb-minimal"><i></i><b></b><em></em><small></small></span><span class="template-meta"><b>04 · Minimal</b><small>Minimal style</small></span><span class="template-selected">Selected</span></button><button class="template" type="button" data-template="floral" data-category="floral" data-name="floral" aria-label="Choose Floral template"><span class="template-thumb thumb-floral"><i></i><b></b><em></em><small></small></span><span class="template-meta"><b>05 · Floral</b><small>Floral style</small></span><span class="template-selected">Selected</span></button><button class="template" type="button" data-template="traditional" data-category="traditional" data-name="traditional" aria-label="Choose Traditional template"><span class="template-thumb thumb-traditional"><i></i><b></b><em></em><small></small></span><span class="template-meta"><b>06 · Traditional</b><small>Traditional style</small></span><span class="template-selected">Selected</span></button><button class="template" type="button" data-template="elegant" data-category="premium" data-name="elegant" aria-label="Choose Elegant template"><span class="template-thumb thumb-elegant"><i></i><b></b><em></em><small></small></span><span class="template-meta"><b>07 · Elegant</b><small>Premium style</small></span><span class="template-selected">Selected</span></button><button class="template" type="button" data-template="green" data-category="nature" data-name="nature" aria-label="Choose Nature template"><span class="template-thumb thumb-green"><i></i><b></b><em></em><small></small></span><span class="template-meta"><b>08 · Nature</b><small>Nature style</small></span><span class="template-selected">Selected</span></button><button class="template" type="button" data-template="blue" data-category="modern" data-name="corporate" aria-label="Choose Corporate template"><span class="template-thumb thumb-blue"><i></i><b></b><em></em><small></small></span><span class="template-meta"><b>09 · Corporate</b><small>Modern style</small></span><span class="template-selected">Selected</span></button><button class="template" type="button" data-template="premium" data-category="premium" data-name="premium" aria-label="Choose Premium template"><span class="template-thumb thumb-premium"><i></i><b></b><em></em><small></small></span><span class="template-meta"><b>10 · Premium</b><small>Premium style</small></span><span class="template-selected">Selected</span></button><button class="template" type="button" data-template="lotus" data-category="floral" data-name="lotus" aria-label="Choose Lotus template"><span class="template-thumb thumb-lotus"><i></i><b></b><em></em><small></small></span><span class="template-meta"><b>11 · Lotus</b><small>Floral style</small></span><span class="template-selected">Selected</span></button><button class="template" type="button" data-template="heritage" data-category="traditional" data-name="heritage" aria-label="Choose Heritage template"><span class="template-thumb thumb-heritage"><i></i><b></b><em></em><small></small></span><span class="template-meta"><b>12 · Heritage</b><small>Traditional style</small></span><span class="template-selected">Selected</span></button><button class="template" type="button" data-template="midnight" data-category="modern" data-name="midnight" aria-label="Choose Midnight template"><span class="template-thumb thumb-midnight"><i></i><b></b><em></em><small></small></span><span class="template-meta"><b>13 · Midnight</b><small>Modern style</small></span><span class="template-selected">Selected</span></button><button class="template" type="button" data-template="saffron" data-category="traditional" data-name="saffron" aria-label="Choose Saffron template"><span class="template-thumb thumb-saffron"><i></i><b></b><em></em><small></small></span><span class="template-meta"><b>14 · Saffron</b><small>Traditional style</small></span><span class="template-selected">Selected</span></button><button class="template" type="button" data-template="peacock" data-category="premium" data-name="peacock" aria-label="Choose Peacock template"><span class="template-thumb thumb-peacock"><i></i><b></b><em></em><small></small></span><span class="template-meta"><b>15 · Peacock</b><small>Premium style</small></span><span class="template-selected">Selected</span></button><button class="template" type="button" data-template="lavender" data-category="floral" data-name="lavender" aria-label="Choose Lavender template"><span class="template-thumb thumb-lavender"><i></i><b></b><em></em><small></small></span><span class="template-meta"><b>16 · Lavender</b><small>Floral style</small></span><span class="template-selected">Selected</span></button><button class="template" type="button" data-template="earth" data-category="nature" data-name="earth" aria-label="Choose Earth template"><span class="template-thumb thumb-earth"><i></i><b></b><em></em><small></small></span><span class="template-meta"><b>17 · Earth</b><small>Nature style</small></span><span class="template-selected">Selected</span></button><button class="template" type="button" data-template="skyline" data-category="modern" data-name="skyline" aria-label="Choose Skyline template"><span class="template-thumb thumb-skyline"><i></i><b></b><em></em><small></small></span><span class="template-meta"><b>18 · Skyline</b><small>Modern style</small></span><span class="template-selected">Selected</span></button><button class="template" type="button" data-template="ruby" data-category="premium" data-name="ruby" aria-label="Choose Ruby template"><span class="template-thumb thumb-ruby"><i></i><b></b><em></em><small></small></span><span class="template-meta"><b>19 · Ruby</b><small>Premium style</small></span><span class="template-selected">Selected</span></button><button class="template" type="button" data-template="sandstone" data-category="classic" data-name="sandstone" aria-label="Choose Sandstone template"><span class="template-thumb thumb-sandstone"><i></i><b></b><em></em><small></small></span><span class="template-meta"><b>20 · Sandstone</b><small>Classic style</small></span><span class="template-selected">Selected</span></button></div><div class="gallery-empty" id="galleryEmpty" hidden>No designs match your search.</div>
-    <div class="preview-wrap"><div class="preview-tools no-print"><span>Live preview · A4 document layout</span><button class="action" type="button" onclick="window.print()">Save as PDF</button></div>
-     <article id="paper" class="paper tpl-modern">
-      <div id="previewPhoto"></div><div class="sub" id="pHeading">MARRIAGE BIODATA</div><h2 id="pName">Your Full Name</h2><div class="intro" id="pAbout">Your short introduction will appear here. Add your details in the form to create your biodata.</div>
-      <div id="previewSections"></div><div class="closing" id="pClosing">With regards</div>
-     </article>
-    </div>
-   </div>
-  </section>
- </div>
-</main>
-<footer>Aptech Tools · Marriage Biodata Maker · Your information is processed locally in your browser.</footer>
-<div class="toast" id="toast"></div>
+<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aptech Marriage Biodata Maker Pro</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#172033;font:14px/1.5 system-ui,"Nirmala UI",sans-serif}header{background:#173e39;color:#fff;padding:18px}h1{margin:0;font-size:24px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;padding:12px}button{border:0;border-radius:8px;padding:8px 12px;background:#176b58;color:#fff;font-weight:700;cursor:pointer}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 12px 20px;align-items:start}.panel{background:#fff;border-radius:12px;padding:14px;min-width:0}
+details{border-bottom:1px solid #e5e9f0;padding:8px 0}summary{font-weight:800;color:#176b58;cursor:pointer}.fields,.tools{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}.wide{grid-column:1/-1}
+label{font-size:12px;font-weight:700;display:block}input,select,textarea{width:100%;padding:8px;border:1px solid #cfd8df;border-radius:7px;font:inherit}input[type=checkbox]{width:auto}
+#templates{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}.template{background:#fff;color:#172033;border:1px solid #ddd;border-top:7px solid var(--c);font-size:11px;padding:8px 3px}.template.active{outline:3px solid var(--c)}
+.paper{background:#fff;padding:32px;min-height:800px;overflow-wrap:anywhere}.paper h2{text-align:center;margin:4px 0}.sub,.intro,.closing{text-align:center}.photo{float:right;width:112px;height:132px;margin:0 0 10px 14px}
+.bio-section{clear:both;margin-top:14px;break-inside:avoid}.bio-section h3{font-size:13px;border-bottom:1px solid;margin:0 0 6px;padding-bottom:4px}.bio-table{width:100%;border-collapse:collapse}.bio-table td{padding:3px 5px;vertical-align:top}.bio-table td:first-child{width:40%;font-weight:600;color:#5d6675}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.paper{padding:18px}}
+@media print{header,.toolbar,.no-print{display:none!important}.layout{display:block;padding:0}.panel{padding:0}.paper{min-height:0;padding:15mm}@page{size:A4;margin:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><header><h1>Aptech Marriage Biodata Maker Pro</h1>विवाह बायोडाटा बनाएं। आपकी जानकारी आपके browser में ही रहती है।</header>
+<div class="toolbar"><button onclick="window.print()">Print / Save PDF</button><button onclick="downloadText()">TXT</button><button onclick="saveDraft()">Save Draft</button><button onclick="loadDraft()">Load Draft</button><button onclick="location.reload()">Reset</button></div>
+<div class="layout"><div class="panel no-print"><div>Profile completion: <b id="done">0%</b></div><div id="form"></div>
+<label>Photo<input type="file" id="photoInput" accept="image/*"></label><button onclick="photoData='';photoImg=null;$('photoInput').value='';update()">Remove photo</button>
+<div id="customFields"></div><button onclick="addCustomField()">+ Custom field</button></div>
+<div class="panel"><div class="no-print"><div class="tools"><div class="wide"><button onclick="setStudioLanguage('en')">English</button> <button onclick="setStudioLanguage('hi')">Hindi</button></div>
+<label>Accent colour<input type="color" id="accentColor" value="#176b58"></label><label>Font<select id="fontStyle"><option value="Georgia,serif">Serif</option><option value="Arial,sans-serif">Sans</option></select></label>
+<label>Photo shape<select id="photoStyle"><option value="">Rectangle</option><option value="photo-soft">Soft corners</option><option value="photo-round">Circle</option></select></label><label>Spacing<select id="density"><option value="">Comfortable</option><option value="compact">Compact</option></select></label>
+<div class="wide"><label><input type="checkbox" id="showPhoto" checked> Photo</label><label><input type="checkbox" id="showPreferences" checked> Partner preferences</label><label><input type="checkbox" id="showLifestyle" checked> Lifestyle</label></div></div><div id="templates"></div></div>
+<article id="paper" class="paper"><div id="previewPhoto"></div><div class="sub" id="pHeading"></div><h2 id="pName"></h2><div class="intro" id="pAbout"></div><div id="previewSections"></div><div class="closing" id="pClosing"></div></article></div></div>
 <script>
-const fields=[...document.querySelectorAll('[data-key]')];let photoData='';let chosen='modern';
-const labels={name:'Full Name',heading:'Profile Heading',dob:'Date of Birth',age:'Age',birthtime:'Time of Birth',birthplace:'Place of Birth',height:'Height',weight:'Weight',gender:'Gender',marital:'Marital Status',religion:'Religion',community:'Community / Caste',language:'Mother Tongue',nationality:'Nationality',gotra:'Gotra',rashi:'Rashi',nakshatra:'Nakshatra',charan:'Charan / Pada',gan:'Gan',nadi:'Nadi',yoni:'Yoni',grandfather:'Paternal Grandfather',maternalgrandfather:'Maternal Grandfather',familyorigin:'Family Origin / Ancestral Village',manglik:'Manglik / Astrology',blood:'Blood Group',complexion:'Complexion',about:'About Me',father:"Father's Name",fatherwork:"Father's Occupation",mother:"Mother's Name",motherwork:"Mother's Occupation",brothers:'Brothers',sisters:'Sisters',familytype:'Family Type',familyvalues:'Family Values',familyincome:'Family Income',native:'Native Place',familyabout:'Family Description',qualification:'Highest Qualification',college:'College / University',additional:'Additional Qualification',occupation:'Profession / Occupation',company:'Organisation / Business',worklocation:'Work Location',income:'Annual Income',employment:'Employment Type',careerabout:'Career Summary / Achievements',hobbies:'Hobbies & Interests',languages:'Languages Known',diet:'Dietary Preference',smoking:'Smoking',drinking:'Drinking',fitness:'Fitness / Sports',values:'Other Interests / Personal Values',prefage:'Preferred Age Range',prefheight:'Preferred Height',prefeducation:'Preferred Education',prefprofession:'Preferred Profession',preflocation:'Preferred Location',prefcommunity:'Community Preference',expectations:'Partner Expectations',contactperson:'Contact Person',mobile:'Mobile Number',alternate:'Alternate Number',email:'Email Address',address:'Full Address',note:'Additional Note'};
-const groups=[
- ['Personal Information',['dob','age','birthtime','birthplace','height','weight','gender','marital','religion','community','language','nationality','gotra','rashi','nakshatra','charan','gan','nadi','yoni','manglik','blood','complexion']],
- ['Family Background',['father','fatherwork','mother','motherwork','brothers','sisters','familytype','familyvalues','familyincome','native','grandfather','maternalgrandfather','familyorigin','familyabout']],
- ['Education & Career',['qualification','college','additional','occupation','company','worklocation','income','employment','careerabout']],
- ['Lifestyle & Interests',['hobbies','languages','diet','smoking','drinking','fitness','values']],
- ['Partner Preferences',['prefage','prefheight','prefeducation','prefprofession','preflocation','prefcommunity','expectations']],
- ['Contact Details',['contactperson','mobile','alternate','email','address','note']]
-];
-function val(k){const el=document.querySelector('[data-key="'+k+'"]');return el?el.value.trim():''}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function row(k){const v=val(k);return v?'<tr><td>'+esc(labels[k]||k)+'</td><td>'+esc(v).replace(/\n/g,'<br>')+'</td></tr>':''}
-function update(){document.getElementById('pName').textContent=val('name')||'Your Full Name';document.getElementById('pHeading').textContent=(val('heading')||'Marriage Biodata').toUpperCase();document.getElementById('pAbout').textContent=val('about')||'Your short introduction will appear here. Add your details in the form to create your biodata.';document.getElementById('pClosing').textContent=val('contactperson')?'Contact: '+val('contactperson'):'With regards';document.getElementById('previewPhoto').innerHTML=photoData?'<img class="photo" src="'+photoData+'" alt="Profile photo">':'';let html='';groups.forEach(([title,keys])=>{let rows=keys.map(row).join('');if(rows)html+='<section class="bio-section"><h3>'+title+'</h3><table class="bio-table">'+rows+'</table></section>'});document.getElementById('previewSections').innerHTML=html||'<p class="empty">Your biodata details will appear here as you fill in the form.</p>'}
-function updateCompletion(){
- const required=['name','dob','height','marital','father','mother','qualification','occupation','mobile'];
- const pct=Math.round(required.filter(k=>{const e=document.querySelector('[data-key="'+k+'"]');return e&&e.value.trim()}).length/required.length*100);
- const t=document.getElementById('completionText'),b=document.getElementById('completionBar');
- if(t)t.textContent=pct+'%';if(b)b.style.width=pct+'%';
-}
-fields.forEach(el=>el.addEventListener('input',()=>{update();updateCompletion()}));
-document.getElementById('photoInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){notify('Please select an image file.');return}if(f.size>5*1024*1024){notify('Please choose an image under 5 MB.');e.target.value='';return}const r=new FileReader();r.onload=()=>{photoData=r.result;document.getElementById('photoThumb').src=photoData;update()};r.readAsDataURL(f)});
-function removePhoto(){photoData='';document.getElementById('photoInput').value='';document.getElementById('photoThumb').removeAttribute('src');update()}
-document.querySelectorAll('.template').forEach(b=>b.addEventListener('click',()=>{chosen=b.dataset.template;document.querySelectorAll('.template').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('paper').className='paper tpl-'+chosen}));
-function filterTemplateGallery(){
- const active=document.querySelector('.filter-chip.active')?.dataset.filter||'all';
- const query=(document.getElementById('templateSearch')?.value||'').trim().toLowerCase();
- let visible=0;
- document.querySelectorAll('.template').forEach(card=>{
-  const matchCategory=active==='all'||card.dataset.category===active;
-  const matchSearch=!query||card.dataset.name.includes(query)||card.dataset.category.includes(query);
-  card.hidden=!(matchCategory&&matchSearch);if(!card.hidden)visible++;
- });
- const count=document.getElementById('templateCount');if(count)count.textContent=visible+' design'+(visible===1?'':'s');
- const empty=document.getElementById('galleryEmpty');if(empty)empty.hidden=visible!==0;
-}
-document.querySelectorAll('.filter-chip').forEach(chip=>chip.addEventListener('click',()=>{
- document.querySelectorAll('.filter-chip').forEach(x=>x.classList.toggle('active',x===chip));filterTemplateGallery();
-}));
-document.getElementById('templateSearch').addEventListener('input',filterTemplateGallery);
-
-function jump(id,btn){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('.stepbar button').forEach(x=>x.classList.toggle('active',x===btn))}
-function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
-function downloadText(){let out='APTECH TOOLS - MARRIAGE BIODATA\n\n';out+='Name: '+(val('name')||'')+'\n\n';groups.forEach(([title,keys])=>{const lines=keys.filter(k=>val(k)).map(k=>(labels[k]||k)+': '+val(k));if(lines.length)out+=title.toUpperCase()+'\n'+lines.join('\n')+'\n\n'});const blob=new Blob([out],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aptech-marriage-biodata-details.txt';a.click();URL.revokeObjectURL(a.href)}
-function resetForm(){if(!confirm('Clear all entered biodata details?'))return;fields.forEach(el=>el.value='');removePhoto();update();notify('Form cleared.')}
-
-/* Aptech Studio enhancements */
-let aptechCustomFields=[];let studioLanguage='en';let showAptechFooter=true;
-const originalUpdate=update;
-const hindiLabels={name:'पूरा नाम',heading:'परिचय शीर्षक',about:'मेरा परिचय',dob:'जन्म तिथि',age:'आयु',birthtime:'जन्म का समय',birthplace:'जन्म स्थान',height:'लंबाई',weight:'वजन',gender:'लिंग',marital:'वैवाहिक स्थिति',religion:'धर्म',community:'समुदाय / जाति',language:'मातृभाषा',nationality:'राष्ट्रीयता',gotra:'गोत्र',rashi:'राशि',nakshatra:'नक्षत्र',charan:'चरण / पाद',gan:'गण',nadi:'नाड़ी',yoni:'योनि',grandfather:'दादा / बाबा',maternalgrandfather:'नाना',familyorigin:'पैतृक गांव / मूल स्थान',manglik:'मांगलिक / ज्योतिष',blood:'रक्त समूह',complexion:'रंग',father:'पिता का नाम',fatherwork:'पिता का व्यवसाय',mother:'माता का नाम',motherwork:'माता का व्यवसाय',brothers:'भाई',sisters:'बहनें',familytype:'परिवार का प्रकार',familyvalues:'पारिवारिक मूल्य',familyincome:'पारिवारिक आय',native:'मूल निवास',familyabout:'परिवार का परिचय',qualification:'उच्चतम शैक्षणिक योग्यता',college:'कॉलेज / विश्वविद्यालय',additional:'अतिरिक्त योग्यता',occupation:'पेशा / व्यवसाय',company:'संस्था / व्यवसाय का नाम',worklocation:'कार्यस्थल',income:'वार्षिक आय',employment:'रोजगार का प्रकार',careerabout:'करियर / उपलब्धियां',hobbies:'रुचियां',languages:'ज्ञात भाषाएं',diet:'खान-पान',smoking:'धूम्रपान',drinking:'मद्यपान',fitness:'खेल / फिटनेस',values:'अन्य रुचियां / व्यक्तिगत मूल्य',prefage:'अपेक्षित आयु सीमा',prefheight:'अपेक्षित लंबाई',prefeducation:'अपेक्षित शिक्षा',prefprofession:'अपेक्षित पेशा',preflocation:'अपेक्षित स्थान',prefcommunity:'समुदाय संबंधी पसंद',expectations:'जीवनसाथी से अपेक्षाएं',contactperson:'संपर्क व्यक्ति',mobile:'मोबाइल नंबर',alternate:'वैकल्पिक नंबर',email:'ईमेल',address:'पूरा पता',note:'अतिरिक्त जानकारी'};
-const englishLabels={...labels};
-function setStudioLanguage(mode){studioLanguage=mode;Object.keys(labels).forEach(k=>labels[k]=mode==='hi'?(hindiLabels[k]||englishLabels[k]):englishLabels[k]);update()}
-update=function(){
-  originalUpdate();
-  if(studioLanguage==='hi'){
-    const names=['व्यक्तिगत जानकारी','पारिवारिक पृष्ठभूमि','शिक्षा और करियर','जीवनशैली और रुचियां','जीवनसाथी की पसंद','संपर्क विवरण'];
-    document.querySelectorAll('#previewSections .bio-section h3').forEach((h,i)=>{if(names[i])h.textContent=names[i]});
-    if(!val('heading'))document.getElementById('pHeading').textContent='विवाह परिचय';
-    if(!val('about'))document.getElementById('pAbout').textContent='अपनी जानकारी भरें। आपका संक्षिप्त परिचय यहां दिखाई देगा।';
-  }
-  const prefs=document.getElementById('showPreferences');
-  const lifestyle=document.getElementById('showLifestyle');
-  const photoToggle=document.getElementById('showPhoto');
-  const sections=[...document.querySelectorAll('#previewSections .bio-section')];
-  sections.forEach(s=>{
-    const h=s.querySelector('h3')?.textContent||'';
-    if(h==='Partner Preferences'&&prefs&&!prefs.checked)s.remove();
-    if(h==='Lifestyle & Interests'&&lifestyle&&!lifestyle.checked)s.remove();
-  });
-  const custom=aptechCustomFields.filter(x=>x.label.trim()&&x.value.trim());
-  if(custom.length){
-    const section=document.createElement('section');section.className='bio-section';
-    const h=document.createElement('h3');h.textContent='Additional Information';section.appendChild(h);
-    const table=document.createElement('table');table.className='bio-table';
-    custom.forEach(x=>{const tr=document.createElement('tr');const a=document.createElement('td');const b=document.createElement('td');a.textContent=x.label;b.textContent=x.value;tr.append(a,b);table.appendChild(tr)});
-    section.appendChild(table);document.getElementById('previewSections').appendChild(section);
-  }
-  const p=document.getElementById('paper');
-  const photo=p.querySelector('.photo');if(photoToggle&&!photoToggle.checked&&photo)photo.remove();
-  if(photoToggle&&photoToggle.checked&&photoData&&!p.querySelector('.photo'))document.getElementById('previewPhoto').innerHTML='<img class="photo" src="'+photoData+'" alt="Profile photo">';
-};
-function toggleWatermark(){showAptechFooter=!showAptechFooter;document.getElementById('pClosing').style.display=showAptechFooter?'block':'none';notify(showAptechFooter?'Aptech footer enabled.':'Aptech footer hidden.')}\nfunction applyStudioSettings(){
- const p=document.getElementById('paper');
- p.style.setProperty('--studio-accent',document.getElementById('accentColor').value);
- p.style.fontFamily=document.getElementById('fontStyle').value;
- p.classList.remove('photo-soft','photo-round','compact');
- const shape=document.getElementById('photoStyle').value;if(shape)p.classList.add(shape);
- if(document.getElementById('density').value)p.classList.add('compact');
- p.style.borderTopColor=document.getElementById('accentColor').value;
- update();
-}
-['accentColor','fontStyle','photoStyle','density','showPhoto','showPreferences','showLifestyle'].forEach(id=>document.getElementById(id).addEventListener('input',applyStudioSettings));
-function renderCustomFields(){
- const host=document.getElementById('customFields');
- host.innerHTML='';
- aptechCustomFields.forEach((x,i)=>{
-  const row=document.createElement('div');row.className='custom-row';
-  const label=document.createElement('input');label.placeholder='Field name';label.value=x.label;label.addEventListener('input',()=>{x.label=label.value;update()});
-  const value=document.createElement('input');value.placeholder='Field value';value.value=x.value;value.addEventListener('input',()=>{x.value=value.value;update()});
-  const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.addEventListener('click',()=>{aptechCustomFields.splice(i,1);renderCustomFields();update()});
-  row.append(label,value,remove);host.appendChild(row);
- });
-}
-function addCustomField(){aptechCustomFields.push({label:'',value:''});renderCustomFields()}
-function saveDraft(){
- try{
-  const values={};document.querySelectorAll('[data-key]').forEach(el=>values[el.dataset.key]=el.value);
-  const settings={studioLanguage};['accentColor','fontStyle','photoStyle','density','showPhoto','showPreferences','showLifestyle'].forEach(id=>{const el=document.getElementById(id);settings[id]=el.type==='checkbox'?el.checked:el.value});
-  localStorage.setItem('aptechMarriageBiodataDraft',JSON.stringify({values,photoData,aptechCustomFields,settings,chosen}));
-  notify('Draft saved on this device.');
- }catch(e){notify('Could not save draft. Try using a smaller photo.')}
-}
-function loadDraft(){
- try{
-  const d=JSON.parse(localStorage.getItem('aptechMarriageBiodataDraft')||'null');if(!d){notify('No saved draft found on this device.');return}
-  document.querySelectorAll('[data-key]').forEach(el=>{if(d.values&&Object.prototype.hasOwnProperty.call(d.values,el.dataset.key))el.value=d.values[el.dataset.key]});
-  photoData=d.photoData||'';document.getElementById('photoThumb').src=photoData;
-  aptechCustomFields=Array.isArray(d.aptechCustomFields)?d.aptechCustomFields:[];
-  renderCustomFields();
-  if(d.settings){if(d.settings.studioLanguage)setStudioLanguage(d.settings.studioLanguage);Object.entries(d.settings).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.type==='checkbox'?el.checked=!!v:el.value=v})}
-  if(d.chosen){chosen=d.chosen;document.querySelectorAll('.template').forEach(b=>b.classList.toggle('active',b.dataset.template===chosen));document.getElementById('paper').className='paper tpl-'+chosen}
-  applyStudioSettings();updateCompletion();notify('Draft loaded.');
- }catch(e){notify('Could not load the saved draft.')}
-}
-const dobInput=document.querySelector('[data-key="dob"]');
-const ageInput=document.querySelector('[data-key="age"]');
-function updateAgeFromDob(){
- if(!dobInput.value)return;
- const birth=new Date(dobInput.value+'T00:00:00');if(Number.isNaN(birth.getTime()))return;
- const now=new Date();let age=now.getFullYear()-birth.getFullYear();
- if(now.getMonth()<birth.getMonth()||(now.getMonth()===birth.getMonth()&&now.getDate()<birth.getDate()))age--;
- ageInput.value=age>=0?age+' years':'';
- ageInput.dataset.auto='true';update();
-}
-dobInput.addEventListener('change',updateAgeFromDob);
-ageInput.addEventListener('input',()=>delete ageInput.dataset.auto);
-renderCustomFields();
-
-update();updateCompletion();document.querySelectorAll('.template').forEach(b=>b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}}));
+const spec=[['personal','Personal',`name|Full Name|पूरा नाम;heading|Heading|शीर्षक;dob|Date of Birth|जन्म तिथि;age|Age|आयु;birthtime|Birth Time|जन्म समय;birthplace|Birth Place|जन्म स्थान;height|Height|लंबाई;weight|Weight|वजन;gender|Gender|लिंग;marital|Marital Status|वैवाहिक स्थिति;religion|Religion|धर्म;community|Community / Caste|जाति;language|Mother Tongue|मातृभाषा;nationality|Nationality|राष्ट्रीयता;gotra|Gotra|गोत्र;rashi|Rashi|राशि;nakshatra|Nakshatra|नक्षत्र;charan|Charan|चरण;gan|Gan|गण;nadi|Nadi|नाड़ी;yoni|Yoni|योनि;manglik|Manglik|मांगलिक;blood|Blood Group|रक्त समूह;complexion|Complexion|रंग;about|About Me|मेरा परिचय`],
+['family','Family',`father|Father|पिता;fatherwork|Father's Occupation|पिता का व्यवसाय;mother|Mother|माता;motherwork|Mother's Occupation|माता का व्यवसाय;brothers|Brothers|भाई;sisters|Sisters|बहनें;familytype|Family Type|परिवार का प्रकार;familyvalues|Family Values|पारिवारिक मूल्य;familyincome|Family Income|पारिवारिक आय;native|Native Place|मूल निवास;grandfather|Paternal Grandfather|दादा;maternalgrandfather|Maternal Grandfather|नाना;familyorigin|Ancestral Village|पैतृक गांव;familyabout|About Family|परिवार का परिचय`],
+['education','Education & Career',`qualification|Qualification|योग्यता;college|College / University|कॉलेज;additional|Additional Qualification|अतिरिक्त योग्यता;occupation|Occupation|पेशा;company|Company / Business|संस्था;worklocation|Work Location|कार्यस्थल;income|Annual Income|वार्षिक आय;employment|Employment Type|रोजगार;careerabout|Career Summary|करियर`],
+['lifestyle','Lifestyle',`hobbies|Hobbies|रुचियां;languages|Languages Known|ज्ञात भाषाएं;diet|Diet|खान-पान;smoking|Smoking|धूम्रपान;drinking|Drinking|मद्यपान;fitness|Fitness / Sports|फिटनेस;values|Personal Values|व्यक्तिगत मूल्य`],
+['preferences','Partner Preferences',`prefage|Preferred Age|अपेक्षित आयु;prefheight|Preferred Height|अपेक्षित लंबाई;prefeducation|Preferred Education|अपेक्षित शिक्षा;prefprofession|Preferred Profession|अपेक्षित पेशा;preflocation|Preferred Location|अपेक्षित स्थान;prefcommunity|Community Preference|समुदाय पसंद;expectations|Expectations|अपेक्षाएं`],
+['contact','Contact',`contactperson|Contact Person|संपर्क व्यक्ति;mobile|Mobile|मोबाइल;alternate|Alternate Number|वैकल्पिक नंबर;email|Email|ईमेल;address|Address|पता;note|Note|अतिरिक्त जानकारी`]];
+const long='about familyabout careerabout values expectations address note'.split(' ');
+const labels={},englishLabels={},hindiLabels={},groups=[];
+spec.forEach(([id,title,list],n)=>{const keys=[];let h='';list.split(';').forEach(x=>{const[k,en,hi]=x.split('|');labels[k]=englishLabels[k]=en;hindiLabels[k]=hi;if(!['name','heading','about'].includes(k))keys.push(k);
+h+='<label class="'+(long.includes(k)?'wide':'')+'">'+en+' / '+hi+(long.includes(k)?'<textarea data-key="'+k+'"></textarea>':'<input data-key="'+k+'"'+(k==='dob'?' type="date"':'')+'>')+'</label>'});
+groups.push([title,keys]);document.getElementById('form').insertAdjacentHTML('beforeend','<details id="'+id+'"'+(n?'':' open')+'><summary>'+title+'</summary><div class="fields">'+h+'</div></details>')});
+const fields=[...document.querySelectorAll('[data-key]')];
+let photoData='',photoImg=null,chosen='t0',studioLanguage='en',aptechCustomFields=[];
+const val=k=>{const e=document.querySelector('[data-key="'+k+'"]');return e?e.value.trim():''};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const notify=m=>alert(m);
+function update(){}function setStudioLanguage(){}function applyStudioSettings(){}
+const themes='Modern 176b58,Royal 9a7438,Classic 655844,Minimal 6a7482,Floral a14f79,Traditional 9b6425,Elegant 30364f,Nature 3d8060,Corporate 326a9b,Premium 8c713b,Lotus 9d4268,Heritage 79511e,Midnight 202b48,Saffron c0642c,Peacock 087e83,Lavender 76609b,Earth 80654d,Skyline 4684bd,Ruby a63b50,Sandstone 8b7657'.split(',');
+let css='';themes.forEach((t,i)=>{const[n,c]=t.split(' ');css+='.paper.tpl-t'+i+'{--studio-accent:#'+c+';background:#'+c+'08;'+['border-top:9px solid','border-left:9px solid','border:2px solid','border:7px double'][i%4]+' #'+c+'}';
+document.getElementById('templates').insertAdjacentHTML('beforeend','<button class="template'+(i?'':' active')+'" data-template="t'+i+'" style="--c:#'+c+'">'+n+'</button>')});
+css+='.paper.photo-soft .photo{border-radius:16px}.paper.photo-round .photo{border-radius:50%;height:112px}.paper.compact .bio-section{margin-top:7px}.paper.compact td{padding:1px 5px}';
+document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
+document.querySelectorAll('.template').forEach(b=>b.onclick=()=>{chosen=b.dataset.template;document.querySelectorAll('.template').forEach(x=>x.classList.toggle('active',x===b))});
+function progress(){const r='name dob height marital father mother qualification occupation mobile'.split(' ');document.getElementById('done').textContent=Math.round(r.filter(val).length/r.length*100)+'%'}
+fields.forEach(e=>e.addEventListener('input',()=>{if(e.dataset.key==='dob'&&e.value){const d=new Date(e.value),t=new Date();let a=t.getFullYear()-d.getFullYear();if(t<new Date(t.getFullYear(),d.getMonth(),d.getDate()))a--;document.querySelector('[data-key="age"]').value=a>=0?a+' years':''}update();progress()}));
+['fontStyle','photoStyle','density','showPhoto','showPreferences','showLifestyle'].forEach(i=>document.getElementById(i).addEventListener('input',()=>applyStudioSettings()));
+function cropped(){if(!photoImg)return photoData;const w=336,h=document.getElementById('photoStyle').value==='photo-round'?336:396,c=document.createElement('canvas');c.width=w;c.height=h;
+const s=Math.max(w/photoImg.width,h/photoImg.height)*document.getElementById('photoZoom').value/100,dw=photoImg.width*s,dh=photoImg.height*s;
+c.getContext('2d').drawImage(photoImg,(w-dw)/2,(h-dh)*document.getElementById('photoPos').value/100,dw,dh);return c.toDataURL('image/jpeg',.92)}
+function setPhoto(d){photoData=d;photoImg=null;if(!d)return update();const i=new Image();i.onload=()=>{photoImg=i;update()};i.src=d}
+document.getElementById('photoInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>setPhoto(r.result);r.readAsDataURL(f)};
+function renderCustom(){const host=document.getElementById('customFields');host.innerHTML='';aptechCustomFields.forEach(x=>{const d=document.createElement('div');d.className='fields';['label','value'].forEach(k=>{const i=document.createElement('input');i.placeholder=k==='label'?'Field name':'Value';i.value=x[k];i.oninput=()=>{x[k]=i.value;update()};d.append(i)});host.append(d)})}
+function addCustomField(){aptechCustomFields.push({label:'',value:''});renderCustom()}
+const settingIds=['accentColor','fontStyle','photoStyle','density','showPhoto','showPreferences','showLifestyle'];
+function saveDraft(){try{const v={},s={};fields.forEach(e=>v[e.dataset.key]=e.value);settingIds.forEach(i=>{const e=document.getElementById(i);s[i]=e.type==='checkbox'?e.checked:e.value});
+localStorage.setItem('aptechBiodataDraft2',JSON.stringify({v,s,photoData,aptechCustomFields,chosen,studioLanguage,acc:document.getElementById('paper').dataset.acc||''}));notify('Draft saved.')}catch(e){notify('Draft save नहीं हुआ। छोटी photo लें।')}}
+function loadDraft(){const d=JSON.parse(localStorage.getItem('aptechBiodataDraft2')||'null');if(!d)return notify('कोई draft नहीं मिला।');
+fields.forEach(e=>e.value=d.v[e.dataset.key]||'');settingIds.forEach(i=>{const e=document.getElementById(i);e.type==='checkbox'?e.checked=d.s[i]:e.value=d.s[i]});
+aptechCustomFields=d.aptechCustomFields;renderCustom();document.querySelector('[data-template="'+d.chosen+'"]').click();document.getElementById('paper').dataset.acc=d.acc;setStudioLanguage(d.studioLanguage);setPhoto(d.photoData);progress()}
+function downloadText(){const t=fields.filter(e=>e.value).map(e=>labels[e.dataset.key]+': '+e.value).join('\n'),a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(t);a.download='biodata.txt';a.click()}
 </script>
-</body>
-</html>
+<script>
+/* Aptech Marriage Biodata Pro add-on */
+(()=>{
+document.head.insertAdjacentHTML('beforeend','<style>'+"\n.paper{zoom:1}.paper .bio-section h3,.paper h2{color:var(--studio-accent)}\n.paper .bio-table,.paper .intro,.paper .closing{font-size:calc(12px*var(--fs,1))}.paper h2{font-size:calc(27px*var(--fs,1))}\n.paper .photo{object-fit:cover}.sym{text-align:center;font-size:26px;color:var(--studio-accent)}.sym img{height:54px}.sym small{display:block;font-size:12px}\n.paper.lay-two #previewSections{columns:2;column-gap:22px}.paper.lay-two .bio-section{clear:none}\n.paper.lay-band .bio-section h3{background:var(--studio-accent);color:#fff;padding:5px 9px;border:0}\n.paper.lay-center .bio-section h3{text-align:center}\n.paper.fr-double{border:6px double var(--studio-accent)}.paper.fr-gold{border:3px solid #b8943f;outline:1px solid #b8943f;outline-offset:-10px}\n.paper.fr-corner{position:relative}.paper.fr-corner:before,.paper.fr-corner:after{content:\"\u2740\";position:absolute;font-size:34px;color:var(--studio-accent)}.paper.fr-corner:before{top:5px;left:8px}.paper.fr-corner:after{bottom:5px;right:8px}\n#orderList div{display:flex;justify-content:space-between;font-size:12px;padding:3px 0}#renameKey{max-width:50%}\n"+'</style>');
+for(const [k,en,hi] of [["mama", "Maternal Uncle (Mama)", "मामा"], ["devak", "Devak / Kul Devta", "देवक / कुल देवता"], ["property", "Property", "संपत्ति"]]){
+ document.querySelector('#family .fields').insertAdjacentHTML('beforeend','<div class="field"><label>'+en+' / '+hi+'</label><input data-key="'+k+'"></div>');
+ const el=document.querySelector('[data-key="'+k+'"]');fields.push(el);el.addEventListener('input',()=>update());
+ labels[k]=englishLabels[k]=en;hindiLabels[k]=hi;groups[1][1].push(k);
+}
+document.getElementById('showPhoto').closest('.wide').insertAdjacentHTML('beforebegin',"<div><label for=\"symbol\">God symbol / प्रतीक</label><select id=\"symbol\"><option value=\"\">None</option><option value=\"ॐ\">Om</option><option value=\"🕉️ श्री गणेश\">Ganesh (text)</option><option value=\"☪\">Crescent</option><option value=\"☬\">Khanda</option><option value=\"✝\">Cross</option><option value=\"✋\">Jain</option><option value=\"☸\">Dharma wheel</option><option value=\"img\">Upload image</option></select></div><div><label>Own symbol image</label><input id=\"symbolFile\" type=\"file\" accept=\"image/*\"></div><div class=\"wide\"><label for=\"mantra\">Top line / मंत्र</label><input id=\"mantra\" list=\"mantras\" placeholder=\"|| श्री गणेशाय नमः ||\"><datalist id=\"mantras\"><option>|| श्री गणेशाय नमः ||</option><option>Bismillah ir-Rahman ir-Rahim</option><option>ੴ इक ओंकार</option><option>God Bless</option><option>णमो अरिहंताणं</option><option>नमो बुद्धाय</option></datalist></div><div><label for=\"layout\">Layout</label><select id=\"layout\"><option value=\"\">Table</option><option value=\"lay-two\">Two columns</option><option value=\"lay-band\">Section bands</option><option value=\"lay-center\">Centred</option></select></div><div><label for=\"frame\">Border</label><select id=\"frame\"><option value=\"\">Template default</option><option value=\"fr-double\">Double</option><option value=\"fr-gold\">Gold</option><option value=\"fr-corner\">Flower corners</option></select></div><div><label for=\"fontSize\">Text size</label><input id=\"fontSize\" type=\"range\" min=\"80\" max=\"130\" value=\"100\"></div><div><label for=\"photoZoom\">Photo zoom</label><input id=\"photoZoom\" type=\"range\" min=\"100\" max=\"200\" value=\"100\"></div><div><label for=\"photoPos\">Photo up / down</label><input id=\"photoPos\" type=\"range\" min=\"0\" max=\"100\" value=\"30\"></div><div class=\"wide\"><label>Rename a heading / field</label><div style=\"display:flex;gap:6px\"><select id=\"renameKey\"></select><input id=\"renameVal\" placeholder=\"New name\"></div></div><div class=\"wide\"><label>Section order</label><div id=\"orderList\"></div></div><div class=\"wide\"><label>About Me samples</label><button type=\"button\" class=\"action secondary\" onclick=\"sample(0)\">Boy</button> <button type=\"button\" class=\"action secondary\" onclick=\"sample(1)\">Girl</button></div><input type=\"hidden\" id=\"orderState\"><input type=\"hidden\" id=\"renameState\">");
+document.querySelector('.toolbar button').insertAdjacentHTML('afterend',"<button type=\"button\" onclick=\"exportAs('pdf')\">PDF</button><button type=\"button\" onclick=\"exportAs('jpg')\">JPG</button><button type=\"button\" onclick=\"exportAs('png')\">PNG</button><button type=\"button\" onclick=\"exportWord()\">Word</button><button type=\"button\" onclick=\"exportAs('share')\">WhatsApp / Share</button>");
+document.querySelector('[onclick="setStudioLanguage(\'hi\')"]').insertAdjacentHTML('afterend','<button type="button" class="action secondary" onclick="setStudioLanguage(\'bi\')">हिन्दी + English</button>');
+for(const u of ['html2canvas/1.4.1/html2canvas.min.js','jspdf/2.5.1/jspdf.umd.min.js']){const t=document.createElement('script');t.src='https://cdnjs.cloudflare.com/ajax/libs/'+u;document.head.appendChild(t)}
+})();
+
+/* Aptech Pro features */
+const $=id=>document.getElementById(id);
+const hiTitles=['व्यक्तिगत जानकारी','पारिवारिक पृष्ठभूमि','शिक्षा और करियर','जीवनशैली और रुचियां','जीवनसाथी की पसंद','संपर्क विवरण'];
+const enTitles=groups.map(g=>g[0]);let symbolImg='';
+const pick=(en,hi)=>studioLanguage==='hi'?hi:studioLanguage==='bi'?hi+' / '+en:en;
+setStudioLanguage=m=>{studioLanguage=m;Object.keys(labels).forEach(k=>labels[k]=pick(englishLabels[k],hindiLabels[k]||englishLabels[k]));update()};
+const names=()=>{try{return JSON.parse($('renameState').value||'{}')}catch(e){return{}}};
+const order=()=>$('orderState').value?$('orderState').value.split(',').map(Number):[0,1,2,3,4,5];
+update=function(){
+ const n=names(),p=$('paper');
+ $('pName').textContent=val('name')||'Your Full Name';
+ $('pHeading').textContent=val('heading')||pick('MARRIAGE BIODATA','विवाह परिचय');
+ $('pAbout').textContent=val('about');
+ $('pClosing').textContent=val('contactperson')?pick('Contact','संपर्क')+': '+val('contactperson'):'';
+ $('previewPhoto').innerHTML=photoData&&$('showPhoto').checked?'<img class="photo" src="'+cropped()+'" alt="">':'';
+ let h='';order().forEach(i=>{const keys=groups[i][1];if(i===3&&!$('showLifestyle').checked||i===4&&!$('showPreferences').checked)return;
+  const rows=keys.filter(val).map(k=>'<tr><td>'+esc(n[k]||labels[k])+'</td><td>'+esc(val(k)).replace(/\n/g,'<br>')+'</td></tr>').join('');
+  if(rows)h+='<section class="bio-section"><h3>'+esc(n['#'+i]||pick(enTitles[i],hiTitles[i]))+'</h3><table class="bio-table">'+rows+'</table></section>'});
+ const c=aptechCustomFields.filter(x=>x.label.trim()&&x.value.trim());
+ if(c.length)h+='<section class="bio-section"><h3>'+pick('Additional Information','अन्य जानकारी')+'</h3><table class="bio-table">'+c.map(x=>'<tr><td>'+esc(x.label)+'</td><td>'+esc(x.value)+'</td></tr>').join('')+'</table></section>';
+ $('previewSections').innerHTML=h||'<p class="empty">Form भरें, preview यहां दिखेगा।</p>';
+ let s=$('symBox');if(!s){s=document.createElement('div');s.id='symBox';s.className='sym';p.prepend(s)}
+ const v=$('symbol').value;s.innerHTML=(v==='img'?(symbolImg?'<img src="'+symbolImg+'">':''):esc(v))+'<small>'+esc($('mantra').value)+'</small>';
+};
+applyStudioSettings=function(){
+ const p=$('paper');p.className='paper tpl-'+chosen;
+ [$('photoStyle').value,$('density').value,$('layout').value,$('frame').value].forEach(c=>c&&p.classList.add(c));
+ p.style.fontFamily=$('fontStyle').value;p.style.setProperty('--fs',$('fontSize').value/100);
+ if(p.dataset.acc)p.style.setProperty('--studio-accent',$('accentColor').value);
+ drawOrder();update();
+};
+$('accentColor').addEventListener('input',()=>{$('paper').dataset.acc=1;applyStudioSettings()});
+document.querySelectorAll('.template').forEach(b=>b.addEventListener('click',()=>{delete $('paper').dataset.acc;$('paper').style.removeProperty('--studio-accent');applyStudioSettings()}));
+['symbol','mantra','layout','frame','fontSize','photoZoom','photoPos'].forEach(id=>$(id).addEventListener('input',applyStudioSettings));
+$('symbolFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{symbolImg=r.result;$('symbol').value='img';update()};r.readAsDataURL(f)});
+enTitles.forEach((t,i)=>$('renameKey').add(new Option('Section: '+t,'#'+i)));
+fields.forEach(e=>{const k=e.dataset.key;if(labels[k])$('renameKey').add(new Option(englishLabels[k],k))});
+$('renameKey').onchange=()=>$('renameVal').value=names()[$('renameKey').value]||'';
+$('renameVal').oninput=()=>{const n=names();n[$('renameKey').value]=$('renameVal').value;$('renameState').value=JSON.stringify(n);update()};
+function drawOrder(){$('orderList').innerHTML=order().map((g,i)=>'<div>'+enTitles[g]+(i?'<button type="button" onclick="moveUp('+i+')">↑</button>':'')+'</div>').join('')}
+function moveUp(i){const o=order();[o[i-1],o[i]]=[o[i],o[i-1]];$('orderState').value=o.join();drawOrder();update()}
+function sample(g){const e=document.querySelector('[data-key="about"]');if(e.value&&!confirm('Replace About Me text?'))return;
+ e.value=g?'I am a cheerful, family-loving person who values respect and honesty. I enjoy reading, cooking and travelling.':'I am a calm and hard-working person who values family and honesty. I enjoy music, sports and spending time with family.';update()}
+const fileBase=()=>(val('name')||'marriage').replace(/[^\p{L}\p{M}\p{N}]+/gu,'-')+'-biodata';
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+async function exportAs(type){
+ if(!window.html2canvas||!window.jspdf){notify('Internet चाहिए, या Print / Save as PDF use करें।');return}
+ notify('File बन रही है...');
+ const cv=await html2canvas($('paper'),{scale:2.5,useCORS:true});
+ if(type==='jpg'||type==='png'){cv.toBlob(b=>save(b,fileBase()+'.'+type),type==='jpg'?'image/jpeg':'image/png',.95);return}
+ const pdf=new jspdf.jsPDF('p','mm','a4');let h=cv.height*210/cv.width,w=210;
+ if(h>297&&h<=340){w=210*297/h;h=297}
+ const img=cv.toDataURL('image/jpeg',.93);
+ for(let y=0;y<h-1;y+=297){if(y)pdf.addPage();pdf.addImage(img,'JPEG',(210-w)/2,-y,w,h)}
+ const blob=pdf.output('blob'),name=fileBase()+'.pdf';
+ if(type==='share'){const f=new File([blob],name,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}
+  notify('PDF download हुई, WhatsApp में attach करें।')}
+ save(blob,name)}
+function exportWord(){const c=$('paper').cloneNode(true);c.querySelectorAll('img').forEach(i=>{i.width=110;i.height=i.closest('.sym')?54:130});
+ save(new Blob(['\ufeff<html><head><meta charset="utf-8"><style>body{font-family:Arial}h2,h3,.sub,.sym,.intro{text-align:center}table{width:100%}td{padding:3px;vertical-align:top}</style></head><body>'+c.innerHTML+'</body></html>'],{type:'application/msword'}),fileBase()+'.doc')}
+const oldLoad=loadDraft;loadDraft=()=>{oldLoad();drawOrder();update()};
+applyStudioSettings();
+
+const extraIds=['symbol','mantra','layout','frame','fontSize','photoZoom','photoPos','orderState','renameState'];
+const oldSave=saveDraft;saveDraft=()=>{oldSave();try{localStorage.setItem('aptechBiodataPro',JSON.stringify(Object.fromEntries(extraIds.map(i=>[i,$(i).value]))))}catch(e){}};
+const prevLoad=loadDraft;loadDraft=()=>{try{const d=JSON.parse(localStorage.getItem('aptechBiodataPro')||'{}');Object.entries(d).forEach(([i,v])=>$(i).value=v)}catch(e){}prevLoad();applyStudioSettings()};
+Object.assign(window,{exportAs,exportWord,moveUp,sample});
+
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+#pClosing{display:none}#templates .prem{color:#fff;background:var(--b);border:2px solid #c9a24b}
+.paper[class*="tpl-p"]{position:relative;padding:58px 54px;font-family:Marcellus,"Noto Serif Devanagari",Georgia,serif!important;border:10px solid var(--edge);color:var(--ink);background-color:var(--bg);background-repeat:no-repeat;background-size:96px 96px;background-position:left top,right top,left bottom,right bottom}
+.paper[class*="tpl-p"]::before{content:"";position:absolute;inset:14px;border:2px solid #c9a24b;pointer-events:none}
+.paper[class*="tpl-p"] h2{font-size:calc(32px*var(--fs,1));letter-spacing:1px}
+.paper[class*="tpl-p"] .sub{letter-spacing:2px;color:var(--studio-accent)}
+.paper[class*="tpl-p"] .bio-section h3{text-align:center;font-size:16px;border-bottom:1px solid #c9a24b;padding-bottom:6px}
+.paper[class*="tpl-p"] .bio-section h3::before{content:"❖  "}.paper[class*="tpl-p"] .bio-section h3::after{content:"  ❖"}
+.paper[class*="tpl-p"] .bio-table td{color:var(--ink)}.paper[class*="tpl-p"] .photo{border:4px solid #c9a24b}
+</style>
+<script>
+(()=>{
+const P=[['Shahi Maroon','#7b1430','#fffaf0','#2d1a1a','#7b1430'],['Navy Gold','#e4c56f','#111d3b','#f5efe0','#0a1228'],['Emerald','#e4c56f','#0d3b30','#f3f0df','#08271f'],['Ivory Gold','#8a651c','#fffdf5','#332b1c','#b8943f'],['Rose Blush','#9d3d60','#fff4f6','#3b2430','#c86f8d'],['Peacock','#075e66','#f2fbfa','#14323a','#075e66'],['Black Gold','#e4c56f','#161514','#f4ecd8','#000000'],['Kesariya','#a4470f','#fff6e6','#3a2616','#d4761f']];
+let css='';P.forEach(([n,a,bg,ink,edge],i)=>{
+ const svg=r=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><g transform="rotate('+r+' 48 48)" fill="none" stroke="#c9a24b" stroke-width="1.6"><path d="M22 90V22H90M28 66V28H66"/><path d="M22 58C48 56 56 48 58 22M22 44C36 43 43 36 44 22"/><circle cx="33" cy="33" r="6" fill="#c9a24b"/></g></svg>')+'")';
+ css+='.paper.tpl-p'+i+'{--studio-accent:'+a+';--bg:'+bg+';--ink:'+ink+';--edge:'+edge+';background-image:'+[0,90,270,180].map(svg).join()+'}';
+ const b=document.createElement('button');b.className='template prem';b.dataset.template='p'+i;b.textContent='★ '+n;b.style.setProperty('--b',i%4===3||i>3?edge:(i?bg:edge));b.style.setProperty('--c','#c9a24b');
+ b.onclick=()=>{chosen='p'+i;document.querySelectorAll('.template').forEach(x=>x.classList.toggle('active',x===b));const p=$('paper');delete p.dataset.acc;p.style.removeProperty('--studio-accent');applyStudioSettings()};
+ $('templates').insertBefore(b,$('templates').children[i]||null)});
+document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
+$('templates').children[0].click();
+})();
+/* one A4 page: widen the sheet until the content fits, then scale it down */
+function fitPage(){const p=$('paper');let w=700;p.style.maxWidth='none';
+ for(;;){p.style.width=w+'px';p.style.minHeight='0';if(p.offsetHeight<=w*1.41||w>=1400)break;w+=25}
+ p.style.minHeight=Math.floor(w*1.41)+'px';return w}
+function unfit(){const p=$('paper');['width','minHeight','maxWidth','zoom'].forEach(k=>p.style[k]='')}
+addEventListener('beforeprint',()=>{const w=fitPage();$('paper').style.zoom=793/w});addEventListener('afterprint',unfit);
+document.head.insertAdjacentHTML('beforeend','<style>@media print{body{background:#fff}#paper{margin:0;box-shadow:none}.panel{border:0}}</style>');
+exportAs=async function(type){
+ if(!window.html2canvas||!window.jspdf)return notify('Internet चाहिए, या Print / Save PDF use करें।');
+ let cv;try{await document.fonts.ready;fitPage();cv=await html2canvas($('paper'),{scale:2,useCORS:true})}finally{unfit()}
+ const name=fileBase()+'.'+(type==='share'?'pdf':type);
+ if(type==='jpg'||type==='png')return cv.toBlob(b=>save(b,name),type==='jpg'?'image/jpeg':'image/png',.95);
+ const pdf=new jspdf.jsPDF('p','mm','a4'),r=Math.min(210/cv.width,297/cv.height);
+ pdf.addImage(cv.toDataURL('image/jpeg',.94),'JPEG',(210-cv.width*r)/2,0,cv.width*r,cv.height*r);
+ const blob=pdf.output('blob');
+ if(type==='share'){const f=new File([blob],name,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}notify('PDF download करके WhatsApp में attach करें।')}
+ save(blob,name)};
+</script>
+</body></html>
