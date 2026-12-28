@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Compare two PDF files page by page. Find added, removed and changed text with Aptech PDF Compare. Files are processed locally in your browser.">
+<title>Aptech PDF Compare | Compare PDF Files Online</title>
+<style>
+:root{--navy:#10234b;--blue:#2563eb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fc;--green:#15803d;--red:#b91c1c;--amber:#a16207}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Segoe UI,Arial,sans-serif;color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#081a3b,#173d83);color:white;padding:22px 16px}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}.brand{font-weight:800;letter-spacing:.3px}.brand small{display:block;font-size:12px;font-weight:500;color:#cbd5e1}
+.hero{text-align:center;padding:30px 0 24px}.hero h1{margin:0 0 8px;font-size:clamp(27px,4vw,38px)}.hero p{margin:0;color:#dbeafe}
+main{max-width:1120px;margin:24px auto;padding:0 16px}.upload-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.upload-card,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 24px #10234b0b}
+.upload-card h2{font-size:18px;margin:0 0 12px}.drop{border:2px dashed #b8c8e4;border-radius:12px;min-height:160px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:#f8faff;cursor:pointer}
+.drop:hover{border-color:var(--blue);background:#f1f6ff}.drop strong{display:block;color:var(--navy);font-size:16px}.drop span{font-size:13px;color:var(--muted)}input[type=file]{display:none}.file-name{display:block;margin-top:10px;color:var(--green);font-size:13px;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.btn{border:0;border-radius:9px;padding:12px 19px;font-weight:700;cursor:pointer;background:var(--blue);color:white}.btn.secondary{background:#e8eef9;color:var(--navy)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.status{padding:12px 14px;border-radius:10px;background:#eef4ff;color:#244477;margin:14px 0;font-size:14px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.metric{background:white;border:1px solid var(--line);border-radius:12px;padding:14px}.metric b{display:block;font-size:24px}.metric span{font-size:12px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:12px 0}.added{background:#dcfce7;color:#14532d}.removed{background:#fee2e2;color:#7f1d1d}.changed{background:#fef3c7;color:#78350f}
+.page-result{background:white;border:1px solid var(--line);border-radius:13px;margin:14px 0;overflow:hidden}.page-head{padding:11px 15px;background:#f1f5fb;font-weight:700;display:flex;justify-content:space-between;gap:8px}.columns{display:grid;grid-template-columns:1fr 1fr}.col{padding:14px;min-width:0}.col+ .col{border-left:1px solid var(--line)}.col h3{font-size:13px;color:var(--muted);margin:0 0 9px}.diff-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.65;max-height:360px;overflow:auto}.empty{color:#94a3b8;font-style:italic}.note{font-size:12px;color:var(--muted);margin:18px 0}.hidden{display:none}
+@media(max-width:700px){.upload-grid,.columns{grid-template-columns:1fr}.col+ .col{border-left:0;border-top:1px solid var(--line)}.summary{grid-template-columns:repeat(2,1fr)}main{padding:0 12px}.upload-card,.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">APTECH TOOLS<small>Learn • Create • Grow</small></div><div class="hero"><h1>PDF Compare</h1><p>Compare two PDF files and find text changes page by page.</p></div></div></header>
+<main>
+<section class="upload-grid">
+ <div class="upload-card"><h2>PDF A · Original</h2><label class="drop" for="fileA"><div><strong>＋ Choose first PDF</strong><span>or drop your original PDF here<br>PDF format only</span></div></label><input id="fileA" type="file" accept="application/pdf,.pdf"><span class="file-name" id="nameA">No file selected</span></div>
+ <div class="upload-card"><h2>PDF B · Revised</h2><label class="drop" for="fileB"><div><strong>＋ Choose second PDF</strong><span>or drop your revised PDF here<br>PDF format only</span></div></label><input id="fileB" type="file" accept="application/pdf,.pdf"><span class="file-name" id="nameB">No file selected</span></div>
+</section>
+<div class="actions"><button class="btn" id="compareBtn" disabled>Compare PDFs</button><button class="btn secondary" id="resetBtn">Reset</button><button class="btn secondary" id="downloadBtn" disabled>Download Report</button></div>
+<div class="status" id="status" role="status">Select two PDF files to begin. Your documents are processed in this browser and are not uploaded.</div>
+<section id="results" class="hidden">
+ <div class="summary">
+  <div class="metric"><b id="pagesA">0</b><span>Pages in PDF A</span></div><div class="metric"><b id="pagesB">0</b><span>Pages in PDF B</span></div><div class="metric"><b id="changed">0</b><span>Pages with text changes</span></div><div class="metric"><b id="same">0</b><span>Pages with no text changes</span></div>
+ </div>
+ <div class="panel"><h2 style="margin:0">Comparison results</h2><div class="legend"><span class="added">Added in PDF B</span><span class="removed">Removed from PDF A</span><span class="changed">Modified / different</span></div><div id="pageResults"></div></div>
+</section>
+<p class="note">Note: This version compares extractable text and page counts. It does not yet detect visual-only changes, handwriting, scanned-page text, or OCR differences. Password-protected PDFs may not open. Always review important legal or official documents manually.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsdiff/5.2.0/diff.min.js"></script>
+<script>
+(() => {
+ const $=id=>document.getElementById(id);
+ const state={a:null,b:null,report:""};
+ if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";}
+ function setFile(which,file){
+  if(!file)return;
+  if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){alert("Please select a PDF file.");return;}
+  state[which]=file;$("name"+which.toUpperCase()).textContent=file.name+" ("+(file.size/1024/1024).toFixed(2)+" MB)";
+  $("compareBtn").disabled=!(state.a&&state.b);$("results").classList.add("hidden");$("downloadBtn").disabled=true;
+ }
+ ["A","B"].forEach(k=>{
+  $("file"+k).addEventListener("change",e=>setFile(k.toLowerCase(),e.target.files[0]));
+  const drop=document.querySelector('label[for="file'+k+'"]');
+  ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.style.borderColor="#2563eb"}));
+  ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.style.borderColor="#b8c8e4";if(ev==="drop")setFile(k.toLowerCase(),e.dataTransfer.files[0])}));
+ });
+ async function extract(file){
+  const data=new Uint8Array(await file.arrayBuffer());
+  const pdf=await pdfjsLib.getDocument({data}).promise;
+  const pages=[];
+  for(let n=1;n<=pdf.numPages;n++){
+   const p=await pdf.getPage(n),c=await p.getTextContent();
+   pages.push(c.items.map(x=>x.str).join(" ").replace(/\s+/g," ").trim());
+  }
+  return pages;
+ }
+ function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+ function renderDiff(oldText,newText){
+  if(!window.Diff)return {a:escapeHtml(oldText||"(No extractable text)"),b:escapeHtml(newText||"(No extractable text)")};
+  const parts=Diff.diffWords(oldText,newText);
+  let a="",b="";
+  parts.forEach(p=>{
+   const t=escapeHtml(p.value);
+   if(p.added)b+='<mark class="added">'+t+'</mark>';
+   else if(p.removed)a+='<mark class="removed">'+t+'</mark>';
+   else{a+=t;b+=t;}
+  });
+  return {a:a||'<span class="empty">(No extractable text)</span>',b:b||'<span class="empty">(No extractable text)</span>'};
+ }
+ $("compareBtn").addEventListener("click",async()=>{
+  if(!state.a||!state.b)return;
+  $("compareBtn").disabled=true;$("status").textContent="Reading PDF files and comparing page text. Please wait...";
+  $("pageResults").innerHTML="";let a,b;
+  try{
+   if(!window.pdfjsLib)throw new Error("PDF reader library could not load. Check your internet connection and try again.");
+   a=await extract(state.a);b=await extract(state.b);
+   let changed=0,same=0,report=["APTECH PDF COMPARE REPORT","PDF A: "+state.a.name,"PDF B: "+state.b.name,"Pages in PDF A: "+a.length,"Pages in PDF B: "+b.length,""];
+   const total=Math.max(a.length,b.length);
+   for(let i=0;i<total;i++){
+    const x=a[i]??"",y=b[i]??"",isChanged=x!==y;
+    if(isChanged)changed++;else same++;
+    report.push("PAGE "+(i+1)+(isChanged?" — CHANGED":" — NO TEXT CHANGE"),"PDF A: "+(x||"[No page / no extractable text]"),"PDF B: "+(y||"[No page / no extractable text]"),"");
+    const d=renderDiff(x,y),box=document.createElement("article");box.className="page-result";
+    box.innerHTML='<div class="page-head"><span>Page '+(i+1)+'</span><span>'+(i>=a.length?'Only in PDF B':i>=b.length?'Only in PDF A':isChanged?'Text changed':'No text change')+'</span></div><div class="columns"><div class="col"><h3>PDF A · Original</h3><div class="diff-text">'+(i>=a.length?'<span class="empty">Page not present</span>':d.a)+'</div></div><div class="col"><h3>PDF B · Revised</h3><div class="diff-text">'+(i>=b.length?'<span class="empty">Page not present</span>':d.b)+'</div></div></div>';
+    $("pageResults").appendChild(box);
+   }
+   state.report=report.join("\n");$("pagesA").textContent=a.length;$("pagesB").textContent=b.length;$("changed").textContent=changed;$("same").textContent=same;
+   $("results").classList.remove("hidden");$("downloadBtn").disabled=false;
+   $("status").textContent="Comparison complete. "+changed+" page(s) contain text or page-count differences.";
+  }catch(err){$("status").textContent="Could not compare these files: "+err.message;}
+  finally{$("compareBtn").disabled=!(state.a&&state.b);}
+ });
+ $("downloadBtn").addEventListener("click",()=>{
+  const blob=new Blob([state.report],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="Aptech-PDF-Compare-Report.txt";a.click();URL.revokeObjectURL(url);
+ });
+ $("resetBtn").addEventListener("click",()=>{
+  state.a=state.b=null;state.report="";["A","B"].forEach(k=>{$("file"+k).value="";$("name"+k).textContent="No file selected";});
+  $("compareBtn").disabled=true;$("downloadBtn").disabled=true;$("results").classList.add("hidden");$("status").textContent="Select two PDF files to begin. Your documents are processed in this browser and are not uploaded.";
+ });
+})();
+</script>
+</body>
+</html>
