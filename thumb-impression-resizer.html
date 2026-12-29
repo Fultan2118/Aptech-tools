@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aptech Thumb Impression Resizer</title>
+<meta name="description" content="Crop, enhance and resize thumb impressions for government job applications. Set exact dimensions or target KB size.">
+<style>
+:root{--navy:#211d55;--purple:#7566d9;--ink:#263044;--muted:#697386;--line:#dce2ec;--bg:#f4f6fb}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(135deg,#201c55,#292568);color:var(--ink);line-height:1.5}
+header{max-width:900px;margin:18px auto 0;padding:14px 20px;background:#fff;border-radius:12px;font-size:13px;color:#596174}
+header a{color:#5448b9;text-decoration:none}main{max-width:760px;margin:18px auto 40px;padding:0 14px}
+.hero{text-align:center;color:#fff;padding:12px 10px 24px}.hero h1{font-size:clamp(26px,5vw,38px);margin:0 0 6px}.hero p{margin:0;color:#e2e2fa;font-size:14px}
+.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}.pills span{background:#ffffff20;border:1px solid #ffffff24;border-radius:30px;padding:6px 13px;font-size:12px}
+.panel,.guide{background:#fff;border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 12px 35px #100d3b30}
+h2{font-size:16px;margin:0 0 12px}.sub{font-size:12px;color:var(--muted);margin:-6px 0 12px}
+.presets,.filters,.actions{display:flex;gap:8px;flex-wrap:wrap}.presets{margin-bottom:18px}
+button,.filelabel{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:10px;background:#f7f8fc;color:#374151;padding:9px 12px;font-size:13px}
+button:hover,.filelabel:hover{border-color:var(--purple);color:#5144b8}button.active{background:#efedff;border-color:var(--purple);color:#5144b8;font-weight:700}
+.upload{display:block;border:2px dashed #cbd3e1;border-radius:14px;background:#fafbfe;text-align:center;padding:28px 12px;cursor:pointer;margin-bottom:22px}
+.upload strong{display:block;margin:6px 0}.upload small{color:#8992a3;font-size:11px}input[type=file]{display:none}
+.preview{height:250px;border-radius:12px;background-color:#f4f6fa;background-image:linear-gradient(45deg,#e5e9f0 25%,transparent 25%),linear-gradient(-45deg,#e5e9f0 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e5e9f0 75%),linear-gradient(-45deg,transparent 75%,#e5e9f0 75%);background-size:18px 18px;background-position:0 0,0 9px,9px -9px,-9px 0;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:18px;position:relative}
+#source{max-width:100%;max-height:100%;display:none;touch-action:none;user-select:none}
+#cropBox{position:absolute;border:2px solid #7465dc;box-shadow:0 0 0 999px #1117;display:none;cursor:move;touch-action:none}
+.filter{flex:1;min-width:105px;text-align:center}.filter b{display:block;font-size:18px}.filter small{font-size:11px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.field{flex:1;min-width:130px}.field label{display:block;font-size:12px;color:#5c6677;margin-bottom:5px}.field input,.field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}
+.mode{display:flex;background:#f0f2f8;padding:4px;border-radius:30px;margin:16px auto;max-width:360px}.mode button{flex:1;border:0;border-radius:24px;background:transparent}.mode button.active{background:#fff;box-shadow:0 2px 8px #17255418}
+.check{display:flex;align-items:center;gap:7px;font-size:12px;color:#586174;margin:8px 0 14px}
+.actions{justify-content:center;margin-top:18px}.primary{background:#a98cf0;color:#fff;border:0;font-weight:700;padding:12px 18px}.primary:hover{background:#8d70db;color:#fff}.download{background:#fff;font-weight:700;padding:12px 18px}.status{font-size:12px;color:#667085;text-align:center;margin-top:12px;min-height:18px}
+.guide h2{font-size:18px}.guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.guide-grid div{background:#f7f8fc;border-radius:10px;padding:10px}.guide-grid b{display:block;color:#5144b8;font-size:12px}.guide-grid span{font-size:11px;color:#697386}
+@media(max-width:560px){.panel{padding:16px}.guide-grid{grid-template-columns:repeat(2,1fr)}.preview{height:220px}.filter{min-width:calc(50% - 8px)}}
+</style>
+</head>
+<body>
+<header><a href="cyber2.html">Home</a> / Aptech Thumb Impression Resizer</header>
+<main>
+<section class="hero"><h1>Thumb Impression Resizer</h1><p>Crop, enhance and resize thumb impressions for official documents, applications and forms.</p><div class="pills"><span>◉ Thumb Impression</span><span>✂ Precision Crop</span><span>▣ KB Control</span><span>✦ Enhance</span></div></section>
+<section class="panel">
+<h2>▣ Common Document Sizes</h2>
+<div class="presets">
+<button data-w="600" data-h="600">Passport</button><button data-w="600" data-h="600">Visa</button><button data-w="450" data-h="450">PAN Card</button><button data-w="600" data-h="600">Aadhaar</button><button data-w="600" data-h="600">Voter ID</button>
+</div>
+<h2>1. Upload Thumb Impression</h2>
+<label class="upload" for="file"><div style="font-size:28px;color:#8175df">◎</div><strong>Upload Thumb Impression</strong><small>Click to browse or drag and drop<br>Supports JPG, PNG, GIF (Max 10MB)</small></label>
+<input id="file" type="file" accept="image/jpeg,image/png,image/gif">
+<h2>2. Preview &amp; Crop</h2><p class="sub">Image par drag karke crop area select karein. Crop box ko move kar sakte hain.</p>
+<div class="preview" id="stage"><img id="source" alt="Uploaded thumb impression"><div id="cropBox"></div><span id="placeholder" style="color:#8992a3;font-size:12px">Crop image to see preview</span></div>
+<h2>3. Enhance Thumb Impression</h2>
+<div class="filters">
+<button class="filter active" data-filter="normal"><b>▧</b><small>Normal</small></button><button class="filter" data-filter="invert"><b>◐</b><small>Invert</small></button><button class="filter" data-filter="bw"><b>●</b><small>Black &amp; White</small></button><button class="filter" data-filter="contrast"><b>☼</b><small>High Contrast</small></button><button class="filter" data-filter="stamp"><b>♟</b><small>Stamp Effect</small></button>
+</div>
+<h2 style="margin-top:20px">4. Resize Options</h2>
+<div class="mode"><button id="dimMode" class="active">✣ By Dimensions</button><button id="kbMode">▣ By KB Size</button></div>
+<div id="dimFields" class="row"><div class="field"><label for="width">Width (px)</label><input id="width" type="number" min="1" placeholder="Auto"></div><div class="field"><label for="height">Height (px)</label><input id="height" type="number" min="1" placeholder="Auto"></div></div>
+<div id="kbFields" class="row" hidden><div class="field"><label for="targetKB">Target file size (KB)</label><input id="targetKB" type="number" min="1" max="10240" placeholder="e.g. 50"></div><div class="field"><label for="format">Output format</label><select id="format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div></div>
+<label class="check"><input type="checkbox" id="ratio" checked> Maintain Aspect Ratio</label>
+<div class="actions"><button class="primary" id="png">↓ Download PNG</button><button class="download" id="jpg">↓ Download JPG</button><button class="download" id="reset">↻ Reset</button><button class="download" id="new">＋ New Impression</button></div>
+<div class="status" id="status" aria-live="polite">Your image stays on this device. No server upload.</div>
+</section>
+<section class="guide"><h2>Thumb Impression Size Guide</h2><div class="guide-grid"><div><b>Passport</b><span>2×2 inch (600×600 px)<br>20–30 KB*</span></div><div><b>Visa</b><span>2×2 inch (600×600 px)<br>20–30 KB*</span></div><div><b>PAN Card</b><span>1.5×1.5 inch (450×450 px)<br>10–15 KB*</span></div><div><b>Aadhaar</b><span>2×2 inch (600×600 px)<br>20–30 KB*</span></div></div><p class="sub" style="margin-top:12px">*Application ke official instructions ke hisaab se dimensions aur KB limit verify karein.</p></section>
+</main>
+<script>
+(()=>{const $=id=>document.getElementById(id);let img=null,objectUrl='',filter='normal',mode='dim',crop=null,drag=null;
+const source=$('source'),box=$('cropBox'),stage=$('stage');
+function say(t){$('status').textContent=t}
+function fitCrop(){if(!img)return;const r=source.getBoundingClientRect(),s=stage.getBoundingClientRect();crop={x:r.left-s.left+r.width*.2,y:r.top-s.top+r.height*.15,w:r.width*.6,h:r.height*.7};drawBox()}
+function drawBox(){if(!crop)return;box.style.display='block';box.style.left=crop.x+'px';box.style.top=crop.y+'px';box.style.width=crop.w+'px';box.style.height=crop.h+'px'}
+$('file').addEventListener('change',e=>load(e.target.files[0]));
+function load(file){if(!file)return;if(!/^image\/(jpeg|png|gif)$/.test(file.type)||file.size>10*1024*1024){say('JPG, PNG ya GIF file chunein (maximum 10MB).');return}if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(file);img=new Image();img.onload=()=>{source.src=objectUrl;source.style.display='block';$('placeholder').style.display='none';requestAnimationFrame(fitCrop);say('Image loaded. Drag on image to adjust crop area.')};img.onerror=()=>say('Image load nahi ho paayi.');img.src=objectUrl}
+stage.addEventListener('pointerdown',e=>{if(!img)return;const r=stage.getBoundingClientRect();drag={sx:e.clientX-r.left,sy:e.clientY-r.top,initial:crop};stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;const r=stage.getBoundingClientRect(),x=Math.max(0,Math.min(r.width,e.clientX-r.left)),y=Math.max(0,Math.min(r.height,e.clientY-r.top));let x0=Math.min(drag.sx,x),y0=Math.min(drag.sy,y),w=Math.abs(x-drag.sx),h=Math.abs(y-drag.sy);if(w>12&&h>12){crop={x:x0,y:y0,w,h};drawBox()}});
+stage.addEventListener('pointerup',()=>{drag=null});
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));source.style.filter=filter==='invert'?'invert(1)':filter==='bw'?'grayscale(1)':filter==='contrast'?'grayscale(1) contrast(2.1)':filter==='stamp'?'grayscale(1) contrast(3) brightness(1.1)':'none'});
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{$('width').value=b.dataset.w;$('height').value=b.dataset.h;say('Preset selected: '+b.textContent+'. Check the application size requirements.')});
+$('dimMode').onclick=()=>setMode('dim');$('kbMode').onclick=()=>setMode('kb');
+function setMode(m){mode=m;$('dimMode').classList.toggle('active',m==='dim');$('kbMode').classList.toggle('active',m==='kb');$('dimFields').hidden=m!=='dim';$('kbFields').hidden=m!=='kb'}
+function render(type){if(!img){say('Pehle thumb impression upload karein.');return}const sr=source.getBoundingClientRect(),st=stage.getBoundingClientRect(),scaleX=img.naturalWidth/sr.width,scaleY=img.naturalHeight/sr.height;let c=crop||{x:sr.left-st.left,y:sr.top-st.top,w:sr.width,h:sr.height};let sx=Math.max(0,(c.x-(sr.left-st.left))*scaleX),sy=Math.max(0,(c.y-(sr.top-st.top))*scaleY),sw=Math.min(img.naturalWidth-sx,c.w*scaleX),sh=Math.min(img.naturalHeight-sy,c.h*scaleY);if(sw<2||sh<2){say('Valid crop area select karein.');return}
+let w=+$('width').value||Math.round(sw),h=+$('height').value||Math.round(sh);if($('ratio').checked){const ratio=sw/sh;if($('width').value&&!$('height').value)h=Math.round(w/ratio);else if($('height').value&&!$('width').value)w=Math.round(h*ratio)}
+w=Math.max(1,Math.min(5000,w));h=Math.max(1,Math.min(5000,h));const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');ctx.filter=filter==='invert'?'invert(1)':filter==='bw'?'grayscale(1)':filter==='contrast'?'grayscale(1) contrast(2.1)':filter==='stamp'?'grayscale(1) contrast(3) brightness(1.1)':'none';ctx.drawImage(img,sx,sy,sw,sh,0,0,w,h);
+const mime=type||$('format').value||'image/png';if(mode==='kb'&&$('targetKB').value){const target=+$('targetKB').value*1024;if(mime==='image/png'){say('PNG mein exact KB guarantee nahi hoti. JPG choose karein for target-size compression.');return}let lo=.05,hi=.95,best=null;for(let i=0;i<12;i++){const q=(lo+hi)/2;const data=canvas.toDataURL('image/jpeg',q);const bytes=Math.ceil(data.length*3/4);if(bytes<=target){best=data;lo=q}else hi=q}if(!best){say('Target KB bahut kam hai. Dimensions kam karke try karein.');return}download(best,'thumb-impression.jpg');say('Downloaded: approx '+Math.round(best.length*3/4/1024)+' KB. Actual size browser ke hisaab se thoda differ kar sakta hai.');return}
+download(canvas.toDataURL(mime,mime==='image/jpeg'?.92:undefined),mime==='image/jpeg'?'thumb-impression.jpg':'thumb-impression.png');say('Image processed and downloaded. Verify final file against the application requirements.')}
+function download(data,name){const a=document.createElement('a');a.href=data;a.download=name;document.body.append(a);a.click();a.remove()}
+$('png').onclick=()=>render('image/png');$('jpg').onclick=()=>render('image/jpeg');
+$('reset').onclick=()=>{filter='normal';source.style.filter='none';document.querySelectorAll('[data-filter]').forEach((x,i)=>x.classList.toggle('active',i===0));$('width').value='';$('height').value='';$('targetKB').value='';$('ratio').checked=true;setMode('dim');if(img)fitCrop();say('Settings reset.')};
+$('new').onclick=()=>{$('file').value='';source.style.display='none';box.style.display='none';$('placeholder').style.display='block';img=null;crop=null;if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl='';say('Upload a new thumb impression.')};
+})();
+</script>
+</body></html>
