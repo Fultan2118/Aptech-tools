@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>Aptech Student Calendar & Habit Tracker</title>
+<meta name="description" content="Plan study tasks, track daily habits and monitor yearly progress with Aptech Student Calendar.">
+<style>
+:root{--navy:#172554;--blue:#2563eb;--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--green:#15803d;--red:#b91c1c;--amber:#b45309}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:18px}.top{background:linear-gradient(120deg,#101c49,#254a9b);color:white;padding:22px;border-radius:18px;margin-bottom:16px}.top h1{margin:0;font-size:clamp(1.35rem,4vw,2rem)}.top p{margin:5px 0 0;color:#dbeafe}.bar,.panel,.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px}.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:15px}.bar label{font-weight:700}.bar select{padding:9px;border:1px solid var(--line);border-radius:9px;background:white}.btn{border:0;border-radius:9px;padding:9px 13px;font-weight:700;background:var(--blue);color:white}.btn.alt{background:#e8eefc;color:#1e3a8a}.btn.dark{background:var(--navy)}.btn.danger{background:#fee2e2;color:#991b1b}.btn.small{padding:6px 9px;font-size:.82rem}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:15px}.stat span{display:block;color:var(--muted);font-size:.8rem}.stat strong{font-size:1.5rem}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.85fr);gap:15px}.calhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.calhead h2{font-size:1.15rem;margin:0}.arrows{display:flex;gap:6px}.week,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.week div{text-align:center;color:var(--muted);font-weight:800;font-size:.75rem;padding:5px 0}.day{border:1px solid var(--line);background:#fff;border-radius:9px;min-height:88px;padding:7px;text-align:left;position:relative;color:var(--ink)}.day:hover{border-color:#60a5fa;background:#f8fbff}.day.out{opacity:.35}.day.today{outline:2px solid var(--blue);outline-offset:-2px}.day.selected{background:#eaf1ff;border-color:var(--blue)}.day .num{font-weight:800}.day .mini{display:block;font-size:.67rem;color:var(--muted);margin-top:5px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:3px}.day .pct{font-size:.67rem;font-weight:800;color:var(--green)}.side h2,.panel h2{font-size:1.05rem;margin:0 0 10px}.date-title{font-weight:800;margin-bottom:10px}.task{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);padding:9px;border-radius:9px;margin:7px 0}.task input{width:18px;height:18px;margin-top:2px;accent-color:var(--green)}.task.done .taskname{text-decoration:line-through;color:var(--muted)}.taskmain{min-width:0;flex:1}.taskname{font-weight:650;overflow-wrap:anywhere}.taskmeta{font-size:.72rem;color:var(--muted)}.task button{border:0;background:transparent;color:#94a3b8;font-size:1rem}.addrow{display:grid;grid-template-columns:1fr auto;gap:7px;margin:10px 0}.field{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}.taskform{display:grid;grid-template-columns:1fr 110px;gap:7px}.taskform button{grid-column:1/-1}.muted{color:var(--muted);font-size:.83rem}.progress{height:9px;background:#e8edf5;border-radius:20px;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#16a34a);width:0}.section{margin-top:15px}.tools{display:flex;gap:7px;flex-wrap:wrap}.note{min-height:82px;resize:vertical}.empty{padding:15px;text-align:center;color:var(--muted);background:#f8fafc;border-radius:9px;font-size:.85rem}.reportgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.reportgrid div{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:10px}.reportgrid b{display:block;font-size:1.15rem}.foot{text-align:center;color:var(--muted);font-size:.75rem;padding:18px}.hide{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.day{min-height:74px;padding:5px}.day .mini{font-size:.6rem}.wrap{padding:10px}}
+@media(max-width:430px){.day{min-height:61px}.day .mini{display:none}.week{gap:2px}.days{gap:3px}.day{border-radius:6px}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:1.25rem}}
+@media print{body{background:white}.top,.bar,.side,.tools,.foot,.no-print{display:none!important}.layout{display:block}.panel{border:0;padding:0}.day{min-height:85px;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><h1>Aptech Student Calendar & Habit Tracker</h1><p>Plan your day. Complete your tasks. Track your consistency.</p></header>
+<section class="bar no-print">
+<label for="year">Year</label><select id="year"></select>
+<label for="month">Month</label><select id="month"></select>
+<button class="btn alt" id="todayBtn">Today</button>
+<button class="btn alt" id="printBtn">Print calendar</button>
+<button class="btn alt" id="exportBtn">Backup data</button>
+<button class="btn alt" id="importBtn">Restore backup</button>
+<input id="fileInput" type="file" accept="application/json,.json" class="hide">
+</section>
+<section class="stats">
+<div class="stat"><span>Tasks completed this month</span><strong id="doneStat">0</strong></div>
+<div class="stat"><span>Tasks pending this month</span><strong id="pendingStat">0</strong></div>
+<div class="stat"><span>Monthly completion</span><strong id="rateStat">0%</strong></div>
+<div class="stat"><span>Current study streak</span><strong id="streakStat">0 days</strong></div>
+</section>
+<div class="layout">
+<main>
+<section class="panel">
+<div class="calhead"><h2 id="monthTitle">Calendar</h2><div class="arrows no-print"><button class="btn small alt" id="prevBtn" aria-label="Previous month">←</button><button class="btn small alt" id="nextBtn" aria-label="Next month">→</button></div></div>
+<div class="week"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+<div class="days" id="calendar"></div>
+<div class="section"><div class="muted">Monthly progress</div><div class="progress"><span id="monthProgress"></span></div><div class="muted" id="monthSummary">No tasks added yet.</div></div>
+</section>
+<section class="panel section">
+<h2>Yearly overview</h2><div class="reportgrid"><div><span class="muted">Total tasks</span><b id="yearTasks">0</b></div><div><span class="muted">Completed</span><b id="yearDone">0</b></div><div><span class="muted">Completion rate</span><b id="yearRate">0%</b></div></div>
+<p class="muted">Yearly numbers update automatically from your saved daily tasks.</p>
+</section>
+</main>
+<aside class="panel side">
+<h2 id="selectedTitle">Daily planner</h2><div class="date-title" id="selectedDate"></div>
+<div class="progress"><span id="dayProgress"></span></div><div class="muted" id="daySummary">0 of 0 tasks complete</div>
+<div id="taskList"></div>
+<form id="taskForm" class="taskform no-print">
+<input id="taskInput" class="field" maxlength="100" placeholder="Add a task (e.g. Revise Polity)" required>
+<select id="category" class="field"><option>Study</option><option>Revision</option><option>Practice</option><option>Personal</option><option>Other</option></select>
+<button class="btn" type="submit">+ Add task</button>
+</form>
+<div class="section no-print"><h2>Daily note</h2><textarea id="noteInput" class="field note" maxlength="1500" placeholder="Write today's notes, targets or reflections..."></textarea><div class="muted" id="saveStatus">Saved on this device automatically.</div></div>
+<div class="section no-print"><h2>Quick actions</h2><div class="tools"><button class="btn small alt" id="copyYesterday">Copy yesterday's tasks</button><button class="btn small alt" id="clearDay">Clear this day</button></div></div>
+</aside>
+</div>
+<section class="panel section">
+<h2>How your data works</h2><p class="muted">Your tasks and notes are stored locally in this browser on this device. Use “Backup data” regularly to save a JSON copy. “Restore backup” imports a previously exported copy. Clearing browser data may erase your tracker records.</p>
+</section>
+<div class="foot">Aptech Student Calendar & Habit Tracker · Aptech Tools</div>
+</div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),months=['January','February','March','April','May','June','July','August','September','October','November','December'],key='aptech_student_calendar_v1';
+let db={days:{}},selected=new Date();selected=new Date(selected.getFullYear(),selected.getMonth(),selected.getDate());
+const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const parseKey=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const dayData=k=>db.days[k]||(db.days[k]={tasks:[],note:''});
+const safeLoad=()=>{try{const v=JSON.parse(localStorage.getItem(key)||'{}');if(v&&v.days&&typeof v.days==='object')db=v}catch(e){db={days:{}}}};
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(db));$('saveStatus').textContent='Saved on this device · '+new Date().toLocaleTimeString()}catch(e){$('saveStatus').textContent='Could not save. Export a backup and check browser storage.'}};
+const tasksIn=(y,m)=>Object.entries(db.days).filter(([k])=>{const d=parseKey(k);return d.getFullYear()===y&&(m===undefined||d.getMonth()===m)}).flatMap(([,v])=>v.tasks||[]);
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+function fillSelectors(){for(let y=2027;y<=2050;y++){const o=new Option(y,y);$('year').add(o)}for(let m=0;m<12;m++)$('month').add(new Option(months[m],m));}
+function render(){const y=+$('year').value,m=+$('month').value;selected=new Date(y,m,Math.min(selected.getDate(),new Date(y,m+1,0).getDate()));$('monthTitle').textContent=months[m]+' '+y;
+const first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),today=dateKey(new Date()),grid=$('calendar');grid.replaceChildren();
+for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=dateKey(d),data=db.days[k],tasks=data?.tasks||[],done=tasks.filter(t=>t.done).length,b=document.createElement('button');b.type='button';b.className='day'+(d.getMonth()!==m?' out':'')+(k===today?' today':'')+(k===dateKey(selected)?' selected':'');b.setAttribute('aria-label',k+', '+done+' of '+tasks.length+' tasks complete');const n=document.createElement('span');n.className='num';n.textContent=d.getDate();b.append(n);if(tasks.length){const mini=document.createElement('span');mini.className='mini';mini.textContent=done+'/'+tasks.length+' done';b.append(mini);const p=document.createElement('span');p.className='pct';p.textContent=pct(done,tasks.length)+'%';b.append(p)}b.addEventListener('click',()=>{selected=d;render()});grid.append(b)}
+renderDay();renderStats();save();
+}
+function renderDay(){const k=dateKey(selected),data=dayData(k),tasks=data.tasks||[],done=tasks.filter(t=>t.done).length;$('selectedDate').textContent=selected.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});$('daySummary').textContent=done+' of '+tasks.length+' tasks complete';$('dayProgress').style.width=pct(done,tasks.length)+'%';$('noteInput').value=data.note||'';const list=$('taskList');list.replaceChildren();if(!tasks.length){const e=document.createElement('div');e.className='empty';e.textContent='No tasks yet. Add your first task below.';list.append(e)}
+tasks.forEach((t,i)=>{const row=document.createElement('div');row.className='task'+(t.done?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!t.done;cb.setAttribute('aria-label','Mark '+t.text+' complete');cb.addEventListener('change',()=>{t.done=cb.checked;save();render()});const main=document.createElement('div');main.className='taskmain';const name=document.createElement('div');name.className='taskname';name.textContent=t.text;const meta=document.createElement('div');meta.className='taskmeta';meta.textContent=t.category||'Study';main.append(name,meta);const del=document.createElement('button');del.type='button';del.textContent='×';del.title='Delete task';del.setAttribute('aria-label','Delete '+t.text);del.addEventListener('click',()=>{if(confirm('Delete this task?')){tasks.splice(i,1);save();render()}});row.append(cb,main,del);list.append(row)})}
+function streak(){let n=0,d=new Date();for(let i=0;i<3660;i++){const v=db.days[dateKey(d)],ts=v?.tasks||[];if(ts.length&&ts.every(t=>t.done)){n++;d.setDate(d.getDate()-1)}else if(i===0){d.setDate(d.getDate()-1)}else break}return n}
+function renderStats(){const y=+$('year').value,m=+$('month').value,ts=tasksIn(y,m),done=ts.filter(t=>t.done).length,pending=ts.length-done,all=tasksIn(y),yd=all.filter(t=>t.done).length;$('doneStat').textContent=done;$('pendingStat').textContent=pending;$('rateStat').textContent=pct(done,ts.length)+'%';$('streakStat').textContent=streak()+' days';$('monthProgress').style.width=pct(done,ts.length)+'%';$('monthSummary').textContent=ts.length?done+' of '+ts.length+' tasks completed ('+pct(done,ts.length)+'%).':'No tasks added this month.';$('yearTasks').textContent=all.length;$('yearDone').textContent=yd;$('yearRate').textContent=pct(yd,all.length)+'%'}
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();const text=$('taskInput').value.trim();if(!text)return;dayData(dateKey(selected)).tasks.push({text,category:$('category').value,done:false,created:Date.now()});$('taskInput').value='';render()});
+$('noteInput').addEventListener('input',()=>{dayData(dateKey(selected)).note=$('noteInput').value;save()});
+$('year').addEventListener('change',()=>{selected=new Date(+$('year').value,+$('month').value,1);render()});$('month').addEventListener('change',()=>{selected=new Date(+$('year').value,+$('month').value,1);render()});
+$('prevBtn').onclick=()=>changeMonth(-1);$('nextBtn').onclick=()=>changeMonth(1);
+function changeMonth(n){let d=new Date(+$('year').value,+$('month').value+n,1);$('year').value=d.getFullYear();$('month').value=d.getMonth();render()}
+$('todayBtn').onclick=()=>{const d=new Date();if(d.getFullYear()>=2027&&d.getFullYear()<=2050){$('year').value=d.getFullYear();$('month').value=d.getMonth();selected=d;render()}else alert('Today is outside the currently supported year range (2027–2050). You can select a year from the dropdown.')};
+$('printBtn').onclick=()=>window.print();
+$('clearDay').onclick=()=>{if(confirm('Delete all tasks and the note for this date?')){delete db.days[dateKey(selected)];render()}};
+$('copyYesterday').onclick=()=>{const d=new Date(selected);d.setDate(d.getDate()-1);const old=db.days[dateKey(d)];if(!old?.tasks?.length){alert('Yesterday has no tasks to copy.');return}dayData(dateKey(selected)).tasks.push(...old.tasks.map(t=>({...t,done:false,created:Date.now()})));render()};
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Aptech Student Calendar',version:1,exportedAt:new Date().toISOString(),data:db},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='aptech-student-calendar-backup.json';a.click();URL.revokeObjectURL(url)};
+$('importBtn').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text()),incoming=obj.data||obj;if(!incoming.days||typeof incoming.days!=='object')throw Error('Invalid backup');if(confirm('Restore this backup? Current tracker data will be replaced.')){db=incoming;save();render();alert('Backup restored.')}}catch(err){alert('Could not restore this file. Please select a valid Aptech calendar JSON backup.')}e.target.value=''};
+safeLoad();fillSelectors();const now=new Date();$('year').value=now.getFullYear()>=2027&&now.getFullYear()<=2050?now.getFullYear():2027;$('month').value=now.getFullYear()>=2027&&now.getFullYear()<=2050?now.getMonth():0;selected=new Date(+$('year').value,+$('month').value,1);render();
+})();
+</script>
+</body>
+</html>
