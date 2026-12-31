@@ -902,7 +902,13 @@ body.dark-mode :is(.why p,.admit-left p,.admit-left h3,.hi-line,.director .lbl,.
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/aptech-voice-studio.html" target="_blank" rel="noopener">Open Tool</a>
           <span style="display:inline-block;margin-top:5px;color:#64748b;font-size:.72rem;font-weight:700;">Advance Version Coming Soon</span>
         </article>
-        <article class="tool-card" data-keys="countdown exam timer mock test stopwatch exam day bell alarm checklist fullscreen time" data-category="Utility Tools">
+        <article class="tool-card" data-keys="document scanner scan camera photo image crop pages pdf multipage grayscale black white office student" data-category="Document Tools">
+<button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
+<div class="t-icon" style="background:#dbeafe;color:#1d4ed8;">SCAN</div>
+<h3>Aptech Document Scanner</h3><p>Scan pages with your camera or gallery, crop, apply filters and download a multi-page PDF.</p>
+<a class="open-btn" href="document-scanner.html">Open Tool</a></article>
+
+<article class="tool-card" data-keys="countdown exam timer mock test stopwatch exam day bell alarm checklist fullscreen time" data-category="Utility Tools">
           <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#fef3c7;color:#92400e;">TIMER</div>
           <h3>Countdown &amp; Exam Timer</h3>
@@ -1495,6 +1501,7 @@ const art={
 'pdf-reorder':[34,95,156].map((x,i)=>R(x,30,50,68,'#fff')+T(x+25,72,[3,1,2][i],28,'#a8193d')).join('')+P('M60 20q60-24 122 0m-13-1l13 1-6-12M182 108q-60 24-122 0m13 1l-13-1 6 12'),
 'aptech-voice-studio':R(96,12,48,68,'#17246b',24)+P('M80 56a40 40 0 0 0 80 0M120 96v22M96 118h48')+[0,1,2].map(i=>P(`M${60-i*16} ${42-i*7}v${30+i*14}M${180+i*16} ${42-i*7}v${30+i*14}`,'#a8193d',5)).join(''),
 'student-calendar':R(0,0,240,130,'#dff7ee',0)+R(12,10,216,110,'#fff',10)+R(12,10,216,24,'#172554',8)+T(120,27,'STUDENT PLANNER',10,'#fff')+T(27,52,'MON',9,'#64748b')+T(65,52,'TUE',9,'#64748b')+T(103,52,'WED',9,'#64748b')+T(141,52,'THU',9,'#64748b')+T(179,52,'FRI',9,'#64748b')+[0,1,2,3,4].map(i=>R(17+i*42,60,32,25,i===2?'#d1fae5':'#eff6ff',5)+T(33+i*42,77,String(12+i),11,'#172554')+(i<3?T(33+i*42,94,'✓',12,'#15803d'):'')).join('')+R(18,98,204,13,'#e2e8f0',7)+R(18,98,148,13,'#16a34a',7)+T(120,121,'DAILY GOALS  •  PROGRESS  •  STREAKS',8,'#172554'),
+'document-scanner':R(52,12,136,108,'#fff',9)+R(64,24,112,18,'#17246b',4)+T(120,37,'SCAN TO PDF',10,'#fff')+[0,1,2,3].map(i=>L(76,56+i*13,88,3,8)).join('')+R(78,105,84,7,'#dbeafe',4)+R(78,105,57,7,'#2563eb',4),
 'timer':R(108,4,24,12,'#17246b')+O(120,69,54,'#17246b')+O(120,69,45,'#fff')+P('M120 69V36M120 69l24 14','#a8193d',5)+T(120,104,'00:45',13),
 'water-tank-calculator':R(72,22,96,100,'#fff',14)+R(78,62,84,54,'#38bdf8',8)+R(98,10,44,14,'#17246b')+T(120,50,'1000 L',15)+P('M168 100h24v16','#334155',7),
 'ai-visiting-card-maker':`<g transform="rotate(-10 100 60)">${R(38,22,118,70,'#17246b',8)}${T(97,62,'YOUR SHOP',13,'#f5b942')}</g>`+card(122,62)+tag(166,14,'✦ AI','#6d28d9',54)
