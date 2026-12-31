@@ -933,7 +933,7 @@ body.dark-mode :is(.why p,.admit-left p,.admit-left h3,.hi-line,.director .lbl,.
           <p>Create a professional visiting card design prompt for your business with Aptech Tools.</p>
           <a class="open-btn" href="ai-visiting-card-maker.html">Open Tool</a>
         </article>
-        <article class="tool-card" data-keys="student calendar habit tracker study planner daily tasks goals productivity streak monthly yearly 2027 2028" data-category="Student Tools">
+        <article class="tool-card student-preview-card" data-keys="student calendar habit tracker study planner daily tasks goals productivity streak monthly yearly 2027 2028" data-category="Student Tools">
           <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#e0e7ff;color:#3730a3;">CALENDAR</div>
           <h3>Student Calendar &amp; Habit Tracker</h3>
@@ -1495,6 +1495,7 @@ const art={
 'pdf-unlock':doc(52,12,74,104,'PDF','#15803d')+P('M150 64V36a18 18 0 0 1 36 0v8','#17246b',8)+R(140,60,56,48,'#86efac',8)+T(168,90,'✓',22),
 'pdf-reorder':[34,95,156].map((x,i)=>R(x,30,50,68,'#fff')+T(x+25,72,[3,1,2][i],28,'#a8193d')).join('')+P('M60 20q60-24 122 0m-13-1l13 1-6-12M182 108q-60 24-122 0m13 1l-13-1 6 12'),
 'aptech-voice-studio':R(96,12,48,68,'#17246b',24)+P('M80 56a40 40 0 0 0 80 0M120 96v22M96 118h48')+[0,1,2].map(i=>P(`M${60-i*16} ${42-i*7}v${30+i*14}M${180+i*16} ${42-i*7}v${30+i*14}`,'#a8193d',5)).join(''),
+'student-calendar':R(0,0,240,130,'#dff7ee',0)+R(12,10,216,110,'#fff',10)+R(12,10,216,24,'#172554',8)+T(120,27,'STUDENT PLANNER',10,'#fff')+T(27,52,'MON',9,'#64748b')+T(65,52,'TUE',9,'#64748b')+T(103,52,'WED',9,'#64748b')+T(141,52,'THU',9,'#64748b')+T(179,52,'FRI',9,'#64748b')+[0,1,2,3,4].map(i=>R(17+i*42,60,32,25,i===2?'#d1fae5':'#eff6ff',5)+T(33+i*42,77,String(12+i),11,'#172554')+(i<3?T(33+i*42,94,'✓',12,'#15803d'):'')).join('')+R(18,98,204,13,'#e2e8f0',7)+R(18,98,148,13,'#16a34a',7)+T(120,121,'DAILY GOALS  •  PROGRESS  •  STREAKS',8,'#172554'),
 'timer':R(108,4,24,12,'#17246b')+O(120,69,54,'#17246b')+O(120,69,45,'#fff')+P('M120 69V36M120 69l24 14','#a8193d',5)+T(120,104,'00:45',13),
 'water-tank-calculator':R(72,22,96,100,'#fff',14)+R(78,62,84,54,'#38bdf8',8)+R(98,10,44,14,'#17246b')+T(120,50,'1000 L',15)+P('M168 100h24v16','#334155',7),
 'ai-visiting-card-maker':`<g transform="rotate(-10 100 60)">${R(38,22,118,70,'#17246b',8)}${T(97,62,'YOUR SHOP',13,'#f5b942')}</g>`+card(122,62)+tag(166,14,'✦ AI','#6d28d9',54)
@@ -1524,5 +1525,16 @@ else if(art[slug])box.innerHTML=`<svg viewBox="0 0 240 130" aria-hidden="true">$
 c.innerHTML='<svg viewBox="0 0 240 130" role="img" aria-label="Before and after thumb impression resize illustration"><rect width="240" height="130" rx="10" fill="#e5efff"/><rect x="9" y="8" width="222" height="114" rx="10" fill="#fff"/><text x="65" y="25" font-size="12" font-weight="700" text-anchor="middle" fill="#263044">Before</text><text x="175" y="25" font-size="12" font-weight="700" text-anchor="middle" fill="#263044">After</text><rect x="25" y="32" width="76" height="67" rx="4" fill="#f8f7f1" stroke="#d9dce4"/><rect x="139" y="32" width="63" height="67" rx="4" fill="#f8f7f1" stroke="#d9dce4"/><g fill="none" stroke="#27215c" stroke-width="1.5" stroke-linecap="round"><path d="M47 89c-17-21-8-49 10-49 20 0 29 26 13 47M53 91c-11-18-5-40 7-40 14 0 20 20 9 37M59 92c-6-14-2-29 5-29 8 0 12 14 6 27M66 91c-2-8 0-16 4-16 4 0 5 8 3 14"/><path d="M157 85c-10-14-5-34 8-34 15 0 20 18 9 33M162 87c-6-12-3-27 6-27 10 0 13 14 7 26M168 87c-3-8-1-17 4-17 5 0 7 9 4 16"/></g><path d="M108 64h20m-7-7 7 7-7 7" stroke="#9aa4b5" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="29" y="89" width="68" height="16" rx="3" fill="#e76b4b"/><text x="63" y="100" font-size="8" text-anchor="middle" fill="#fff" font-weight="700">File Size: 500 KB</text><rect x="141" y="89" width="60" height="16" rx="3" fill="#37a96b"/><text x="171" y="100" font-size="8" text-anchor="middle" fill="#fff" font-weight="700">File Size: 50 KB</text><circle cx="211" cy="91" r="9" fill="#37a96b"/><path d="m207 91 3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 })();
 </script>
+
+<style id="student-calendar-preview-style">
+#toolsGrid .student-preview-card{padding:0 0 18px;overflow:hidden;gap:12px;align-items:stretch;border-radius:18px}
+#toolsGrid .student-preview-card .t-icon{width:auto;height:auto;margin:0;padding:14px;background:#dff7ee!important}
+#toolsGrid .student-preview-card .t-icon svg{display:block;width:100%;height:auto;aspect-ratio:240/130;object-fit:contain;border-radius:12px}
+#toolsGrid .student-preview-card h3,#toolsGrid .student-preview-card p{margin:0 18px;text-align:left}
+#toolsGrid .student-preview-card h3{font-size:1.05rem}
+#toolsGrid .student-preview-card p{font-size:.88rem;line-height:1.55;color:#596174}
+#toolsGrid .student-preview-card .open-btn{align-self:flex-start;margin:4px 18px 0;padding:10px 20px;border-radius:10px;background:#a8193d;font-size:.88rem}
+#toolsGrid .student-preview-card .open-btn:hover{background:#86102f}
+</style>
 </body>
 </html>
