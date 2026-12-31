@@ -1,87 +1,384 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aptech Thumb Impression Resizer</title>
-<meta name="description" content="Crop, enhance and resize thumb impressions for government job applications. Set exact dimensions or target KB size.">
 <style>
-:root{--navy:#211d55;--purple:#7566d9;--ink:#263044;--muted:#697386;--line:#dce2ec;--bg:#f4f6fb}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(135deg,#201c55,#292568);color:var(--ink);line-height:1.5}
-header{max-width:900px;margin:18px auto 0;padding:14px 20px;background:#fff;border-radius:12px;font-size:13px;color:#596174}
-header a{color:#5448b9;text-decoration:none}main{max-width:760px;margin:18px auto 40px;padding:0 14px}
-.hero{text-align:center;color:#fff;padding:12px 10px 24px}.hero h1{font-size:clamp(26px,5vw,38px);margin:0 0 6px}.hero p{margin:0;color:#e2e2fa;font-size:14px}
-.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}.pills span{background:#ffffff20;border:1px solid #ffffff24;border-radius:30px;padding:6px 13px;font-size:12px}
-.panel,.guide{background:#fff;border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 12px 35px #100d3b30}
-h2{font-size:16px;margin:0 0 12px}.sub{font-size:12px;color:var(--muted);margin:-6px 0 12px}
-.presets,.filters,.actions{display:flex;gap:8px;flex-wrap:wrap}.presets{margin-bottom:18px}
-button,.filelabel{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:10px;background:#f7f8fc;color:#374151;padding:9px 12px;font-size:13px}
-button:hover,.filelabel:hover{border-color:var(--purple);color:#5144b8}button.active{background:#efedff;border-color:var(--purple);color:#5144b8;font-weight:700}
-.upload{display:block;border:2px dashed #cbd3e1;border-radius:14px;background:#fafbfe;text-align:center;padding:28px 12px;cursor:pointer;margin-bottom:22px}
-.upload strong{display:block;margin:6px 0}.upload small{color:#8992a3;font-size:11px}input[type=file]{display:none}
-.preview{height:250px;border-radius:12px;background-color:#f4f6fa;background-image:linear-gradient(45deg,#e5e9f0 25%,transparent 25%),linear-gradient(-45deg,#e5e9f0 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e5e9f0 75%),linear-gradient(-45deg,transparent 75%,#e5e9f0 75%);background-size:18px 18px;background-position:0 0,0 9px,9px -9px,-9px 0;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:18px;position:relative}
-#source{max-width:100%;max-height:100%;display:none;touch-action:none;user-select:none}
-#cropBox{position:absolute;border:2px solid #7465dc;box-shadow:0 0 0 999px #1117;display:none;cursor:move;touch-action:none}
-.filter{flex:1;min-width:105px;text-align:center}.filter b{display:block;font-size:18px}.filter small{font-size:11px}
-.row{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.field{flex:1;min-width:130px}.field label{display:block;font-size:12px;color:#5c6677;margin-bottom:5px}.field input,.field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}
-.mode{display:flex;background:#f0f2f8;padding:4px;border-radius:30px;margin:16px auto;max-width:360px}.mode button{flex:1;border:0;border-radius:24px;background:transparent}.mode button.active{background:#fff;box-shadow:0 2px 8px #17255418}
-.check{display:flex;align-items:center;gap:7px;font-size:12px;color:#586174;margin:8px 0 14px}
-.actions{justify-content:center;margin-top:18px}.primary{background:#a98cf0;color:#fff;border:0;font-weight:700;padding:12px 18px}.primary:hover{background:#8d70db;color:#fff}.download{background:#fff;font-weight:700;padding:12px 18px}.status{font-size:12px;color:#667085;text-align:center;margin-top:12px;min-height:18px}
-.guide h2{font-size:18px}.guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.guide-grid div{background:#f7f8fc;border-radius:10px;padding:10px}.guide-grid b{display:block;color:#5144b8;font-size:12px}.guide-grid span{font-size:11px;color:#697386}
-@media(max-width:560px){.panel{padding:16px}.guide-grid{grid-template-columns:repeat(2,1fr)}.preview{height:220px}.filter{min-width:calc(50% - 8px)}}
+:root{--p:#5b4bc4;--soft:#efedff;--line:#dde0ee;--mute:#687087}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",sans-serif;color:#232a40;background:linear-gradient(135deg,#1d1a4b,#43358f) fixed}
+a.home{position:absolute;top:14px;left:18px;color:#fff;font-size:13px}
+header{text-align:center;color:#fff;padding:42px 14px 20px}
+h1{margin:0 0 6px;font-size:clamp(26px,5vw,36px)}header p{margin:0;opacity:.85;font-size:14px}
+main{max-width:900px;margin:auto;padding:0 14px 36px}
+section{background:#fff;border-radius:16px;padding:20px;margin-bottom:16px}
+h2{font-size:15px;margin:18px 0 10px}h2:first-child,.cols h2{margin-top:0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+button{font:inherit;font-size:13px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#f7f8fc;color:#2f3650;cursor:pointer}
+button.on{background:var(--soft);border-color:var(--p);color:var(--p);font-weight:700}
+button.main{background:var(--p);color:#fff;border:0;font-weight:700}
+:focus-visible{outline:3px solid #f2a93b;outline-offset:2px}
+.drop,.stage{height:250px;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center}
+.drop{flex-direction:column;border:2px dashed #b9bedb;cursor:pointer;padding:12px}
+.drop.over,.drop:hover{background:var(--soft);border-color:var(--p)}
+.drop small,.note{color:var(--mute);font-size:12px}
+.stage{background:repeating-conic-gradient(#e8eaf2 0 25%,#f8f9fc 0 50%) 0 0/18px 18px;overflow:hidden}
+.wrap{position:relative;display:none;touch-action:none;cursor:crosshair;line-height:0;overflow:hidden}
+canvas{max-width:100%;max-height:250px}
+#box{position:absolute;border:2px solid var(--p);box-shadow:0 0 0 999px #0005;cursor:move}
+label{display:block;font-size:12px;color:var(--mute)}
+input[type=number],input[type=range]{width:100%;margin-top:4px}
+input[type=number]{padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit}
+.check{margin:12px 0}
+#status{text-align:center;min-height:20px;margin:12px 0 0;font-size:13px}
+.guide b{display:block;color:var(--p)}.guide div{background:#f7f8fc;padding:12px;border-radius:10px;font-size:12px}
+@media(max-width:640px){.cols{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+#box i{position:absolute;width:20px;height:20px;background:#fff;border:3px solid var(--p);border-radius:50%}
+[data-h*=n]{top:0}[data-h*=s]{bottom:0}[data-h*=w]{left:0}[data-h*=e]{right:0}
+[data-h=n],[data-h=s]{left:calc(50% - 10px);cursor:ns-resize}[data-h=e],[data-h=w]{top:calc(50% - 10px);cursor:ew-resize}
+[data-h=nw],[data-h=se]{cursor:nwse-resize}[data-h=ne],[data-h=sw]{cursor:nesw-resize}
+.cols.big{grid-template-columns:1fr}.big .stage{height:auto;min-height:250px;padding:8px 0}.big canvas{max-height:70vh}
 </style>
 </head>
 <body>
-<header><a href="cyber2.html">Home</a> / Aptech Thumb Impression Resizer</header>
+<a class="home" href="cyber2.html">← Home</a>
+<header>
+  <h1>Thumb Impression Resizer</h1>
+  <p>Crop, clean and resize thumb impressions for online forms. Your image never leaves your device.</p>
+</header>
 <main>
-<section class="hero"><h1>Thumb Impression Resizer</h1><p>Crop, enhance and resize thumb impressions for official documents, applications and forms.</p><div class="pills"><span>◉ Thumb Impression</span><span>✂ Precision Crop</span><span>▣ KB Control</span><span>✦ Enhance</span></div></section>
-<section class="panel">
-<h2>▣ Common Document Sizes</h2>
-<div class="presets">
-<button data-w="600" data-h="600">Passport</button><button data-w="600" data-h="600">Visa</button><button data-w="450" data-h="450">PAN Card</button><button data-w="600" data-h="600">Aadhaar</button><button data-w="600" data-h="600">Voter ID</button>
-</div>
-<h2>1. Upload Thumb Impression</h2>
-<label class="upload" for="file"><div style="font-size:28px;color:#8175df">◎</div><strong>Upload Thumb Impression</strong><small>Click to browse or drag and drop<br>Supports JPG, PNG, GIF (Max 10MB)</small></label>
-<input id="file" type="file" accept="image/jpeg,image/png,image/gif">
-<h2>2. Preview &amp; Crop</h2><p class="sub">Image par drag karke crop area select karein. Crop box ko move kar sakte hain.</p>
-<div class="preview" id="stage"><img id="source" alt="Uploaded thumb impression"><div id="cropBox"></div><span id="placeholder" style="color:#8992a3;font-size:12px">Crop image to see preview</span></div>
-<h2>3. Enhance Thumb Impression</h2>
-<div class="filters">
-<button class="filter active" data-filter="normal"><b>▧</b><small>Normal</small></button><button class="filter" data-filter="invert"><b>◐</b><small>Invert</small></button><button class="filter" data-filter="bw"><b>●</b><small>Black &amp; White</small></button><button class="filter" data-filter="contrast"><b>☼</b><small>High Contrast</small></button><button class="filter" data-filter="stamp"><b>♟</b><small>Stamp Effect</small></button>
-</div>
-<h2 style="margin-top:20px">4. Resize Options</h2>
-<div class="mode"><button id="dimMode" class="active">✣ By Dimensions</button><button id="kbMode">▣ By KB Size</button></div>
-<div id="dimFields" class="row"><div class="field"><label for="width">Width (px)</label><input id="width" type="number" min="1" placeholder="Auto"></div><div class="field"><label for="height">Height (px)</label><input id="height" type="number" min="1" placeholder="Auto"></div></div>
-<div id="kbFields" class="row" hidden><div class="field"><label for="targetKB">Target file size (KB)</label><input id="targetKB" type="number" min="1" max="10240" placeholder="e.g. 50"></div><div class="field"><label for="format">Output format</label><select id="format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div></div>
-<label class="check"><input type="checkbox" id="ratio" checked> Maintain Aspect Ratio</label>
-<div class="actions"><button class="primary" id="png">↓ Download PNG</button><button class="download" id="jpg">↓ Download JPG</button><button class="download" id="reset">↻ Reset</button><button class="download" id="new">＋ New Impression</button></div>
-<div class="status" id="status" aria-live="polite">Your image stays on this device. No server upload.</div>
+<section>
+  <h2>Common sizes</h2>
+  <div class="row" id="presets">
+    <button data-s="240" data-min="20" data-max="50">IBPS / Bank (240×240)</button>
+    <button data-s="300">300×300</button>
+    <button data-s="450">450×450</button>
+    <button data-s="600">600×600</button>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h2>1. Upload</h2>
+      <label class="drop" id="drop" tabindex="0">
+        <span style="font-size:34px">👆</span><b>Upload thumb impression</b>
+        <small>Click to browse or drag a file here<br>JPG, PNG, GIF (max 10MB)</small>
+        <input type="file" id="file" accept="image/jpeg,image/png,image/gif" hidden>
+      </label>
+    </div>
+    <div>
+      <h2>2. Preview and crop</h2>
+      <div class="stage">
+        <span class="note" id="empty">Your preview appears here after upload</span>
+        <div class="wrap" id="wrap"><canvas id="view"></canvas><div id="box" hidden><i data-h="nw"></i><i data-h="n"></i><i data-h="ne"></i><i data-h="e"></i><i data-h="se"></i><i data-h="s"></i><i data-h="sw"></i><i data-h="w"></i></div></div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="main" id="cropBtn">✂ Crop</button>
+        <button id="apply" hidden>✔ Apply crop</button>
+        <button id="undo" hidden>↺ Restore original</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:12px">
+    <button id="auto">✨ Auto crop</button><button id="rl">↶ Rotate left</button><button id="rr">↷ Rotate right</button><button id="flip">⇋ Mirror</button>
+  </div>
+
+  <h2>3. Background</h2>
+  <div class="row" id="bgs">
+    <button class="on" data-v="original">Original</button>
+    <button data-v="white">White</button>
+    <button data-v="transparent">Remove BG</button>
+    <button data-v="custom">Custom colour</button>
+  </div>
+  <label class="check" id="colorWrap" hidden>Choose colour <input type="color" id="color" value="#fff4cc"></label>
+  <label class="check" id="strengthWrap" hidden>Background removal strength<input type="range" id="strength" min="80" max="245" value="175"></label>
+
+  <h2>4. Impression enhance</h2>
+  <div class="row" id="filters">
+    <button class="on" data-v="normal">Normal</button>
+    <button data-v="bw">Black &amp; White</button>
+    <button data-v="contrast">High contrast</button>
+    <button data-v="blue">Blue ink</button>
+    <button data-v="invert">Invert</button>
+  </div>
+
+  <div class="row check">
+    <label>Brightness<input type="range" id="bright" min="-80" max="80" value="0"></label>
+    <label>Ink contrast<input type="range" id="con" min="50" max="220" value="100"></label>
+  </div>
+
+  <h2>5. Resize</h2>
+  <div class="row" id="modes">
+    <button class="on" data-v="dim">By Dimensions (px)</button>
+    <button data-v="kb">By KB Size</button>
+  </div>
+  <div class="row check" id="dimFields">
+    <label>Width (px)<input type="number" id="w" min="1" max="3000" placeholder="Auto"></label>
+    <label>Height (px)<input type="number" id="h" min="1" max="3000" placeholder="Auto"></label>
+  </div>
+  <div id="kbFields" hidden>
+    <div class="row check">
+      <label>Target size (maximum KB)<input type="number" id="max" min="1" max="5000" placeholder="e.g. 50"></label>
+      <label>Minimum KB (optional)<input type="number" id="min" min="1" max="5000" placeholder="e.g. 20"></label>
+    </div>
+    <div class="row" id="quick">
+      <button data-k="20">20 KB</button><button data-k="50">50 KB</button><button data-k="100">100 KB</button>
+    </div>
+  </div>
+  <label class="check"><input type="checkbox" id="ratio" checked> Keep aspect ratio (no stretching)</label>
+
+  <div class="row">
+    <button class="main" id="jpg">Download JPG</button>
+    <button id="png">Download PNG</button>
+    <button id="reset">Reset</button>
+    <button id="new">New impression</button>
+  </div>
+  <button id="check" style="width:100%;margin-top:8px">👁 Check output before download</button>
+  <p id="status" role="status"></p>
+  <img id="out" alt="Output preview" hidden style="display:block;margin:auto;max-width:200px;border:1px solid var(--line)">
 </section>
-<section class="guide"><h2>Thumb Impression Size Guide</h2><div class="guide-grid"><div><b>Passport</b><span>2×2 inch (600×600 px)<br>20–30 KB*</span></div><div><b>Visa</b><span>2×2 inch (600×600 px)<br>20–30 KB*</span></div><div><b>PAN Card</b><span>1.5×1.5 inch (450×450 px)<br>10–15 KB*</span></div><div><b>Aadhaar</b><span>2×2 inch (600×600 px)<br>20–30 KB*</span></div></div><p class="sub" style="margin-top:12px">*Application ke official instructions ke hisaab se dimensions aur KB limit verify karein.</p></section>
+
+<section class="guide">
+  <h2>How to use</h2>
+  <div class="row">
+    <div><b>1. Upload</b>Choose a clear impression taken on white paper.</div>
+    <div><b>2. Crop</b>Press Auto crop, or press Crop and drag the handles, then Apply crop.</div>
+    <div><b>3. Set size</b>Pick a preset or enter your own pixels and KB.</div>
+    <div><b>4. Download</b>Check the output, then download JPG for bank forms.</div>
+  </div>
+  <p class="note">IBPS: left thumb, 240×240 px, 20–50 KB, JPG. Always confirm with the official notification before applying.</p>
+</section>
 </main>
 <script>
-(()=>{const $=id=>document.getElementById(id);let img=null,objectUrl='',filter='normal',mode='dim',crop=null,drag=null;
-const source=$('source'),box=$('cropBox'),stage=$('stage');
-function say(t){$('status').textContent=t}
-function fitCrop(){if(!img)return;const r=source.getBoundingClientRect(),s=stage.getBoundingClientRect();crop={x:r.left-s.left+r.width*.2,y:r.top-s.top+r.height*.15,w:r.width*.6,h:r.height*.7};drawBox()}
-function drawBox(){if(!crop)return;box.style.display='block';box.style.left=crop.x+'px';box.style.top=crop.y+'px';box.style.width=crop.w+'px';box.style.height=crop.h+'px'}
-$('file').addEventListener('change',e=>load(e.target.files[0]));
-function load(file){if(!file)return;if(!/^image\/(jpeg|png|gif)$/.test(file.type)||file.size>10*1024*1024){say('JPG, PNG ya GIF file chunein (maximum 10MB).');return}if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(file);img=new Image();img.onload=()=>{source.src=objectUrl;source.style.display='block';$('placeholder').style.display='none';requestAnimationFrame(fitCrop);say('Image loaded. Drag on image to adjust crop area.')};img.onerror=()=>say('Image load nahi ho paayi.');img.src=objectUrl}
-stage.addEventListener('pointerdown',e=>{if(!img)return;const r=stage.getBoundingClientRect();drag={sx:e.clientX-r.left,sy:e.clientY-r.top,initial:crop};stage.setPointerCapture(e.pointerId)});
-stage.addEventListener('pointermove',e=>{if(!drag)return;const r=stage.getBoundingClientRect(),x=Math.max(0,Math.min(r.width,e.clientX-r.left)),y=Math.max(0,Math.min(r.height,e.clientY-r.top));let x0=Math.min(drag.sx,x),y0=Math.min(drag.sy,y),w=Math.abs(x-drag.sx),h=Math.abs(y-drag.sy);if(w>12&&h>12){crop={x:x0,y:y0,w,h};drawBox()}});
-stage.addEventListener('pointerup',()=>{drag=null});
-document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));source.style.filter=filter==='invert'?'invert(1)':filter==='bw'?'grayscale(1)':filter==='contrast'?'grayscale(1) contrast(2.1)':filter==='stamp'?'grayscale(1) contrast(3) brightness(1.1)':'none'});
-document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{$('width').value=b.dataset.w;$('height').value=b.dataset.h;say('Preset selected: '+b.textContent+'. Check the application size requirements.')});
-$('dimMode').onclick=()=>setMode('dim');$('kbMode').onclick=()=>setMode('kb');
-function setMode(m){mode=m;$('dimMode').classList.toggle('active',m==='dim');$('kbMode').classList.toggle('active',m==='kb');$('dimFields').hidden=m!=='dim';$('kbFields').hidden=m!=='kb'}
-function render(type){if(!img){say('Pehle thumb impression upload karein.');return}const sr=source.getBoundingClientRect(),st=stage.getBoundingClientRect(),scaleX=img.naturalWidth/sr.width,scaleY=img.naturalHeight/sr.height;let c=crop||{x:sr.left-st.left,y:sr.top-st.top,w:sr.width,h:sr.height};let sx=Math.max(0,(c.x-(sr.left-st.left))*scaleX),sy=Math.max(0,(c.y-(sr.top-st.top))*scaleY),sw=Math.min(img.naturalWidth-sx,c.w*scaleX),sh=Math.min(img.naturalHeight-sy,c.h*scaleY);if(sw<2||sh<2){say('Valid crop area select karein.');return}
-let w=+$('width').value||Math.round(sw),h=+$('height').value||Math.round(sh);if($('ratio').checked){const ratio=sw/sh;if($('width').value&&!$('height').value)h=Math.round(w/ratio);else if($('height').value&&!$('width').value)w=Math.round(h*ratio)}
-w=Math.max(1,Math.min(5000,w));h=Math.max(1,Math.min(5000,h));const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');ctx.filter=filter==='invert'?'invert(1)':filter==='bw'?'grayscale(1)':filter==='contrast'?'grayscale(1) contrast(2.1)':filter==='stamp'?'grayscale(1) contrast(3) brightness(1.1)':'none';ctx.drawImage(img,sx,sy,sw,sh,0,0,w,h);
-const mime=type||$('format').value||'image/png';if(mode==='kb'&&$('targetKB').value){const target=+$('targetKB').value*1024;if(mime==='image/png'){say('PNG mein exact KB guarantee nahi hoti. JPG choose karein for target-size compression.');return}let lo=.05,hi=.95,best=null;for(let i=0;i<12;i++){const q=(lo+hi)/2;const data=canvas.toDataURL('image/jpeg',q);const bytes=Math.ceil(data.length*3/4);if(bytes<=target){best=data;lo=q}else hi=q}if(!best){say('Target KB bahut kam hai. Dimensions kam karke try karein.');return}download(best,'thumb-impression.jpg');say('Downloaded: approx '+Math.round(best.length*3/4/1024)+' KB. Actual size browser ke hisaab se thoda differ kar sakta hai.');return}
-download(canvas.toDataURL(mime,mime==='image/jpeg'?.92:undefined),mime==='image/jpeg'?'thumb-impression.jpg':'thumb-impression.png');say('Image processed and downloaded. Verify final file against the application requirements.')}
-function download(data,name){const a=document.createElement('a');a.href=data;a.download=name;document.body.append(a);a.click();a.remove()}
-$('png').onclick=()=>render('image/png');$('jpg').onclick=()=>render('image/jpeg');
-$('reset').onclick=()=>{filter='normal';source.style.filter='none';document.querySelectorAll('[data-filter]').forEach((x,i)=>x.classList.toggle('active',i===0));$('width').value='';$('height').value='';$('targetKB').value='';$('ratio').checked=true;setMode('dim');if(img)fitCrop();say('Settings reset.')};
-$('new').onclick=()=>{$('file').value='';source.style.display='none';box.style.display='none';$('placeholder').style.display='block';img=null;crop=null;if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl='';say('Upload a new thumb impression.')};
-})();
+const $=id=>document.getElementById(id);
+const view=$('view'),wrap=$('wrap'),box=$('box');
+let img=null,orig=null,cropping=false,crop,drag,bg='original',filter='normal',mode='dim';
+const say=t=>$('status').textContent=t;
+
+function load(f){
+  if(!f)return;
+  if(!/^image\/(jpeg|png|gif)$/.test(f.type)||f.size>10485760)return say('Choose a JPG, PNG or GIF file (max 10MB).');
+  const url=URL.createObjectURL(f),i=new Image();
+  i.onload=()=>{img=orig=i;$('undo').hidden=true;setCrop(false);URL.revokeObjectURL(url);crop={x:0,y:0,w:1,h:1};
+    $('empty').hidden=true;wrap.style.display='inline-block';preview();say('Image loaded. Use Auto crop or Crop.')};
+  i.onerror=()=>say('The image could not be loaded. Try another file.');
+  i.src=url;
+}
+$('file').onchange=e=>load(e.target.files[0]);
+const drop=$('drop');
+drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}};
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};
+drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');load(e.dataTransfer.files[0])};
+
+/* pixel-level editing, so preview and download match in every browser */
+function paint(ctx,w,h){
+  const d=ctx.getImageData(0,0,w,h),p=d.data,limit=+$('strength').value;
+  const hex=bg==='custom'?$('color').value:'#ffffff';
+  const c=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+  for(let i=0;i<p.length;i+=4){
+    let r=p[i],g=p[i+1],b=p[i+2];
+    const l=.299*r+.587*g+.114*b;
+    if(bg!=='original'&&(l>limit||p[i+3]<20)){
+      p[i]=c[0];p[i+1]=c[1];p[i+2]=c[2];p[i+3]=bg==='transparent'?0:255;continue;
+    }
+    if(filter==='bw')r=g=b=l;
+    if(filter==='contrast')r=g=b=(l-128)*2.1+128;
+    if(filter==='blue'){r=l*.85;g=l*.9;b=Math.min(255,l+90*(1-l/255))}
+    if(filter==='invert'){r=255-r;g=255-g;b=255-b}
+    const k=$('con').value/100,br=+$('bright').value;
+    p[i]=(r-128)*k+128+br;p[i+1]=(g-128)*k+128+br;p[i+2]=(b-128)*k+128+br;
+  }
+  ctx.putImageData(d,0,0);
+}
+function preview(){
+  if(!img)return;
+  const k=Math.min(1,600/Math.max(img.width,img.height));
+  view.width=Math.max(1,Math.round(img.width*k));view.height=Math.max(1,Math.round(img.height*k));
+  const x=view.getContext('2d');x.drawImage(img,0,0,view.width,view.height);
+  paint(x,view.width,view.height);drawBox();
+}
+function drawBox(){
+  Object.assign(box.style,{left:crop.x*100+'%',top:crop.y*100+'%',width:crop.w*100+'%',height:crop.h*100+'%'});
+}
+
+/* crop is stored as fractions, so it stays correct when the screen resizes */
+function point(e){
+  const r=view.getBoundingClientRect(),f=v=>Math.max(0,Math.min(1,v));
+  return{x:f((e.clientX-r.left)/r.width),y:f((e.clientY-r.top)/r.height)};
+}
+const full=()=>({x:0,y:0,w:1,h:1});
+function setCrop(on){
+  cropping=on;drag=null;crop=on?{x:.1,y:.1,w:.8,h:.8}:full();drawBox();box.hidden=!on;$('apply').hidden=!on;
+  document.querySelector('.cols').classList.toggle('big',on);
+  $('cropBtn').textContent=on?'✖ Cancel':'✂ Crop';
+}
+$('cropBtn').onclick=()=>{
+  if(!img)return say('Upload a thumb impression first.');
+  setCrop(!cropping);say(cropping?'Drag the round handles to resize the box, or drag inside to move it.':'Crop cancelled.');
+};
+$('apply').onclick=()=>{
+  const c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(crop.w*img.width));c.height=Math.max(1,Math.round(crop.h*img.height));
+  c.getContext('2d').drawImage(img,crop.x*img.width,crop.y*img.height,crop.w*img.width,crop.h*img.height,0,0,c.width,c.height);
+  img=c;setCrop(false);preview();$('undo').hidden=false;say('Crop applied.');
+};
+$('undo').onclick=()=>{img=orig;setCrop(false);preview();$('undo').hidden=true;say('Original image restored.')};
+
+wrap.onpointerdown=e=>{
+  if(!cropping)return;
+  e.preventDefault();wrap.setPointerCapture(e.pointerId);
+  const p=point(e);
+  drag={p,start:{...crop},h:e.target.dataset.h,move:e.target===box&&(crop.w<.99||crop.h<.99)};
+};
+wrap.onpointermove=e=>{
+  if(!drag)return;
+  const p=point(e),s=drag.start,a=drag.p;
+  if(drag.h){
+    let l=s.x,t=s.y,r=s.x+s.w,b=s.y+s.h;const dx=p.x-a.x,dy=p.y-a.y,h=drag.h,m=.05;
+    if(h.includes('w'))l=Math.max(0,Math.min(r-m,l+dx));
+    if(h.includes('e'))r=Math.min(1,Math.max(l+m,r+dx));
+    if(h.includes('n'))t=Math.max(0,Math.min(b-m,t+dy));
+    if(h.includes('s'))b=Math.min(1,Math.max(t+m,b+dy));
+    crop={x:l,y:t,w:r-l,h:b-t};
+  }else if(drag.move){
+    crop={...s,x:Math.max(0,Math.min(1-s.w,s.x+p.x-a.x)),y:Math.max(0,Math.min(1-s.h,s.y+p.y-a.y))};
+  }else{
+    const w=Math.abs(p.x-a.x),h=Math.abs(p.y-a.y);
+    if(w<.05||h<.05)return;
+    crop={x:Math.min(a.x,p.x),y:Math.min(a.y,p.y),w,h};
+  }
+  box.hidden=false;$('apply').hidden=false;drawBox();
+};
+wrap.onpointerup=wrap.onpointercancel=()=>drag=null;
+
+function group(id,fn){
+  const all=$(id).querySelectorAll('button');
+  all.forEach(b=>b.onclick=()=>{all.forEach(o=>o.classList.toggle('on',o===b));fn(b.dataset)});
+}
+group('bgs',d=>{bg=d.v;$('colorWrap').hidden=bg!=='custom';$('strengthWrap').hidden=bg==='original';preview()});
+group('filters',d=>{filter=d.v;preview()});
+function setMode(m){
+  mode=m;
+  $('dimFields').hidden=m!=='dim';$('kbFields').hidden=m!=='kb';$('png').hidden=m==='kb';
+  $('jpg').textContent=m==='kb'?'KB mein convert karke download':'Download JPG';
+  $('modes').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===m));
+}
+group('modes',d=>setMode(d.v));
+group('quick',d=>{$('max').value=d.k;$('min').value=''});
+group('presets',d=>{if(d.max)setMode('kb');$('w').value=$('h').value=d.s;$('min').value=d.min||'';$('max').value=d.max||'';say('Size set: '+d.s+'×'+d.s+' px')});
+$('color').oninput=$('strength').oninput=$('bright').oninput=$('con').oninput=preview;
+
+function turn(deg,mirror){
+  if(!img)return say('Upload a thumb impression first.');
+  const c=document.createElement('canvas'),side=Math.abs(deg)===90;
+  c.width=side?img.height:img.width;c.height=side?img.width:img.height;
+  const x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(deg*Math.PI/180);
+  if(mirror)x.scale(-1,1);x.drawImage(img,-img.width/2,-img.height/2);
+  img=c;setCrop(false);preview();$('undo').hidden=false;
+}
+$('rl').onclick=()=>turn(-90);$('rr').onclick=()=>turn(90);$('flip').onclick=()=>turn(0,true);
+$('auto').onclick=()=>{
+  if(!img)return say('Upload a thumb impression first.');
+  const k=Math.min(1,400/Math.max(img.width,img.height)),w=Math.max(1,Math.round(img.width*k)),h=Math.max(1,Math.round(img.height*k));
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(img,0,0,w,h);
+  const d=x.getImageData(0,0,w,h).data,l=new Float32Array(w*h),cols=Array(w).fill(0),rows=Array(h).fill(0);
+  let sum=0;
+  for(let i=0;i<l.length;i++){l[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];sum+=l[i]}
+  const limit=sum/l.length-30;
+  for(let i=0;i<l.length;i++)if(l[i]<limit){cols[i%w]++;rows[Math.floor(i/w)]++}
+  const span=(a,min)=>[a.findIndex(v=>v>min),a.length-1-[...a].reverse().findIndex(v=>v>min)];
+  const [x0,x1]=span(cols,h*.02),[y0,y1]=span(rows,w*.02);
+  if(x0<0||y0<0)return say('No clear impression found. Use Crop instead.');
+  setCrop(true);
+  const l0=Math.max(0,x0/w-.03),t0=Math.max(0,y0/h-.03);
+  crop={x:l0,y:t0,w:Math.min(1,(x1+1)/w+.03)-l0,h:Math.min(1,(y1+1)/h+.03)-t0};
+  drawBox();say('Check the box, adjust if needed, then press Apply crop.');
+};
+/* writes 200 DPI into the JPG header */
+async function dpi(blob){
+  const b=new Uint8Array(await blob.arrayBuffer());
+  if(b[3]===224){b[13]=1;b[15]=b[17]=200;b[14]=b[16]=0}
+  return new Blob([b],{type:'image/jpeg'});
+}
+
+function render(jpg){
+  const sx=crop.x*img.width,sy=crop.y*img.height,sw=crop.w*img.width,sh=crop.h*img.height;
+  let w=+$('w').value,h=+$('h').value;
+  if(!w&&!h){w=sw;h=sh}else if(!w)w=h*sw/sh;else if(!h)h=w*sh/sw;
+  w=Math.max(1,Math.min(3000,Math.round(w)));h=Math.max(1,Math.min(3000,Math.round(h)));
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d');
+  let dw=w,dh=h;
+  if($('ratio').checked){const k=Math.min(w/sw,h/sh);dw=sw*k;dh=sh*k}
+  x.drawImage(img,sx,sy,sw,sh,(w-dw)/2,(h-dh)/2,dw,dh);
+  paint(x,w,h);
+  /* fill empty edges; JPG has no transparency */
+  const fill=bg==='custom'?$('color').value:(jpg||bg!=='transparent')?'#fff':null;
+  if(fill){x.globalCompositeOperation='destination-over';x.fillStyle=fill;x.fillRect(0,0,w,h)}
+  return c;
+}
+const toBlob=(c,type,q)=>new Promise(r=>c.toBlob(r,type,q));
+
+/* adds harmless JPEG comment blocks to reach a minimum file size */
+function pad(blob,bytes){
+  const parts=[blob.slice(0,20)];
+  let need=bytes-blob.size;
+  while(need>0){
+    const n=Math.max(1,Math.min(65000,need-4)),s=new Uint8Array(n+4);
+    s.set([255,254,(n+2)>>8,(n+2)&255]);parts.push(s);need-=n+4;
+  }
+  parts.push(blob.slice(20));
+  return new Blob(parts,{type:'image/jpeg'});
+}
+async function output(jpg,save){
+  if(!img)return say('Upload a thumb impression first.');
+  const kb=mode==='kb';
+  if(kb&&!+$('max').value)return say('Enter the target size in KB first.');
+  const min=kb?(+$('min').value||0)*1024:0,max=kb?+$('max').value*1024:0;
+  if(jpg&&min&&max&&min>max)return say('Minimum KB must be lower than maximum KB.');
+  let c=render(jpg);
+  let blob=await toBlob(c,jpg?'image/jpeg':'image/png',.95);
+  if(jpg){
+    for(let q=.9;max&&blob.size>max&&q>.05;q-=.05)blob=await toBlob(c,'image/jpeg',q);
+    /* no fixed size set: shrink pixels until the target fits */
+    while(max&&blob.size>max&&!+$('w').value&&!+$('h').value&&c.width>40&&c.height>40){
+      const s=document.createElement('canvas');s.width=Math.round(c.width*.85);s.height=Math.round(c.height*.85);
+      s.getContext('2d').drawImage(c,0,0,s.width,s.height);c=s;
+      blob=await toBlob(c,'image/jpeg',.7);
+    }
+    if(max&&blob.size>max)return say('Cannot reach this size. Raise the KB or reduce the pixels.');
+    blob=await dpi(blob);
+    if(blob.size<min)blob=pad(blob,min+200);
+    if(max&&blob.size>max)return say('The KB range is too narrow. Raise the maximum slightly.');
+  }
+  const url=URL.createObjectURL(blob);
+  if(save){
+    const a=document.createElement('a');a.href=url;a.download='thumb-impression.'+(jpg?'jpg':'png');
+    document.body.append(a);a.click();a.remove();
+  }
+  URL.revokeObjectURL($('out').src);$('out').src=url;$('out').hidden=false;
+  say((save?'Downloaded: ':'Output: ')+c.width+'×'+c.height+' px, '+(blob.size/1024).toFixed(1)+' KB');
+}
+$('jpg').onclick=()=>output(true,true);
+$('png').onclick=()=>output(false,true);
+$('check').onclick=()=>output(true,false);
+
+function reset(){
+  ['w','h','min','max'].forEach(i=>$(i).value='');
+  setMode('dim');$('quick').querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+  $('ratio').checked=true;$('strength').value=175;$('bright').value=0;$('con').value=100;$('out').hidden=true;
+  $('bgs').querySelector('button').click();$('filters').querySelector('button').click();
+  document.querySelectorAll('#presets button').forEach(b=>b.classList.remove('on'));
+  if(img){img=orig;setCrop(false);preview();$('undo').hidden=true}
+  say('Settings reset.');
+}
+$('reset').onclick=reset;
+$('new').onclick=()=>{img=orig=null;setCrop(false);$('undo').hidden=true;$('file').value='';wrap.style.display='none';$('empty').hidden=false;reset();say('Upload a new image.')};
 </script>
-</body></html>
+</body>
+</html>
