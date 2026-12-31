@@ -556,7 +556,7 @@ body.dark-mode :is(.why p,.admit-left p,.admit-left h3,.hi-line,.director .lbl,.
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/signature-resizer.html">Open Tool →</a>
         </article>
 
-        <article class="tool-card" data-keys="thumb impression thumbprint fingerprint resize crop compress kb government job application form" data-category="Image Tools">
+        <article class="tool-card thumb-preview-card" data-keys="thumb impression thumbprint fingerprint resize crop compress kb government job application form" data-category="Image Tools">
           <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#e6f0ff;color:#17246b;">Thumb preview</div>
           <h3>Thumb Impression Resizer</h3>
@@ -1499,6 +1499,22 @@ c.style.setProperty('--tint',tint[i%6]);
 if(c.dataset.img){const im=new Image();im.src=c.dataset.img;im.alt=c.querySelector('h3').textContent;box.replaceChildren(im)}
 else if(art[slug])box.innerHTML=`<svg viewBox="0 0 240 130" aria-hidden="true">${R(0,0,240,130,bg[i%6],0)}${art[slug]}</svg>`;
 });
+})();
+</script>
+
+<style id="thumb-preview-card-style">
+#toolsGrid .thumb-preview-card{border:2px solid #a8193d;border-radius:18px;padding:0 0 22px;overflow:hidden;gap:12px;align-items:stretch}
+#toolsGrid .thumb-preview-card .t-icon{width:auto;height:auto;margin:0;padding:14px 14px 4px;background:#e7f0ff!important}
+#toolsGrid .thumb-preview-card .t-icon svg{display:block;width:100%;height:auto;aspect-ratio:240/130;object-fit:contain;border-radius:12px}
+#toolsGrid .thumb-preview-card h3,#toolsGrid .thumb-preview-card p{margin:0 18px;text-align:left}
+#toolsGrid .thumb-preview-card h3{font-size:1.3rem}
+#toolsGrid .thumb-preview-card p{font-size:1rem;line-height:1.6;color:#596174}
+#toolsGrid .thumb-preview-card .open-btn{align-self:flex-start;margin:6px 18px 0;padding:12px 24px;border-radius:12px;background:#a8193d;font-size:1rem}
+#toolsGrid .thumb-preview-card .open-btn:hover{background:#86102f}
+</style>
+<script id="thumb-preview-card-art">
+(()=>{const c=document.querySelector('#toolsGrid .thumb-preview-card .t-icon');if(!c)return;
+c.innerHTML='<svg viewBox="0 0 240 130" role="img" aria-label="Before and after thumb impression resize illustration"><rect width="240" height="130" rx="10" fill="#e5efff"/><rect x="9" y="8" width="222" height="114" rx="10" fill="#fff"/><text x="65" y="25" font-size="12" font-weight="700" text-anchor="middle" fill="#263044">Before</text><text x="175" y="25" font-size="12" font-weight="700" text-anchor="middle" fill="#263044">After</text><rect x="25" y="32" width="76" height="67" rx="4" fill="#f8f7f1" stroke="#d9dce4"/><rect x="139" y="32" width="63" height="67" rx="4" fill="#f8f7f1" stroke="#d9dce4"/><g fill="none" stroke="#27215c" stroke-width="1.5" stroke-linecap="round"><path d="M47 89c-17-21-8-49 10-49 20 0 29 26 13 47M53 91c-11-18-5-40 7-40 14 0 20 20 9 37M59 92c-6-14-2-29 5-29 8 0 12 14 6 27M66 91c-2-8 0-16 4-16 4 0 5 8 3 14"/><path d="M157 85c-10-14-5-34 8-34 15 0 20 18 9 33M162 87c-6-12-3-27 6-27 10 0 13 14 7 26M168 87c-3-8-1-17 4-17 5 0 7 9 4 16"/></g><path d="M108 64h20m-7-7 7 7-7 7" stroke="#9aa4b5" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="29" y="89" width="68" height="16" rx="3" fill="#e76b4b"/><text x="63" y="100" font-size="8" text-anchor="middle" fill="#fff" font-weight="700">File Size: 500 KB</text><rect x="141" y="89" width="60" height="16" rx="3" fill="#37a96b"/><text x="171" y="100" font-size="8" text-anchor="middle" fill="#fff" font-weight="700">File Size: 50 KB</text><circle cx="211" cy="91" r="9" fill="#37a96b"/><path d="m207 91 3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 })();
 </script>
 </body>
