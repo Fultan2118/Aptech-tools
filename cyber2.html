@@ -932,7 +932,7 @@ body.dark-mode :is(.why p,.admit-left p,.admit-left h3,.hi-line,.director .lbl,.
           <p>Crop and Resize Thumbs for government job applications.</p>
           <a class="open-btn" href="https://fultan2118.github.io/Aptech-tools/thumb-impression-resizer.html">Open Tool</a>
         </article>
-        <article class="tool-card" data-keys="student calendar habit tracker study planner daily task checklist year 2027 2028 progress streak" data-category="Student Tools">
+        <article class="tool-card student-preview-card" data-keys="student calendar habit tracker study planner daily task checklist year 2027 2028 progress streak" data-category="Student Tools">
           <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
           <div class="t-icon" style="background:#e0e7ff;color:#172554;">📅</div>
           <h3>Student Calendar &amp; Habit Tracker</h3>
@@ -1494,6 +1494,7 @@ const art={
 'pdf-unlock':doc(52,12,74,104,'PDF','#15803d')+P('M150 64V36a18 18 0 0 1 36 0v8','#17246b',8)+R(140,60,56,48,'#86efac',8)+T(168,90,'✓',22),
 'pdf-reorder':[34,95,156].map((x,i)=>R(x,30,50,68,'#fff')+T(x+25,72,[3,1,2][i],28,'#a8193d')).join('')+P('M60 20q60-24 122 0m-13-1l13 1-6-12M182 108q-60 24-122 0m13 1l-13-1 6 12'),
 'aptech-voice-studio':R(96,12,48,68,'#17246b',24)+P('M80 56a40 40 0 0 0 80 0M120 96v22M96 118h48')+[0,1,2].map(i=>P(`M${60-i*16} ${42-i*7}v${30+i*14}M${180+i*16} ${42-i*7}v${30+i*14}`,'#a8193d',5)).join(''),
+'student-calendar':R(0,0,240,130,'#dff7ee',0)+R(12,10,216,110,'#fff',10)+R(12,10,216,24,'#172554',8)+T(120,27,'STUDENT PLANNER',10,'#fff')+T(27,52,'MON',9,'#64748b')+T(65,52,'TUE',9,'#64748b')+T(103,52,'WED',9,'#64748b')+T(141,52,'THU',9,'#64748b')+T(179,52,'FRI',9,'#64748b')+[0,1,2,3,4].map(i=>R(17+i*42,60,32,25,i===2?'#d1fae5':'#eff6ff',5)+T(33+i*42,77,String(12+i),11,'#172554')+(i<3?T(33+i*42,94,'✓',12,'#15803d'):'')).join('')+R(18,98,204,13,'#e2e8f0',7)+R(18,98,148,13,'#16a34a',7)+T(120,121,'DAILY GOALS  •  PROGRESS  •  STREAKS',8,'#172554'),
 'timer':R(108,4,24,12,'#17246b')+O(120,69,54,'#17246b')+O(120,69,45,'#fff')+P('M120 69V36M120 69l24 14','#a8193d',5)+T(120,104,'00:45',13),
 'water-tank-calculator':R(72,22,96,100,'#fff',14)+R(78,62,84,54,'#38bdf8',8)+R(98,10,44,14,'#17246b')+T(120,50,'1000 L',15)+P('M168 100h24v16','#334155',7),
 'ai-visiting-card-maker':`<g transform="rotate(-10 100 60)">${R(38,22,118,70,'#17246b',8)}${T(97,62,'YOUR SHOP',13,'#f5b942')}</g>`+card(122,62)+tag(166,14,'✦ AI','#6d28d9',54)
@@ -1524,5 +1525,5 @@ c.innerHTML='<svg viewBox="0 0 240 130" role="img" aria-label="Before and after 
 })();
 </script>
 
-</body>
+\n<style id="student-calendar-preview-style">\n#toolsGrid .student-preview-card{padding:0 0 18px;overflow:hidden;gap:12px;align-items:stretch;border-radius:18px}\n#toolsGrid .student-preview-card .t-icon{width:auto;height:auto;margin:0;padding:14px;background:#dff7ee!important}\n#toolsGrid .student-preview-card .t-icon svg{display:block;width:100%;height:auto;aspect-ratio:240/130;object-fit:contain;border-radius:12px}\n#toolsGrid .student-preview-card h3,#toolsGrid .student-preview-card p{margin:0 18px;text-align:left}\n#toolsGrid .student-preview-card h3{font-size:1.05rem}\n#toolsGrid .student-preview-card p{font-size:.88rem;line-height:1.55;color:#596174}\n#toolsGrid .student-preview-card .open-btn{align-self:flex-start;margin:4px 18px 0;padding:10px 20px;border-radius:10px;background:#a8193d;font-size:.88rem}\n#toolsGrid .student-preview-card .open-btn:hover{background:#86102f}\n</style>\n</body>
 </html>
