@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aptech Computer Education — Unified e-Complaint Portal</title>
+<style>
+:root{--navy:#102a54;--gold:#f5b915;--bg:#eef2f8;--line:#cbd5e1}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI','Noto Sans Devanagari',Arial,sans-serif}
+body{background:var(--bg);color:#0f172a}
+header{background:linear-gradient(135deg,#0a1931,#102a54);color:#fff;border-bottom:3px solid var(--gold);padding:12px 18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header h1{font-size:20px}
+header a,button,.tools select{border:1px solid var(--line);border-radius:7px;padding:7px 12px;background:#fff;color:var(--navy);font-weight:700;cursor:pointer;text-decoration:none;font-size:13px}
+main{max-width:1600px;margin:16px auto;padding:0 12px;display:grid;grid-template-columns:420px minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#form{padding:14px}
+h2{font-size:14px;color:var(--navy);background:#e2e8f0;padding:7px 10px;border-left:5px solid var(--navy);border-radius:2px;margin:12px 0 8px}
+label{display:block;font-size:12px;font-weight:700;margin-bottom:8px}
+#form input:not([type=checkbox]),#form select,#form textarea{display:block;width:100%;margin-top:3px;padding:9px;border:1.5px solid var(--line);border-radius:7px;font-size:14px}
+#form .bad{border-color:#dc2626!important;background:#fef2f2}
+#msg{font-size:12.5px;margin:6px 0;color:#b91c1c;font-weight:700}
+#title{padding:12px 14px;font-size:15px;font-weight:800;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);background:#f8fafc}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:10px;border-bottom:1px solid var(--line);font-size:12px;background:#f8fafc}
+.tools label{display:flex;align-items:center;gap:6px;margin:0}
+.primary{background:var(--gold)!important;border-color:#d97706!important}
+#update{width:100%;background:var(--navy);color:#fff;margin:6px 0}
+#reset{width:100%;background:#f1f5f9;color:#334155}
+#stage{background:#525f73;padding:20px;overflow:auto}
+#sheet{width:794px;min-height:1123px;margin:auto;background:#fff;color:#111827;font-size:15.5px;line-height:1.75;padding:52px;overflow-wrap:break-word;box-shadow:0 10px 25px rgba(0,0,0,0.3)}
+#sheet p{margin-bottom:12px;text-align:justify}
+#sheet ul{margin:4px 0 14px 28px}
+#sheet li{margin-bottom:4px}
+.sign-box{margin-top:28px;display:flex;justify-content:space-between;align-items:flex-end}
+#sign img{max-width:160px;max-height:65px;display:block;margin-bottom:4px}
+@media(min-width:981px){#form,#stage{max-height:calc(100vh - 100px);overflow:auto}}
+@page{size:A4;margin:12mm}
+@media print{header,#form,.tools,#title{display:none!important}body,main,.panel,#stage{display:block;margin:0;padding:0;border:0;background:#fff;overflow:visible;max-height:none}#sheet{zoom:1!important;width:100%;min-height:0;padding:0!important;box-shadow:none}}
+</style>
+<script src="html2pdf.bundle.min.js"></script>
+</head>
+<body>
+<header>
+  <a href="index.html">🔙 डैशबोर्ड</a>
+  <h1>🏛️ e-Complaint Portal</h1>
+  <span>Aptech Computer Education</span>
+</header>
+
+<main>
+  <section class="panel" id="form"></section>
+  <section class="panel">
+    <div id="title">
+      <span id="heading"></span>
+      <div style="display:flex;gap:8px;">
+        <button type="button" onclick="window.print()">🖨️ Print</button>
+        <button type="button" class="primary" id="pdf">⬇️ Download PDF</button>
+      </div>
+    </div>
+    <div class="tools">
+      <span>
+        <button type="button" onclick="formatDoc('bold')"><b>B</b></button>
+        <button type="button" onclick="formatDoc('italic')"><i>I</i></button>
+        <button type="button" onclick="formatDoc('underline')"><u>U</u></button>
+      </span>
+      <label>Text Color: <input type="color" id="ink" value="#111827"></label>
+      <label>Page Margin: <input type="range" id="margin" min="25" max="90" value="52"></label>
+      <label>Preview Scale: <input type="range" id="scale" min="40" max="130" step="10" value="80"> <span id="pct">80%</span></label>
+      <label>+ Photo/Sign: <input type="file" id="file" accept="image/*"></label>
+    </div>
+    <div id="stage"><article id="sheet" contenteditable="true"></article></div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const COMMON = [
+  ['thana','थाना / कार्यालय का नाम','text',1],
+  ['district','जिला / शहर','text',1],
+  ['name','प्रार्थी का पूरा नाम','text',1],
+  ['gender','लिंग (Gender)','select',1],
+  ['guard','पिता / पति का नाम','text',1],
+  ['address','पूरा स्थायी पता','text',1],
+  ['mobile','मोबाइल नंबर','tel',1]
+];
+
+const TYPES = {
+  bike:{
+    n:'🏍️ मोटरसाइकिल / वाहन चोरी (Bike Theft)',
+    s:'मोटरसाइकिल चोरी हो जाने के संबंध में प्राथमिकी (FIR) दर्ज करने हेतु आवेदन पत्र।',
+    f:[
+      ['date','चोरी होने की तारीख','date',1],
+      ['time','चोरी का अनुमानित समय','time'],
+      ['place','वाहन खड़ी करने का स्थान','text',1],
+      ['brand','वाहन की कंपनी (Brand)','text',1],
+      ['model','मॉडल (Model)','text',1],
+      ['color','वाहन का रंग'],
+      ['reg','रजिस्ट्रेशन नंबर (गाड़ी नंबर)','text',1],
+      ['engine','इंजन नंबर (Engine No.)'],
+      ['chassis','चेसिस नंबर (Chassis No.)']
+    ]
+  },
+  fight:{
+    n:'⚔️ मारपीट / गाली-गलौज (Assault)',
+    s:'मारपीट एवं जान से मारने की धमकी देने के विरुद्ध प्राथमिकी दर्ज करने हेतु आवेदन।',
+    f:[
+      ['date','घटना की तारीख','date',1],
+      ['time','घटना का समय','time'],
+      ['place','घटना स्थल','text',1],
+      ['accused','आरोपी व्यक्ति का नाम व पता','text',1],
+      ['cause','विवाद / झगड़े का कारण'],
+      ['injury','चोट का विवरण'],
+      ['threat','दी गई धमकी का विवरण']
+    ]
+  },
+  mobile:{
+    n:'📱 मोबाइल गुमशुदगी (Lost Mobile)',
+    s:'मोबाइल फ़ोन गुम हो जाने के संबंध में सनहा / सूचना दर्ज करने हेतु आवेदन।',
+    f:[
+      ['brand','मोबाइल कंपनी','text',1],
+      ['model','मोबाइल मॉडल','text',1],
+      ['imei','IMEI नंबर (15 अंकों का)','text',1],
+      ['sim','फ़ोन में लगा SIM नंबर'],
+      ['date','गुम होने की तारीख','date',1],
+      ['place','गुम होने का स्थान','text',1]
+    ]
+  },
+  doc:{
+    n:'📄 दस्तावेज़ / पर्स गुमशुदगी (Lost Document)',
+    s:'आवश्यक दस्तावेज़ / सामान गुम हो जाने के संबंध में सूचना दर्ज करने हेतु आवेदन।',
+    f:[
+      ['item','गुम हुए दस्तावेज़ / सामान का नाम','text',1],
+      ['number','दस्तावेज़ संख्या (यदि याद हो)'],
+      ['date','गुम होने की तारीख','date',1],
+      ['place','गुम होने का स्थान','text',1]
+    ]
+  }
+};
+
+const MORE = {
+  cyber:[
+    '💻 साइबर धोखाधड़ी / बैंक फ्रॉड',
+    'ऑनलाइन साइबर धोखाधड़ी के माध्यम से राशि ठगी होने के संबंध में शिकायत पत्र।',
+    'श्रीमान थाना प्रभारी / साइबर सेल प्रभारी महोदय',
+    'थाना / साइबर सेल',
+    'अज्ञात साइबर अपराधी द्वारा धोखाधड़ी कर मेरे बैंक खाते से अवैध रूप से राशि की निकासी कर ली गई है। जिसका विवरण निम्नवत है:',
+    'उक्त मामले में प्राथमिकी दर्ज कर ठगी गई राशि को तत्काल होल्ड (Freeze) करवाने तथा वापस दिलाने की कृपा की जाए।',
+    'घटना की तारीख*@|बैंक का नाम*|खाता संख्या (अंतिम 4 अंक)|ठगी गई राशि (₹)*|Transaction ID / UTR नंबर*|ठग का मोबाइल नंबर / UPI ID'
+  ],
+  missing:[
+    '👤 गुमशुदा व्यक्ति की तलाश',
+    'परिवार के सदस्य / परिचित के लापता होने की सूचना दर्ज कर तलाश करने के संबंध में।',
+    'श्रीमान थाना प्रभारी महोदय',
+    'थाना',
+    'मेरे परिवार के सदस्य / परिचित घर से बिना बताए कहीं चले गए हैं। काफी खोजबीन और रिश्तेदारों से पूछताछ करने के बाद भी उनका कोई पता नहीं चल सका है। उनका विवरण निम्नवत है:',
+    'उक्त संबंध में गुमशुदगी की रिपोर्ट दर्ज कर उनकी शीघ्र तलाश करने की कृपा की जाए।',
+    'लापता होने की तारीख*@|गुमशुदा व्यक्ति का नाम*|प्रार्थी से संबंध*|उम्र (वर्ष)*|लिंग|पहनावा एवं शारीरिक हुलिया*|अंतिम बार देखे जाने का स्थान*'
+  ],
+  house:[
+    '🏠 घर में चोरी / सेंधमारी',
+    'घर का ताला तोड़कर चोरी होने के संबंध में प्राथमिकी दर्ज करने हेतु आवेदन।',
+    'श्रीमान थाना प्रभारी महोदय',
+    'थाना',
+    'अज्ञात चोरों द्वारा मेरे घर में घुसकर कीमती सामान एवं नकदी की चोरी कर ली गई है। चोरी गए सामान का विवरण निम्नवत है:',
+    'उक्त घटना की प्राथमिकी दर्ज कर चोरों की शीघ्र गिरफ्तारी एवं चोरी गए सामान की बरामदगी करने की कृपा की जाए।',
+    'चोरी की तारीख*@|चोरी गए सामान का विवरण*|अनुमानित कुल मूल्य (₹)*|संदिग्ध व्यक्ति (यदि कोई हो)'
+  ],
+  women:[
+    '🙍 महिला उत्पीड़न / छेड़खानी',
+    'अभद्र व्यवहार, छेड़खानी एवं उत्पीड़न के विरुद्ध कानूनी कार्रवाई हेतु आवेदन।',
+    'श्रीमान थाना प्रभारी महोदय',
+    'थाना',
+    'आरोपी द्वारा मेरे साथ अभद्र व्यवहार, छेड़खानी एवं मानसिक/शारीरिक उत्पीड़न किया गया है, जिससे मैं अत्यंत भयभीत हूँ। घटना का विवरण निम्नवत है:',
+    'उक्त मामले में सुसंगत धाराओं के तहत प्राथमिकी दर्ज कर आरोपी के विरुद्ध कठोर कानूनी कार्रवाई की जाए तथा मुझे सुरक्षा प्रदान की जाए।',
+    'घटना की तारीख*@|घटना का स्थान*|आरोपी का नाम एवं हुलिया*|प्रत्यक्षदर्शी / गवाह'
+  ],
+  character:[
+    '🎖️ चरित्र प्रमाण पत्र आवेदन',
+    'चरित्र प्रमाण पत्र (Character Certificate) निर्गत करने के संबंध में आवेदन।',
+    'श्रीमान थाना प्रभारी / पुलिस अधीक्षक महोदय',
+    'थाना / कार्यालय',
+    'मुझे आवश्यक कार्य हेतु चरित्र प्रमाण पत्र की आवश्यकता है। मेरे विरुद्ध किसी भी थाने में कोई आपराधिक मामला दर्ज नहीं है। मेरा विवरण निम्नवत है:',
+    'मेरे चरित्र का सत्यापन कर शीघ्र चरित्र प्रमाण पत्र निर्गत करने की कृपा की जाए।',
+    'प्रमाण पत्र का उद्देश्य*|जन्म तिथि|आधार संख्या (अंतिम 4 अंक)'
+  ],
+  atm:[
+    '💳 ATM कार्ड / पासबुक / चेकबुक गुम',
+    'बैंक ATM कार्ड / पासबुक / चेकबुक गुम हो जाने के संबंध में सूचना।',
+    'श्रीमान शाखा प्रबंधक महोदय',
+    'बैंक एवं शाखा का नाम',
+    'मेरे बैंक खाते से संबंधित कार्ड / दस्तावेज़ कहीं गुम हो गया है। दुरुपयोग से बचने हेतु इसका विवरण निम्नवत है:',
+    'उक्त गुम हुए कार्ड/दस्तावेज़ को तत्काल प्रभाव से ब्लॉक (Block) करने तथा नया जारी करने की कृपा की जाए।',
+    'गुम होने की तारीख*@|गुम हुए दस्तावेज़ / कार्ड का नाम*|बैंक खाता संख्या*'
+  ],
+  land:[
+    '🚜 जमीन पर अवैध कब्ज़ा',
+    'निजी रैयती जमीन पर अवैध कब्ज़ा करने के विरुद्ध कार्रवाई हेतु आवेदन।',
+    'श्रीमान अंचलाधिकारी महोदय',
+    'अंचल कार्यालय',
+    'मेरी वैध स्वामित्व वाली जमीन पर विपक्षी द्वारा जबरन अवैध कब्ज़ा एवं निर्माण कार्य किया जा रहा है। जमीन का विवरण निम्नवत है:',
+    'राजस्व कर्मचारी से स्थल जाँच करवाकर अवैध कब्ज़ा हटवाने तथा उचित कानूनी कार्रवाई करने की कृपा की जाए।',
+    'मौजा / गाँव का नाम*|खाता संख्या*|खेसरा / प्लॉट संख्या*|कुल रकबा|अवैध कब्ज़ा करने वाले का नाम*'
+  ],
+  bijli:[
+    '⚡ बिजली बिल सुधार',
+    'अत्यधिक एवं त्रुटिपूर्ण बिजली बिल में सुधार करने के संबंध में आवेदन।',
+    'श्रीमान सहायक विद्युत अभियंता महोदय',
+    'विद्युत आपूर्ति अवर प्रमंडल',
+    'मेरे विद्युत कनेक्शन का मासिक बिल वास्तविक खपत से कहीं अधिक और त्रुटिपूर्ण आया है। कनेक्शन का विवरण निम्नवत है:',
+    'मेरे मीटर की भौतिक जाँच कर त्रुटिपूर्ण बिजली बिल में सुधार करने की कृपा की जाए।',
+    'उपभोक्ता संख्या (Consumer ID)*|बिल का माह व वर्ष*|बिल की राशि (₹)*|वर्तमान मीटर रीडिंग'
+  ],
+  salary:[
+    '💼 बकाया वेतन दिलाने हेतु शिकायत',
+    'कार्य अवधि का बकाया वेतन भुगतान कराने के संबंध में शिकायत पत्र।',
+    'श्रीमान श्रम अधीक्षक महोदय',
+    'श्रम संसाधन कार्यालय',
+    'मैंने संबंधित संस्थान में पूरी निष्ठा से कार्य किया है, किंतु संस्थान/नियोक्ता द्वारा मेरा बकाया वेतन रोका जा रहा है। विवरण निम्नवत है:',
+    'उक्त मामले में हस्तक्षेप कर नियोक्ता से मेरा बकाया वेतन अविलंब भुगतान कराने की कृपा की जाए।',
+    'संस्थान / मालिक का नाम*|संस्थान का पता*|पद / कार्य का प्रकार*|बकाया अवधि (महीने)*|कुल बकाया राशि (₹)*'
+  ],
+  snatch:[
+    '⛓️ चेन / मोबाइल / बैग छिनतई',
+    'राह चलते छिनतई (Snatching) की घटना के संबंध में प्राथमिकी हेतु आवेदन।',
+    'श्रीमान थाना प्रभारी महोदय',
+    'थाना',
+    'अज्ञात अपराधियों द्वारा झपट्टा मारकर मेरा कीमती सामान छीन लिया गया और वे फरार हो गए। घटना का विवरण निम्नवत है:',
+    'उक्त घटना की प्राथमिकी दर्ज कर आसपास के CCTV फुटेज की जाँच करते हुए अपराधियों को गिरफ्तार किया जाए।',
+    'घटना की तारीख*@|घटना का स्थान*|छीने गए सामान का विवरण*|अनुमानित मूल्य (₹)|अपराधियों / वाहन का हुलिया'
+  ],
+  loan:[
+    '💸 उधार दी गई राशि वापस न मिलना',
+    'उधार दी गई धनराशि वापस दिलाने एवं धोखाधड़ी के संबंध में आवेदन।',
+    'श्रीमान थाना प्रभारी महोदय',
+    'थाना',
+    'विपक्षी द्वारा आवश्यकता बताकर मुझसे उधार राशि ली गई थी, जिसे निर्धारित समय बीतने के बाद भी वापस नहीं किया जा रहा है और मांगने पर टालमटोल/धमकी दी जा रही है। विवरण निम्नवत है:',
+    'उक्त मामले की जाँच कर मेरी मेहनत की राशि वापस दिलाने हेतु उचित कार्रवाई की जाए।',
+    'उधार देने की तारीख*@|राशि लेने वाले का नाम*|विपक्षी का पता|उधार दी गई राशि (₹)*|लेन-देन का प्रमाण / गवाह'
+  ],
+  safai:[
+    '🧹 मोहल्ले की साफ-सफाई (नगर निगम)',
+    'वार्ड / मोहल्ले में व्याप्त गंदगी एवं जलजमाव की सफाई के संबंध में।',
+    'श्रीमान नगर आयुक्त / कार्यपालक पदाधिकारी महोदय',
+    'नगर निगम / नगर परिषद',
+    'हमारे मोहल्ले में नियमित साफ-सफाई न होने के कारण चारों ओर कूड़े का अंबार लगा है, जिससे संक्रामक बीमारियों के फैलने का खतरा बढ़ गया है। विवरण निम्नवत है:',
+    'जनहित को ध्यान में रखते हुए अविलंब सफाई कर्मियों को भेजकर क्षेत्र की समुचित सफाई करवाने की कृपा की जाए।',
+    'वार्ड संख्या व मोहल्ला*|मुख्य समस्या का स्थान*|समस्या कब से है'
+  ],
+  goods:[
+    '🛍️ खराब सामान / उपभोक्ता शिकायत',
+    'त्रुटिपूर्ण / खराब सामान बेचने के विरुद्ध उपभोक्ता शिकायत पत्र।',
+    'श्रीमान अध्यक्ष महोदय, जिला उपभोक्ता आयोग',
+    'जिला उपभोक्ता विवाद प्रतितोष आयोग',
+    'मैंने विक्रेता से पूर्ण राशि का भुगतान कर सामान खरीदा था, जो शुरुआत से ही खराब निकला। शिकायत करने पर दुकानदार द्वारा न तो सामान बदला जा रहा है और न ही राशि लौटाई जा रही है। विवरण निम्नवत है:',
+    'विक्रेता को निर्देशित कर खराब सामान के बदले नया सामान दिलाने अथवा पूर्ण राशि मय हर्जाना वापस दिलाने की कृपा की जाए।',
+    'खरीद की तारीख*@|दुकान का नाम व पता*|खरीदे गए सामान का नाम*|भुगतान की गई कीमत (₹)*|रसीद / बिल संख्या'
+  ]
+};
+
+for(const [k,[n,su,to,o,open,ask,f]] of Object.entries(MORE)) {
+  TYPES[k] = {
+    n, s:su, to, o, open, ask,
+    f: f.split('|').map((x,i) => {
+      const d = x.endsWith('@'), l = x.replace(/[*@]/g,'');
+      return [d ? 'date' : k+i, l, d ? 'date' : 'text', x.includes('*') ? 1 : 0];
+    })
+  };
+}
+
+for(const [k, t] of Object.entries(TYPES)) {
+  if(!t.f.some(f => f[0] === 'desc')) {
+    t.f.push(['desc', 'घटना / समस्या का संक्षिप्त विवरण', 'area', k === 'character' ? 0 : 1]);
+  }
+}
+
+const ORDER = 'mobile doc fight bike cyber missing house women character atm land bijli salary snatch loan safai goods'.split(' ');
+let type = 'bike', data = {gender: 'M'}, sign = '';
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fields = () => COMMON.concat(TYPES[type].f);
+const v = id => {
+  let x = (data[id] || '').trim();
+  if(!x) return '________________';
+  if(id === 'date') x = x.split('-').reverse().join('/');
+  if(id === 'reg') x = x.toUpperCase();
+  return esc(x);
+};
+const b = id => `<strong>${v(id)}</strong>`;
+const list = rows => {
+  const validRows = rows.filter(r => (data[r[1]] || '').trim());
+  return validRows.length ? '<ul>' + validRows.map(r => `<li><strong>${r[0]}:</strong> ${v(r[1])}</li>`).join('') + '</ul>' : '';
+};
+
+const EG = {
+  thana:'उदा: सदर थाना',
+  district:'उदा: वैशाली / पटना',
+  brand:'उदा: Hero',
+  model:'उदा: Splendor Plus',
+  color:'उदा: काला',
+  reg:'उदा: BR31AB1234'
+};
+
+function buildForm() {
+  const input = ([id, l, t='text', req]) => {
+    const ph = (type === 'bike' || !id.match(/brand|model/)) ? (EG[id] || '') : '';
+    let fieldHtml = '';
+    if(t === 'area') {
+      fieldHtml = `<textarea id="${id}" rows="3" placeholder="यहाँ विस्तार से लिखें..."></textarea>`;
+    } else if(t === 'select') {
+      fieldHtml = `<select id="${id}"><option value="M">पुरुष (Male)</option><option value="F">महिला (Female)</option></select>`;
+    } else {
+      fieldHtml = `<input id="${id}" type="${t}" placeholder="${ph}">`;
+    }
+    return `<label>${l}${req ? ' <span style="color:#dc2626">*</span>' : ''}${fieldHtml}</label>`;
+  };
+  const sec = (h, a) => a.length ? `<h2>${h}</h2>${a.map(input).join('')}` : '';
+  const T = TYPES[type];
+  const f = T.f.filter(x => x[0] !== 'desc');
+  const bike = type === 'bike';
+  const veh = ['brand','model','color','reg','engine','chassis'];
+  const com = COMMON.map(c => c[0] === 'thana' && T.o ? ['thana', T.o, 'text', 1] : c);
+
+  $('form').innerHTML = `
+    <label>शिकायत / आवेदन का प्रकार चुनें:
+      <select id="type">${ORDER.map(k => `<option value="${k}">${TYPES[k].n}</option>`).join('')}</select>
+    </label>
+    ${sec(T.o ? 'कार्यालय का विवरण' : 'पुलिस स्टेशन विवरण', com.slice(0,2))}
+    ${sec('प्रार्थी (शिकायतकर्ता) का विवरण', com.slice(2))}
+    ${sec('घटना / आवेदन का विवरण', bike ? f.filter(x => !veh.includes(x[0])) : f)}
+    ${sec('मोटरसाइकिल का विवरण', bike ? f.filter(x => veh.includes(x[0])) : [])}
+    ${sec('अतिरिक्त जानकारी', [['subject','विषय (अपनी इच्छा से बदलें)'], T.f.find(x => x[0] === 'desc')])}
+    <label><input type="checkbox" id="declare"> मैं सत्यनिष्ठा से घोषणा करता/करती हूँ कि उपरोक्त सभी विवरण मेरी जानकारी के अनुसार पूर्णतः सत्य हैं।</label>
+    <div id="msg" role="status"></div>
+    <button type="button" id="update">🔄 लेटर अपडेट करें</button>
+    <button type="button" id="reset">🗑️ फॉर्म रीसेट करें</button>
+  `;
+  $('type').value = type;
+  fields().concat([['subject']]).forEach(([id]) => {
+    if($(id)) $(id).value = data[id] || (id === 'gender' ? 'M' : '');
+  });
+}
+
+function body() {
+  const isF = data.gender === 'F';
+  const rel = isF ? 'पुत्री/पत्नी' : 'पुत्र';
+  const niwasi = isF ? 'स्थायी निवासिनी' : 'स्थायी निवासी';
+  const lauta = isF ? 'लौटी' : 'लौटा';
+
+  const intro = `<p>सविनय निवेदन यह है कि मैं ${b('name')}, ${rel} श्री ${b('guard')}, ग्राम/मोहल्ला ${b('address')}, जिला ${b('district')} का/की ${niwasi} हूँ।</p>`;
+  const T = TYPES[type];
+
+  if(T.open) {
+    return intro
+      + `<p>${T.open}</p>`
+      + list(T.f.filter(f => f[0] !== 'desc').map(f => [f[1], f[0]]))
+      + ((data.desc || '').trim() ? `<p><strong>विस्तृत विवरण:</strong> ${v('desc')}</p>` : '')
+      + `<p>अतः श्रीमान से विनम्र निवेदन है कि ${T.ask}</p>`;
+  }
+
+  if(type === 'bike') {
+    return intro
+      + `<p>दिनांक ${b('date')}${data.time ? ` को समय लगभग ${b('time')} बजे` : ' को'} मैंने अपनी मोटरसाइकिल ${b('place')} पर खड़ी की थी। कुछ समय पश्चात जब मैं वापस ${lauta} तो मेरी मोटरसाइकिल उस स्थान पर नहीं थी। काफी खोजबीन करने के बावजूद उसका कोई सुराग नहीं मिला। मुझे पूर्ण विश्वास है कि अज्ञात चोरों द्वारा मेरी मोटरसाइकिल चोरी कर ली गई है। वाहन का विवरण निम्नवत है:</p>`
+      + list([['वाहन कंपनी','brand'],['मॉडल','model'],['रंग','color'],['रजिस्ट्रेशन नंबर','reg'],['इंजन नंबर','engine'],['चेसिस नंबर','chassis']])
+      + ((data.desc || '').trim() ? `<p><strong>अन्य विवरण:</strong> ${v('desc')}</p>` : '')
+      + `<p>अतः श्रीमान से विनम्र निवेदन है कि उक्त मामले में प्राथमिकी (FIR) दर्ज कर मेरी मोटरसाइकिल की बरामदगी हेतु आवश्यक कानूनी कार्रवाई करने की कृपा करें तथा प्राथमिकी की एक प्रति मुझे उपलब्ध कराएँ।</p>`;
+  }
+
+  if(type === 'fight') {
+    return intro
+      + `<p>दिनांक ${b('date')}${data.time ? ` को समय लगभग ${b('time')} बजे` : ' को'}, स्थान ${b('place')} पर विपक्षी ${b('accused')} द्वारा मेरे साथ गाली-गलौज एवं मारपीट की गई। घटना का विवरण निम्नवत है:</p>`
+      + list([['विवाद का मुख्य कारण','cause'],['चोट का विवरण','injury'],['दी गई धमकी','threat']])
+      + `<p><strong>घटना का विस्तृत विवरण:</strong> ${v('desc')}</p>`
+      + `<p>अतः श्रीमान से विनम्र निवेदन है कि मामले की निष्पक्ष जाँच करते हुए दोषियों के विरुद्ध प्राथमिकी दर्ज कर कठोर कानूनी कार्रवाई करने की कृपा करें।</p>`;
+  }
+
+  if(type === 'mobile') {
+    return intro
+      + `<p>दिनांक ${b('date')} को ${b('place')} के समीप मेरा मोबाइल फ़ोन कहीं गिर गया / गुम हो गया है। काफी खोजबीन करने पर भी फ़ोन नहीं मिल सका। मोबाइल का विवरण निम्नवत है:</p>`
+      + list([['मोबाइल कंपनी','brand'],['मॉडल','model'],['IMEI नंबर','imei'],['SIM नंबर','sim']])
+      + ((data.desc || '').trim() ? `<p><strong>अन्य विवरण:</strong> ${v('desc')}</p>` : '')
+      + `<p>अतः श्रीमान से विनम्र निवेदन है कि उक्त मोबाइल गुमशुदगी की सूचना दर्ज कर मुझे इसकी पावती (Receiving) प्रदान करने तथा फ़ोन को ट्रेस कर खोजने में सहायता करने की कृपा करें।</p>`;
+  }
+
+  return intro
+    + `<p>दिनांक ${b('date')}${data.place ? ` को ${b('place')} के पास` : ' को'} मेरा आवश्यक दस्तावेज़ / सामान कहीं गुम हो गया है। काफी तलाश करने के बाद भी वह नहीं मिला। विवरण निम्नवत है:</p>`
+    + list([['गुम हुआ दस्तावेज़ / सामान','item'],['दस्तावेज़ संख्या','number']])
+    + ((data.desc || '').trim() ? `<p><strong>अन्य विवरण:</strong> ${v('desc')}</p>` : '')
+    + `<p>अतः श्रीमान से विनम्र निवेदन है कि इस संबंध में सनहा / सूचना दर्ज कर मुझे इसकी पावती देने की कृपा करें, ताकि भविष्य में उक्त दस्तावेज़ों का किसी प्रकार से दुरुपयोग न हो सके।</p>`;
+}
+
+function render() {
+  const T = TYPES[type];
+  $('heading').textContent = '📄 ' + T.n + ' — पूर्वावलोकन (Preview)';
+  $('sheet').innerHTML = `
+    <p>सेवा में,<br>
+    <strong>${T.to || 'श्रीमान थाना प्रभारी महोदय'}</strong>,<br>
+    ${T.o || 'थाना'}: ${v('thana')},<br>
+    जिला: ${v('district')}</p>
+    <p><strong>विषय: ${data.subject ? v('subject') : T.s}</strong></p>
+    <p>महाशय / महोदया,</p>
+    ${body()}
+    <p>सधन्यवाद!</p>
+    <div class="sign-box">
+      <div><strong>दिनांक:</strong> ${new Date().toLocaleDateString('hi-IN')}</div>
+      <div style="text-align:right">
+        <strong>भवदीय / प्रार्थी,</strong>
+        <div id="sign">${sign ? `<img src="${sign}" alt="हस्ताक्षर">` : '<br><br>'}</div>
+        हस्ताक्षर: ___________________<br>
+        नाम: ${b('name')}<br>
+        पता: ${v('address')}<br>
+        मोबाइल: ${v('mobile')}
+      </div>
+    </div>
+  `;
+}
+
+function fit() {
+  const stageW = $('stage').clientWidth - 40;
+  $('sheet').style.zoom = Math.min($('scale').value / 100, stageW > 200 ? stageW / 794 : 1);
+}
+
+function valid() {
+  const bad = fields().filter(([id, , , req]) => {
+    const x = (data[id] || '').trim();
+    return (req && !x) || (x && id === 'mobile' && !/^[6-9]\d{9}$/.test(x)) || (x && id === 'imei' && !/^\d{15}$/.test(x));
+  });
+  fields().forEach(f => {
+    if($(f[0])) $(f[0]).classList.toggle('bad', bad.includes(f));
+  });
+  const m = bad.length
+    ? 'कृपया ये अनिवार्य जानकारी सही भरें: ' + bad.map(f => f[1]).join(', ')
+    : !$('declare').checked ? 'कृपया नीचे घोषणा (Declaration) बॉक्स पर टिक करें।' : '';
+  $('msg').textContent = m;
+  if(m) $('msg').scrollIntoView({block:'center'});
+  return !m;
+}
+
+function formatDoc(cmd) {
+  document.execCommand(cmd, false, null);
+  $('sheet').focus();
+}
+
+$('form').addEventListener('input', e => {
+  const t = e.target;
+  if(t.id === 'type') {
+    type = t.value;
+    ['date','time','place','brand','model','color','reg','engine','chassis','desc','subject'].forEach(k => delete data[k]);
+    buildForm();
+  } else if(t.id !== 'declare') {
+    data[t.id] = t.value;
+  }
+  render();
+});
+
+$('form').addEventListener('click', e => {
+  if(e.target.id === 'update') {
+    render();
+    if(valid()) {
+      $('msg').style.color = '#15803d';
+      $('msg').textContent = '✅ आवेदन पत्र सफलतापूर्वक अपडेट हो गया है!';
+    } else {
+      $('msg').style.color = '#b91c1c';
+    }
+  }
+  if(e.target.id === 'reset' && confirm('क्या आप फॉर्म का सारा डेटा मिटाना चाहते हैं?')) {
+    data = {gender: 'M'}; sign = ''; $('file').value = ''; buildForm(); render();
+  }
+});
+
+$('pdf').onclick = async () => {
+  if(!valid()) return;
+  if(!window.html2pdf) {
+    alert('html2pdf.bundle.min.js फ़ाइल लोड नहीं हुई। कृपया इसे HTML फ़ाइल वाले फ़ोल्डर में रखें या Print बटन से Save as PDF चुनें।');
+    return;
+  }
+  const el = $('sheet');
+  const old = [el.style.zoom, el.style.minHeight, el.style.boxShadow];
+  el.style.zoom = 1;
+  el.style.minHeight = 'auto';
+  el.style.boxShadow = 'none';
+  try {
+    await html2pdf().set({
+      margin: 12,
+      filename: 'application-' + type + '.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      pagebreak: { mode: ['css', 'legacy'], avoid: ['p', 'li'] }
+    }).from(el).save();
+  } finally {
+    [el.style.zoom, el.style.minHeight, el.style.boxShadow] = old;
+  }
+};
+
+$('scale').oninput = e => { $('pct').textContent = e.target.value + '%'; fit(); };
+$('ink').oninput = e => $('sheet').style.color = e.target.value;
+$('margin').oninput = e => $('sheet').style.padding = e.target.value + 'px';
+$('file').onchange = e => {
+  const f = e.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = () => { sign = r.result; render(); };
+  r.readAsDataURL(f);
+};
+
+window.addEventListener('resize', fit);
+buildForm();
+render();
+fit();
+</script>
+</body>
+</html>
