@@ -71,6 +71,58 @@ main.wrap{padding-top:20px;padding-bottom:36px}
  .desk{min-height:220px}
 }
 
+
+/* Final layout pass: consistent Aptech workspace and robust small-screen sizing */
+:root{--bg:#f3f6fc;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--blue:#2563eb;--soft:#eef2ff;--gold:#fbbf24;--desk:#0a1931}
+body{background:#f3f6fc;color:var(--ink)}
+header{background:linear-gradient(110deg,#07152f,#102b5b);border-bottom:4px solid var(--gold)}
+header .wrap{max-width:1120px;min-height:72px}
+main.wrap{max-width:1120px;padding:20px 16px 40px}
+main>.card:first-child{display:flex;align-items:center;gap:10px;padding:14px 16px}
+main>.card:first-child>span{flex:1 1 220px;min-width:180px}
+.grid{grid-template-columns:minmax(0,1.65fr) minmax(280px,.85fr);gap:16px;align-items:start}
+.grid>section,.grid>aside{border-radius:14px}
+.grid>aside{position:sticky;top:12px}
+#tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#tools button{min-width:0;width:100%;padding:10px 8px;font-size:13px;white-space:normal}
+#cropTools{display:flex;gap:8px;flex-wrap:wrap}
+.desk{width:100%;min-height:clamp(280px,48vh,500px);border:1px solid #23385f;background:linear-gradient(145deg,#08152d,#142b50);overflow:hidden}
+.desk canvas{max-width:100%;max-height:65vh;width:auto;height:auto;object-fit:contain}
+.pages{width:100%;min-height:0;padding:8px 2px 4px;gap:8px}
+.pages button{flex:0 0 82px;min-height:94px;border:1px solid var(--line);background:#f8faff;padding:6px}
+.pages button.on{border:2px solid #2563eb;background:#eef2ff}
+.pages button canvas{max-width:100%;height:68px;object-fit:contain}
+aside.card{padding:18px}
+aside .f{margin-top:13px}
+aside select,aside input[type=text]{min-height:42px}
+#status{background:#f1f5f9;border:1px solid #e2e8f0;color:#475569;padding:9px 11px;border-radius:9px}
+button,.btn{transition:background .15s,border-color .15s,transform .15s}
+button:not(:disabled):hover,.btn:hover{filter:brightness(.97)}
+@media(max-width:900px){
+ .grid{grid-template-columns:minmax(0,1fr) minmax(250px,.82fr)}
+ .grid>aside{position:static}
+}
+@media(max-width:700px){
+ main.wrap{padding:12px 10px 26px}
+ main>.card:first-child{align-items:stretch}
+ main>.card:first-child .btn{flex:1 1 calc(50% - 6px);text-align:center;justify-content:center}
+ main>.card:first-child>span{flex-basis:100%;min-width:0}
+ .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #tools button{font-size:13px;min-height:42px}
+ .desk{min-height:260px;padding:10px}
+ .desk canvas{max-height:48vh;max-width:100%}
+ .pages button{flex-basis:74px}
+ aside.card{padding:14px}
+}
+@media(max-width:380px){
+ header .wrap{align-items:center;gap:8px}
+ header h1{font-size:19px}
+ header a{font-size:12px}
+ .card{padding:12px}
+ .desk{min-height:220px}
+ #cropTools button{flex:1 1 calc(50% - 8px)}
+}
 </style></head><body>
 <header><div class="wrap"><div><h1>Document Scanner</h1><small>Aptech Tools</small></div><a href="./index.html">← All Tools</a></div></header>
 <main class="wrap">
