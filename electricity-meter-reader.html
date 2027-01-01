@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aptech Universal Electricity Meter Reader</title>
+<meta name="description" content="Use your phone camera to inspect electricity meter displays, recognize meter readings and keep a local reading history.">
+<style>
+:root{--navy:#0b1b43;--blue:#2563eb;--gold:#fbbf24;--ink:#172033;--muted:#64748b;--line:#dbe3ef;--bg:#f3f6fc;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Segoe UI,Arial,sans-serif;color:var(--ink);line-height:1.5}
+header{background:linear-gradient(110deg,#07152f,#17366e);color:#fff;border-bottom:4px solid var(--gold);padding:17px 16px}
+.head{max-width:1080px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:clamp(20px,3vw,28px);margin:0}header small{color:#dbeafe}header a{color:#fff;text-decoration:none;font-weight:700}
+main{max-width:1080px;margin:18px auto;padding:0 14px 38px}.intro,.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 7px 22px #17264a0b;margin-bottom:14px}
+.intro p{margin:5px 0;color:var(--muted);font-size:14px}.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:14px;align-items:start}
+h2{font-size:18px;margin:0 0 10px}.camera{background:#09172e;border-radius:12px;min-height:280px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;color:#dbeafe;text-align:center}
+video{display:block;width:100%;max-height:58vh;object-fit:contain}canvas{display:none}.placeholder{padding:24px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,.btn{border:0;border-radius:9px;padding:10px 14px;background:#e8eef9;color:#172033;font:600 14px inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.primary,.btn.primary{background:var(--blue);color:#fff}button:disabled{opacity:.5;cursor:not-allowed}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}input,select{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;background:#fff;color:var(--ink)}
+.reading{font-size:clamp(30px,6vw,44px);font-weight:850;color:#0f766e;letter-spacing:1px;margin:5px 0}.muted{color:var(--muted);font-size:13px}.status{padding:10px 12px;background:#f1f5f9;border-radius:9px;font-size:13px;margin-top:10px;overflow-wrap:anywhere}
+.step{padding:10px 12px;background:#f8faff;border:1px solid var(--line);border-radius:10px;margin:8px 0;font-size:14px}.step strong{display:block;margin-bottom:2px}
+details{border-top:1px solid var(--line);padding:10px 0}summary{font-weight:750;cursor:pointer}.history-item{padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.note{font-size:13px;color:#7c4a03;background:#fff7e6;border:1px solid #f5d79b;border-radius:10px;padding:11px;margin-top:10px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.camera{min-height:230px}.head{align-items:flex-start}.intro,.panel{padding:13px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div><h1>Universal Electricity Meter Reader</h1><small>Aptech Tools · Camera + OCR prototype</small></div><a href="./cyber2.html">← Cyber2</a></div></header>
+<main>
+<section class="intro"><h2>Meter display scanner</h2><p>Camera se meter ka display scan karein. Tool OCR se screen par likhe digits aur labels pehchanne ki koshish karega. Ye prototype alag-alag meter models par test karna hoga.</p></section>
+<div class="layout">
+<section class="panel">
+<h2>1. Camera view</h2>
+<div class="camera"><video id="video" autoplay playsinline muted hidden></video><div class="placeholder" id="placeholder">Camera start karein aur meter display ko frame ke andar rakhein.</div></div>
+<canvas id="canvas"></canvas>
+<div class="actions"><button class="primary" id="start">Open Camera</button><button id="capture" disabled>Scan Display</button><button id="stop" disabled>Stop Camera</button><label class="btn" for="photo" style="margin:0">Upload Photo</label><input id="photo" type="file" accept="image/*" capture="environment" hidden></div>
+<div class="status" id="status" role="status">Camera abhi start nahi hua.</div>
+<label for="brand">Meter company / brand (optional)</label><input id="brand" placeholder="e.g. Secure, Genus, HPL, L&T">
+<label for="model">Meter model (optional)</label><input id="model" placeholder="Meter par likha model number">
+</section>
+<aside class="panel">
+<h2>2. Detected display</h2>
+<div class="muted">OCR result / possible reading</div><div class="reading" id="reading">—</div>
+<div class="status" id="ocrText">Scan ke baad detected text yahan dikhega.</div>
+<div class="actions"><button class="primary" id="save" disabled>Save Reading</button><button id="clear">Clear Result</button></div>
+<label for="manual">Correct reading manually (kWh)</label><input id="manual" inputmode="decimal" placeholder="Enter meter reading">
+<div class="note">OCR galat digit ya unit pakad sakta hai. Bill banane ya payment ke liye reading ko meter display se khud verify karein.</div>
+</aside>
+</div>
+<section class="panel">
+<h2>3. Display / button guidance</h2>
+<p class="muted">Universal button count fixed nahi hota. Meter ke model ke hisaab se screen sequence badalta hai. Isliye ek-ek press karke har screen scan karein.</p>
+<div class="step"><strong>Step 1</strong>Meter par DISPLAY / SCROLL / SELECT button ho to use ek baar dabayein. Agar button nahi hai, meter ki screen auto-cycle hone dein.</div>
+<div class="step"><strong>Step 2</strong>Har screen par “Scan Display” dabayein. OCR display ka text aur possible kWh label read karega.</div>
+<div class="step"><strong>Step 3</strong>Jis screen par kWh / Import kWh / Active Energy likha ho, usi reading ko note karein. kVAh ko kWh na samjhein.</div>
+<div class="actions"><button id="press">I pressed the display button once</button><button id="resetPress">Reset press count</button></div>
+<div class="status" id="pressCount">Button presses recorded: 0</div>
+<div class="note">Tool button ko khud press nahi kar sakta aur sirf OCR se har model ka exact sequence confirm nahi hota. Meter ke printed manual / front-panel labels ko final reference maanein.</div>
+</section>
+<section class="panel">
+<h2>4. Saved readings (this device only)</h2>
+<div id="history" class="muted">Abhi koi reading save nahi hai.</div>
+<div class="actions"><button id="export">Export CSV</button><button id="erase">Delete History</button></div>
+<p class="muted">Reading history isi browser/device mein local storage par rehti hai. Photo upload ya OCR ke liye image server par bhejne ka code nahi hai.</p>
+</section>
+</main>
+<script>
+(()=> {
+const $=id=>document.getElementById(id),video=$('video'),canvas=$('canvas'),ctx=canvas.getContext('2d');
+let stream=null,lastText='',presses=0,worker=null,working=false;
+const KEY='aptech_meter_reader_history_v1';
+function setStatus(s){$('status').textContent=s}
+async function loadOCR(){
+ if(worker)return worker;
+ if(!window.Tesseract)throw Error('OCR library load nahi hui. Internet connection check karke refresh karein.');
+ worker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text')setStatus('OCR processing: '+Math.round((m.progress||0)*100)+'%')}});
+ await worker.setParameters({tessedit_char_whitelist:'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz./:- '});
+ return worker;
+}
+async function start(){
+ try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Is browser mein camera access supported nahi hai. HTTPS par Chrome use karein.');
+ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+ video.srcObject=stream;video.hidden=false;$('placeholder').hidden=true;
+ $('capture').disabled=false;$('stop').disabled=false;setStatus('Camera ready. Meter display ko seedha aur clear rakhein.');
+ }catch(e){setStatus('Camera start nahi hua: '+e.message+' — Upload Photo ka option use karein.')}
+}
+function stop(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;video.hidden=true;$('placeholder').hidden=false;$('capture').disabled=true;$('stop').disabled=true}
+function extract(text){
+ const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ const kwhLine=lines.find(x=>/kwh|active energy|import energy|imp[. ]?kwh/i.test(x));
+ const source=kwhLine||lines.find(x=>/\d{2,}/.test(x))||'';
+ const nums=source.match(/\d[\d,]*(?:\.\d+)?/g)||[];
+ return {value:nums.sort((a,b)=>b.replace(/\D/g,'').length-a.replace(/\D/g,'').length)[0]||'',label:kwhLine?'Possible kWh-labelled line found':'No clear kWh label found'};
+}
+async function scan(source){
+ if(working)return;working=true;$('capture').disabled=true;
+ try{
+  if(!source){if(!video.videoWidth)throw Error('Pehle camera start karein.');canvas.width=video.videoWidth;canvas.height=video.videoHeight;ctx.drawImage(video,0,0)}
+  else{const im=new Image();im.src=URL.createObjectURL(source);await im.decode();canvas.width=im.naturalWidth;canvas.height=im.naturalHeight;ctx.drawImage(im,0,0);URL.revokeObjectURL(im.src)}
+  setStatus('Image OCR ke liye process ho rahi hai…');const w=await loadOCR();const result=await w.recognize(canvas);
+  lastText=result.data.text||'';const found=extract(lastText);
+  $('reading').textContent=found.value||'Not detected';$('manual').value=found.value.replace(/,/g,'');
+  $('ocrText').textContent=found.label+'\n\n'+(lastText||'No text detected').slice(0,1400);
+  $('save').disabled=!found.value;$('save').dataset.value=found.value.replace(/,/g,'');
+  setStatus(found.value?'Possible reading detected. Meter display se verify karein.':'Clear reading nahi mili. Camera angle/light sudharein ya manually enter karein.');
+ }catch(e){setStatus('Scan failed: '+e.message)}finally{working=false;$('capture').disabled=!stream}
+}
+function history(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function drawHistory(){const a=history();$('history').innerHTML='';if(!a.length){$('history').textContent='Abhi koi reading save nahi hai.';return}a.slice().reverse().forEach(x=>{const d=document.createElement('div');d.className='history-item';d.textContent=x.date+' · '+x.reading+' kWh · '+(x.brand||'Brand not entered')+' '+(x.model||'');$('history').append(d)})}
+$('start').onclick=start;$('stop').onclick=stop;$('capture').onclick=()=>scan();$('photo').onchange=e=>{if(e.target.files[0])scan(e.target.files[0]);e.target.value=''};
+$('clear').onclick=()=>{$('reading').textContent='—';$('ocrText').textContent='Scan ke baad detected text yahan dikhega.';$('manual').value='';$('save').disabled=true;lastText=''};
+$('save').onclick=()=>{const v=($('manual').value||$('save').dataset.value||'').trim();if(!/^\d+(\.\d+)?$/.test(v)){setStatus('Valid numeric kWh reading enter karein.');return}const a=history();a.push({date:new Date().toLocaleString(),reading:v,brand:$('brand').value.trim(),model:$('model').value.trim()});localStorage.setItem(KEY,JSON.stringify(a));drawHistory();setStatus('Reading isi device par save ho gayi.')};
+$('press').onclick=()=>{$('pressCount').textContent='Button presses recorded: '+(++presses)+' — ab display scan karein.'};
+$('resetPress').onclick=()=>{presses=0;$('pressCount').textContent='Button presses recorded: 0'};
+$('erase').onclick=()=>{if(confirm('Saved meter readings delete karein?')){localStorage.removeItem(KEY);drawHistory()}};
+$('export').onclick=()=>{const a=history();if(!a.length){setStatus('Export karne ke liye history nahi hai.');return}const rows=[['Date','Reading kWh','Brand','Model'],...a.map(x=>[x.date,x.reading,x.brand,x.model])];const csv=rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const ael=document.createElement('a');ael.href=u;ael.download='aptech-meter-readings.csv';ael.click();URL.revokeObjectURL(u)};
+drawHistory();
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</body></html>
