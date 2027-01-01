@@ -29,8 +29,50 @@ select,input[type=text]{width:100%;border:1px solid var(--line);background:var(-
 label.f{display:block;font-weight:700;font-size:13px;margin:12px 0 4px}input[type=range]{width:100%}
 #status{color:var(--mute);font-size:13px;margin-top:10px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.desk{min-height:260px;padding:10px}}
+
+/* Responsive layout refinement */
+body{background:linear-gradient(145deg,#edf2fb 0%,#f7f9fd 55%,#e9eef8 100%);min-height:100vh}
+header{background:linear-gradient(110deg,#09152f,#142b58);box-shadow:0 5px 18px #0b173022}
+.wrap{max-width:1180px}
+header .wrap{min-height:76px;padding-top:12px;padding-bottom:12px}
+header h1{font-size:clamp(20px,2.4vw,27px);letter-spacing:.1px}
+main.wrap{padding-top:20px;padding-bottom:36px}
+.card{border-radius:16px;padding:16px;box-shadow:0 8px 24px #17264a0b}
+.grid{grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:18px;align-items:start}
+.grid>section,.grid>aside{min-width:0}
+.grid>aside{position:sticky;top:14px}
+#tools{gap:8px}
+#tools button{flex:1 1 auto;min-width:96px}
+.desk{min-height:clamp(300px,48vh,520px);margin:14px 0;padding:18px}
+.desk canvas{display:block;width:auto;height:auto;max-width:100%;max-height:65vh;object-fit:contain}
+#cropView{width:auto}
+.pages{min-height:96px;align-items:flex-start}
+.pages button{border-radius:10px;background:var(--soft);min-height:96px}
+.pages button canvas{height:70px;max-width:70px}
+#cropTools{margin-top:10px}
+#status{padding:9px 10px;border-radius:9px;background:var(--soft);min-height:38px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr) minmax(245px,.8fr)}.card{padding:13px}}
+@media(max-width:760px){
+ main.wrap{padding:12px 10px 26px}
+ header .wrap{align-items:flex-start}
+ header a{font-size:13px;white-space:nowrap}
+ .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .grid>aside{position:static}
+ .desk{min-height:clamp(230px,42vh,390px);padding:10px}
+ .desk canvas{max-height:48vh}
+ #tools button{flex:1 1 calc(50% - 8px);min-width:0;padding:9px 8px;font-size:13px}
+ .row{gap:7px}
+ .pages button{flex-basis:76px}
+}
+@media(max-width:380px){
+ header .wrap{flex-wrap:wrap}
+ header a{margin-top:4px}
+ .card{padding:11px}
+ .desk{min-height:220px}
+}
+
 </style></head><body>
-<header><div class="wrap"><div><h1>Document Scanner</h1><small>Aptech Tools</small></div><a href="./cyber2.html">← Back to Tools</a></div></header>
+<header><div class="wrap"><div><h1>Document Scanner</h1><small>Aptech Tools</small></div><a href="./index.html">← All Tools</a></div></header>
 <main class="wrap">
 <div class="card row">
 <label class="btn primary">📷 Take photo<input class="file" id="cam" type="file" accept="image/*" capture="environment"></label>
