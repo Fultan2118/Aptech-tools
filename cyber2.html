@@ -102,6 +102,12 @@
     }
     .tool-card:hover { border-color: #93b4f6; transform: translateY(-2px); }
     .t-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; font-weight: 900; margin-bottom: 4px; }
+
+/* Tool card preview artwork */
+.tool-card .tool-preview{align-self:stretch;width:100%;aspect-ratio:16/9;min-height:0;position:relative;overflow:hidden;border-radius:10px;margin:0 0 8px;display:flex;align-items:center;justify-content:center}
+.tool-card .tool-preview svg{display:block;width:100%;height:100%;max-width:none;max-height:none}
+.tool-card .tool-preview span{position:absolute;left:12px;bottom:10px;padding:5px 9px;border-radius:7px;background:#0a1931e8;color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em}
+.tool-card.student-tracker-preview-card .tool-preview{background:#d1fae5}
     .tool-card h3 { font-size: 0.95rem; font-weight: 800; color: var(--ink); }
     .tool-card p { font-size: 0.78rem; color: var(--muted); flex: 1; }
     .open-btn { margin-top: 8px; text-decoration: none; background: var(--blue); color: #fff; font-size: 0.8rem; font-weight: 700; padding: 7px 18px; border-radius: 8px; }
@@ -904,7 +910,7 @@ body.dark-mode :is(.why p,.admit-left p,.admit-left h3,.hi-line,.director .lbl,.
         </article>
         <article class="tool-card scanner-preview-card" data-keys="document scanner scan camera photo image crop pages pdf multipage grayscale black white office student" data-category="Document Tools">
 <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
-<div class="t-icon" style="background:#dbeafe;color:#1d4ed8;"><svg viewBox="0 0 320 170" role="img" aria-label="Document scanner preview"><rect width="320" height="170" rx="14" fill="#dbeafe"/><rect x="91" y="15" width="138" height="140" rx="10" fill="#fff"/><path d="M112 43h95M112 59h95M112 75h70M112 91h88" stroke="#9aaed0" stroke-width="6" stroke-linecap="round"/><path d="M112 119l15 15 28-31" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 35v-13h22M295 35v-13h-22M25 135v13h22M295 135v13h-22" fill="none" stroke="#2451d6" stroke-width="6" stroke-linecap="round"/></svg></div>
+<div class="tool-preview scanner-preview" aria-hidden="true"><svg viewBox="0 0 640 360" role="img"><rect width="640" height="360" rx="24" fill="#dbeafe"/><rect x="178" y="35" width="284" height="290" rx="18" fill="#fff" stroke="#c7d7f4" stroke-width="5"/><path d="M224 94h190M224 130h190M224 166h145M224 202h175" stroke="#a7b9d7" stroke-width="12" stroke-linecap="round"/><rect x="224" y="238" width="192" height="48" rx="12" fill="#dcfce7"/><path d="m247 260 16 15 31-34" fill="none" stroke="#16a34a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 95V65h48M570 95V65h-48M70 265v30h48M570 265v30h-48" fill="none" stroke="#2451d6" stroke-width="12" stroke-linecap="round"/></svg><span>DOCUMENT SCANNER</span></div>
 <h3>Aptech Document Scanner</h3><p>Scan pages with your camera or gallery, crop, apply filters and download a multi-page PDF.</p>
 <a class="open-btn" href="document-scanner.html">Open Tool</a></article>
 
@@ -948,7 +954,7 @@ body.dark-mode :is(.why p,.admit-left p,.admit-left h3,.hi-line,.director .lbl,.
         
         <article class="tool-card student-tracker-preview-card" data-keys="student calendar tracker habit tracker study planner daily tasks goals productivity streak monthly yearly 2027 2028" data-category="Student Tools">
           <button type="button" class="favorite-toggle" aria-label="Add to favorites" aria-pressed="false" title="Add to favorites">☆</button>
-          <div class="t-icon" style="background:#e0f2fe;color:#075985;"><svg viewBox="0 0 320 170" role="img" aria-label="Student calendar tracker preview"><rect width="320" height="170" rx="14" fill="#d1fae5"/><rect x="77" y="24" width="166" height="128" rx="12" fill="#fff"/><rect x="77" y="24" width="166" height="34" rx="12" fill="#0b2b62"/><path d="M112 15v20M208 15v20" stroke="#0b2b62" stroke-width="8" stroke-linecap="round"/><g fill="#dbeafe"><rect x="96" y="72" width="30" height="22" rx="5"/><rect x="145" y="72" width="30" height="22" rx="5"/><rect x="194" y="72" width="30" height="22" rx="5"/><rect x="96" y="108" width="30" height="22" rx="5"/><rect x="145" y="108" width="30" height="22" rx="5"/><rect x="194" y="108" width="30" height="22" rx="5"/></g><path d="M101 83l7 7 13-15M150 119l7 7 13-15" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="209" cy="119" r="6" fill="#f59e0b"/></svg></div>
+          <div class="tool-preview tracker-preview" aria-hidden="true"><svg viewBox="0 0 640 360" role="img"><rect width="640" height="360" rx="24" fill="#d1fae5"/><rect x="150" y="45" width="340" height="275" rx="24" fill="#fff" stroke="#b7e4d1" stroke-width="5"/><path d="M150 70q0-25 24-25h292q24 0 24 25v48H150z" fill="#102a54"/><path d="M230 30v48M410 30v48" stroke="#102a54" stroke-width="16" stroke-linecap="round"/><g fill="#e8f0ff"><rect x="190" y="145" width="70" height="52" rx="10"/><rect x="285" y="145" width="70" height="52" rx="10"/><rect x="380" y="145" width="70" height="52" rx="10"/><rect x="190" y="220" width="70" height="52" rx="10"/><rect x="285" y="220" width="70" height="52" rx="10"/><rect x="380" y="220" width="70" height="52" rx="10"/></g><path d="m204 171 13 13 25-29M299 246l13 13 25-29" fill="none" stroke="#16a34a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="415" cy="246" r="10" fill="#f59e0b"/></svg><span>STUDENT CALENDAR TRACKER</span></div>
           <h3>Student Calendar Tracker</h3>
           <p>Track daily study tasks, habits, notes and progress with a dedicated student planner.</p>
           <a class="open-btn" href="student-calendar-tracker.html">Open Tool</a>
