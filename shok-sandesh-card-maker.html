@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aptech Shok Sandesh Card Maker</title><meta name="description" content="Hindi Shok Sandesh, Shraddhanjali, Bhog, Terahvi aur Shanti Path cards banayein. Live preview aur PNG download.">
+<style>
+:root{--navy:#091a3b;--blue:#2456c7;--gold:#d6ad54;--ink:#182033;--muted:#64748b;--line:#dce3ef;--bg:#f3f6fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans Devanagari","Mangal","Arial",sans-serif}
+header{background:linear-gradient(110deg,#07152f,#17366e);color:#fff;border-bottom:4px solid var(--gold)}.wrap{max-width:1200px;margin:auto;padding:14px 16px}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}header strong{font-size:18px}header a{color:#f8d77c;text-decoration:none;font-weight:700}
+h1{text-align:center;font-size:clamp(24px,4vw,36px);margin:22px 0 4px;color:#142c5a}.sub{text-align:center;color:var(--muted);margin:0 0 22px}
+.layout{display:grid;grid-template-columns:minmax(310px,.9fr) minmax(0,1.2fr);gap:18px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 25px #10234a0d}.panel h2{font-size:18px;margin:0 0 14px;color:#183568}
+label{display:block;font-size:13px;font-weight:700;margin:11px 0 5px;color:#34415b}input,textarea,select{width:100%;padding:10px 11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:#fff;color:#172033;min-width:0}textarea{min-height:68px;resize:vertical}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.wide{grid-column:1/-1}.designs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.design{border:2px solid #dbe2ed;background:#fff;border-radius:9px;padding:9px 5px;cursor:pointer;font-weight:700;font-size:12px;color:#334155}.design.active{border-color:#2456c7;background:#eef4ff;color:#1644a7}
+.upload{font-size:13px;color:#64748b}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}button{border:0;border-radius:9px;padding:11px 15px;background:#e8eefb;color:#19356c;font:700 14px inherit;cursor:pointer}button.primary{background:#2456c7;color:#fff}button.dark{background:#172033;color:#fff}.hint{font-size:12px;color:#64748b;margin-top:9px}
+.preview-panel{position:sticky;top:12px}.preview-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.preview-top h2{margin:0}.stage{background:#e9edf4;border:1px solid #d8dfeb;border-radius:12px;padding:12px;display:flex;justify-content:center;overflow:auto}.card{width:100%;max-width:780px;aspect-ratio:1.4;background:white;position:relative;overflow:hidden;box-shadow:0 7px 22px #0002;color:#151515;padding:3.2%;display:flex;flex-direction:column;text-align:center;border:8px double #151515}
+.card:before{content:"";position:absolute;inset:8px;border:1px solid currentColor;pointer-events:none}.card .orn{position:absolute;font-size:clamp(16px,3vw,30px);line-height:1;opacity:.9}.tl{top:10px;left:12px}.tr{top:10px;right:12px}.bl{bottom:10px;left:12px}.br{bottom:10px;right:12px}
+.card .topline{display:flex;justify-content:space-between;align-items:flex-start;font-weight:800;font-size:clamp(10px,1.5vw,17px);min-height:13%}.om{font-size:clamp(16px,2.7vw,30px)}.titlebox{background:#222;color:#fff;font-weight:900;padding:5px 22px;align-self:center;font-size:clamp(15px,2.6vw,28px);margin:0 auto 7px;min-width:36%}
+.shlok{font-weight:700;font-size:clamp(9px,1.35vw,15px);line-height:1.45;margin:0 auto 8px;max-width:90%}.to{font-weight:800;text-align:left;font-size:clamp(10px,1.5vw,16px);margin:2px 0}.recipient{border-bottom:1px solid #555;min-height:18px;flex:1;margin-left:8px}
+.notice{font-size:clamp(10px,1.45vw,16px);line-height:1.5;text-align:left;margin:4px 2%}.notice strong{font-weight:900}.message{font-size:clamp(9px,1.3vw,14px);line-height:1.45;margin:8px 4%}
+.events{border:1px solid #555;border-radius:12px;text-align:left;padding:7px 12px;margin:7px 1%;font-weight:800;font-size:clamp(9px,1.3vw,14px);line-height:1.55;position:relative}.eventhead{position:absolute;right:0;top:10px;background:#222;color:#fff;padding:4px 12px 4px 20px;border-radius:22px 0 0 22px}.eventlines{padding-right:25%}
+.foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:auto;text-align:center;font-size:clamp(8px,1.2vw,13px);line-height:1.45}.foot b{display:block;text-decoration:underline;font-size:1.12em;margin-bottom:4px}.photo{display:none;width:70px;height:70px;object-fit:cover;border-radius:50%;margin:4px auto}
+.card.gold{border:9px double #a77b26;color:#493512;background:#fffdf7}.card.gold:before{border-color:#b58a39}.card.gold .titlebox,.card.gold .eventhead{background:#8b682b}
+.card.floral{border:8px solid #c77991;color:#62394b;background:#fff9fb}.card.floral:before{border:2px solid #d9a2b2}.card.floral .titlebox,.card.floral .eventhead{background:#a94d70}
+.card.minimal{border:3px solid #777;color:#222;background:#fff}.card.minimal:before{inset:7px;border:1px solid #aaa}.card.minimal .titlebox,.card.minimal .eventhead{background:#333}
+.card.saffron{border:8px double #a95d20;color:#5d3217;background:#fffaf2}.card.saffron .titlebox,.card.saffron .eventhead{background:#a95d20}
+.card.royal{border:9px double #384f86;color:#182a55;background:#f9fbff}.card.royal .titlebox,.card.royal .eventhead{background:#263d72}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.preview-panel{position:static}.card{max-width:100%}}
+@media(max-width:520px){.wrap{padding:10px}.panel{padding:13px}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.designs{grid-template-columns:repeat(2,1fr)}.stage{padding:5px}.card{border-width:5px;padding:3%}.card:before{inset:5px}.eventhead{position:static;display:inline-block;margin:-1px 0 5px auto}.eventlines{padding:0}.foot{gap:3px}}
+</style></head><body>
+<header><div class="wrap"><strong>APTECH COMPUTER EDUCATION / Shok Sandesh Card Maker</strong><a href="cyber2.html">← Cyber2 Tools</a></div></header>
+<main class="wrap"><h1>शोक संदेश कार्ड मेकर</h1><p class="sub">शोक संदेश, श्रद्धांजलि, भोग, श्राद्ध, तेरहवीं और शांति पाठ के कार्ड बनाएं।</p>
+<div class="layout"><section class="panel"><h2>1. Design chunein</h2>
+<div class="designs">
+<button class="design active" data-design="classic">Classic B/W</button><button class="design" data-design="gold">Golden</button><button class="design" data-design="floral">Floral</button><button class="design" data-design="minimal">Simple</button><button class="design" data-design="saffron">Traditional</button><button class="design" data-design="royal">Royal Blue</button>
+</div>
+<h2 style="margin-top:20px">2. Card ki jankari bharein</h2>
+<div class="fields">
+<div class="wide"><label>Card heading</label><select id="heading"><option>शोक संदेश</option><option>भावपूर्ण श्रद्धांजलि</option><option>शोक पत्र</option><option>शांति पाठ निमंत्रण</option><option>श्राद्ध कार्यक्रम</option><option>पगड़ी रस्म</option></select></div>
+<div class="wide"><label>Seva mein / प्राप्तकर्ता</label><input id="recipient" placeholder="मान्यवर / इष्ट मित्र"></div>
+<div class="wide"><label>स्वर्गीय व्यक्ति का नाम</label><input id="deceased" value="स्वर्गीय रामप्रसाद वर्मा"></div>
+<div><label>स्वर्गवास की तिथि</label><input id="deathdate" type="date"></div><div><label>दिन / समय</label><input id="deathday" placeholder="शनिवार, सुबह 10 बजे"></div>
+<div class="wide"><label>मुख्य संदेश</label><textarea id="message">अपार दुःख के साथ सूचित करना है कि हमारे प्रिय परिजन का स्वर्गवास हो गया है। कृपया निम्न कार्यक्रम में उपस्थित होकर दिवंगत आत्मा को शांति प्रदान करें एवं शोक संतप्त परिवार को धैर्य दें।</textarea></div>
+<div class="wide"><label>कार्यक्रम का शीर्षक</label><input id="eventtitle" value="श्राद्ध कार्यक्रम"></div>
+<div class="wide"><label>कार्यक्रम 1</label><input id="event1" value="दिनांक : [तिथि] | दशाकर्म | प्रातः 10 बजे"></div>
+<div class="wide"><label>कार्यक्रम 2</label><input id="event2" value="दिनांक : [तिथि] | एकादशी | प्रातः 9 बजे"></div>
+<div class="wide"><label>कार्यक्रम 3</label><input id="event3" value="दिनांक : [तिथि] | तेरहवीं | प्रातः 8 बजे"></div>
+<div><label>शोकाकुल परिवार</label><textarea id="family">अमित, सुमित एवं समस्त परिवार</textarea></div>
+<div><label>पुत्र / परिवार के सदस्य</label><textarea id="members">पुत्र :\nसौरभ, अमर एवं पंकज</textarea></div>
+<div><label>निमंत्रक का नाम</label><input id="host" value="योगेन्द्र पासवान (पति)"></div>
+<div><label>पता</label><textarea id="address" placeholder="ग्राम, पोस्ट, थाना, जिला"></textarea></div>
+<div class="wide"><label>फोटो (optional)</label><input id="photoInput" type="file" accept="image/*"><div class="hint">Photo optional hai. Is sample style mein photo hide rakh sakte hain.</div></div>
+</div>
+<div class="actions"><button class="primary" id="reset">Reset fields</button><button id="print">Print / Save PDF</button></div><p class="hint">Aapki details isi browser mein process hoti hain. Koi form data server par upload nahi hota.</p>
+</section>
+<section class="panel preview-panel"><div class="preview-top"><h2>3. Live Preview</h2><span class="hint">Real-time</span></div>
+<div class="stage"><div class="card" id="card">
+<span class="orn tl">❀</span><span class="orn tr">ॐ</span><span class="orn bl">❀</span><span class="orn br">❀</span>
+<div class="topline"><span>🙏</span><span class="om">ॐ<br>शान्ति</span></div><div class="titlebox" id="pHeading">शोक संदेश</div>
+<div class="shlok">वासांसि जीर्णानि यथाविहाय नवानि गृह्णाति नरोऽपराणि।<br>तथा शरीराणि विहाय जीर्णान्यन्यानि संयाति नवानि देही॥</div>
+<div class="to">सेवा में, <span class="recipient" id="pRecipient"></span></div>
+<div class="to" style="margin-left:4%">मान्यवर,</div>
+<img class="photo" id="pPhoto">
+<div class="notice">अपार दुःख के साथ सूचित करना है कि हमारे <strong id="pName">स्वर्गीय रामप्रसाद वर्मा</strong>, दिनांक-<span id="pDate">[स्वर्गवास की तिथि]</span><br><span id="pDay">[दिन और समय]</span></div>
+<div class="message" id="pMessage"></div>
+<div class="events"><span class="eventhead" id="pEventTitle">श्राद्ध कार्यक्रम</span><div class="eventlines"><div id="pEvent1"></div><div id="pEvent2"></div><div id="pEvent3"></div></div></div>
+<div class="foot"><div><b>शोकाकुल:-</b><span id="pFamily"></span></div><div><b>भाग्यहीन:-</b><span id="pMembers"></span></div><div><b>विनीत:-</b><strong id="pHost"></strong><br><span id="pAddress"></span></div></div>
+</div></div>
+<div class="actions"><button class="primary" id="png">Download HD PNG</button><button class="dark" id="share">Share card</button></div><p class="hint">PNG download high-resolution image banata hai. PDF ke liye Print / Save PDF use karein.</p>
+</section></div></main>
+<script>
+(()=>{const $=id=>document.getElementById(id);let design='classic',photoUrl='';
+const fields=['heading','recipient','deceased','deathdate','deathday','message','eventtitle','event1','event2','event3','family','members','host','address'];
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const val=id=>$(id).value.trim();
+function update(){ $('pHeading').textContent=val('heading');$('pRecipient').textContent=val('recipient');$('pName').textContent=val('deceased')||'[नाम]';$('pDate').textContent=val('deathdate')||'[तिथि]';$('pDay').textContent=val('deathday');$('pMessage').textContent=val('message');$('pEventTitle').textContent=val('eventtitle');['event1','event2','event3'].forEach((id,i)=>$('pEvent'+(i+1)).textContent=val(id));$('pFamily').textContent=val('family');$('pMembers').textContent=val('members');$('pHost').textContent=val('host');$('pAddress').textContent=val('address');}
+fields.forEach(id=>$(id).addEventListener('input',update));document.querySelectorAll('.design').forEach(b=>b.onclick=()=>{design=b.dataset.design;document.querySelectorAll('.design').forEach(x=>x.classList.toggle('active',x===b));$('card').className='card '+design});
+$('photoInput').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>8*1024*1024){alert('Photo 8 MB se chhoti select karein.');e.target.value='';return}const r=new FileReader();r.onload=()=>{photoUrl=r.result;$('pPhoto').src=photoUrl;$('pPhoto').style.display='block'};r.readAsDataURL(f)};
+$('reset').onclick=()=>{if(!confirm('Sabhi fields reset kar dein?'))return;fields.forEach(id=>$(id).value='');$('photoInput').value='';$('pPhoto').style.display='none';update()};
+$('print').onclick=()=>window.print();
+function rounded(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.stroke()}
+function download(){const source=$('card'),scale=2.5,w=1400,h=1000,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');const styles=getComputedStyle(source);x.fillStyle=styles.backgroundColor||'#fff';x.fillRect(0,0,w,h);x.strokeStyle=design==='gold'?'#a77b26':design==='floral'?'#c77991':design==='royal'?'#384f86':design==='saffron'?'#a95d20':'#111';x.lineWidth=design==='minimal'?5:13;x.strokeRect(18,18,w-36,h-36);x.lineWidth=2;x.strokeRect(34,34,w-68,h-68);
+const color=design==='gold'?'#493512':design==='floral'?'#62394b':design==='royal'?'#182a55':design==='saffron'?'#5d3217':'#151515';x.fillStyle=color;x.textAlign='center';x.textBaseline='middle';
+function fit(text,cx,cy,max,fontSize,weight='normal'){let size=fontSize;x.font=weight+' '+size+'px "Noto Sans Devanagari",Mangal,Arial';while(x.measureText(text).width>max&&size>15){size-=2;x.font=weight+' '+size+'px "Noto Sans Devanagari",Mangal,Arial'}x.fillText(text,cx,cy,max)}
+function wrap(text,cx,y,maxWidth,lineH,fontSize,weight='normal',maxLines=4){x.font=weight+' '+fontSize+'px "Noto Sans Devanagari",Mangal,Arial';let lines=[],line='';String(text).split(/\s+/).forEach(word=>{let t=line?line+' '+word:word;if(x.measureText(t).width>maxWidth&&line){lines.push(line);line=word}else line=t});if(line)lines.push(line);lines=lines.slice(0,maxLines);lines.forEach((l,i)=>fit(l,cx,y+i*lineH,maxWidth,fontSize,weight));return y+lines.length*lineH}
+fit('ॐ शान्ति',w-130,95,200,44,'bold');x.fillStyle='#fff';x.fillRect(w/2-170,55,340,65);x.fillStyle=color;fit(val('heading'),w/2,87,330,44,'bold');
+fit('वासांसि जीर्णानि यथाविहाय नवानि गृह्णाति नरोऽपराणि।',w/2,158,w-180,25,'bold');fit('तथा शरीराणि विहाय जीर्णान्यन्यानि संयाति नवानि देही॥',w/2,190,w-180,25,'bold');
+x.textAlign='left';fit('सेवा में, '+val('recipient'),80,245,w-160,30,'bold');fit('मान्यवर,',120,290,w-240,27,'bold');
+let yy=wrap('अपार दुःख के साथ सूचित करना है कि हमारे '+val('deceased')+' , दिनांक '+(val('deathdate')||'________')+' '+val('deathday'),w/2,345,w-190,40,25,'normal',3);
+yy=wrap(val('message'),w/2,yy+18,w-190,34,22,'normal',3);
+x.strokeStyle=color;x.lineWidth=2;rounded(x,55,yy+8,w-110,170,20);x.textAlign='left';fit(val('eventtitle'),w-260,yy+32,300,28,'bold');
+[ val('event1'),val('event2'),val('event3') ].forEach((v,i)=>fit(v,90,yy+75+i*38,w-180,23,'bold'));
+const fy=yy+230,cols=[w/6,w/2,w*5/6];x.textAlign='center';[['शोकाकुल:-',val('family')],['भाग्यहीन:-',val('members')],['विनीत:-',val('host')+' '+val('address')]].forEach((a,i)=>{fit(a[0],cols[i],fy,360,28,'bold');wrap(a[1],cols[i],fy+38,350,28,20,'normal',4)});
+if(photoUrl){const img=new Image();img.onload=()=>{x.drawImage(img,70,70,100,100);save()};img.src=photoUrl}else save();
+function save(){const a=document.createElement('a');a.download='aptech-shok-sandesh.png';a.href=c.toDataURL('image/png');a.click();if(window.aptechTrackDownload)window.aptechTrackDownload('Shok Sandesh Card PNG')}
+}
+$('png').onclick=download;
+$('share').onclick=async()=>{try{if(!navigator.share){alert('Share support nahi hai. PNG download karke WhatsApp par share karein.');return}await navigator.share({title:'Shok Sandesh Card',text:'Shok Sandesh Card'});}catch(e){}};
+update();
+})();
+</script>
+<style>@media print{body{background:#fff}.wrap>h1,.sub,header,.layout>.panel:first-child,.preview-top,.actions,.hint{display:none!important}.wrap{max-width:none;padding:0}.layout{display:block}.panel{border:0;box-shadow:none;padding:0}.stage{background:#fff;border:0;padding:0}.card{max-width:none;width:100%;box-shadow:none;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style>
+</body></html>
