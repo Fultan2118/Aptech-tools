@@ -1,34 +1,195 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aptech Document Scanner | Scan to PDF</title>
-<meta name="description" content="Scan documents using your camera or gallery, crop pages, apply scan filters and download a multi-page PDF. Free browser-based document scanner.">
+<meta name="description" content="Scan documents with camera or gallery, fix perspective, enhance and save a multi-page PDF. Free and private, in your browser.">
 <style>
-:root{--navy:#071633;--blue:#2563eb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif}.top{background:var(--navy);color:#dbeafe;padding:10px 18px;font-size:13px}.wrap{max-width:960px;margin:auto;padding:0 18px}header{background:#fff;border-bottom:1px solid var(--line)}.nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;color:var(--navy)}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.08em}.back{color:var(--blue);font-weight:700;text-decoration:none}.hero{background:linear-gradient(125deg,#071633,#16458d);color:#fff;padding:34px 0}.hero h1{font-size:clamp(28px,5vw,40px);margin:0 0 7px}.hero p{margin:0;color:#dbeafe}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:24px 0;box-shadow:0 8px 24px #0f172a0b}.upload{border:2px dashed #b8c8e8;border-radius:13px;background:#f8faff;padding:22px;text-align:center}.upload strong{display:block;color:var(--navy);font-size:17px}.upload input{margin-top:12px;max-width:100%}.hint{color:var(--muted);font-size:13px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;margin-top:18px}.stage{min-height:300px;border:1px solid var(--line);border-radius:12px;background:#eef2f7;display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden}.stage img{display:block;max-width:100%;max-height:560px;object-fit:contain}.side{border:1px solid var(--line);border-radius:12px;padding:14px}.field{display:grid;gap:6px;margin-bottom:14px}.field label{font-size:13px;font-weight:750}.field select,.field input{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;font:inherit}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:9px;padding:11px 16px;font:inherit;font-weight:800;cursor:pointer}.primary{background:var(--blue);color:white}.secondary{background:#eaf1ff;color:var(--navy)}.danger{background:#fee2e2;color:#991b1b}button:disabled{opacity:.45;cursor:not-allowed}.pages{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.page{width:90px;border:2px solid transparent;border-radius:9px;background:#f1f5f9;padding:5px;cursor:pointer}.page.active{border-color:var(--blue)}.page img{width:100%;height:88px;object-fit:contain;background:white}.page span{display:block;font-size:12px;font-weight:700}.notice{background:#eff6ff;border-radius:10px;padding:12px;color:#1e40af;font-size:13px;margin-top:18px}.empty{color:var(--muted);text-align:center;padding:40px 12px}@media(max-width:680px){.workspace{grid-template-columns:1fr}.panel{padding:15px}.stage{min-height:220px}.side{order:2}}
+:root{color-scheme:light;--bg:#eef1f8;--card:#fff;--ink:#101a33;--mute:#5d6a85;--line:#dbe1ee;--blue:#2451d6;--soft:#e8eefc;--gold:#e8b23a;--desk:#0d1a3a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b1022;--card:#141b33;--ink:#edf1fc;--mute:#9ba8c7;--line:#2a355a;--blue:#4d78f0;--soft:#1f2a4d;--desk:#060a18}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+header{background:var(--desk);color:#fff;border-bottom:3px solid var(--gold)}
+.wrap{max-width:1080px;margin:auto;padding:14px 16px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{margin:0;font-size:22px}header small{color:#b9c6e8;display:block}header a{color:var(--gold);font-weight:700;text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;min-width:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,.btn,select,input[type=text]{font:inherit;border-radius:10px;min-height:44px;padding:9px 14px}
+button,.btn{border:0;background:var(--soft);color:var(--ink);font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:#fff}button:disabled{opacity:.4;cursor:default}
+:focus-visible,label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.file{position:absolute;opacity:0;width:1px;height:1px}
+select,input[type=text]{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}
+.desk{background:var(--desk);border-radius:12px;min-height:340px;display:flex;align-items:center;justify-content:center;padding:18px;color:#b9c6e8;text-align:center;margin:12px 0}
+.desk canvas{max-width:100%;max-height:68vh;box-shadow:0 12px 32px #0008}
+#cropView{touch-action:none;cursor:grab}
+.pages{display:flex;gap:10px;overflow-x:auto;padding:4px}
+.pages button{flex:0 0 84px;padding:5px;border:2px solid transparent;font-size:12px}.pages button.on{border-color:var(--gold)}
+.pages canvas{display:block;max-width:100%;height:84px;object-fit:contain;margin:auto}
+label.f{display:block;font-weight:700;font-size:13px;margin:12px 0 4px}input[type=range]{width:100%}
+#status{color:var(--mute);font-size:13px;margin-top:10px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.desk{min-height:260px;padding:10px}}
 </style></head><body>
-<div class="top">Aptech Tools · Free Document Utility</div><header><div class="wrap nav"><div class="brand">APTECH TOOLS<small>DOCUMENT &amp; PRODUCTIVITY TOOLS</small></div><a class="back" href="./cyber2.html">← Back to Tools</a></div></header>
-<section class="hero"><div class="wrap"><h1>Document Scanner</h1><p>Capture or upload pages, crop them, apply scan filters and save as one PDF.</p></div></section>
-<main class="wrap"><section class="panel">
-<div class="upload"><strong>Add document pages</strong><div class="hint">Use your camera or choose images from your device. Add multiple pages.</div><input id="files" type="file" accept="image/*" capture="environment" multiple></div>
-<div class="workspace"><div><div class="stage" id="stage"><div class="empty">Your document preview will appear here.</div></div><div class="actions"><button class="btn secondary" id="rotate" disabled>Rotate Right 90°</button><button class="btn secondary" id="crop" disabled>Crop</button><button class="btn secondary" id="applyCrop" hidden>Apply Crop</button><button class="btn secondary" id="cancelCrop" hidden>Cancel Crop</button><button class="btn danger" id="remove" disabled>Remove Page</button></div><div class="field" style="margin-top:14px"><label for="angle">Custom rotation: <strong id="angleValue">0°</strong></label><input id="angle" type="range" min="-180" max="180" step="1" value="0" disabled><div class="hint">Slider ko left/right karke -180° se +180° tak angle set karein, phir Apply Rotation dabayein.</div><button class="btn secondary" id="applyRotation" disabled>Apply Rotation</button></div><div class="pages" id="pages"></div></div>
-<aside class="side"><div class="field"><label for="filter">Scan filter</label><select id="filter"><option value="color">Original Colour</option><option value="gray">Grayscale</option><option value="bw">Black &amp; White</option><option value="soft">Lighten</option></select></div><div class="field"><label for="quality">PDF image quality</label><select id="quality"><option value="0.92">High</option><option value="0.78" selected>Balanced</option><option value="0.6">Smaller file</option></select></div><div class="field"><label for="filename">PDF file name</label><input id="filename" value="scanned-document" maxlength="70"></div><button class="btn primary" id="download" disabled style="width:100%">Download PDF</button><div class="hint" id="count" style="margin-top:10px">0 pages added</div></aside></div>
-<div class="notice">Privacy: Images are processed locally in your browser. They are not uploaded to Aptech Tools. Camera access depends on your browser permission. Crop is manual rectangular cropping; automatic corner detection is not included.</div>
-</section></main>
+<header><div class="wrap"><div><h1>Document Scanner</h1><small>Aptech Tools</small></div><a href="./cyber2.html">← Back to Tools</a></div></header>
+<main class="wrap">
+<div class="card row">
+<label class="btn primary">📷 Take photo<input class="file" id="cam" type="file" accept="image/*" capture="environment"></label>
+<label class="btn">🖼️ Choose from gallery<input class="file" id="gal" type="file" accept="image/*" multiple></label>
+<span style="color:var(--mute);font-size:13px">Photos are processed on your device and never uploaded.</span>
+</div>
+<div class="grid">
+<section class="card">
+<div class="row" id="tools">
+<button id="crop">Crop corners</button><button id="left">⟲ Left</button><button id="right">⟳ Right</button><button id="prev">◀ Move</button><button id="next">Move ▶</button><button id="reset">Reset page</button><button id="remove">Delete</button>
+</div>
+<div class="row" id="cropTools" hidden><button class="primary" id="apply">Apply crop</button><button id="auto">Auto detect</button><button id="full">Full image</button><button id="cancel">Cancel</button></div>
+<div class="desk"><div id="empty">Take a photo or choose one from your gallery.<br>Tip: place the page on a dark background in even light.</div><canvas id="view" hidden></canvas><canvas id="cropView" hidden></canvas></div>
+<div class="pages" id="pages"></div>
+</section>
+<aside class="card">
+<label class="f" for="filter">Scan filter</label>
+<select id="filter"><option value="magic">Magic colour (removes shadows)</option><option value="color">Original</option><option value="gray">Grayscale</option><option value="bw">Black &amp; White</option><option value="light">Lighten</option></select>
+<button id="all" style="width:100%;margin-top:8px">Apply filter to all pages</button>
+<label class="f" for="fine">Straighten: <span id="fineVal">0°</span></label><input id="fine" type="range" min="-15" max="15" step="0.5" value="0">
+<label class="f" for="size">Page size</label><select id="size"><option value="a4">A4</option><option value="letter">Letter</option><option value="fit">Same as image</option></select>
+<label class="f" for="quality">Quality</label><select id="quality"><option value="0.92">High</option><option value="0.78" selected>Balanced</option><option value="0.55">Small file</option></select>
+<label class="f" for="name">File name</label><input type="text" id="name" value="scanned-document" maxlength="70">
+<button class="primary" id="pdf" style="width:100%;margin-top:14px">Download PDF</button>
+<div class="row" style="margin-top:8px"><button id="jpg">Save page as JPG</button><button id="share" hidden>Share PDF</button></div>
+<div id="status" role="status">0 pages</div>
+</aside></div></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
 <script>
-(()=>{const $=id=>document.getElementById(id),input=$('files'),stage=$('stage'),pagesEl=$('pages');let pages=[],active=0,cropper=null,urls=[];
-const loadImage=file=>new Promise((resolve,reject)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>resolve({im,url:u});im.onerror=()=>{URL.revokeObjectURL(u);reject(Error('Image could not be opened'))};im.src=u});
-function filtered(source){const c=document.createElement('canvas');c.width=source.width;c.height=source.height;const x=c.getContext('2d');x.filter=$('filter').value==='gray'?'grayscale(1)':$('filter').value==='soft'?'brightness(1.12) contrast(.92)':'none';x.drawImage(source,0,0);if($('filter').value==='bw'){const d=x.getImageData(0,0,c.width,c.height);for(let i=0;i<d.data.length;i+=4){const v=(d.data[i]*.299+d.data[i+1]*.587+d.data[i+2]*.114)>165?255:0;d.data[i]=d.data[i+1]=d.data[i+2]=v}x.putImageData(d,0,0)}return c}
-function render(){if(cropper){cropper.destroy();cropper=null}$('rotate').disabled=!pages.length;$('crop').disabled=!pages.length;$('angle').disabled=!pages.length;$('applyRotation').disabled=!pages.length;$('remove').disabled=!pages.length;$('download').disabled=!pages.length;$('count').textContent=pages.length+' page'+(pages.length===1?'':'s')+' added';if(!pages.length){stage.innerHTML='<div class="empty">Your document preview will appear here.</div>';pagesEl.innerHTML='';return}const im=document.createElement('img');im.alt='Selected scanned page';im.src=pages[active].url;im.style.filter=$('filter').value==='gray'?'grayscale(1)':$('filter').value==='soft'?'brightness(1.12) contrast(.92)':'none';stage.replaceChildren(im);pagesEl.innerHTML='';pages.forEach((p,i)=>{const b=document.createElement('button');b.className='page'+(i===active?' active':'');const thumb=document.createElement('img');thumb.src=p.url;thumb.alt='Page '+(i+1);const label=document.createElement('span');label.textContent='Page '+(i+1);b.append(thumb,label);b.onclick=()=>{active=i;render()};pagesEl.append(b)})}
-input.addEventListener('change',async()=>{const chosen=[...input.files];if(chosen.length+pages.length>40){alert('Maximum 40 pages per document.');input.value='';return}for(const f of chosen){if(!f.type.startsWith('image/')||f.size>20*1024*1024){alert('Please choose image files up to 20 MB each.');continue}try{const o=await loadImage(f);if(o.im.naturalWidth*o.im.naturalHeight>40000000){URL.revokeObjectURL(o.url);alert('Each image must be 40 megapixels or smaller.');continue}pages.push({url:o.url,image:o.im})}catch(e){alert(e.message)}}active=Math.max(0,pages.length-1);input.value='';render()});
-function rotatePage(degrees){if(!pages.length||!degrees)return;const p=pages[active],src=p.image,rad=degrees*Math.PI/180,cos=Math.abs(Math.cos(rad)),sin=Math.abs(Math.sin(rad)),w=Math.max(1,Math.ceil(src.width*cos+src.height*sin)),h=Math.max(1,Math.ceil(src.width*sin+src.height*cos)),c=document.createElement('canvas'),x=c.getContext('2d');c.width=w;c.height=h;x.translate(w/2,h/2);x.rotate(rad);x.drawImage(src,-src.width/2,-src.height/2);const u=c.toDataURL('image/png');pages[active]={url:u,image:c};render()}$('rotate').onclick=()=>rotatePage(90);$('angle').oninput=()=>{$('angleValue').textContent=$('angle').value+'°'};$('applyRotation').onclick=()=>{const deg=Number($('angle').value);if(deg===0){alert('Pehle slider se rotation angle select karein.');return}rotatePage(deg);$('angle').value=0;$('angleValue').textContent='0°'};
-$('crop').onclick=()=>{if(!pages.length)return;stage.innerHTML='<img id="cropImage" alt="Crop document page">';$('cropImage').src=pages[active].url;cropper=new Cropper($('cropImage'),{viewMode:1,autoCropArea:.9,background:false});$('applyCrop').hidden=false;$('cancelCrop').hidden=false;$('crop').hidden=true};
-$('cancelCrop').onclick=()=>{if(cropper)cropper.destroy();cropper=null;$('applyCrop').hidden=true;$('cancelCrop').hidden=true;$('crop').hidden=false;render()};
-$('applyCrop').onclick=()=>{if(!cropper)return;const c=cropper.getCroppedCanvas({maxWidth:5000,maxHeight:7000});if(!c)return;pages[active]={url:c.toDataURL('image/png'),image:c};cropper.destroy();cropper=null;$('applyCrop').hidden=true;$('cancelCrop').hidden=true;$('crop').hidden=false;render()};
-$('remove').onclick=()=>{if(!pages.length)return;const p=pages.splice(active,1)[0];if(p.url.startsWith('blob:'))URL.revokeObjectURL(p.url);active=Math.min(active,pages.length-1);render()};
-$('filter').onchange=()=>{if(pages.length)render()};
-$('download').onclick=async()=>{if(!pages.length)return;const btn=$('download'),count=$('count');if(!window.jspdf||!window.jspdf.jsPDF){alert('PDF library load nahi hui. Internet on karke page refresh karein.');return}const oldText=btn.textContent;btn.disabled=true;btn.textContent='Creating PDF…';try{const {jsPDF}=window.jspdf;let pdf=null;const quality=Number($('quality').value);for(let i=0;i<pages.length;i++){count.textContent='Creating PDF: '+(i+1)+'/'+pages.length;const p=pages[i],canvas=filtered(p.image),data=canvas.toDataURL('image/jpeg',quality),w=canvas.width,h=canvas.height,orient=w>h?'l':'p';if(!pdf)pdf=new jsPDF({orientation:orient,unit:'pt',format:'a4',compress:true});else pdf.addPage('a4',orient);const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),scale=Math.min((pw-40)/w,(ph-40)/h),dw=w*scale,dh=h*scale;pdf.addImage(data,'JPEG',(pw-dw)/2,(ph-dh)/2,dw,dh,undefined,'FAST')}let name=$('filename').value.trim().replace(/[^a-z0-9_-]+/gi,'-').replace(/^-+|-+$/g,'')||'scanned-document';const blob=pdf.output('blob');if(!blob||!blob.size)throw new Error('PDF file create nahi ho payi.');const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name+'.pdf';a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);count.textContent='PDF ready: '+(blob.size/1024/1024).toFixed(2)+' MB. Download start hona chahiye.';if(/Android|iPhone|iPad/i.test(navigator.userAgent)){const tip=document.createElement('div');tip.className='notice';tip.textContent='Agar download start na ho, neeche diye gaye PDF link ko tap karke browser menu se Download karein.';const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.textContent='Open PDF';link.style.cssText='display:inline-block;margin-left:8px;font-weight:800;color:#1d4ed8';tip.appendChild(link);document.querySelector('.panel').appendChild(tip)}}catch(err){console.error(err);alert('PDF download nahi ho paya: '+(err&&err.message?err.message:'Unknown error')+'. Kam pages ya smaller file quality try karein.')}finally{btn.disabled=!pages.length;btn.textContent=oldText}};
+(()=>{
+const $=id=>document.getElementById(id),MAX=40;
+let pages=[],at=0,quad=null,drag=-1,busy=false;
+const make=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+const ctx=c=>c.getContext('2d',{willReadFrequently:true});
+function shrink(s,max){const k=Math.min(1,max/Math.max(s.width,s.height)),c=make(s.width*k,s.height*k);ctx(c).drawImage(s,0,0,c.width,c.height);return c}
+const fullQuad=c=>[[0,0],[c.width,0],[c.width,c.height],[0,c.height]];
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+
+/* perspective correction */
+function warp(src,q,max){
+ let W=Math.max(dist(q[0],q[1]),dist(q[3],q[2])),H=Math.max(dist(q[0],q[3]),dist(q[1],q[2]));
+ const k=Math.min(1,max/Math.max(W,H)),out=make(W*k,H*k),w=out.width,h=out.height;
+ const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q,dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,det=dx1*dy2-dx2*dy1;
+ const g=(dx3*dy2-dx2*dy3)/det,j=(dx1*dy3-dx3*dy1)/det,a=x1-x0+g*x1,b=x3-x0+j*x3,d=y1-y0+g*y1,e=y3-y0+j*y3;
+ const sw=src.width,sh=src.height,s=ctx(src).getImageData(0,0,sw,sh).data,o=ctx(out).createImageData(w,h),p=o.data;
+ for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i+=4){
+  const u=(x+.5)/w,v=(y+.5)/h,z=g*u+j*v+1;
+  const X=Math.min(sw-1,Math.max(0,(a*u+b*v+x0)/z-.5)),Y=Math.min(sh-1,Math.max(0,(d*u+e*v+y0)/z-.5));
+  const xa=X|0,ya=Y|0,fx=X-xa,fy=Y-ya,A=(ya*sw+xa)*4,B=xa<sw-1?A+4:A,C=ya<sh-1?A+sw*4:A,D=C+B-A;
+  for(let n=0;n<3;n++)p[i+n]=(s[A+n]*(1-fx)+s[B+n]*fx)*(1-fy)+(s[C+n]*(1-fx)+s[D+n]*fx)*fy;
+  p[i+3]=255}
+ ctx(out).putImageData(o,0,0);return out}
+
+/* paper brightness map, used to remove shadows */
+function background(c){
+ const s=shrink(c,120),w=s.width,h=s.height,d=ctx(s).getImageData(0,0,w,h),src=d.data.slice();
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;let m=0;
+  for(let v=-2;v<=2;v++)for(let u=-2;u<=2;u++){const k=(Math.min(h-1,Math.max(0,y+v))*w+Math.min(w-1,Math.max(0,x+u)))*4;m=Math.max(m,src[k]*.299+src[k+1]*.587+src[k+2]*.114)}
+  d.data[i]=d.data[i+1]=d.data[i+2]=m}
+ ctx(s).putImageData(d,0,0);const big=make(c.width,c.height);ctx(big).drawImage(s,0,0,c.width,c.height);
+ return ctx(big).getImageData(0,0,c.width,c.height).data}
+
+function enhance(c,f){
+ if(f==='color')return c;
+ const x=ctx(c),d=x.getImageData(0,0,c.width,c.height),p=d.data,bg=f==='magic'||f==='bw'?background(c):null;
+ for(let i=0;i<p.length;i+=4){
+  const gray=p[i]*.299+p[i+1]*.587+p[i+2]*.114;
+  if(f==='gray'||f==='bw'){p[i]=p[i+1]=p[i+2]=f==='gray'?gray:(gray<bg[i]*.78?0:255)}
+  else for(let n=0;n<3;n++)p[i+n]=f==='light'?p[i+n]*1.08+18:(p[i+n]*255/Math.max(60,bg[i])-128)*1.18+128}
+ x.putImageData(d,0,0);return c}
+
+function output(pg,max){
+ const base=warp(pg.src,pg.quad||fullQuad(pg.src),max),r=(pg.rot+pg.fine)*Math.PI/180,cos=Math.abs(Math.cos(r)),sin=Math.abs(Math.sin(r));
+ const c=make(base.width*cos+base.height*sin,base.width*sin+base.height*cos),x=ctx(c);
+ enhance(base,pg.filter);x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.translate(c.width/2,c.height/2);x.rotate(r);x.drawImage(base,-base.width/2,-base.height/2);return c}
+
+/* find the bright paper against a darker background */
+function detect(src){
+ const s=shrink(src,320),w=s.width,h=s.height,d=ctx(s).getImageData(0,0,w,h).data,N=w*h,g=new Uint8Array(N),hist=Array(256).fill(0);
+ let total=0;for(let i=0;i<N;i++){g[i]=d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114;hist[g[i]]++;total+=g[i]}
+ let n=0,sum=0,best=0,th=128;for(let t=0;t<256;t++){n+=hist[t];sum+=t*hist[t];if(!n||n===N)continue;const v=n*(N-n)*(sum/n-(total-sum)/(N-n))**2;if(v>best){best=v;th=t}}
+ const seen=new Uint8Array(N);let top=[],size=0;
+ for(let i=0;i<N;i++){if(seen[i]||g[i]<=th)continue;const st=[i];seen[i]=1;let count=0;const c=[[1e9],[-1e9],[-1e9],[1e9]];
+  while(st.length){const k=st.pop(),x=k%w,y=(k/w)|0;count++;
+   [x+y,x-y,x+y,x-y].forEach((v,m)=>{if(m===0||m===3?v<c[m][0]:v>c[m][0])c[m]=[v,x,y]});
+   for(const q of [x>0?k-1:-1,x<w-1?k+1:-1,k-w,k+w])if(q>=0&&q<N&&!seen[q]&&g[q]>th){seen[q]=1;st.push(q)}}
+  if(count>size){size=count;top=c}}
+ if(size<N*.2||size>N*.97)return null;
+ const q=top.map(c=>[c[1]*src.width/w,c[2]*src.height/h]);return valid(q,src)?q:null}
+function valid(q,c){let sign=0,area=0;for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4],d=q[(i+2)%4],z=Math.sign((b[0]-a[0])*(d[1]-b[1])-(b[1]-a[1])*(d[0]-b[0]));if(!z||sign&&z!==sign)return false;sign=z;area+=a[0]*b[1]-b[0]*a[1]}return Math.abs(area)/2>c.width*c.height*.05}
+
+function paint(el,c){el.width=c.width;el.height=c.height;el.getContext('2d').drawImage(c,0,0)}
+function controls(){const none=!pages.length||busy||!!quad;
+ document.querySelectorAll('#tools button,#all,#filter,#fine,#pdf,#jpg,#share').forEach(b=>b.disabled=none);
+ $('prev').disabled=none||at===0;$('next').disabled=none||at===pages.length-1}
+function render(){
+ const pg=pages[at];$('empty').hidden=!!pg;$('view').hidden=!pg||!!quad;$('cropView').hidden=!quad;$('tools').hidden=!!quad;$('cropTools').hidden=!quad;
+ $('pages').replaceChildren(...pages.map((p,i)=>{const b=document.createElement('button');b.className=i===at?'on':'';p.thumb=p.thumb||output(p,200);const t=make(p.thumb.width,p.thumb.height);paint(t,p.thumb);b.append(t,'Page '+(i+1));b.disabled=!!quad;b.onclick=()=>{at=i;render()};return b}));
+ if(pg){paint($('view'),output(pg,1300));$('filter').value=pg.filter;$('fine').value=pg.fine;$('fineVal').textContent=pg.fine+'°'}
+ $('status').textContent=pages.length+' page'+(pages.length===1?'':'s');controls()}
+const edit=fn=>{if(!pages[at])return;fn(pages[at]);pages[at].thumb=null;render()};
+
+async function add(input){
+ const files=[...input.files];input.value='';if(!files.length||busy)return;busy=true;controls();let failed=0,skipped=0;
+ for(const f of files){if(pages.length>=MAX){skipped++;continue}
+  $('status').textContent='Adding '+f.name+'…';const url=URL.createObjectURL(f);
+  try{const im=new Image();im.src=url;await im.decode();const src=shrink(im,2400);pages.push({src,quad:detect(src),rot:0,fine:0,filter:'magic'});at=pages.length-1}catch(e){failed++}
+  URL.revokeObjectURL(url)}
+ busy=false;quad=null;render();
+ if(failed||skipped)alert((failed?failed+' photo(s) could not be opened (use JPG or PNG). ':'')+(skipped?'Maximum '+MAX+' pages.':''))}
+$('cam').onchange=$('gal').onchange=e=>add(e.target);
+
+function drawCrop(){const c=$('cropView'),src=pages[at].src,x=c.getContext('2d');paint(c,src);const r=Math.max(c.width,c.height)/55;
+ x.strokeStyle='#e8b23a';x.fillStyle='#e8b23a';x.lineWidth=r/3;x.beginPath();quad.forEach((p,i)=>x[i?'lineTo':'moveTo'](...p));x.closePath();x.stroke();
+ quad.forEach(p=>{x.beginPath();x.arc(p[0],p[1],r,0,7);x.fill()})}
+const point=e=>{const c=$('cropView'),b=c.getBoundingClientRect();return [Math.min(c.width,Math.max(0,(e.clientX-b.left)*c.width/b.width)),Math.min(c.height,Math.max(0,(e.clientY-b.top)*c.height/b.height))]};
+$('cropView').onpointerdown=e=>{const p=point(e);drag=quad.reduce((m,q,i)=>dist(q,p)<dist(quad[m],p)?i:m,0);e.target.setPointerCapture(e.pointerId)};
+$('cropView').onpointermove=e=>{if(drag<0||!quad)return;quad[drag]=point(e);drawCrop()};
+$('cropView').onpointerup=$('cropView').onpointercancel=()=>drag=-1;
+$('crop').onclick=()=>{const p=pages[at];quad=(p.quad||fullQuad(p.src)).map(v=>[...v]);render();drawCrop()};
+$('auto').onclick=()=>{const q=detect(pages[at].src);if(q){quad=q;drawCrop()}else alert('Edges not clearly found. Drag the corners by hand.')};
+$('full').onclick=()=>{quad=fullQuad(pages[at].src);drawCrop()};
+$('cancel').onclick=()=>{quad=null;render()};
+$('apply').onclick=()=>{if(!valid(quad,pages[at].src)){alert('The corners cross each other or the selected area is too small.');return}const q=quad;quad=null;edit(p=>p.quad=q)};
+
+$('left').onclick=()=>edit(p=>p.rot=(p.rot+270)%360);
+$('right').onclick=()=>edit(p=>p.rot=(p.rot+90)%360);
+$('fine').oninput=()=>$('fineVal').textContent=$('fine').value+'°';
+$('fine').onchange=()=>edit(p=>p.fine=+$('fine').value);
+$('filter').onchange=()=>edit(p=>p.filter=$('filter').value);
+$('all').onclick=()=>{pages.forEach(p=>{p.filter=$('filter').value;p.thumb=null});render()};
+$('reset').onclick=()=>edit(p=>{p.quad=null;p.rot=p.fine=0;p.filter='color'});
+$('remove').onclick=()=>{if(!confirm('Delete this page?'))return;pages.splice(at,1);at=Math.max(0,Math.min(at,pages.length-1));render()};
+const move=d=>{[pages[at],pages[at+d]]=[pages[at+d],pages[at]];at+=d;render()};
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+
+const fileName=()=>$('name').value.trim().replace(/[<>:"\/\\|?*]+/g,'-')||'scanned-document';
+function save(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+async function buildPdf(){
+ if(!window.jspdf)throw Error('The PDF library did not load. Check your internet and refresh the page.');
+ const q=+$('quality').value,size=$('size').value;let doc;
+ for(let i=0;i<pages.length;i++){
+  $('status').textContent='Creating PDF: '+(i+1)+'/'+pages.length;await new Promise(r=>setTimeout(r,30));
+  const c=output(pages[i],q>.9?2400:q>.7?1800:1300),o=c.width>c.height?'l':'p',fit=size==='fit',fmt=fit?[c.width*.5,c.height*.5]:size;
+  if(!doc)doc=new jspdf.jsPDF({orientation:o,unit:'pt',format:fmt,compress:true});else doc.addPage(fmt,o);
+  const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),m=fit?0:18,k=Math.min((W-2*m)/c.width,(H-2*m)/c.height);
+  doc.addImage(c.toDataURL('image/jpeg',q),'JPEG',(W-c.width*k)/2,(H-c.height*k)/2,c.width*k,c.height*k)}
+ return doc.output('blob')}
+async function run(job){if(busy)return;busy=true;controls();let msg='';
+ try{msg=await job()}catch(e){if(e.name!=='AbortError')alert('Could not finish: '+e.message)}
+ busy=false;controls();$('status').textContent=msg||pages.length+' pages'}
+$('pdf').onclick=()=>run(async()=>{const b=await buildPdf();save(b,fileName()+'.pdf');return 'PDF ready: '+(b.size/1048576).toFixed(2)+' MB'});
+$('jpg').onclick=()=>output(pages[at],2400).toBlob(b=>save(b,fileName()+'-page'+(at+1)+'.jpg'),'image/jpeg',+$('quality').value);
+/* Share needs a fresh tap, so the first tap prepares and the second shares */
+let ready=null;
+$('share').onclick=()=>{if(ready){const f=ready;ready=null;$('share').textContent='Share PDF';navigator.share({files:[f]}).catch(()=>{});return}
+ run(async()=>{ready=new File([await buildPdf()],fileName()+'.pdf',{type:'application/pdf'});$('share').textContent='Tap to share';return 'Tap again to share'})};
+['click','change'].forEach(t=>document.addEventListener(t,e=>{if(ready&&e.target.id!=='share'){ready=null;$('share').textContent='Share PDF'}},true));
+try{$('share').hidden=!navigator.canShare({files:[new File([''],'a.pdf',{type:'application/pdf'})]})}catch(e){}
 render();
 })();
 </script></body></html>
