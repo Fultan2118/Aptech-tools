@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aptech Computer Education — Digital Stamp &amp; Seal Maker</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Roboto,Arial,sans-serif}body{background:#eef2f8;color:#0f172a}
+header{background:#0a1931;color:#fff;padding:16px;border-bottom:3px solid #f5b915}.wrap{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+h1{font-size:20px}header a{color:#fde68a;text-decoration:none;font-weight:700}
+main{max-width:1180px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+.card{background:#fff;border:1px solid #dce4f0;border-radius:14px;padding:16px;min-width:0}aside{position:sticky;top:12px}
+@media(max-width:920px){main{grid-template-columns:1fr}aside{position:static;order:-1}}
+.section-box{border:1px solid #dce4f0;border-radius:11px;padding:12px;background:#f8fafc;margin-bottom:12px}h3{font-size:13px;color:#0a1931;margin-bottom:9px}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.row-3{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center}
+input:not([type=checkbox]):not([type=color]),select{width:100%;min-width:0;padding:8px;border:1.5px solid #cbd5e1;border-radius:8px;background:#fff;font-size:13px}
+input[type=range]{padding:0!important;border:0!important;accent-color:#102a54}
+.mini-lbl{display:block;font-size:11.5px;font-weight:700;color:#64748b;margin-bottom:4px}
+button{cursor:pointer;font-weight:800}.btn-bold,.style-btn{padding:8px;border:1.5px solid #102a54;border-radius:8px;background:#fff;color:#102a54}.active.btn-bold,.active.style-btn{background:#102a54;color:#fff}
+.style-group{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:9px}
+.swatch-row{display:flex;gap:9px;flex-wrap:wrap}.swatch{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px #cbd5e1}.swatch.active{box-shadow:0 0 0 3px #d99100}
+canvas{width:100%;max-width:440px;display:block;margin:0 auto 12px;border:1px solid #dce4f0;border-radius:12px;background:repeating-conic-gradient(#e2e8f0 0 25%,#fff 0 50%) 0 0/20px 20px}
+.btn-primary,.btn-reset{width:100%;padding:12px;border-radius:10px;border:1.5px solid #102a54;background:#102a54;color:#fff;margin-bottom:8px}.btn-reset{background:#fff;color:#102a54}
+footer{text-align:center;padding:16px;font-size:12.5px;color:#64748b}</style></head><body>
+<header><div class="wrap"><div><h1>Digital Stamp &amp; Seal Maker</h1><p>Aptech Computer Education</p></div><a href="index.html">← All Tools</a></div></header>
+<main><section class="card">
+<div class="section-box"><h3>1. Upper text</h3><div class="row-2"><input type="text" id="upperText" value="APTECH COMPUTER EDUCATION"><select id="upperFont"><option value="Arial, sans-serif">Sans (Arial)</option><option value="Georgia, serif">Serif</option><option value="'Courier New', monospace">Monospace</option><option value="'Noto Sans Devanagari', sans-serif">Devanagari</option></select></div><div class="row-3"><label class="mini-lbl"><span>Size <b id="upperSizeVal">22px</b></span><input type="range" id="upperSize" min="14" max="36" step="1" value="22"></label><label class="mini-lbl"><span>Spacing <b id="upperSpaceVal">1</b></span><input type="range" id="upperSpace" min="0.5" max="2.2" step="0.1" value="1"></label><button type="button" class="btn-bold active" id="upperBold">B</button></div></div>
+<div class="section-box"><h3>2. Lower text</h3><div class="row-2"><input type="text" id="lowerText" value="AUTHORIZED CENTER • INDIA"><select id="lowerFont"><option value="Arial, sans-serif">Sans (Arial)</option><option value="Georgia, serif">Serif</option><option value="'Courier New', monospace">Monospace</option><option value="'Noto Sans Devanagari', sans-serif">Devanagari</option></select></div><div class="row-3"><label class="mini-lbl"><span>Size <b id="lowerSizeVal">20px</b></span><input type="range" id="lowerSize" min="14" max="34" step="1" value="20"></label><label class="mini-lbl"><span>Spacing <b id="lowerSpaceVal">1</b></span><input type="range" id="lowerSpace" min="0.5" max="2.2" step="0.1" value="1"></label><button type="button" class="btn-bold active" id="lowerBold">B</button></div></div>
+<div class="section-box"><h3>3. Center title and subtitle</h3><div class="row-2"><input type="text" id="centerTitle" value="SEAL"><select id="centerFont"><option value="Arial, sans-serif">Sans (Arial)</option><option value="Georgia, serif">Serif</option><option value="'Courier New', monospace">Monospace</option><option value="'Noto Sans Devanagari', sans-serif">Devanagari</option></select></div><div class="row-2"><input type="text" id="centerSub" value="VERIFIED &amp; STAMPED"><label class="mini-lbl"><span>Title size <b id="centerSizeVal">42px</b></span><input type="range" id="centerSize" min="24" max="68" step="1" value="42"></label></div></div>
+<div class="section-box"><h3>4. Border style</h3><div class="style-group"><button type="button" class="style-btn" data-rings="1">Single circle</button><button type="button" class="style-btn active" data-rings="2">Double circle</button><button type="button" class="style-btn" data-rings="3">Triple circle</button></div><div class="row-2"><label class="mini-lbl"><span>Stamp size <b id="radiusVal">250px</b></span><input type="range" id="radiusRange" min="190" max="285" step="1" value="250"></label><label class="mini-lbl"><span>Border width <b id="borderVal">6px</b></span><input type="range" id="borderRange" min="2" max="14" step="1" value="6"></label></div></div>
+<div class="section-box"><h3>5. Ink colour</h3><div class="swatch-row"><button type="button" class="swatch active" data-color="#102a54" style="background:#102a54" aria-label="Navy"></button><button type="button" class="swatch" data-color="#1d4ed8" style="background:#1d4ed8" aria-label="Blue"></button><button type="button" class="swatch" data-color="#b91c1c" style="background:#b91c1c" aria-label="Red"></button><button type="button" class="swatch" data-color="#15803d" style="background:#15803d" aria-label="Green"></button><button type="button" class="swatch" data-color="#6d28d9" style="background:#6d28d9" aria-label="Violet"></button><button type="button" class="swatch" data-color="#0f172a" style="background:#0f172a" aria-label="Black"></button></div></div>
+<div class="section-box"><h3>6. Signature / logo (optional)</h3><input type="file" id="logoInput" accept="image/*"></div>
+<div class="section-box" style="margin:12px 0 0">
+<h3>7. Advanced options</h3>
+<div class="row-2"><label class="mini-lbl">Template<select id="preset"><option value="">Choose template</option><option value="inst">Institute seal</option><option value="PAID">PAID</option><option value="RECEIVED">RECEIVED + date</option><option value="APPROVED">APPROVED</option></select></label>
+<label class="mini-lbl">Shape<select id="shape"><option value="round">Round</option><option value="oval">Oval</option><option value="rect">Rectangle</option></select></label></div>
+<div class="row-2"><label class="mini-lbl">Date (optional)<input type="date" id="date"></label><label class="mini-lbl">Custom ink colour<input type="color" id="custom" value="#102a54" style="width:100%;height:34px"></label></div>
+<div class="row-2"><label class="mini-lbl">Tilt<input type="range" id="tilt" min="-15" max="15" value="0"></label><label class="mini-lbl">Worn ink effect<input type="range" id="wear" min="0" max="100" value="0"></label></div>
+<div class="row-2"><label class="mini-lbl">PNG size<select id="scale"><option value="2">1280 px</option><option value="1">640 px</option><option value="4">2560 px (print)</option></select></label><label class="mini-lbl">Background<select id="bg"><option value="">Transparent</option><option value="#ffffff">White</option></select></label></div>
+<label class="mini-lbl"><span><input type="checkbox" id="noWhite" checked> Remove white background of signature/logo</span></label>
+<label class="mini-lbl"><span><input type="checkbox" id="tint"> Show logo in ink colour</span></label>
+<label class="mini-lbl"><span><input type="checkbox" id="mirror"> Mirror (for rubber stamp maker)</span></label>
+</div>
+      </section>
+<aside class="card"><canvas id="stampCanvas" width="640" height="640"></canvas><button class="btn-primary" id="downloadBtn">Download PNG</button><button class="btn-reset" id="resetBtn">Reset</button></aside></main>
+<footer>Aptech Computer Education • Aapka data aapke browser mein hi rehta hai</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id), C=$('stampCanvas'), x=C.getContext('2d');
+let rings=2, ink='#102a54', bold={upper:true,lower:true}, logo=null;
+const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter('hi'):null;
+function letters(t){const a=seg?Array.from(seg.segment(t),s=>s.segment):Array.from(t),o=[];
+  a.forEach(c=>{if(o.length&&o[o.length-1].endsWith('\u094d'))o[o.length-1]+=c;else o.push(c)});return o}
+function arcText(p,rx,ry,top){
+  const t=$(p+'Text').value.trim();if(!t)return;
+  const a=letters(t);let size=+$(p+'Size').value,w,total;
+  const max=Math.PI*(rx+ry)*(top?.42:.36);
+  do{x.font=`${bold[p]?700:500} ${size}px ${$(p+'Font').value}`;
+    const gap=($(p+'Space').value-1)*size*.6+1;
+    w=a.map(c=>x.measureText(c).width+gap);total=w.reduce((s,v)=>s+v,0);size--}while(total>max&&size>8);
+  const d=top?1:-1, step=(q,len)=>{while(len>0){q+=d*.002;len-=Math.hypot(rx*Math.sin(q),ry*Math.cos(q))*.002}return q};
+  let q=step(top?-Math.PI/2:Math.PI/2,0), back=total/2;
+  while(back>0){q-=d*.002;back-=Math.hypot(rx*Math.sin(q),ry*Math.cos(q))*.002}
+  a.forEach((c,i)=>{q=step(q,w[i]/2);x.save();x.translate(320+rx*Math.cos(q),320+ry*Math.sin(q));
+    x.rotate(Math.atan2(d*ry*Math.cos(q),-d*rx*Math.sin(q)));x.fillText(c,0,0);x.restore();q=step(q,w[i]/2)});
+}
+function logoImage(){
+  const k=Math.min(1,600/Math.max(logo.width,logo.height)),c=document.createElement('canvas');
+  c.width=Math.max(1,logo.width*k);c.height=Math.max(1,logo.height*k);
+  const g=c.getContext('2d');g.drawImage(logo,0,0,c.width,c.height);
+  if($('noWhite').checked){const d=g.getImageData(0,0,c.width,c.height),p=d.data;
+    for(let i=0;i<p.length;i+=4)if(p[i]>200&&p[i+1]>200&&p[i+2]>200)p[i+3]=0;g.putImageData(d,0,0)}
+  if($('tint').checked){g.globalCompositeOperation='source-in';g.fillStyle=ink;g.fillRect(0,0,c.width,c.height)}
+  return c;
+}
+function center(maxW){
+  const title=$('centerTitle').value.trim(),sub=$('centerSub').value.trim(),font=$('centerFont').value;
+  let s=+$('centerSize').value, y=320;
+  if(logo){const i=logoImage(),mh=title?70:120,k=Math.min(maxW/i.width,mh/i.height);
+    x.drawImage(i,320-i.width*k/2,(title?285:320)-i.height*k/2,i.width*k,i.height*k);s*=.6;y=345}
+  const dt=$('date').value.split('-').reverse().join('/');
+  if(title){x.font=`800 ${s}px ${font}`;x.fillText(title,320,y-10,maxW)}
+  const small=Math.max(13,Math.round(s*.34));x.font=`700 ${small}px Arial`;
+  if(sub)x.fillText(sub,320,y+s*.55,maxW);
+  if(dt)x.fillText('DATE: '+dt,320,y+s*.55+(sub?small+7:0),maxW);
+}
+function render(k=1){
+  [['upperSize','upperSizeVal','px'],['upperSpace','upperSpaceVal',''],['lowerSize','lowerSizeVal','px'],['lowerSpace','lowerSpaceVal',''],['centerSize','centerSizeVal','px'],['radiusRange','radiusVal','px'],['borderRange','borderVal','px']].forEach(v=>$(v[1]).textContent=$(v[0]).value+v[2]);
+  C.width=C.height=640*k;x.setTransform(k,0,0,k,0,0);
+  const bg=$('bg').value;if(bg){x.fillStyle=bg;x.fillRect(0,0,640,640)}
+  x.translate(320,320);x.rotate($('tilt').value*Math.PI/180);if($('mirror').checked)x.scale(-1,1);x.translate(-320,-320);
+  const layer=document.createElement('canvas');layer.width=layer.height=640*k;
+  const main=x.getTransform();
+  const R=+$('radiusRange').value,L=+$('borderRange').value,shape=$('shape').value;
+  x.fillStyle=x.strokeStyle=ink;x.textAlign='center';x.textBaseline='middle';
+  const widths=[L,Math.max(2,L*.55),Math.max(2,L*.45)];
+  if(shape==='rect'){
+    const hh=R*.6;
+    [0,12,22].slice(0,rings).forEach((g,i)=>{x.lineWidth=widths[i];x.strokeRect(320-R+g,320-hh+g,(R-g)*2,(hh-g)*2)});
+    [['upper',-1],['lower',1]].forEach(([p,d])=>{x.font=`${bold[p]?700:500} ${$(p+'Size').value}px ${$(p+'Font').value}`;x.fillText($(p+'Text').value,320,320+d*hh*.63,R*2-70)});
+    center(R*2-80);
+  }else{
+    const ry=shape==='oval'?R*.68:R;
+    [0,18,64].slice(0,rings).forEach((g,i)=>{x.lineWidth=widths[i];x.beginPath();x.ellipse(320,320,R-g,ry-g,0,0,7);x.stroke()});
+    x.font='700 18px Arial';[-1,1].forEach(d=>x.fillText('★',320+d*(R-38),320));
+    arcText('upper',R-40,ry-40,true);arcText('lower',R-40,ry-40,false);
+    x.fillStyle=ink;center((R-70)*2);
+  }
+  const wear=+$('wear').value;
+  if(wear){x.save();x.setTransform(main);x.globalCompositeOperation='destination-out';let n=7;
+    const rnd=()=>(n=(n*16807)%2147483647)/2147483647;
+    for(let i=0;i<wear*45;i++){x.globalAlpha=.3+rnd()*.6;x.beginPath();x.arc(rnd()*640,rnd()*640,.4+rnd()*2,0,7);x.fill()}
+    x.restore();
+    if(bg){x.save();x.globalCompositeOperation='destination-over';x.fillStyle=bg;x.fillRect(-100,-100,840,840);x.restore()}}
+}
+const draw=()=>render(1);
+function setInk(c){ink=c;document.querySelectorAll('.swatch').forEach(s=>s.classList.toggle('active',s.dataset.color===c));draw()}
+function setRings(n){rings=n;document.querySelectorAll('.style-btn').forEach(b=>b.classList.toggle('active',+b.dataset.rings===n));draw()}
+document.querySelectorAll('input:not([type=file]),select').forEach(e=>{if(e.id!=='preset'&&e.id!=='custom'){e.addEventListener('input',draw);e.addEventListener('change',draw)}});
+document.querySelectorAll('.swatch').forEach(s=>s.onclick=()=>setInk(s.dataset.color));
+document.querySelectorAll('.style-btn').forEach(b=>b.onclick=()=>setRings(+b.dataset.rings));
+$('custom').oninput=e=>setInk(e.target.value);
+['upper','lower'].forEach(p=>$(p+'Bold').onclick=()=>{bold[p]=!bold[p];$(p+'Bold').classList.toggle('active',bold[p]);draw()});
+$('preset').onchange=e=>{const v=e.target.value;if(!v)return;
+  const inst=v==='inst',set=(i,t)=>$(i).value=t;
+  set('shape',inst?'round':'rect');set('upperText','APTECH COMPUTER EDUCATION');
+  set('lowerText',inst?'AUTHORIZED CENTER • INDIA':'TRIVENIGANJ');
+  set('centerTitle',inst?'SEAL':v);set('centerSub',inst?'VERIFIED & STAMPED':'');
+  set('date',v==='RECEIVED'?new Date().toLocaleDateString('en-CA'):'');
+  setRings(2);setInk({inst:'#102a54',PAID:'#15803d',RECEIVED:'#1d4ed8',APPROVED:'#b91c1c'}[v])};
+$('logoInput').onchange=e=>{const f=e.target.files[0];if(!f){logo=null;return draw()}
+  const i=new Image();i.onload=()=>{logo=i;URL.revokeObjectURL(i.src);draw()};i.src=URL.createObjectURL(f)};
+$('downloadBtn').onclick=()=>{render(+$('scale').value);const a=document.createElement('a');a.download='aptech-stamp-seal.png';a.href=C.toDataURL('image/png');a.click();draw()};
+$('resetBtn').onclick=()=>{document.querySelectorAll('input').forEach(i=>{if(i.type==='file')i.value='';else if(i.type==='checkbox')i.checked=i.defaultChecked;else i.value=i.defaultValue});
+  document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);logo=null;bold={upper:true,lower:true};
+  ['upperBold','lowerBold'].forEach(i=>$(i).classList.add('active'));setRings(2);setInk('#102a54')};
+draw();if(document.fonts){document.fonts.load('700 20px "Noto Sans Devanagari"','क').then(draw);}
+})();
+</script></body></html>
