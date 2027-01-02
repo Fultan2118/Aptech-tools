@@ -1633,5 +1633,30 @@ c.innerHTML='<svg viewBox="0 0 240 130" role="img" aria-label="Digital round sta
 </script>
 
 
+
+<style id="cyber2-card-alignment-fix">
+/* CYBER2 CARD ALIGNMENT — MATCH CYBER1 */
+/* Keep the same compact responsive grid used by Cyber1 */
+@media (max-width: 1020px) {
+  #toolsGrid.tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Cards without a large artwork must not stretch to the height of preview cards */
+#toolsGrid > .tool-card:not(.thumb-preview-card):not(.stamp-preview-card):not(.student-tracker-preview-card) {
+  align-self: start;
+  height: auto;
+  min-height: 0;
+}
+/* Keep card content compact and aligned */
+#toolsGrid > .tool-card:not(.thumb-preview-card):not(.stamp-preview-card):not(.student-tracker-preview-card) p {
+  flex: 0 1 auto;
+}
+@media (max-width: 560px) {
+  #toolsGrid.tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #toolsGrid > .tool-card:not(.thumb-preview-card):not(.stamp-preview-card):not(.student-tracker-preview-card) {
+    padding: 14px 12px 14px;
+  }
+}
+</style>
+
 </body>
 </html>
