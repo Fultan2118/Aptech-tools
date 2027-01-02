@@ -1640,5 +1640,115 @@ c.innerHTML='<svg viewBox="0 0 240 130" role="img" aria-label="Digital round sta
 @media(max-width:560px){#toolsGrid .scanner-preview-card .t-icon,#toolsGrid .student-tracker-preview-card .t-icon{padding:7px}#toolsGrid .scanner-preview-card .t-icon svg,#toolsGrid .student-tracker-preview-card .t-icon svg{max-height:150px}}
 </style>
 
+
+<style id="cyber2-unified-tool-card-layout">
+/* CYBER2 UNIFIED TOOL CARD LAYOUT - 2027 */
+/* Consistent two-column tool cards across phone and tablet */
+#toolsGrid.tools-grid,
+#toolsGrid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+}
+#toolsGrid .tool-card {
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  padding: 0 0 14px !important;
+  overflow: hidden !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  background: #fff !important;
+  box-shadow: 0 5px 16px rgba(15,23,42,.08) !important;
+  text-align: left !important;
+}
+#toolsGrid .tool-card .t-icon,
+#toolsGrid .tool-card .tool-preview {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 16 / 9 !important;
+  margin: 0 0 3px !important;
+  padding: 10px !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+#toolsGrid .tool-card .t-icon svg,
+#toolsGrid .tool-card .t-icon img,
+#toolsGrid .tool-card .tool-preview svg,
+#toolsGrid .tool-card .tool-preview img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+  border-radius: 8px !important;
+}
+#toolsGrid .tool-card h3 {
+  margin: 2px 12px 0 !important;
+  min-height: 2.7em !important;
+  font-size: clamp(.78rem, 1.7vw, .96rem) !important;
+  line-height: 1.35 !important;
+  font-weight: 800 !important;
+  text-align: left !important;
+  overflow-wrap: anywhere !important;
+}
+#toolsGrid .tool-card p {
+  margin: 0 12px !important;
+  min-height: 4.2em !important;
+  flex: 1 1 auto !important;
+  font-size: clamp(.68rem, 1.45vw, .78rem) !important;
+  line-height: 1.5 !important;
+  color: #64748b !important;
+  text-align: left !important;
+  overflow-wrap: anywhere !important;
+}
+#toolsGrid .tool-card .open-btn {
+  align-self: flex-start !important;
+  margin: 4px 12px 0 !important;
+  padding: 8px 14px !important;
+  min-height: 36px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: .76rem !important;
+  line-height: 1.2 !important;
+  border-radius: 9px !important;
+  background: #a8193d !important;
+  white-space: nowrap !important;
+}
+#toolsGrid .tool-card .favorite-toggle {
+  z-index: 3 !important;
+}
+@media (min-width: 901px) {
+  #toolsGrid.tools-grid, #toolsGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+}
+@media (max-width: 560px) {
+  #toolsGrid.tools-grid, #toolsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  #toolsGrid .tool-card { border-radius: 13px !important; padding-bottom: 12px !important; }
+  #toolsGrid .tool-card .t-icon,
+  #toolsGrid .tool-card .tool-preview { padding: 7px !important; }
+  #toolsGrid .tool-card h3 { margin-inline: 9px !important; min-height: 3.8em !important; font-size: .76rem !important; }
+  #toolsGrid .tool-card p { margin-inline: 9px !important; min-height: 5.5em !important; font-size: .66rem !important; line-height: 1.42 !important; }
+  #toolsGrid .tool-card .open-btn { margin-inline: 9px !important; padding: 7px 11px !important; min-height: 33px !important; font-size: .69rem !important; }
+}
+</style>
+
 </body>
 </html>
